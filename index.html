@@ -207,7 +207,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <p class="by">by SandovalJon × Opus 5.6</p>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 39 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 40 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -282,7 +282,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 39</p>
+    <p class="ver">Versión 40</p>
   </div>
 </div>
 
@@ -6362,7 +6362,7 @@ function linkStar(i) {
    8. Cámara, jugador y entrada (ratón, teclado y multitáctil)
    ══════════════════════════════════════════════════════════════════════ */
 let mode = 'intro';                      // intro | walk | orbit
-const player = { p: V3(0, 0, 36.5), v: V3(), yaw: 0, pitch: .03, ground: true, walk: 0, side: 1, eye: 0, rip: 0 };
+const player = { p: V3(0, 0, 36.5), v: V3(), yaw: 0, pitch: .03, ground: true, walk: 0, side: 1, eye: 0, dip: 0, dipv: 0, air: 0, want: 0, climb: 0, wall: 0, ox: 0, oz: 0, mx: 0, mz: 0, rip: 0 };
 const orbit = { yaw: .5, pitch: .16, dist: 27, idle: 9 };
 const keys = new Set(), joy = { x: 0, y: 0, id: null, jump: 0 };      // jump: hasta cuándo vale un toque en Saltar
 const trans = { t: 1, p: V3(), q: new THREE.Quaternion() };
@@ -6388,8 +6388,10 @@ function footing(x, z) {
 }
 /** Un tramo de paso: avanza, sube escalones, resbala por paredes y empuja lo que encuentra. */
 function stepFeet(dt, swim) {
-  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, footing(ox, oz)) + (swim ? 2.6 : .75); p.x += v.x * dt; p.z += v.z * dt;
-  if (footing(p.x, p.z) > lim) { if (footing(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (footing(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
+  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, footing(ox, oz)) + (swim ? 2.6 : .75), wall = swim && !player.dive ? p.y + 1.15 : Infinity; p.x += v.x * dt; p.z += v.z * dt;
+  const ledge = footing(p.x, p.z);
+  if (ledge <= lim && ledge > wall && ledge > terrainAt(p.x, p.z) + .4) { player.climb = .12; p.x = ox; p.z = oz; }   // borde alto desde el agua: primero se sube a pulso
+  else if (ledge > lim) { if (footing(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (footing(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
   const t = terrainAt(p.x, p.z);
   if (!swim && t > p.y - .3 && t >= footing(p.x, p.z)) { slopeAt(p.x, p.z, _n); if (_n.y < .58) { const h = Math.hypot(_n.x, _n.z), nx = _n.x / h, nz = _n.z / h, k = (p.x - ox) * nx + (p.z - oz) * nz; if (k < 0) { p.x -= k * nx; p.z -= k * nz; const w = v.x * nx + v.z * nz; v.x -= w * nx; v.z -= w * nz; } } } // laderas demasiado empinadas
   for (let i = 0; i < 2; i++) {
@@ -6400,21 +6402,47 @@ function stepFeet(dt, swim) {
 /** Separa al jugador (una cápsula de tres esferas) de un obstáculo; si es un objeto suelto, lo empuja. */
 function bump(o, b, h) {
   const p = player.p, v = player.v, pen = probe(o, p.x, p.y + h, p.z, .32, _n); if (pen <= 0) return;
+  if (b || o.spin) player.shove = true; else player.wall = .15;
+  if (o.spin && !b) { // aros y campanas en movimiento: empujan con la velocidad de su superficie
+    _j.copy(surface(o, _ra.set(p.x, p.y + h, p.z).addScaledVector(_n, -.32))); let l = Math.hypot(_n.x, _n.z), nx, nz;
+    if (l > .3) { nx = _n.x / l; nz = _n.z / l; } else { const dx = p.x - o.p.x, dz = p.z - o.p.z, q = Math.hypot(dx, dz) || 1; nx = q > .05 ? dx / q : 1; nz = q > .05 ? dz / q : 0; l = 1; if (_n.y < 0 && v.y > 0) v.y = 0; }
+    const k = Math.min(pen / l, .32), push = clamp(_j.dot(_n), 0, 5), rel = v.x * nx + v.z * nz - push; p.x += nx * k; p.z += nz * k;
+    if (rel < 0) { if (o.hub) nudge(o, _ra, _j.set(nx, 0, nz).multiplyScalar(14 * rel)); v.x -= rel * nx; v.z -= rel * nz; } return;
+  }
   if (Math.abs(_n.y) > .7) { if (_n.y < 0 && v.y > 0 && !b) { v.y = 0; p.y -= pen; } return; }
   const l = Math.hypot(_n.x, _n.z), nx = _n.x / l, nz = _n.z / l, k = Math.min(pen / l, .32), vn = v.x * nx + v.z * nz;
   if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { if (o.hub) nudge(o, _ra.set(p.x, p.y + h, p.z), _j.set(nx, 0, nz).multiplyScalar(14 * vn)); v.x -= vn * nx; v.z -= vn * nz; } return; }
-  const own = b.glass ? .3 : .5; p.x += nx * k * own; p.z += nz * k * own; b.p.x -= nx * k * (1 - own); b.p.z -= nz * k * (1 - own);
-  const dv = b.v.x * nx + b.v.z * nz - vn; if (dv > 0) { b.impulse(_j.set(-nx, 0, -nz).multiplyScalar(dv * b.mass * .5), _ra.set(p.x - nx * .32 - b.p.x, p.y + h - b.p.y, p.z - nz * .32 - b.p.z)); v.x += nx * dv * .12; v.z += nz * dv * .12; }
+  const heavy = b.mass / (b.mass + 70), own = b.glass ? .3 : .5; p.x += nx * k * own; p.z += nz * k * own; b.p.x -= nx * k * (1 - own); b.p.z -= nz * k * (1 - own);
+  const dv = b.v.x * nx + b.v.z * nz - vn; if (dv > 0) { b.impulse(_j.set(-nx, 0, -nz).multiplyScalar(dv * b.mass * (1 - heavy) * .7), _ra.set(p.x - nx * .32 - b.p.x, p.y + h - b.p.y, p.z - nz * .32 - b.p.z)); v.x += nx * dv * heavy; v.z += nz * dv * heavy; }
+}
+/** Los ojos siguen al cuerpo con suavidad: `step` es lo que acaba de subir o bajar el suelo; las caídas flexionan las rodillas. */
+function eyes(dt, step) {
+  player.eye = clamp(player.eye + step, -.6, .6) * Math.exp(-dt * 20); const n = Math.ceil(dt / .009);
+  for (let i = 0; i < n; i++) { player.dipv += (-190 * player.dip - 24 * player.dipv) * dt / n; player.dip += player.dipv * dt / n; }
 }
 function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
   const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (player.dive ? .6 : swim ? .62 : 1 - .3 * clamp(wade));
   const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ'), up = active && (keys.has('Space') || performance.now() < joy.jump);
   if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén Q para bucear y Espacio para subir.', 5000); }
-  if (down && swim && !player.dive) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
+  if (down && swim && !player.dive && p.y < U.uTide.value - 1.05) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
   const flat = player.dive ? Math.cos(player.pitch) : 1;   // buceando se nada hacia donde se mira
-  v.x += ((-sy * f * flat + cy * s) / L * sp * active - v.x) * k; v.z += ((-cy * f * flat - sy * s) / L * sp * active - v.z) * k;
+  let tx = (-sy * f * flat + cy * s) / L * sp * active, tz = (-cy * f * flat - sy * s) / L * sp * active, grip = k;
+  if (player.ground && !swim && !player.dive && active && !player.stand) { // sobre el terreno: subir cuesta, bajar ayuda y lo muy empinado resbala
+    const t = terrainAt(p.x, p.z); if (t > p.y - .3 && t >= groundAt(p.x, p.z) - .02) {
+      slopeAt(p.x, p.z, _n); const h = Math.hypot(_n.x, _n.z), m = Math.hypot(tx, tz);
+      if (m > .1) { const up = -(tx * _n.x + tz * _n.z) / m / _n.y, q = up > 0 ? 1 - .42 * Math.min(1, up) : 1 + .15 * Math.min(1, -up); tx *= q; tz *= q; }
+      const slip = clamp((.66 - _n.y) / .16); if (slip) { tx = tx * (1 - .7 * slip) + _n.x / h * 5.5 * slip; tz = tz * (1 - .7 * slip) + _n.z / h * 5.5 * slip; grip = 1 - Math.exp(-dt * 4); }
+    }
+  }
+  if (swim && !player.dive && U.uStorm.value > .05) { const e = .7, a = U.uTime.value, q = 5 * U.uStorm.value; tx -= (waveY(p.x + e, p.z, a) - waveY(p.x - e, p.z, a)) / (2 * e) * q; tz -= (waveY(p.x, p.z + e, a) - waveY(p.x, p.z - e, a)) / (2 * e) * q; }   // la ola arrastra
+  v.x += (tx - v.x) * grip; v.z += (tz - v.z) * grip; const y0 = p.y;
+  const x0 = p.x, z0 = p.z; player.wall = Math.max(0, player.wall - dt); player.shove = false;
   for (let i = 0, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .12)); i < n; i++) stepFeet(dt / n, swim); // tramos cortos: a la carrera tampoco se atraviesa nada
+  { // entre dos paredes el cuerpo vibra un poco; los ojos siguen el avance medio
+    const dx = p.x - x0, dz = p.z - z0, a = 1 - Math.exp(-dt * 9), e = Math.exp(-dt * 12); player.mx = lerp(player.mx, dx / dt, a); player.mz = lerp(player.mz, dz / dt, a);
+    if (player.wall && !player.shove) { player.ox -= dx - player.mx * dt; player.oz -= dz - player.mz * dt; } const l = Math.hypot(player.ox, player.oz), q = e * (l > .12 ? .12 / l : 1); player.ox *= q; player.oz *= q;
+  }
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
   const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
@@ -6422,16 +6450,21 @@ function updatePlayer(dt) {
     if (p.y < g - 1.15) { p.y = g - 1.15; v.y = Math.max(0, v.y); }   // tumbado: los ojos bajan hasta medio metro del fondo
     if (low && roof < top) { if (p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); } }   // techo: la losa
     else if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
-    player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
+    player.eye = player.dip = player.dipv = 0; player.climb = 0; player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
     U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0)); return;
   }
   const on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 + heave(p) : 0));
   if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
-  if ((keys.has('Space') || performance.now() < joy.jump) && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
-  if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
-  else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
+  player.stand = on.y > g + .02; player.air = player.ground ? 0 : player.air + dt; player.want = up ? .13 : player.want - dt;
+  if (player.climb > 0) { // a pulso: sube pegado al borde hasta que los ojos lo pasan
+    player.climb -= dt; player.ground = true; v.y = 0; p.y += 2.7 * dt; if (Math.random() < dt * 8) splash(p.x, U.uTide.value, p.z, 3, 1); U.uPlayer.value.copy(p); eyes(dt, 0); return;
+  }
+  if (player.want > 0 && active && (player.ground || (player.air < .12 && v.y <= 0))) { v.y = swim ? 3 : 4.6; player.ground = false; player.want = 0; player.air = 1; }   // con margen: vale un instante antes de caer o después del borde
+  if (!player.ground) { p.y += v.y * dt - 6 * dt * dt; v.y -= 12 * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); if (!swim) { player.dipv = Math.max(v.y, -9) * .55; if (v.y < -2.5 && wade < .1) snd.step(on.body && on.y >= g ? 'wood' : Math.max(g, on.y) > terrainAt(p.x, p.z) + .05 ? 'stone' : 'sand'); } v.y = 0; player.ground = true; } }
+  else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * (swim ? 14 : 24)));
   if (low && p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); }
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
+  eyes(dt, player.ground && !swim ? y0 - p.y : 0);
   const moving = Math.hypot(v.x, v.z);
   if (player.ground && moving > .5) {
     player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = Math.max(g, on.y) > terrainAt(p.x, p.z) + .05; snd.step(on.body && on.y >= g ? 'wood' : st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
@@ -6440,7 +6473,7 @@ function updatePlayer(dt) {
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
 function updateCamera(dt, time) {
-  if (mode === 'walk') { const bob = CALM || player.dive ? 0 : Math.sin(player.walk / .82 * Math.PI) * .035 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.y += 1.68 + bob; _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
+  if (mode === 'walk') { const bob = CALM || player.dive ? 0 : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
     let yaw, pitch, dist, ty = 2.7;
     if (mode === 'intro') { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
@@ -6715,7 +6748,7 @@ const app = {
 };
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'39', ingame: false,
+  list: [{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'40', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -6738,7 +6771,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'39', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'40', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
