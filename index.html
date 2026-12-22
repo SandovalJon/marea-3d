@@ -207,7 +207,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 41 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 42 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -282,7 +282,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 41</p>
+    <p class="ver">Versión 42</p>
   </div>
 </div>
 
@@ -5200,8 +5200,8 @@ function buildTemple() {
   for (let i = 0; i < 26; i++) { const a = rnd(6.28), r = rnd(12.8, 19), s = rnd(.3, .95), x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < 2.6) continue; block(s * 1.4, s, s, mat4(x, terrainAt(x, z) + s * .3, z, rnd(6), rnd(-.4, .4), rnd(-.4, .4)), .09); }
   for (let z = 11.6; z < 37; z += 1.42) for (const s of [-1, 1]) block(1.62, .5, 1.3, mat4(s * .86 + rnd(-.05, .05), DAIS_Y - .37 + rnd(-.035, .02), z, rnd(-.03, .03), rnd(-.02, .02), rnd(-.02, .02)), .035, false);
   // Plataforma y pedestal llegan hasta el fondo; el puente es solo su losa
-  for (const [r, y] of [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]]) wall(SHAPE.cyl(3, () => r), mat4(0, y - 3, 0), { base: true });
-  wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true }); wall(SHAPE.box(1.7, .26, 12.8), mat4(0, DAIS_Y - .38, 23.6), { base: true });
+  for (const [r, y] of [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]]) wall(SHAPE.cyl(3, t => r + .06 * (1 - t)), mat4(0, y - 3, 0), { base: true, top: y });
+  wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true, top: DAIS_Y + .7 }); wall(SHAPE.box(1.76, .26, 12.8), mat4(0, DAIS_Y - .38, 23.6), { base: true, top: DAIS_Y - .12 });
   astro.solid = [[2.585, .2], [2.08, .16], [1.575, .13]].map(([r, w]) => wall(SHAPE.ring(r, .06, w), mat4(0, 4.1, 0), { astro: true, spin: V3(), mat: 'metal' })); // giran: su postura se copia de cada anillo
   astro.ball = wall(SHAPE.ball(.62), mat4(0, 4.1, 0), { astro: true, mat: 'metal' });
   add(new THREE.Mesh(merge(S), pbr('stone')), rawMat(0x9a9a92));
@@ -6362,7 +6362,7 @@ function linkStar(i) {
    8. Cámara, jugador y entrada (ratón, teclado y multitáctil)
    ══════════════════════════════════════════════════════════════════════ */
 let mode = 'intro';                      // intro | walk | orbit
-const player = { p: V3(0, 0, 36.5), v: V3(), yaw: 0, pitch: .03, ground: true, walk: 0, side: 1, eye: 0, dip: 0, dipv: 0, air: 0, want: 0, climb: 0, wall: 0, ox: 0, oz: 0, mx: 0, mz: 0, rip: 0 };
+const player = { p: V3(0, 0, 36.5), v: V3(), yaw: 0, pitch: .03, ground: true, walk: 0, side: 1, eye: 0, dip: 0, dipv: 0, air: 0, want: 0, climb: null, edge: null, edgeT: 0, wall: 0, ox: 0, oz: 0, mx: 0, mz: 0, rip: 0 };
 const orbit = { yaw: .5, pitch: .16, dist: 27, idle: 9 };
 const keys = new Set(), joy = { x: 0, y: 0, id: null, jump: 0 };      // jump: hasta cuándo vale un toque en Saltar
 const trans = { t: 1, p: V3(), q: new THREE.Quaternion() };
@@ -6388,20 +6388,23 @@ function footing(x, z) {
 }
 /** Un tramo de paso: avanza, sube escalones, resbala por paredes y empuja lo que encuentra. */
 function stepFeet(dt, swim) {
-  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, footing(ox, oz)) + (swim ? 2.6 : .75), wall = swim && !player.dive ? p.y + 1.15 : Infinity; p.x += v.x * dt; p.z += v.z * dt;
-  const ledge = footing(p.x, p.z);
-  if (ledge <= lim && ledge > wall && ledge > terrainAt(p.x, p.z) + .4) { player.climb = .12; p.x = ox; p.z = oz; }   // borde alto desde el agua: primero se sube a pulso
-  else if (ledge > lim) { if (footing(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (footing(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
+  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, footing(ox, oz)) + (swim ? 2.6 : .75), dry = swim && !player.dive ? U.uTide.value + .15 : Infinity; p.x += v.x * dt; p.z += v.z * dt;
+  const high = (x, z) => { const l = footing(x, z); return l > lim || l > dry && l > terrainAt(x, z) + .4; };   // un borde que asoma del agua es pared: hay que trepar
+  if (high(p.x, p.z)) { if (!high(ox, p.z)) { p.x = ox; v.x = 0; } else if (!high(p.x, oz)) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
   const t = terrainAt(p.x, p.z);
   if (!swim && t > p.y - .3 && t >= footing(p.x, p.z)) { slopeAt(p.x, p.z, _n); if (_n.y < .58) { const h = Math.hypot(_n.x, _n.z), nx = _n.x / h, nz = _n.z / h, k = (p.x - ox) * nx + (p.z - oz) * nz; if (k < 0) { p.x -= k * nx; p.z -= k * nz; const w = v.x * nx + v.z * nz; v.x -= w * nx; v.z -= w * nz; } } } // laderas demasiado empinadas
   for (let i = 0; i < 2; i++) {
-    for (const o of wallsNear(p.x, p.z)) if (!o.base) for (const h of [.84, 1.13, 1.42]) bump(o, null, h);
+    const wet = swim || player.dive;
+    for (const o of wallsNear(p.x, p.z)) if (!o.base) { for (const h of [.84, 1.13, 1.42]) bump(o, null, h); if (wet) bump(o, null, 1.68, .34); }
+      else if (p.y + 1.68 < o.top + .3 && (o.top > U.uTide.value + .15 || player.dive)) { // costado del templo o del puente: los ojos nunca entran en la piedra
+        if (bump(o, null, 1.68, .34) && Math.abs(_n.y) < .7) { const e = player.edge ||= { x: 0, z: 0, top: 0 }, l = Math.hypot(_n.x, _n.z); e.x = -_n.x / l; e.z = -_n.z / l; e.top = o.top; player.edgeT = .25; }
+      }
     if (mode === 'walk') for (const b of bodies) if (!b.held || grab.stuck) for (const h of [.34, .84, 1.42]) bump(b, b, h);
   }
 }
 /** Separa al jugador (una cápsula de tres esferas) de un obstáculo; si es un objeto suelto, lo empuja. */
-function bump(o, b, h) {
-  const p = player.p, v = player.v, pen = probe(o, p.x, p.y + h, p.z, .32, _n); if (pen <= 0) return;
+function bump(o, b, h, R = .32) {
+  const p = player.p, v = player.v, pen = probe(o, p.x, p.y + h, p.z, R, _n); if (pen <= 0) return false;
   if (b || o.spin) player.shove = true; else player.wall = .15;
   if (o.spin && !b) { // aros y campanas en movimiento: empujan con la velocidad de su superficie
     _j.copy(surface(o, _ra.set(p.x, p.y + h, p.z).addScaledVector(_n, -.32))); let l = Math.hypot(_n.x, _n.z), nx, nz;
@@ -6411,7 +6414,7 @@ function bump(o, b, h) {
   }
   if (Math.abs(_n.y) > .7) { if (_n.y < 0 && v.y > 0 && !b) { v.y = 0; p.y -= pen; } return; }
   const l = Math.hypot(_n.x, _n.z), nx = _n.x / l, nz = _n.z / l, k = Math.min(pen / l, .32), vn = v.x * nx + v.z * nz;
-  if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { if (o.hub) nudge(o, _ra.set(p.x, p.y + h, p.z), _j.set(nx, 0, nz).multiplyScalar(14 * vn)); v.x -= vn * nx; v.z -= vn * nz; } return; }
+  if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { if (o.hub) nudge(o, _ra.set(p.x, p.y + h, p.z), _j.set(nx, 0, nz).multiplyScalar(14 * vn)); v.x -= vn * nx; v.z -= vn * nz; } return true; }
   const heavy = b.mass / (b.mass + 70), own = b.glass ? .3 : .5; p.x += nx * k * own; p.z += nz * k * own; b.p.x -= nx * k * (1 - own); b.p.z -= nz * k * (1 - own);
   const dv = b.v.x * nx + b.v.z * nz - vn; if (dv > 0) { b.impulse(_j.set(-nx, 0, -nz).multiplyScalar(dv * b.mass * (1 - heavy) * .7), _ra.set(p.x - nx * .32 - b.p.x, p.y + h - b.p.y, p.z - nz * .32 - b.p.z)); v.x += nx * dv * heavy; v.z += nz * dv * heavy; }
 }
@@ -6450,18 +6453,29 @@ function updatePlayer(dt) {
     if (p.y < g - 1.15) { p.y = g - 1.15; v.y = Math.max(0, v.y); }   // tumbado: los ojos bajan hasta medio metro del fondo
     if (low && roof < top) { if (p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); } }   // techo: la losa
     else if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
-    player.eye = player.dip = player.dipv = 0; player.climb = 0; player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
+    player.eye = player.dip = player.dipv = 0; player.climb = null; player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
     U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0)); return;
   }
   const on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 + heave(p) : 0));
-  if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
+  if (p.y < g - 1.42) p.y = g - 1.42; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   player.stand = on.y > g + .02; player.air = player.ground ? 0 : player.air + dt; player.want = up ? .13 : player.want - dt;
-  if (player.climb > 0) { // a pulso: sube pegado al borde hasta que los ojos lo pasan
-    player.climb -= dt; player.ground = true; v.y = 0; p.y += 2.7 * dt; if (Math.random() < dt * 8) splash(p.x, U.uTide.value, p.z, 3, 1); U.uPlayer.value.copy(p); eyes(dt, 0); return;
+  player.edgeT -= dt; const e = player.edge;
+  if (swim && !player.climb && player.edgeT > 0 && e.top > U.uTide.value + .15) {
+    hint('climb', MOBILE ? 'Mantén el botón de saltar para trepar.' : 'Mantén Espacio para trepar.', 5000);
+    if (up && player.ground) { player.climb = { ...e, t: 0, x0: p.x, z0: p.z }; ripple(p.x, p.z, .6, -.12, true); splash(p.x, U.uTide.value, p.z, 18, 2); snd.splash(p.x, U.uTide.value, p.z, .4); }
+  }
+  if (player.climb) { // trepar: a pulso hasta asomar, y luego adentro mientras se pone en pie; soltar antes de asomar es caer
+    const c = player.climb, over = p.y > c.top - 1.12; c.t += dt; player.ground = true; v.set(0, 0, 0); player.edgeT = 0;
+    if ((!over && !up) || !active || c.t > 4) { player.climb = null; player.ground = false; eyes(dt, 0); return; }
+    if (!over) p.y += dt * (1.25 + .55 * Math.sin(c.t * 7)); else {
+      p.x += c.x * 1.25 * dt; p.z += c.z * 1.25 * dt; p.y = Math.min(c.top, p.y + 1.7 * dt); for (const o of wallsNear(p.x, p.z)) if (!o.base) for (const h of [.84, 1.42]) bump(o, null, h);
+      if (p.y >= c.top - .01) { player.climb = null; player.want = 0; snd.step('stone'); }
+    }
+    if (Math.random() < dt * 9) splash(p.x, U.uTide.value, p.z, 3, 1); U.uPlayer.value.copy(p); eyes(dt, 0); return;
   }
   if (player.want > 0 && active && (player.ground || (player.air < .12 && v.y <= 0))) { v.y = swim ? 3 : 4.6; player.ground = false; player.want = 0; player.air = 1; }   // con margen: vale un instante antes de caer o después del borde
   if (!player.ground) { p.y += v.y * dt - 6 * dt * dt; v.y -= 12 * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); if (!swim) { player.dipv = Math.max(v.y, -9) * .55; if (v.y < -2.5 && wade < .1) snd.step(on.body && on.y >= g ? 'wood' : Math.max(g, on.y) > terrainAt(p.x, p.z) + .05 ? 'stone' : 'sand'); } v.y = 0; player.ground = true; } }
-  else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * (swim ? 14 : 24)));
+  else if (p.y - floor > .5) player.ground = false; else { const up = (floor - p.y) * (1 - Math.exp(-dt * (swim ? 14 : 24))); p.y += floor - p.y > .4 ? Math.min(up, 2.4 * dt) : up; }   // del agua a la piedra se sube con esfuerzo, no de golpe
   if (low && p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); }
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
   eyes(dt, player.ground && !swim ? y0 - p.y : 0);
@@ -6748,7 +6762,7 @@ const app = {
 };
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'41', ingame: false,
+  list: [{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'42', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -6771,7 +6785,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'41', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'42', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
