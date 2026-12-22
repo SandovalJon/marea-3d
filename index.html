@@ -118,7 +118,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #judge{top:calc(var(--st) + 76px);right:var(--sr);width:292px;max-height:calc(100dvh - 202px);overflow:auto;background:var(--panel);border-radius:4px;padding:16px;overscroll-behavior:contain}
 #judge h2{font:400 21px/1.2 var(--serif);margin-bottom:12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
-.seg button{min-height:40px}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.seg button{min-height:40px}#gfx{grid-template-columns:repeat(6,1fr)}#gfx button{grid-column:span 2}#gfx button:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 #judge .btn{width:100%;min-height:42px;margin-bottom:12px;color:var(--brass);padding:0 10px}
 #fx label,#fpsw{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
 :is(#fx,#fpsw) input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
@@ -145,6 +145,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 .paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden])) #pmenu{visibility:hidden}
 .paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
 @media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
+@media (max-height:480px) and (min-width:560px){#gfx{grid-template-columns:repeat(5,1fr)}#gfx button,#gfx button:nth-child(n+4){grid-column:auto;border-top:0}}
 @media (max-height:480px){#pmenu{width:min(620px,calc(100vw - 32px));padding:12px 22px}#pmenu h2{font-size:26px;margin-bottom:8px}#gfxl{margin-top:10px}#pmenu .cta{flex-wrap:nowrap}#pmenu .cta .btn{padding:0 8px}}
 #help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px}
 #help dt{color:var(--brass)}#help dd{margin:0;color:var(--dim)}
@@ -181,7 +182,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 17</p>
+  <p class="ver">Versión 18</p>
 </section>
 
 <div id="pause" hidden>
@@ -189,7 +190,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <h2 id="ptitle">Pausa</h2>
     <button class="btn go" id="pGo">Continuar</button>
     <p id="gfxl">Gráficos</p>
-    <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
+    <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="smoothplus" aria-label="Fluido más">Fluido +</button><button data-g="balanced">Equilibrado</button><button data-g="high">Alto</button><button data-g="sharp">Nítido</button></div>
     <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button></div>
@@ -233,7 +234,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 17</p>
+    <p class="ver">Versión 18</p>
   </div>
 </div>
 
@@ -5561,8 +5562,10 @@ const P = {
 /** Perfiles gráficos: ms = tiempo por fotograma a partir del cual se baja resolución; floor = escala mínima. */
 const GFX = {
   smooth: { ms: 19.5, up: 17.6, floor: .42, dpr: LOW ? 1.5 : 2, msaa: Q.msaa },
-  balanced: { ms: 27, up: 19, floor: .42, dpr: 2, msaa: LOW ? 0 : 4, taa: LOW },   // taa: detalle acumulado entre fotogramas en vez de MSAA
-  sharp: { ms: 40, up: 24, floor: .5, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
+  smoothplus: { ms: 23, up: 18.3, floor: LOW ? .42 : .5, dpr: LOW ? 1.75 : 2, msaa: LOW ? 0 : 4, taa: LOW },
+  balanced: { ms: 27, up: 19, floor: LOW ? .42 : .5, dpr: 2, msaa: LOW ? 0 : 4, taa: LOW },   // taa: detalle acumulado entre fotogramas en vez de MSAA
+  high: { ms: 33, up: 21.5, floor: LOW ? .5 : .6, dpr: LOW ? 2.25 : 2, msaa: LOW ? 0 : 4, taa: LOW },
+  sharp: { ms: LOW ? 40 : 45, up: 24, floor: LOW ? .5 : .72, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
 };
 const gfx = { name: LOW ? 'balanced' : 'smooth', get p() { return GFX[this.name]; } };
 try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
