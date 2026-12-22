@@ -82,7 +82,7 @@ h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.01em;margin
 #bells li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}
 #bells span{display:block;color:var(--dim);font-size:13px;margin-top:7px;text-shadow:0 1px 6px #000a}
 #bells li.cue{opacity:1;color:#fff;transform:scale(1.5);filter:drop-shadow(0 0 9px var(--brass))}
-#bells #goal{display:flex;align-items:center;gap:7px;color:var(--bone);font-size:15px;max-width:min(300px,58vw);line-height:1.25}#bells #goalt{margin:0;color:inherit;font-size:inherit}#goala{width:14px;height:14px;flex:none;color:var(--brass)}#goal.new{animation:goal 2.6s}@keyframes goal{0%,60%{color:var(--glow)}}
+#bells #goal{display:flex;align-items:center;gap:7px;color:var(--bone);font-size:15px;max-width:min(300px,58vw);line-height:1.25}#bells #goalt{margin:0;color:inherit;font-size:inherit}#goal.new{animation:goal 2.6s}@keyframes goal{0%,60%{color:var(--glow)}}
 :is(#diary) li b{display:block;font-weight:400;color:var(--bone)}#diary li.no{opacity:.62}#diary li.no::marker{content:"○  "}#diary li.yes::marker{content:"●  ";color:var(--brass)}#diary p{margin:6px 0 0;color:var(--dim)}#diary h3+ul{margin-top:8px}
 #relict:empty,#songt:empty{display:none!important}#bells #songt{color:var(--bone)}
 #songb{pointer-events:auto;margin-top:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:#07192099;color:var(--bone);font-size:13px}#songb[hidden]{display:none}#songb kbd{color:var(--brass);margin-left:4px}@media (pointer:coarse){#songb{min-height:44px}#songb kbd{display:none}}
@@ -112,6 +112,18 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #tip{left:0;top:0;padding:4px 10px;background:var(--panel);border-radius:3px;font-size:13.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 #tip.on{opacity:1}
+#mark{left:0;top:0;width:0;height:0;pointer-events:none!important;opacity:0;transition:opacity .4s;color:var(--ink)}#mark.on{opacity:.94}
+#mark>div{position:absolute;left:-21px;top:-64px;width:42px;height:42px;border-radius:50%;background:var(--brass);display:grid;place-items:center;box-shadow:0 0 18px #ffb84d99;animation:bob 1.5s ease-in-out infinite}
+#mark>div::after{content:"";position:absolute;left:14px;top:37px;border:7px solid transparent;border-top:9px solid var(--brass);border-bottom:0}
+#mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mark path{display:none}
+#mark[data-icon=go] .go,#mark[data-icon=tap] .tap,#mark[data-icon=down] .down,#mark[data-icon=dive] .dive,#mark[data-icon=lamp] .lamp,#mark[data-icon=drag] .drag{display:block}
+#mark b{position:absolute;top:-21px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:400;font-size:14px;color:var(--bone);text-shadow:0 1px 5px #000,0 0 2px #000}
+#mark i{position:absolute;width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;border:2px solid var(--brass);animation:ping 1.5s ease-out infinite}
+#mark.out>div{top:-21px;animation:none}#mark.out>div::after{left:14px;top:14px;transform:rotate(var(--a)) translateX(29px) rotate(-90deg)}#mark.out i{display:none}#mark.out b{top:46px}
+#mark[data-icon=down] i{animation:drop 1.7s ease-in infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.7);opacity:0}}@keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(90px);opacity:0}}@keyframes nudge{50%{box-shadow:0 0 0 9px #e0a04a66;border-color:var(--brass)}}
+.nudge{animation:nudge 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#mark>div,#mark i,.nudge{animation:none}.nudge{border-color:var(--brass)!important}}
 #joy{left:calc(var(--sl) + 4px);bottom:calc(var(--sb) + 92px);width:118px;height:118px;border-radius:50%;border:1px solid var(--line);background:#07192066;touch-action:none;display:none}
 #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#efe6d2c9}
 #dive{right:calc(var(--sl) + 100px);bottom:calc(var(--sb) + 112px)}
@@ -184,7 +196,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 47 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 48 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -223,7 +235,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </div>
 
 <div id="hud" class="off">
-  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="goal"><svg id="goala" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l4 9-4-2.4L2 10z" fill="currentColor"/></svg><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
+  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
   <div id="tools">
     <button id="bPause" aria-keyshortcuts="Escape O" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
     <button id="bCam" aria-keyshortcuts="C" aria-pressed="false" title="Cámara orbital (C)" aria-label="Cámara orbital"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg><kbd aria-hidden="true">C</kbd></button>
@@ -238,16 +250,24 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <div id="toast" role="status"></div>
   <div id="aim" aria-hidden="true"></div>
   <div id="tip"></div>
+  <div id="mark" aria-hidden="true"><i></i><div><svg viewBox="0 0 24 24">
+    <path class="go" d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/>
+    <path class="tap" d="M9 13V5.500a1.600 1.600 0 013.200 0V11l5 1.200c1.300.3 2 1.300 1.800 2.600l-.8 4.700H11L6.500 14.700c-.9-1.200.6-2.600 1.700-1.700z"/>
+    <path class="down" d="M12 3a5 5 0 100 10 5 5 0 000-10zM12 15v6M9 18.500l3 3 3-3"/>
+    <path class="dive" d="M3 6c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M12 10v9M7.500 14.500L12 19l4.500-4.500"/>
+    <path class="lamp" d="M9 21l1-11h4l1 11zM9.500 10V6h5v4M12 6V4M5 6l2 1M5 10l2-1M19 6l-2 1M19 10l-2-1"/>
+    <path class="drag" d="M12 3l2.200 6.300 6.600.2-5.200 4 1.900 6.400L12 16.100 6.500 19.900l1.900-6.400-5.200-4 6.600-.2z"/>
+  </svg><b id="markd"></b></div></div>
   <div id="tide"></div>
   <div id="help" hidden role="dialog" aria-label="Ayuda">
     <h2>Cómo se juega con el mar</h2>
     <dl>
-      <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, con una flecha que señala hacia dónde. En el diario (<kbd>J</kbd> o en la pausa) ves qué puedes hacer, por qué y qué te falta.</dd>
+      <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<kbd>J</kbd> o en la pausa) ves qué puedes hacer, por qué y qué te falta.</dd>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
       <dt>Bucear</dt><dd>Nadando, mantén <kbd>Q</kbd> para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>Esc</kbd>, <kbd>O</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>O</kbd>. En la pausa cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
-      <dt>Mover la luna</dt><dd>Primero toca el astrolabio del templo. Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira. También puedes mantener <kbd>R</kbd> para subirla y <kbd>G</kbd> para bajarla, aunque no la tengas a la vista.</dd>
+      <dt>Mover la luna</dt><dd>Primero acércate al astrolabio del templo. Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira. También puedes mantener <kbd>R</kbd> para subirla y <kbd>G</kbd> para bajarla, aunque no la tengas a la vista.</dd>
       <dt>Lanzar cuentas</dt><dd>Haz clic en una campana para despertarla, o en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo: se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
@@ -258,7 +278,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> y <kbd>G</kbd> luna, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 47</p>
+    <p class="ver">Versión 48</p>
   </div>
 </div>
 
@@ -6205,7 +6225,7 @@ function ringBell(b, power = 1, dir) {
 }
 /* ── La melodía: la ballena canta, un haz señala cada campana y el visitante la repite ── */
 const song = {
-  state: 'off', round: 0, seq: [], i: 0, k: 0, t: 0, cue: 0, done: false, extra: 0, last: null, sizes: [3, 4, 5, 6],   // off | soon | listen | repeat | wait | finale
+  state: 'off', round: 0, seq: [], i: 0, k: 0, t: 0, cue: 0, idle: 0, miss: 0, done: false, extra: 0, last: null, sizes: [3, 4, 5, 6],   // off | soon | listen | repeat | wait | finale
   compose() {
     const dry = bells.filter(b => !b.drowned), n = this.done ? Math.min(9, 5 + this.extra) : this.sizes[this.round], s = [];
     while (s.length < n) { const b = dry[Math.random() * dry.length | 0]; if (b !== s[s.length - 1]) s.push(b); }   // nunca dos iguales seguidas
@@ -6229,10 +6249,10 @@ const song = {
   /** Una piedra lanzada a propósito ha hecho sonar b. */
   hit(b) {
     if (this.state !== 'repeat' || U.uTide.value > b.mouth + .3) return; if (b === this.last && b !== this.seq[this.i]) return;   // el rebote en la misma no cuenta como error
-    if (b !== this.seq[this.i]) { toast('Esa no era. Escúchala otra vez.'); snd.sing(whale.obj.position, 98, .9); this.wait(1.6); return; }
-    this.last = b; this.i++; this.draw(); if (this.i < this.seq.length) return;
+    if (b !== this.seq[this.i]) { if (++this.miss > 1 && !this.done) { this.last = b; toast('Casi. Toca la campana marcada.', 3500); snd.sing(whale.obj.position, this.seq[this.i].freq, .6); story.refresh(); return; } toast('Esa no era. Escúchala otra vez.'); snd.sing(whale.obj.position, 98, .9); this.wait(1.6); return; }
+    this.last = b; this.i++; this.idle = 0; this.draw(); story.refresh(); if (this.i < this.seq.length) return;
     if (this.done) { this.extra = Math.min(4, this.extra + 1); toast(`¡Bien! ${this.seq.length} notas sin fallar. La siguiente es más larga.`); this.wait(3, true); }
-    else if (++this.round < this.sizes.length) { toast(['', 'Te ha oído. Va otra, un poco más larga.', 'Muy bien. Quedan dos.', 'Una más, la más difícil.'][this.round]); this.wait(3, true); }
+    else if (++this.round < this.sizes.length) { this.miss = 0; toast(['', 'Te ha oído. Va otra, un poco más larga.', 'Muy bien. Quedan dos.', 'Una más, la más difícil.'][this.round]); this.wait(3, true); }
     else { this.done = true; try { localStorage.setItem('marea-song', '1'); } catch { /* sin almacenamiento */ } story.tell(['Has cantado con la ballena. Mira el cielo.', 8000], ['A lo lejos, entre la niebla, responde la campana de un barco.', 6000, () => snd.bell(bells[0], .3, false)], ['El farero ha encontrado el camino a casa.', 5500], ['La isla es tuya. Desde ahora, todo te obedece.', 6000]); this.state = 'finale'; this.k = 0; this.t = 1.6; whale.target = 3; story.refresh(); setTimeout(() => snd.whale(whale.obj.position), 5200); this.draw(); }
   },
   reset() { Object.assign(this, { state: 'off', round: 0, seq: [], i: 0, done: false, extra: 0, cue: 0 }); try { localStorage.removeItem('marea-song'); } catch { /* sin almacenamiento */ } this.draw(); },
@@ -6476,7 +6496,7 @@ function rayWalls(d, max = 240) {
 }
 const inMoon = d => d.angleTo(U.uMoonDir.value) < (MOBILE ? .13 : .085);
 function pick(x, y) {
-  const d = ray(x, y); let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
+  const d = ray(x, y), mk = story.tap(x, y); if (mk) return { kind: 'bell', t: mk.pos.distanceTo(camera.position), d, ref: mk }; let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
   const test = (kind, c, r, ref) => { const t = raySphere(d, c, r); if (t < best.t + .25) best = { kind, t: Math.min(t, best.t), d, ref }; };
   for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); for (const r of relics) if (!r.got && r.sea.distanceTo(camera.position) < 7) test('relic', r.sea, .6 * touch, r); if (light.pos) test('light', light.pos, 2.2);
   if (best.kind === null && best.t < 200) best.kind = 'ground';
@@ -6664,7 +6684,7 @@ const TALES = [
 ];
 const KEY = 3, COMPASS = 4, FIGURE = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [3, 7], [7, 8], [8, 0]];   // estrellas 0–8: la ballena
 const story = {
-  has: '', q: [], wait: 0, said: {}, bub: 0, goal: '', aim: null, guide: null, deg: 999,
+  has: '', q: [], wait: 0, said: {}, bub: 0, goal: '', aim: null, icon: '', how: '', step: '', dist: '', idle: 0, moved: 0, seen: false, sx: 0, sy: 0, guide: null,
   get free() { return song.done; },
   get moon() { return this.free || this.has.includes('a'); },
   get key() { return this.free || relics[KEY].got; },
@@ -6695,7 +6715,7 @@ const story = {
   cover() { $('enter').textContent = this.begun ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = !this.begun; },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
-    sleepBells(); hunt.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; seen.clear(); light.on = false; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { if (mode === 'orbit') setMode('walk'); seen.add('hi'); this.begin(); }
   },
@@ -6705,24 +6725,52 @@ const story = {
   nope(id, s) { const t = performance.now(); if (t < (this.said[id] || 0)) return; this.said[id] = t + 4000; toast(s, 4500); },
   begin() {
     const look = MOBILE ? 'Desliza el dedo para mirar y usa el mando para andar.' : 'Mira con el ratón y camina con WASD.';
-    if (!this.begun) this.tell(['El farero desapareció una noche de tormenta. Desde entonces, nada aquí despierta.', 5500], ['Ahora el farero eres tú. Cruza el puente y toca el astrolabio del templo.', 6000], [look, 5000]);
+    if (!this.begun) this.tell(['El farero desapareció una noche de tormenta. Desde entonces, nada aquí despierta.', 5500], ['Ahora el farero eres tú. Sigue siempre la marca dorada.', 6000], [look, 5000]);
     else this.tell([this.free ? 'La isla está en paz. Todo te obedece.' : this.goal + '.', 5000]);
   },
-  /** Objetivo actual y hacia dónde queda. */
+  /** Objetivo actual: texto, dónde está, dibujo de la marca y cómo se hace (se recuerda a quien se queda parado). */
   plan() {
-    const n = bells.filter(b => b.rung).length, left = 8 - hunt.n;
+    const n = bells.filter(b => b.rung).length, left = 8 - hunt.n, M = MOBILE, swim = M ? 'Nada hasta la luz y mantén el botón de la ola para bajar.' : 'Nada hasta la luz y mantén Q para bajar.';
     if (this.free) return [left ? `Modo libre. Tesoros por hallar: ${left}` : 'La isla está en paz', null];
-    if (!this.moon) return ['Toca el astrolabio del templo', astro.group.position];
-    if (awakened) return ['Canta con la ballena', null];
-    if (n < 7) { const L = bells.filter(b => !b.rung), dry = L.filter(b => !b.drowned), near = (dry.length ? dry : L).reduce((a, b) => a.pos.distanceTo(camera.position) < b.pos.distanceTo(camera.position) ? a : b); return [dry.length ? `Despierta las campanas: ${n} de 7` : `Baja la luna y toca las hundidas: ${n} de 7`, near.pos]; }
-    if (!this.key) return ['Bucea hasta el cofre del farero', relics[KEY].sea];
-    if (!this.has.includes('l')) return ['Ve al faro y enciéndelo', light.pos];
-    if (!this.stars) return ['Bucea hasta la brújula sin norte', relics[COMPASS].sea];
-    return [`Traza la ballena en el cielo: ${this.lines} de ${FIGURE.length}`, 'sky'];
+    if (!this.moon) return ['Ve al astrolabio del templo', astro.group.position, 'go', M ? 'Usa el mando de la izquierda para ir hacia la marca dorada.' : 'Camina con W hacia la marca dorada.'];
+    if (awakened) {
+      if (song.state === 'off' && !song.done) return ['Vuelve al templo a cantar con la ballena', astro.group.position, 'go', 'La ballena te espera en el templo.'];
+      const nx = song.state === 'repeat' && (song.miss || song.idle > 7) && song.seq[song.i];
+      if (nx && nx.drowned && U.uTide.value > nx.mouth + .25) return ['Baja la luna: esa campana está hundida', 'moon', 'down', M ? 'Arrastra la luna hacia abajo con el dedo.' : 'Mantén G para bajar la luna.'];
+      if (nx) return ['Canta con la ballena', song.seq[song.i].pos, 'tap', 'Toca la campana marcada.'];
+      return ['Canta con la ballena', null, '', song.state === 'repeat' ? 'Toca las campanas en el orden en que brillaron.' : ''];
+    }
+    if (n < 7) {
+      const L = bells.filter(b => !b.rung), dry = L.filter(b => !b.drowned), near = (dry.length ? dry : L).reduce((a, b) => a.pos.distanceTo(camera.position) < b.pos.distanceTo(camera.position) ? a : b);
+      if (U.uTide.value > near.mouth + .25) return [`Baja la luna: quedan campanas hundidas`, 'moon', 'down', M ? 'Arrastra la luna hacia abajo con el dedo.' : 'Mantén G para bajar la luna.'];
+      return [dry.length ? `Despierta las campanas: ${n} de 7` : `Toca las campanas hundidas: ${n} de 7`, near.pos, 'tap', M ? 'Toca la campana marcada con el dedo.' : 'Apunta a la campana marcada y haz clic.'];
+    }
+    if (!this.key) return ['Bucea hasta el cofre del farero', relics[KEY].sea, 'dive', swim];
+    if (!this.has.includes('l')) return ['Ve al faro y enciéndelo', light.pos, 'lamp', 'Llega hasta la puerta de la torre: se enciende al acercarte.'];
+    if (!this.stars) return ['Bucea hasta la brújula sin norte', relics[COMPASS].sea, 'dive', swim];
+    return [`Une las estrellas de la ballena: ${this.lines} de ${FIGURE.length}`, 'sky', 'drag', M ? 'Pon el dedo en la estrella marcada y llévalo a la siguiente.' : 'Mantén el clic en la estrella marcada y mira hacia la siguiente.'];
   },
   refresh() {
-    const [s, at] = this.plan(); this.aim = at; if (s !== this.goal) { this.goal = s; $('goalt').textContent = s; const e = $('goal'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); }
-    $('goala').style.display = at ? '' : 'none';
+    const [s, at, icon, how] = this.plan(); this.aim = at; this.icon = icon; this.how = how;
+    const key = s.replace(/\d+/g, '#') + this.lines + bells.filter(b => b.rung).length + song.i; if (key !== this.step) { this.step = key; this.idle = 0; }
+    if (s !== this.goal) { this.goal = s; $('goalt').textContent = s; const e = $('goal'); e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); }
+    $('mark').dataset.icon = icon || '';
+  },
+  /** Tocar la marca vale como tocar la campana, aunque la tape una columna. */
+  tap(x, y) { return this.seen && this.icon === 'tap' && this.aim && Math.abs(x - this.sx) < 28 && y > this.sy - 68 && y < this.sy + 28 ? bells.find(b => b.pos === this.aim) : null; },
+  /** Marca sobre el objetivo; si queda fuera de la vista, se pega al borde y apunta hacia él. */
+  point(dt) {
+    const el = $('mark'), A = this.aim, on = !!A && mode === 'walk' && !photo.on && !(this.icon === 'dive' && player.dive && A.distanceTo(camera.position) < 2); el.classList.toggle('on', on); this.seen = false; if (!on) return;
+    let far = 0; const v = _t;
+    if (A === 'moon') v.copy(U.uMoonDir.value).multiplyScalar(500).add(camera.position);
+    else if (A === 'sky') { // va de una estrella a la otra, como tiene que ir el dedo
+      const open = ([a, b]) => !sky.links.some(l => l.includes(a) && l.includes(b)), e = (sky.from >= 0 && FIGURE.find(e => open(e) && e.includes(sky.from))) || FIGURE.find(open) || FIGURE[0], from = sky.from >= 0 && e[1] === sky.from ? 1 : 0;
+      const k = sky.from >= 0 ? 1 : smooth(.25, .8, U.uTime.value * .55 % 1); v.lerpVectors(starPos[e[from]], starPos[e[1 - from]], k).normalize().multiplyScalar(500).add(camera.position);
+    } else { v.copy(A); if (this.icon === 'dive' && !player.dive) v.y = U.uTide.value + .6; else if (this.icon === 'lamp') v.y -= 8.5; far = v.distanceTo(camera.position); }
+    v.applyMatrix4(camera.matrixWorldInverse); const back = v.z > 0, w = innerWidth, h = innerHeight, f = h / 2 / Math.tan(camera.fov * Math.PI / 360), z = Math.max(.1, Math.abs(v.z)); let x = v.x * f / z, y = -v.y * f / z;
+    const L = w / 2 - 40, T = h / 2 - (h < 480 ? 76 : 120), D = h / 2 - (h < 480 ? 60 : 110); let out = back || Math.abs(x) > L || y < -T || y > D;
+    if (out) { if (back) { const l = Math.hypot(x, y) || 1; x = x / l * 9e3 || 9e3; y = 0; } const k = Math.min(L / Math.max(1, Math.abs(x)), (y < 0 ? T : D) / Math.max(1, Math.abs(y)), 1); el.style.setProperty('--a', Math.round(Math.atan2(y, x) * 57.3) + 'deg'); x *= k; y *= k; }
+    this.seen = !out; this.sx = w / 2 + x; this.sy = h / 2 + y; el.classList.toggle('out', out); el.style.transform = `translate(${(w / 2 + x).toFixed(1)}px,${(h / 2 + y).toFixed(1)}px)`; const s = far > 3 ? Math.round(far) + ' m' : ''; if (s !== this.dist) $('markd').textContent = this.dist = s;
   },
   /** La ballena vuelve cuando oye las siete campanas y ve su figura. */
   call() {
@@ -6743,7 +6791,7 @@ const story = {
   light() {
     if (!this.key) { this.nope('key', 'El faro está cerrado. El farero guardó la llave en su cofre.'); return; }
     if (!this.free && Math.hypot(camera.position.x - light.pos.x, camera.position.z - light.pos.z) > 16) { this.nope('lamp', 'Tienes la llave. Acércate al faro para usarla.'); return; }
-    light.on = !light.on; snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, 'metal'); hunt.draw();
+    if (performance.now() - (this.lit || -1e4) < 6000) return; light.on = !light.on; if (light.on) this.lit = performance.now(); snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, 'metal'); hunt.draw();
     if (light.on && this.give('l')) this.tell(['El faro vuelve a girar. Su luz llega al fondo y los tesoros brillan bajo el agua.', 7000]); else toast(light.on ? 'El faro vuelve a girar' : 'Faro apagado. Los tesoros ya no brillan.'); hunt.draw();
   },
   linked() {
@@ -6762,10 +6810,15 @@ const story = {
     if ((this.bub -= dt) < 0) { // burbujas sobre lo que se busca; con el faro encendido, sobre todos los tesoros cercanos
       this.bub = .45; this.refresh(); if (U.uUnder.value < .5) for (const r of relics) if (!r.got && (this.marked(r) || (this.glow && r.sea.distanceTo(camera.position) < 45))) { const a = Math.random() * 6.3, x = r.sea.x + Math.sin(a) * .5, z = r.sea.z + Math.cos(a) * .5; splash(x, seaY(x, z), z, LOW ? 5 : 9, 1.8); ripple(x, z, .4, .05); }
     }
-    if (this.aim) { // flecha: hacia dónde girar para tener el objetivo delante
-      const d = this.aim === 'sky' ? _t.copy(starPos[2]) : _t.subVectors(this.aim, camera.position), e = camera.matrixWorld.elements, f = -(d.x * e[8] + d.z * e[10]), r = d.x * e[0] + d.z * e[2], g = Math.round(Math.atan2(r, f) * 57.3 / 4) * 4;
-      if (g !== this.deg) { this.deg = g; $('goala').style.transform = `rotate(${g}deg)`; }
+    this.point(dt);
+    // quien se queda parado recibe ayuda: primero el control que le falta, luego cómo se hace lo que toca
+    if (!this.busy && mode === 'walk') {
+      const v = Math.hypot(player.v.x, player.v.z); this.moved += v > .5 ? dt : 0; this.idle += dt; song.idle = song.state === 'repeat' ? song.idle + dt : 0; if (this.idle > 22 && this.how) { this.idle = -14; toast(this.how, 6000); }
+      if (awakened && !song.done && song.state === 'off' && Math.hypot(player.p.x, player.p.z) < 26 && this.idle > 4) song.start();
     }
+    $('joy').classList.toggle('nudge', this.moved < .6 && !this.busy); $('dive').classList.toggle('nudge', this.icon === 'dive' && !player.dive && this.aim?.isVector3 && Math.hypot(this.aim.x - player.p.x, this.aim.z - player.p.z) < 9);
+    if (!this.moon && camera.position.distanceTo(astro.group.position) < 6.2) this.astro();
+    if (this.key && !this.has.includes('l') && !this.free && !light.on && Math.hypot(player.p.x - light.pos.x, player.p.z - light.pos.z) < 11) this.light();
   },
   marked(r) { return !this.free && !r.got && this.aim === r.sea; },
   /** Diario: lo que puedes hacer, por qué, y lo que cuentan los tesoros. */
@@ -6862,7 +6915,7 @@ const app = {
 };
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'47', ingame: false,
+  list: [{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'48', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -6885,7 +6938,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'47', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'48', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
