@@ -199,7 +199,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <p class="ver">Versión 33</p>
+  <p class="ver">Versión 34</p>
 </section>
 
 <div id="pause" hidden>
@@ -262,7 +262,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 33</p>
+    <p class="ver">Versión 34</p>
   </div>
 </div>
 
@@ -5019,7 +5019,7 @@ const SHAPE = {
 const walls = [], wallGrid = new Map(), CELL = 4, NONE = [];   // escenario fijo, repartido en una rejilla para consultar solo lo cercano
 const cellKey = (x, z) => Math.floor(x / CELL) * 4096 + Math.floor(z / CELL);
 function wall(shape, m, extra) {
-  const w = { shape, p: V3(), q: new THREE.Quaternion(), ...extra }, R = shape.R + 1; m.decompose(w.p, w.q, V3()); walls.push(w);
+  const w = { shape, p: V3(), q: new THREE.Quaternion(), ...extra }, R = shape.R + 1 + (extra?.reach || 0); m.decompose(w.p, w.q, V3()); walls.push(w);
   for (let x = Math.floor((w.p.x - R) / CELL); x <= (w.p.x + R) / CELL; x++) for (let z = Math.floor((w.p.z - R) / CELL); z <= (w.p.z + R) / CELL; z++) { const k = x * 4096 + z; wallGrid.has(k) ? wallGrid.get(k).push(w) : wallGrid.set(k, [w]); }
   return w;
 }
@@ -5166,11 +5166,13 @@ function buildTemple() {
     col(cx + tx, cz + tz, y0, top - y0); col(cx - tx, cz - tz, y0, top - y0); block(4.3, .55, 1.05, mat4(cx, top + .28, cz, a)); if (i % 2) block(3.1, .32, .85, mat4(cx + tx * .1, top + .7, cz, a, 0, .015));
     const idx = i - 1, s = 1.5 - idx * .1, pivot = new THREE.Group(), swing = new THREE.Group(); pivot.position.set(cx, top + .02, cz); pivot.rotation.y = a; pivot.add(swing);
     const prof = [[0, 0], [.13, 0], [.27, -.05], [.35, -.17], [.39, -.45], [.45, -.75], [.56, -.98], [.65, -1.1], [.66, -1.15], [.6, -1.15], [.49, -.95], [.39, -.7], [.33, -.35], [.2, -.16], [0, -.12]].map(q => new THREE.Vector2(q[0] * s, q[1] * s - .14));
-    const parts = [prep(new THREE.LatheGeometry(prof, 40)), prep(new THREE.TorusGeometry(.12, .035, 8, 16), mat4(0, -.06, 0)), prep(new THREE.SphereGeometry(.1 * s, 12, 8), mat4(0, -1.16 * s - .1, 0)), prep(new THREE.CylinderGeometry(.02, .02, s, 6), mat4(0, -.65 * s - .1, 0))];
+    const parts = [prep(new THREE.LatheGeometry(prof, 40)), prep(new THREE.TorusGeometry(.12, .035, 8, 16), mat4(0, -.06, 0))];
     for (const y of [-.52, -.88]) parts.push(prep(new THREE.TorusGeometry((y < -.7 ? .505 : .40) * s, .014, 6, 40).rotateX(Math.PI / 2), mat4(0, y * s - .14, 0)));
-    const bell = new THREE.Mesh(merge(parts), pbr('bronze')); bell.castShadow = bell.receiveShadow = true; bell.userData.raw = rawMat(0xb08040); swing.add(bell); scene.add(pivot);
-    wall(SHAPE.cyl(.575 * s, t => s * (.36 + .075 * (1 - t) ** 2)), mat4(cx, top - .12 - .575 * s, cz), { bell: idx, mat: 'metal' });
-    bells.push({ idx, pivot, swing, angle: 0, vel: 0, freq: NOTES[idx], rung: false, ring: 0, len: s, drowned, mouth: top - 1.2 * s, pos: V3(cx, top - .75 * s, cz), r: .95 * s });
+    const bell = new THREE.Mesh(merge(parts), pbr('bronze')); bell.castShadow = bell.receiveShadow = true; bell.userData.raw = rawMat(0xb08040); swing.add(bell);
+    const L = 1.16 * s - .14, clap = new THREE.Mesh(merge([prep(new THREE.SphereGeometry(.1 * s, 12, 8), mat4(0, -L, 0)), prep(new THREE.CylinderGeometry(.02, .02, L, 6), mat4(0, -L / 2, 0))]), bell.material); clap.position.y = -.24; clap.receiveShadow = true; clap.userData.raw = bell.userData.raw; swing.add(clap);   // badajo suelto
+    scene.add(pivot);
+    const body = wall(SHAPE.cyl(.575 * s, t => s * (.36 + .075 * (1 - t) ** 2)), mat4(cx, top - .12 - .575 * s, cz), { bell: idx, mat: 'metal', reach: .9, spin: V3(), hub: pivot.position, axis: V3(Math.cos(a), 0, -Math.sin(a)) });   // sigue al balanceo
+    bells.push({ idx, pivot, swing, clap, body, angle: 0, vel: 0, was: 0, ca: 0, cv: 0, cwas: 0, tick: 0, inertia: 58 * s ** 4, now: V3(cx, top - .75 * s, cz), freq: NOTES[idx], rung: false, ring: 0, len: s, drowned, mouth: top - 1.2 * s, pos: V3(cx, top - .75 * s, cz), r: .95 * s });
   }
   // Pedestal, restos caídos y calzada
   S.push(prep(erode(new THREE.CylinderGeometry(1.25, 1.55, .7, 40, 2), .03, 2), mat4(0, DAIS_Y + .35, 0)));
@@ -6012,7 +6014,7 @@ const seaY = (x, z) => U.uTide.value + waveY(x, z, U.uTime.value);
 const _r = V3(), _v = V3(), _n = V3(), _t = V3(), _i = V3(), _dq = new THREE.Quaternion();
 const _zero = V3(), _sv = V3(), _sp = V3();
 /** Velocidad de la superficie de o en el punto p (los anillos giran). */
-const surface = (o, p) => o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.p)).clampLength(0, 6) : _zero;
+const surface = (o, p) => o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.hub || o.p)).clampLength(0, 6) : _zero;
 class Body {
   /** pts: puntos [x, y, z, radio] que flotan; con los de skin forman la piel que choca. shape: forma que ven los demás. */
   constructor(mesh, x, z, mass, radius, inertia, density, shape, pts, glass, skin = []) {
@@ -6070,7 +6072,7 @@ class Body {
   }
   /** Choque con una pieza del escenario; solo cuenta como golpe si es el objeto quien llega con impulso. */
   meet(o, r, pen, e) {
-    const own = -this.v.dot(_n), k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.bang(k, o.mat || 'stone'); if (k > 1.6 && own > 1.6) struck(o, k / 5, this.v);
+    const own = -this.v.dot(_n); if (o.hub) _bv.copy(this.v); const k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.bang(k, o.mat || 'stone'); if (o.hub) nudge(o, _sp.copy(this.p).add(r), _bv.sub(this.v).multiplyScalar(this.mass)); if (k > 1.6 && own > 1.6) struck(o, k / 5);
   }
   /** Rozamiento de reposo: lo que apoya en tres puntos o más y apenas se mueve, se asienta. */
   settle() {
@@ -6091,6 +6093,9 @@ class Body {
   }
 }
 const slopeAt = (x, z, out) => { const e = .3; return out.set(terrainAt(x - e, z) - terrainAt(x + e, z), 2 * e, terrainAt(x, z - e) - terrainAt(x, z + e)).normalize(); };
+const _bv = V3();
+/** La campana recibe el impulso J (kg·m/s) en el punto p y gira sobre su eje. */
+function nudge(o, p, J) { const b = bells[o.bell]; b.vel = clamp(b.vel + _t.subVectors(p, o.hub).cross(J).dot(o.axis) / b.inertia, -4, 4); }
 /** Algo golpea el escenario: las campanas suenan y el astrolabio gira. */
 function struck(o, power, dir) {
   if (o.bell !== undefined) { const b = bells[o.bell]; if (b.ring < 1.8 && U.uTide.value < b.mouth + .3) ringBell(b, clamp(power, .35, 1), dir); }
@@ -6145,8 +6150,9 @@ function buildStones() {
   for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; s.userData.raw = new THREE.MeshBasicMaterial({ color: 0xffffff }); scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, bell: null, hops: 0, t: 0 }); }
 }
 function throwStone(target, bell = null) {
+  if (bell) target = bell.now;
   const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
-  s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
+  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
 function stoneHits(s, dt) {
@@ -6164,9 +6170,10 @@ function stoneHits(s, dt) {
 }
 function stepStones(dt) {
   for (const s of stones) {
-    s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; stoneHits(s, dt); s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
+    s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; if (s.bell) { _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); } stoneHits(s, dt);   // si la campana se balancea, la piedra va a donde estará
+    s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
-    if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
+    if (s.bell && s.p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
     if (s.deep) { if (s.p.y > y) { s.deep = false; splash(s.p.x, y, s.p.z, 10, 2); } else if (s.p.y < g + .05) { if (s.t < 5) snd.knock(s.p.x, s.p.y, s.p.z, .3, 'stone', 'sand'); s.on = false; } }   // lanzada bajo el agua
     else if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
@@ -6204,7 +6211,9 @@ function loadBells() {
 }
 function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.calling = false; whale.target = 1; saveBells(); song.reset(); drawBells(); }
 function ringBell(b, power = 1, dir) {
-  const under = U.uTide.value > b.mouth + .3; b.vel += (dir ? Math.sign(dir.x * Math.sin(b.pivot.rotation.y) + dir.z * Math.cos(b.pivot.rotation.y)) || 1 : 1) * (under ? .25 : 1.5) * power; snd.bell(b, power, under);
+  const under = U.uTide.value > b.mouth + .3; const top = .64 * Math.sqrt(9.81 / b.len);
+  if (dir) { const k = (dir.z * b.body.axis.x - dir.x * b.body.axis.z) / (dir.length() || 1); b.vel = clamp(b.vel - (Math.sign(k) || 1) * Math.max(.4, Math.abs(k)) * (under ? .25 : 1.5) * power, Math.min(b.vel, -top), Math.max(b.vel, top)); }   // se aleja del golpe
+  snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast('El mar la ahoga. Baja la luna para que se retire el agua.'); return; }
   b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (buzz.on && navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
   if (!b.rung) {
@@ -6251,10 +6260,25 @@ const song = {
     $('songt').textContent = !awakened || this.state === 'off' || this.state === 'soon' ? '' : on ? `Tu turno: ${this.i} de ${n}` : this.done ? '' : `Melodía ${Math.min(4, this.round + 1)} de 4`;
   },
 };
+/** Balanceo a paso fijo: campana y badajo son dos péndulos que se golpean; el agua frena y empuja lo que cubre. */
+function swingBells(dt) {
+  for (const b of bells) {
+    const L = b.len, o = b.body, f = clamp((U.uTide.value - b.mouth) / (1.15 * L)), h = o.hub, zx = -o.axis.z, zz = o.axis.x; b.was = b.angle; b.cwas = b.ca;
+    const push = f ? (seaY(h.x + zx * .5, h.z + zz * .5) - seaY(h.x - zx * .5, h.z - zz * .5)) * f * 5 / L : 0, wind = Math.sin(U.uTime.value * .8 + b.idx * 2) * .012 * (1 + U.uStorm.value * 14) * (1 - f);
+    b.vel += (-9.81 / L * Math.sin(b.angle) - b.vel * (.42 + 2.8 * f) + push + wind) * dt; b.angle += b.vel * dt;
+    if (Math.abs(b.angle) > .7) { const s = Math.sign(b.angle); b.angle = .7 * s; if (b.vel * s > 0) { if (b.vel * s > .8) snd.knock(h.x, h.y, h.z, .3, 'metal', 'stone'); b.vel *= -.35; } }   // tope: la viga
+    b.cv += (-9.81 / (1.16 * L) * Math.sin(b.ca) - b.cv * (.5 + 4 * f)) * dt; b.ca += b.cv * dt; const q = b.ca - b.angle;
+    if (Math.abs(q) > .42) { // el badajo toca el borde
+      const s = Math.sign(q), rel = b.cv - b.vel; b.ca = b.angle + .42 * s;
+      if (rel * s > 0) { b.cv = b.vel - .4 * rel; b.vel += .08 * rel; if (rel * s > .6 && f < .3 && U.uTime.value - b.tick > .25) { b.tick = U.uTime.value; snd.knock(b.now.x, b.now.y, b.now.z, Math.min(.3, rel * s * .1), 'metal', 'metal'); } }
+    }
+    o.q.copy(b.pivot.quaternion).multiply(_dq.set(Math.sin(b.angle / 2), 0, 0, Math.cos(b.angle / 2))); o.p.set(0, -.14 - .575 * L, 0).applyQuaternion(o.q).add(h); b.now.set(0, -.02 - .75 * L, 0).applyQuaternion(o.q).add(h); o.spin.copy(o.axis).multiplyScalar(b.vel);
+  }
+}
 function updateBells(dt) {
   U.uAwake.value = lerp(U.uAwake.value, bells.filter(b => b.rung).length / 7, 1 - Math.exp(-dt * .9));
   for (const b of bells) {
-    const under = U.uTide.value > b.mouth + .3; b.vel += (-9.81 / b.len * Math.sin(b.angle) - b.vel * (under ? 3 : .42)) * dt; b.vel += Math.sin(U.uTime.value * .8 + b.idx * 2) * .012 * (1 + U.uStorm.value * 14) * dt; b.angle = clamp(b.angle + b.vel * dt, -.9, .9); b.swing.rotation.x = b.angle;
+    const k = clamp(phys / H); b.swing.rotation.x = lerp(b.was, b.angle, k); b.clap.rotation.x = lerp(b.cwas, b.ca, k) - b.swing.rotation.x;
     if (b.ring > 0) { b.ring -= dt; ripple(b.pos.x, b.pos.z, .42, Math.sin(U.uTime.value * (9 + b.idx * 2.6)) * .05 * b.ring / 2.6); } // cimática: cada nota dibuja su propia longitud de onda
   }
   for (let i = 0; i < 4; i++) { U.uPulse.value[i].w += dt * 17; U.uPulseA.value[i] *= Math.exp(-dt * .95); }
@@ -6349,7 +6373,7 @@ function bump(o, b, h) {
   const p = player.p, v = player.v, pen = probe(o, p.x, p.y + h, p.z, .32, _n); if (pen <= 0) return;
   if (Math.abs(_n.y) > .7) { if (_n.y < 0 && v.y > 0 && !b) { v.y = 0; p.y -= pen; } return; }
   const l = Math.hypot(_n.x, _n.z), nx = _n.x / l, nz = _n.z / l, k = Math.min(pen / l, .32), vn = v.x * nx + v.z * nz;
-  if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { v.x -= vn * nx; v.z -= vn * nz; } return; }
+  if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { if (o.hub) nudge(o, _ra.set(p.x, p.y + h, p.z), _j.set(nx, 0, nz).multiplyScalar(14 * vn)); v.x -= vn * nx; v.z -= vn * nz; } return; }
   const own = b.glass ? .3 : .5; p.x += nx * k * own; p.z += nz * k * own; b.p.x -= nx * k * (1 - own); b.p.z -= nz * k * (1 - own);
   const dv = b.v.x * nx + b.v.z * nz - vn; if (dv > 0) { b.impulse(_j.set(-nx, 0, -nz).multiplyScalar(dv * b.mass * .5), _ra.set(p.x - nx * .32 - b.p.x, p.y + h - b.p.y, p.z - nz * .32 - b.p.z)); v.x += nx * dv * .12; v.z += nz * dv * .12; }
 }
@@ -6504,7 +6528,7 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.mark();
   if (grab.body) { const b = grab.body; _t.subVectors(grab.target, b.p); grab.stuck = _t.lengthSq() > .8; _v.copy(_t).multiplyScalar(11).clampLength(0, 14); if (mode === 'walk') { _v.x += player.v.x; _v.z += player.v.z; } b.v.lerp(_v, .35); // acompaña al que corre, sin quedarse atrás
     b.w.multiplyScalar(.94); b.v.y += 9.81 * dt; }
-  for (const b of bodies) b.forces(dt);
+  swingBells(dt); for (const b of bodies) b.forces(dt);
   for (let i = 0; i < 2; i++) { for (const b of bodies) b.move(dt / 2); collideBodies(); for (const b of bodies) b.settle(); }
   for (const b of bodies) b.knock(); stepStones(dt);
 }
@@ -6654,7 +6678,7 @@ const app = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'33', next: 0, last: 0, busy: false, asking: false, timer: 0,
+  mine: +'34', next: 0, last: 0, busy: false, asking: false, timer: 0,
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
