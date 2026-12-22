@@ -139,6 +139,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #pmenu{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 176px);overflow:auto;background:#071920f5;border-radius:4px;padding:24px 26px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent}
 #pmenu h2{font:400 34px/1 var(--serif);margin-bottom:18px}
 #pmenu .btn{width:100%}#pmenu .cta{gap:8px;margin-top:12px}
+#pNote{color:var(--dim);margin:10px 0 0;font-size:14px}
 #gfxl{color:var(--dim);margin:18px 0 6px}
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
 #fpsw{min-height:40px}
@@ -182,13 +183,14 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 19</p>
+  <p class="ver">Versión 20</p>
 </section>
 
 <div id="pause" hidden>
   <div id="pmenu" role="dialog" aria-labelledby="ptitle">
     <h2 id="ptitle">Pausa</h2>
     <button class="btn go" id="pGo">Continuar</button>
+    <p id="pNote" hidden>Tu navegador usa Esc para salir de pantalla completa. Con <kbd>O</kbd> pausas sin salir.</p>
     <p id="gfxl">Gráficos</p>
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="smoothplus" aria-label="Fluido más">Fluido +</button><button data-g="balanced">Equilibrado</button><button data-g="high">Alto</button><button data-g="sharp">Nítido</button></div>
     <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
@@ -226,7 +228,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
-      <dt>Pausa</dt><dd><kbd>Esc</kbd>, <kbd>O</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella. Ahí cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
+      <dt>Pausa</dt><dd><kbd>Esc</kbd>, <kbd>O</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>O</kbd>. En la pausa cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira.</dd>
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
@@ -234,7 +236,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 19</p>
+    <p class="ver">Versión 20</p>
   </div>
 </div>
 
@@ -6192,7 +6194,7 @@ const pause = {
     if (v === this.on || (v && (mode === 'intro' || photo.on)) || (!v && look && performance.now() - this.at < 250)) return;
     this.on = v; this.at = performance.now(); $('pause').hidden = !v; document.body.classList.toggle('paused', v); keys.clear(); joy.jump = 0; canvas.style.cursor = '';
     if (v) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); lock.free(); snd.ctx?.suspend(); $('toast').classList.remove('on'); $('pmenu').scrollTop = 0; $('pGo').focus({ preventScroll: true }); return; }
-    snd.ctx?.resume(); canvas.focus(); governor.hold = Math.max(governor.hold, 1); if (!look || judge.open) return; lock.take();
+    snd.ctx?.resume(); canvas.focus(); governor.hold = Math.max(governor.hold, 1); const back = full.back; full.goBack(false); if (!look || judge.open) return; lock.take(); if (back && navigator.userActivation?.isActive !== false) full.toggle();
     // tras Esc, el navegador tarda algo más de un segundo en volver a ceder el ratón
     const idle = () => !lock.on && !lock.broken && !this.on && !judge.open && !photo.on && $('help').hidden && mode !== 'intro';
     setTimeout(() => idle() && lock.take(), 1400); setTimeout(() => idle() && toast('Haz clic en la escena para mirar con el ratón.'), 2000);
@@ -6235,10 +6237,19 @@ const full = {
     this.t = performance.now(); if (!this.ok) return toast('Este navegador no permite pantalla completa. En iPhone: Compartir, Añadir a pantalla de inicio.', 6000);
     try { const p = this.on ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (this.root.requestFullscreen || this.root.webkitRequestFullscreen).call(this.root, { navigationUI: 'hide' }); p?.catch?.(() => toast('El navegador no ha permitido la pantalla completa.')); } catch { toast('El navegador no ha permitido la pantalla completa.'); }
   },
-  was: false,
+  was: false, back: false, told: false,   // back: Esc nos sacó de pantalla completa, así que Continuar vuelve a ella
+  /** Enseña qué tecla pausa sin salir de pantalla completa. */
+  hint(k) { $('bPause').lastElementChild.textContent = k; $('bPause').title = `Pausa (${k})`; },
+  goBack(v) { this.back = v; $('pGo').textContent = v ? 'Continuar en pantalla completa' : 'Continuar'; $('pNote').hidden = !v || MOBILE; },
   sync() {
     // Con el teclado reservado, Esc llega al juego (pausa) y solo mantenerlo pulsado sale de pantalla completa
-    if (full.on) navigator.keyboard?.lock?.(['Escape']).catch(() => {}); else { navigator.keyboard?.unlock?.(); if (full.was && performance.now() - full.t > 900 && $('help').hidden) pause.toggle(true); } // donde no se puede reservar, salir con Esc también pausa
+    const kb = navigator.keyboard;
+    if (full.on) {
+      full.goBack(false);
+      (kb?.lock ? kb.lock(['Escape']) : Promise.reject()).then(() => full.hint('Esc'), () => { // Brave, Firefox y Safari no dejan reservarla
+        if (!full.on || MOBILE) return; full.hint('O'); if (!full.told) { full.told = true; toast('En este navegador, Esc sale de pantalla completa. Para pausar sin salir, pulsa O.', 6000); }
+      });
+    } else { kb?.unlock?.(); full.hint('Esc'); if (full.was && performance.now() - full.t > 900 && $('help').hidden) { if (mode !== 'intro' && !photo.on) full.goBack(true); pause.toggle(true); } }
     full.was = full.on; $('pFull').textContent = full.on ? 'Salir de pantalla completa' : 'Pantalla completa'; $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
 };
 /** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
