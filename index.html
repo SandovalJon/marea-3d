@@ -199,7 +199,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <p class="ver">Versión 34</p>
+  <p class="ver">Versión 35</p>
 </section>
 
 <div id="pause" hidden>
@@ -262,7 +262,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 34</p>
+    <p class="ver">Versión 35</p>
   </div>
 </div>
 
@@ -6014,7 +6014,7 @@ const seaY = (x, z) => U.uTide.value + waveY(x, z, U.uTime.value);
 const _r = V3(), _v = V3(), _n = V3(), _t = V3(), _i = V3(), _dq = new THREE.Quaternion();
 const _zero = V3(), _sv = V3(), _sp = V3();
 /** Velocidad de la superficie de o en el punto p (los anillos giran). */
-const surface = (o, p) => o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.hub || o.p)).clampLength(0, 6) : _zero;
+const surface = (o, p) => o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.hub || o.p)).clampLength(0, 12) : _zero;
 class Body {
   /** pts: puntos [x, y, z, radio] que flotan; con los de skin forman la piel que choca. shape: forma que ven los demás. */
   constructor(mesh, x, z, mass, radius, inertia, density, shape, pts, glass, skin = []) {
@@ -6156,9 +6156,9 @@ function throwStone(target, bell = null) {
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
 function stoneHits(s, dt) {
-  const k = Math.ceil(s.v.length() * dt / .12) || 1, h = dt / k;
+  const ring = byRings(s.p, 1), k = Math.ceil(ring ? (s.v.length() + 11) * dt / .05 : s.v.length() * dt / .12) || 1, h = dt / k;
   for (let i = 0; i < k; i++) {
-    s.p.addScaledVector(s.v, h);
+    s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k);
     for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
       if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
       const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0) continue; s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
@@ -6284,14 +6284,23 @@ function updateBells(dt) {
   for (let i = 0; i < 4; i++) { U.uPulse.value[i].w += dt * 17; U.uPulseA.value[i] *= Math.exp(-dt * .95); }
 }
 
-function updateAstrolabe(dt) {
-  astro.spin *= Math.exp(-dt * .5); const [a, b, c] = astro.rings, s = dt * (1 + astro.spin * 9 + U.uAwake.value * 1.2);
-  _dq.setFromUnitVectors(_t.set(0, 1, 0), U.uMoonDir.value); a.quaternion.slerp(_dq, 1 - Math.exp(-dt * 3));      // apunta a la luna
-  b.rotation.x += s * .33; b.rotation.y += s * .12; c.rotation.z += s * .47; c.rotation.x += s * .2; astro.core.rotation.y += s * .3; astro.group.position.y = 4.1 + Math.sin(U.uTime.value * .7) * .09;
-  astro.ball.p.copy(astro.group.position);
-  astro.solid.forEach((o, i) => { // la forma de choque sigue a su anillo; del giro sale la velocidad con que empuja
-    const q = astro.rings[i].quaternion; _dq.copy(o.q).conjugate().premultiply(q); if (_dq.w < 0) _dq.set(-_dq.x, -_dq.y, -_dq.z, -_dq.w); o.spin.set(_dq.x, _dq.y, _dq.z).multiplyScalar(2 / dt); o.q.copy(q); o.p.copy(astro.group.position);
+/** Los aros giran a paso fijo; q0 y q1 son su postura al empezar y al acabar el paso. */
+function stepRings(dt) {
+  astro.spin *= Math.exp(-dt * .5); const s = dt * (1 + astro.spin * 9 + U.uAwake.value * 1.2);
+  astro.solid.forEach((o, i) => {
+    if (!o.sim) { o.sim = new THREE.Group(); o.sim.rotation.copy(astro.rings[i].rotation); o.q0 = new THREE.Quaternion(); o.q1 = o.sim.quaternion.clone(); } const m = o.sim; o.q0.copy(o.q1);
+    if (!i) m.quaternion.slerp(_dq.setFromUnitVectors(_t.set(0, 1, 0), U.uMoonDir.value), 1 - Math.exp(-dt * 3));      // apunta a la luna
+    else if (i === 1) { m.rotation.x += s * .33; m.rotation.y += s * .12; } else { m.rotation.z += s * .47; m.rotation.x += s * .2; }
+    o.q1.copy(m.quaternion); _dq.copy(o.q0).conjugate().premultiply(o.q1); if (_dq.w < 0) _dq.set(-_dq.x, -_dq.y, -_dq.z, -_dq.w); o.spin.set(_dq.x, _dq.y, _dq.z).multiplyScalar(2 / dt); o.p.copy(astro.group.position);   // del giro sale la velocidad con que empuja
   });
+  astro.ball.p.copy(astro.group.position);
+}
+/** Coloca los aros en la fracción k del paso, para que nada se cuele entre dos posturas. */
+const poseRings = k => { for (const o of astro.solid) o.q.slerpQuaternions(o.q0, o.q1, k); };
+const byRings = (p, r) => p.distanceToSquared(astro.group.position) < (3 + r) ** 2;
+function updateAstrolabe(dt) {
+  const k = clamp(phys / H); astro.solid.forEach((o, i) => { if (o.q1) astro.rings[i].quaternion.slerpQuaternions(o.q0, o.q1, k); });
+  astro.core.rotation.y += dt * (1 + astro.spin * 9 + U.uAwake.value * 1.2) * .3; astro.group.position.y = 4.1 + Math.sin(U.uTime.value * .7) * .09;
   coreLight.intensity = 46 * (1 + .06 * Math.sin(U.uTime.value * 7)) * (1 + U.uAwake.value * .8);
 }
 function updateLight(dt) {
@@ -6528,9 +6537,14 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.mark();
   if (grab.body) { const b = grab.body; _t.subVectors(grab.target, b.p); grab.stuck = _t.lengthSq() > .8; _v.copy(_t).multiplyScalar(11).clampLength(0, 14); if (mode === 'walk') { _v.x += player.v.x; _v.z += player.v.z; } b.v.lerp(_v, .35); // acompaña al que corre, sin quedarse atrás
     b.w.multiplyScalar(.94); b.v.y += 9.81 * dt; }
-  swingBells(dt); for (const b of bodies) b.forces(dt);
-  for (let i = 0; i < 2; i++) { for (const b of bodies) b.move(dt / 2); collideBodies(); for (const b of bodies) b.settle(); }
-  for (const b of bodies) b.knock(); stepStones(dt);
+  swingBells(dt); stepRings(dt); for (const b of bodies) b.forces(dt);
+  for (let i = 0; i < 2; i++) {
+    poseRings((i + 1) / 2); for (const b of bodies) {
+      if (!byRings(b.p, b.shape.R + .4)) { b.move(dt / 2); continue; }
+      const n = Math.min(8, Math.ceil((b.v.length() + (astro.spin > .1 ? 11 : 1)) * dt / .1)); for (let j = 1; j <= n; j++) { poseRings((i + j / n) / 2); b.move(dt / 2 / n); }   // junto a los aros, tramos de 5 cm
+    }
+    collideBodies(); for (const b of bodies) b.settle(); }
+  for (const b of bodies) b.knock(); stepStones(dt); poseRings(1);
 }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyO', 'KeyM', 'KeyF'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
@@ -6678,7 +6692,7 @@ const app = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'34', next: 0, last: 0, busy: false, asking: false, timer: 0,
+  mine: +'35', next: 0, last: 0, busy: false, asking: false, timer: 0,
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
