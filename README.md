@@ -12,7 +12,6 @@ Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va inc
 | Mirar | Mover el ratón (Esc libera el cursor) | Deslizar |
 | Mover la luna, lanzar objetos, unir estrellas | Apuntar y mantener el clic | Arrastrar |
 | Lanzar piedras, tocar campanas | Clic | Toque |
-| Comparar antes y después | J | Botón Comparar |
 | Cámara orbital, foto, pantalla completa, silencio | C, P, F, M | Botones |
 
 `?q=low` y `?q=high` fuerzan la calidad gráfica.
