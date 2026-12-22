@@ -10,9 +10,9 @@ Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va inc
 |---|---|---|
 | Moverse | WASD, Mayús, Espacio | Mando izquierdo |
 | Mirar | Mover el ratón (Esc libera el cursor) | Deslizar |
-| Mover la luna, lanzar objetos, unir estrellas | Apuntar y mantener el clic | Arrastrar |
+| Lanzar objetos, unir estrellas | Apuntar y mantener el clic | Arrastrar |
 | Diario del farero | J | Pausa |
-| Subir o bajar la luna sin mirarla | R, G | |
+| Girar el astrolabio (luna y marea) | Mantener R y mover el ratón | Tocar su botón y girar el anillo |
 | Lanzar piedras, tocar campanas | Clic | Toque |
 | Cámara orbital, foto, pantalla completa, silencio | C, P, F, M | Botones |
 

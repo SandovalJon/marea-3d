@@ -2,7 +2,7 @@
   "id": "/marea-3d/",
   "name": "MAREA · la luna obedece",
   "short_name": "MAREA",
-  "description": "Un mundo 3D donde arrastras la luna y el mar te sigue. Funciona sin conexión.",
+  "description": "Un juego 3D donde giras un astrolabio y la luna y el mar te siguen. Funciona sin conexión.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
