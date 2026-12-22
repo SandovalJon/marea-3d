@@ -154,7 +154,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #pmenu h2{font:400 34px/1 var(--serif);margin-bottom:18px}
 #pmenu .btn{width:100%}#pmenu .cta{gap:8px;margin-top:12px}
 #pNote{color:var(--dim);margin:10px 0 0;font-size:14px}
-#pUpdate{margin-top:8px;border-color:var(--glow);color:var(--glow)}#pUpdate[hidden]{display:none}
+#pUpdate{margin-top:8px;border-color:var(--glow);color:var(--glow)}#pUpdate[hidden],#pCheck[hidden],#bUpdate[hidden]{display:none}#pCheck{margin-top:8px}#bUpdate.news{border-color:var(--glow);color:var(--glow)}
 #skyw{display:flex;align-items:center;gap:14px;color:var(--dim);margin:10px 0 4px}#skyw .seg{flex:1;margin:0}
 #gfxl{color:var(--dim);margin:18px 0 6px}
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
@@ -198,8 +198,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 <section id="intro" hidden>
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
-  <p class="ver">Versión 32</p>
+  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
+  <p class="ver">Versión 33</p>
 </section>
 
 <div id="pause" hidden>
@@ -215,6 +215,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
     <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button></div>
+    <button class="btn" id="pCheck" aria-live="polite" hidden>Buscar actualizaciones</button>
   </div>
 </div>
 
@@ -261,7 +262,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 32</p>
+    <p class="ver">Versión 33</p>
   </div>
 </div>
 
@@ -6653,24 +6654,42 @@ const app = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'32', next: 0, last: 0, busy: false,
+  mine: +'33', next: 0, last: 0, busy: false, asking: false, timer: 0,
+  /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
+  paint(t, off = false) {
+    const news = this.next > this.mine; clearTimeout(this.timer);
+    for (const id of ['bUpdate', 'pCheck', 'pUpdate']) { const b = $(id); b.textContent = t || (news ? `Actualizar a la versión ${this.next}` : 'Buscar actualizaciones'); b.setAttribute('aria-disabled', off); }
+    $('pUpdate').hidden = !news; $('pCheck').hidden = news || !this.ok; $('bUpdate').hidden = !this.ok; $('bUpdate').classList.toggle('news', news);
+  },
+  get ok() { return /^http/.test(location.protocol); },
+  async latest() {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store', signal: c.signal }); if (!r.ok) throw Error(r.status); const v = +(await r.json()).version; if (!v) throw Error('sin versión'); return v; } finally { clearTimeout(t); }
+  },
   async check() {
-    if (this.busy || !/^http/.test(location.protocol) || !navigator.onLine || performance.now() - this.last < 20000 && this.last) return; this.last = performance.now();
+    if (this.busy || this.asking || !this.ok || !navigator.onLine || performance.now() - this.last < 20000 && this.last) return; this.last = performance.now();
     try {
-      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = +(await r.json()).version; if (!(v > this.mine) || v === this.next) return;
-      this.next = v; $('pUpdate').textContent = `Actualizar a la versión ${v}`; $('pUpdate').hidden = false;
+      const v = await this.latest(); if (this.busy || this.asking || !(v > this.mine) || v === this.next) return;
+      this.next = v; this.paint();
       if (mode === 'intro') { let tried; try { tried = sessionStorage.getItem('marea-tried'); sessionStorage.setItem('marea-tried', v); } catch { return; } if (tried !== String(v)) this.go(); }   // en la portada no hay nada que perder
       else toast('Hay una versión nueva. Abre la pausa y toca «Actualizar».', 7000);
     } catch { /* sin red: ya se mirará luego */ }
   },
+  /** Botón: si ya se sabe que hay versión nueva la instala; si no, la busca y siempre responde algo. */
+  async press() {
+    if (this.busy || this.asking) return; if (this.next > this.mine) return this.go();
+    this.asking = true; this.paint('Buscando…', true); let t;
+    try { const v = await this.latest(); if (v > this.mine) this.next = v; else t = `Ya tienes la última versión (${this.mine})`; } catch { t = 'Sin conexión. Reintentar'; }
+    this.asking = false; this.last = performance.now(); this.paint(t); if (t) this.timer = setTimeout(() => this.paint(), 4000);
+  },
   async go() {
-    if (this.busy) return; this.busy = true; const b = $('pUpdate'); b.disabled = true; b.textContent = 'Descargando…';
+    if (this.busy) return; this.busy = true; this.paint('Descargando…', true);
     try {
       const r = await fetch(`./?v=${this.next}&t=${Date.now()}`, { cache: 'no-store' }), copy = r.clone(); if (!r.ok || !(await r.text()).includes(`Versión ${this.next}<`)) throw Error('incompleta');
       if (window.caches && await caches.has('marea-1')) await (await caches.open('marea-1')).put(new URL('./', location.href).href, copy);
       if (mode !== 'intro') sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
       location.reload();
-    } catch { this.busy = false; b.disabled = false; b.textContent = 'No se pudo descargar. Reintentar'; }
+    } catch { this.busy = false; this.paint('No se pudo descargar. Reintentar'); }
   },
   /** Tras actualizar: entra directamente donde lo dejaste. */
   resume() {
@@ -6679,7 +6698,7 @@ const update = {
     setMoon(s.el, s.az); moon.el = s.el; moon.az = s.az; U.uTide.value = s.tide; if (s.muted) $('bMute').click(); toast(`Actualizado a la versión ${this.mine}`, 4000);
   },
   init() {
-    $('pUpdate').onclick = () => this.go(); this.resume(); this.check(); setInterval(() => document.hidden || this.check(), 300000);
+    for (const id of ['bUpdate', 'pCheck', 'pUpdate']) $(id).onclick = () => this.press(); this.paint(); this.resume(); this.check(); setInterval(() => document.hidden || this.check(), 300000);
     document.addEventListener('visibilitychange', () => document.hidden || this.check()); addEventListener('online', () => this.check());
   },
 };
