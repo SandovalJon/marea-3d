@@ -81,6 +81,9 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#efe6d2c9}
 @media (pointer:coarse){#joy{display:block}}
 
+#aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
+#hud.locked #aim{opacity:.85}#aim.hot{transform:scale(2);background:var(--glow)}
+
 /* Modo juez */
 #split{position:fixed;inset:0 auto 0 50%;width:44px;margin-left:-22px;z-index:12;cursor:ew-resize;touch-action:none}
 #split::before{content:"";position:absolute;inset:0 21px;background:var(--bone);box-shadow:0 0 18px #000}
@@ -162,17 +165,18 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   </div>
   <div id="joy" aria-hidden="true"><i></i></div>
   <div id="toast" role="status"></div>
+  <div id="aim" aria-hidden="true"></div>
   <div id="tip"></div>
   <div id="moon"><label for="moonr"><span>Altura de la luna</span><output id="tideout"></output></label><input id="moonr" type="range" min="6" max="62" step=".1"></div>
   <div id="help" hidden role="dialog" aria-label="Ayuda">
     <h2>Cómo se juega con el mar</h2>
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda.</dd>
-      <dt>Mirar</dt><dd>Arrastra en cualquier parte vacía.</dd>
-      <dt>Mover la luna</dt><dd>Arrástrala por el cielo. Alta, sube la marea; baja, se retira.</dd>
+      <dt>Mirar</dt><dd>Mueve el ratón. <kbd>Esc</kbd> libera el cursor para usar los botones y un clic en la escena lo devuelve. En el móvil, desliza el dedo.</dd>
+      <dt>Mover la luna</dt><dd>Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira.</dd>
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
-      <dt>Agarrar</dt><dd>Arrastra boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
-      <dt>Escribir en el cielo</dt><dd>Arrastra de una estrella brillante a otra. Tu constelación suena y viaja en el enlace.</dd>
+      <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
+      <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>M</kbd> silencio.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
@@ -5742,29 +5746,58 @@ function pick(x, y) {
   if (best.kind === null && best.t < Infinity) best.kind = 'ground'; if (best.kind) { if (best.kind !== 'ground' || best.t < 200) return best; }
   if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; return best;
 }
-const TIPS = { body: 'Arrastra para lanzar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', moon: 'Arrastra la luna', star: 'Une dos estrellas', whale: 'Llamarla' };
+const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', moon: 'Mantén el clic y muévela', star: 'Une dos estrellas', whale: 'Llamarla' };
 
 const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), id: null };
 const pinch = () => { const a = [...ptrs.values()].filter(p => p.role === 'look'); return a.length === 2 ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0; };
 let pinch0 = 0;
+/* Mirada libre: con ratón, el cursor queda capturado y se apunta con el centro de la pantalla.
+   Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
+const lock = {
+  on: false, broken: MOBILE || !canvas.requestPointerLock, ever: false,
+  take() { if (this.broken || this.on || photo.on) return; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
+  fail() { if (!this.ever) this.broken = true; },            // tras Esc el navegador impone una breve espera: eso no es un fallo
+  free() { if (this.on) document.exitPointerLock(); },
+};
+document.addEventListener('pointerlockerror', () => lock.fail());
+document.addEventListener('pointerlockchange', () => {
+  lock.on = document.pointerLockElement === canvas; if (lock.on) lock.ever = true; $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
+  if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && !judge.open && $('help').hidden && !photo.on) toast('Cursor libre. Haz clic en la escena para volver a mirar.'); }
+});
+document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021); });
+/** Gira la cámara. Con arrastre, el mundo sigue a la mano (signo contrario). */
+function turn(dx, dy, s) {
+  s *= camera.fov / 62; if (mode === 'walk') { player.yaw += dx * s; player.pitch = clamp(player.pitch + dy * s, -1.35, 1.35); } else if (mode === 'orbit') { const k = Math.abs(s); orbit.yaw -= dx * k; orbit.pitch = clamp(orbit.pitch + dy * k, -.06, 1.35); orbit.idle = 0; }
+}
+/** Lleva lo que esté agarrado (luna, objeto o trazo entre estrellas) hacia la dirección d. */
+function dragTo(p, d) {
+  if (p.role === 'moon') setMoon(Math.asin(clamp(d.y, -1, 1)) * 57.2958, Math.atan2(d.x, -d.z));
+  else if (p.role === 'grab') grab.target.copy(camera.position).addScaledVector(d, grab.dist);
+  else if (p.role === 'star') { sky.live.copy(d); const i = nearStar(d, MOBILE ? .055 : .035); if (i >= 0 && i !== sky.from) linkStar(i); drawSky(); }
+}
+const free = { x: 0, y: 0, over: false, get on() { return lock.broken && !lock.on && !MOBILE && this.over && !ptrs.size && !judge.open && !photo.on && $('help').hidden && mode !== 'intro'; } };
+function edgeTurn(dt) { // junto al borde, el giro continúa solo
+  if (!free.on) return; const e = v => Math.sign(v) * smooth(.8, 1, Math.abs(v)); turn(e(free.x / innerWidth * 2 - 1) * dt * 520, e(free.y / innerHeight * 2 - 1) * dt * 260, -.0021);
+}
+function updateAim() { if (!lock.on) return; const x = innerWidth / 2, y = innerHeight / 2; if (ptrs.size) { const d = ray(x, y); ptrs.forEach(p => dragTo(p, d)); } else hover(x, y); }
 canvas.addEventListener('pointerdown', e => {
-  if (mode === 'intro') return; try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
-  const h = pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0 };
+  if (mode === 'intro') return; if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
+  const h = lock.on ? pick(innerWidth / 2, innerHeight / 2) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0 };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'moon') P0.role = 'moon'; else if (h.kind === 'star') { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
   else if (h.kind === 'body' && h.t < 16 && !grab.body) { P0.role = 'grab'; grab.body = h.ref; grab.dist = Math.max(2.2, h.t); grab.target.copy(h.ref.p); h.ref.held = true; }
   ptrs.set(e.pointerId, P0); pinch0 = pinch(); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
 canvas.addEventListener('pointermove', e => {
+  if (lock.on && e.pointerType === 'mouse') return;
   const p = ptrs.get(e.pointerId);
+  if (e.pointerType === 'mouse') { free.x = e.clientX; free.y = e.clientY; free.over = true; if (free.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021); }
   if (!p) { if (e.pointerType === 'mouse' && mode !== 'intro' && !photo.on) hover(e.clientX, e.clientY); return; }
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy); const d = p.role === 'look' ? null : ray(p.x, p.y);
   if (p.role === 'look') {
     const z = pinch(); if (z) { if (mode === 'orbit' && pinch0) orbit.dist = clamp(orbit.dist * pinch0 / z, 9, 70); pinch0 = z; }
-    const s = (e.pointerType === 'touch' ? .0052 : .0032) * (camera.fov / 62); if (mode === 'walk') { player.yaw += dx * s; player.pitch = clamp(player.pitch + dy * s, -1.35, 1.35); } else { orbit.yaw -= dx * s; orbit.pitch = clamp(orbit.pitch + dy * s, -.06, 1.35); orbit.idle = 0; }
-  } else if (p.role === 'moon') { setMoon(Math.asin(clamp(d.y, -1, 1)) * 57.2958, Math.atan2(d.x, -d.z)); }
-  else if (p.role === 'grab') grab.target.copy(camera.position).addScaledVector(d, grab.dist);
-  else if (p.role === 'star') { sky.live.copy(d); const i = nearStar(d, MOBILE ? .055 : .035); if (i >= 0 && i !== sky.from) linkStar(i); drawSky(); }
+    turn(dx, dy, e.pointerType === 'touch' ? .0052 : .0032);
+  } else dragTo(p, d);
 });
 function release(e) {
   const p = ptrs.get(e.pointerId); if (!p) return; ptrs.delete(e.pointerId); pinch0 = pinch(); canvas.style.cursor = '';
@@ -5773,7 +5806,7 @@ function release(e) {
   if (e.type === 'pointerup' && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
-canvas.addEventListener('pointerleave', () => $('tip').classList.remove('on'));
+canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'orbit') { orbit.dist = clamp(orbit.dist * Math.exp(e.deltaY * .001), 9, 70); orbit.idle = 0; } else if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, 14); }, { passive: false });
 function act(h) {
   if (h.kind === 'bell') { h.t < 7 ? ringBell(h.ref, 1, h.d) : throwStone(h.ref.pos, h.ref); }
@@ -5785,7 +5818,7 @@ function act(h) {
 }
 let hoverT = 0;
 function hover(x, y) {
-  const now = performance.now(); if (now - hoverT < 40) return; hoverT = now; const h = pick(x, y), t = TIPS[h.kind], el = $('tip'); canvas.style.cursor = t ? 'pointer' : ''; el.classList.toggle('on', !!t);
+  const now = performance.now(); if (now - hoverT < 40) return; hoverT = now; const h = pick(x, y), t = TIPS[h.kind], el = $('tip'); canvas.style.cursor = t ? 'pointer' : ''; el.classList.toggle('on', !!t); $('aim').classList.toggle('hot', !!t);
   if (t) { el.textContent = h.kind === 'bell' && U.uTide.value > h.ref.mouth + .3 ? 'Hundida: baja la marea' : t; el.style.transform = `translate(${Math.min(x + 16, innerWidth - 170)}px,${y + 18}px)`; }
 }
 function setMoon(el, az) { moon.tel = clamp(el, 6, 62); if (az !== undefined) moon.taz = moon.az + Math.atan2(Math.sin(az - moon.az), Math.cos(az - moon.az)); $('moonr').value = moon.tel; }
@@ -5816,7 +5849,7 @@ function drawBells() {
 const judge = { open: false, m: 'full', timers: [], auto: null };
 function setSplit(x) { view.split = clamp(x); const s = $('split'); s.style.left = view.split * 100 + '%'; s.setAttribute('aria-valuenow', Math.round(view.split * 100)); }
 function setJudge(m) { judge.auto = null; judge.m = m; $('split').hidden = m !== 'split'; $('split').classList.remove('auto'); setSplit({ full: 0, split: .5, raw: 1 }[m]); document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); }
-function toggleJudge(v = !judge.open) { stopLayers(); judge.open = v; $('judge').hidden = !v; $('judge').classList.toggle('open', v); $('bJudge').setAttribute('aria-pressed', v); setJudge(v ? 'split' : 'full'); if (v) toast(innerWidth < 640 ? 'Arrastra el divisor' : 'Arrastra el divisor. Izquierda: la misma escena sin nada de esto.'); }
+function toggleJudge(v = !judge.open) { stopLayers(); judge.open = v; $('judge').hidden = !v; $('judge').classList.toggle('open', v); $('bJudge').setAttribute('aria-pressed', v); setJudge(v ? 'split' : 'full'); v ? lock.free() : lock.take(); if (v) toast(innerWidth < 640 ? 'Arrastra el divisor' : 'Arrastra el divisor. Izquierda: la misma escena sin nada de esto.'); }
 function syncFx() { document.querySelectorAll('#fx input').forEach(i => i.checked = !!fx[i.name]); }
 function stopLayers() { if (!judge.timers.length) return; judge.timers.forEach(clearTimeout); judge.timers = []; for (const k in fx) fx[k] = 1; syncFx(); $('bLayers').textContent = 'Construir capa por capa'; }
 function playLayers() {
@@ -5825,10 +5858,10 @@ function playLayers() {
   ['pbr', 'shadows', 'reflections', 'waves', 'fog', 'particles', 'bloom', 'rays', 'dof', 'grade'].forEach((k, i) => at(3000 + i * 1450, () => { fx[k] = 1; syncFx(); toast(FX_INFO[k], 1400); }));
   at(3000 + 10 * 1450 + 600, () => { stopLayers(); toast('Todo junto, en tiempo real'); });
 }
-function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; if (v) $('helpClose').focus(); else canvas.focus(); }
+function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) $('helpClose').focus(); else canvas.focus(); }
 const photo = {
   on: false, shot: false,
-  toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); } else view.focusLock = 0; },
+  toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); lock.free(); } else { view.focusLock = 0; lock.take(); } },
   save() { canvas.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'marea.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); },
 };
 function wireUI() {
@@ -5844,7 +5877,7 @@ function wireUI() {
   $('moonr').value = moon.tel; $('moonr').oninput = e => { setMoon(+e.target.value); hint('tide', 'La marea sigue a la luna'); };
   const s = $('split'); let drag = false; s.addEventListener('pointerdown', e => { drag = true; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', e => drag && setSplit(e.clientX / innerWidth)); s.addEventListener('pointerup', () => drag = false); s.addEventListener('pointercancel', () => drag = false);
   s.addEventListener('keydown', e => { if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { setSplit(view.split + (e.code === 'ArrowLeft' ? -.03 : .03)); e.stopPropagation(); e.preventDefault(); } });
-  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = true, 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else setTimeout(() => hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Arrastra la luna. Haz clic en el agua. Camina con WASD.', 6500), 2300); };
+  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = true, 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else lock.take(); if (!j) setTimeout(() => hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Mira con el ratón y camina con WASD. Mantén el clic sobre la luna para moverla.', 6500), 2300); };
   $('enter').onclick = () => enter(false); $('enterJudge').onclick = () => enter(true); addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (snd.ctx) document.hidden ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
   addEventListener('pointerdown', () => { if (snd.ctx?.state === 'suspended') snd.ctx.resume(); });
@@ -5877,7 +5910,7 @@ function autofocus(dt) {
   view.focus += (clamp(t, 1.2, 400) - view.focus) * (1 - Math.exp(-dt * 5)); const a = photo.on ? $('aper').value * 1.3 : mode === 'intro' ? .13 : .065; view.aperture += (a - view.aperture) * (1 - Math.exp(-dt * 5));
 }
 function simulate(dt) {
-  U.uTime.value += dt; const time = U.uTime.value; updateMoon(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld();
+  U.uTime.value += dt; const time = U.uTime.value; updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync();
   updateBells(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
