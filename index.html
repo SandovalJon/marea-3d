@@ -5367,7 +5367,7 @@ const P = {
     gl_FragColor=vec4(a/40.,1.);}`, { tC: { value: null }, uM: { value: new THREE.Vector2() }, uAsp: { value: 1 } }),
   // Desenfoque en espiral áurea, ponderado por el círculo de confusión de cada muestra
   dof: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uF,uA,uN,uFar;
-  float coc(float z){float d=uN*uFar/(uFar-z*(uFar-uN));return clamp(abs(d-uF)/max(d,.1)*uA*(d<uF?.8:1.),0.,1.);}
+  float coc(float z){float d=uN*uFar/(uFar-z*(uFar-uN));return clamp(abs(1./uF-1./max(d,.1))*8.*uA,0.,1.);}
   void main(){vec4 c=texture2D(tC,vUv);float k=coc(c.a),R=13.;vec3 a=c.rgb;float t=1.;float th=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.28;
     for(int i=1;i<${Q.dof};i++){float r=sqrt(float(i)/${Q.dof}.)*R;th+=2.39996;vec4 s=texture2D(tC,vUv+vec2(cos(th),sin(th))*r*max(k,.12)*uE);float sk=coc(s.a);
       float w=smoothstep(r-2.,r+2.,max(sk*R,min(k,sk+.35)*R))*(1.+min(dot(s.rgb,vec3(.33)),4.)*.8);a+=s.rgb*w;t+=w;}
