@@ -183,7 +183,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 21</p>
+  <p class="ver">Versión 22</p>
 </section>
 
 <div id="pause" hidden>
@@ -236,7 +236,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 21</p>
+    <p class="ver">Versión 22</p>
   </div>
 </div>
 
@@ -5682,7 +5682,7 @@ const snd = {
   ctx: null, muted: false, vol: 1, shore: 0,
   start() {
     if (this.ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const c = this.ctx = new AC(), t = c.currentTime;
+    const c = this.ctx = new AC({ latencyHint: LOW ? 'balanced' : 'interactive' }), t = c.currentTime;
     this.master = c.createGain(); this.master.gain.setValueAtTime(0, t); this.master.gain.linearRampToValueAtTime(this.muted ? 0 : .8 * this.vol, t + 2.5);
     const comp = c.createDynamicsCompressor(); this.master.connect(comp).connect(c.destination);
     // Reverberación: respuesta al impulso generada
@@ -5694,16 +5694,38 @@ const snd = {
     // Acorde de fondo: cuatro voces que cambian con la altura de la luna
     this.padF = c.createBiquadFilter(); this.padF.type = 'lowpass'; this.padF.frequency.value = 500; const pg = c.createGain(); pg.gain.value = .05; this.padF.connect(pg); pg.connect(this.master); pg.connect(this.rev);
     this.pad = [0, 1, 2, 3].map(i => [-4, 4].map(det => { const o = c.createOscillator(); o.type = i ? 'triangle' : 'sine'; o.detune.value = det + i; o.frequency.value = 73.4 * (i + 1); const g = c.createGain(); g.gain.value = i ? .5 : .9; o.connect(g).connect(this.padF); o.start(); return o; }));
-    this.nextChord = 0;
+    this.nextChord = 0; this.cast();
   },
   pan(x, y, z) { const p = this.ctx.createPanner(); p.panningModel = LOW ? 'equalpower' : 'HRTF'; p.refDistance = 9; p.rolloffFactor = .8; p.positionX.value = x; p.positionY.value = y; p.positionZ.value = z; p.connect(this.master); p.connect(this.rev); return p; },
   env(node, t, a, peak, dec) { const g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); node.connect(g); return g; },
   tone(type, f, t, a, peak, dec, out) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.value = f; this.env(o, t, a, peak, dec).connect(out); o.start(t); o.stop(t + a + dec + .05); return o; },
   burst(f, q, peak, dec, out, type = 'bandpass') { const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(); s.buffer = this.noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q; s.connect(fl); this.env(fl, c.currentTime, .004, peak, dec).connect(out); s.start(0, Math.random() * 3, dec + .1); },
-  /** Campana: parciales inarmónicos reales (hum, prima, tercera menor, quinta, nominal…). */
+  /** Campana: parciales inarmónicos reales (hum, prima, tercera menor, quinta, nominal…): proporción, fuerza y segundos que dura. */
+  partials: [[.5, .5, 9], [1, .55, 7], [1.183, .4, 5], [1.506, .22, 4], [2, .5, 3.6], [2.514, .2, 2.2], [2.662, .16, 1.9], [3.011, .16, 1.4], [4.166, .12, .9], [5.43, .08, .5]],
+  /* Cada campana se graba una vez en memoria, fuera del hilo de sonido. Sintetizar cada golpe en vivo son 20 osciladores
+     durante 9 s: con varios seguidos, un móvil modesto no llega y se queda mudo. */
+  async cast() {
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 24000; if (!OC) return;
+    for (const b of bells) try {
+      const c = new OC(1, sr * 9.2, sr);
+      for (const [r, a, d] of this.partials) for (const [f, g, e] of [[r, a * .42, d], [r * 1.0022, a * .2, d * .9]]) {
+        const o = c.createOscillator(), v = c.createGain(); o.frequency.value = b.freq * f; v.gain.setValueAtTime(0, 0); v.gain.linearRampToValueAtTime(g, .003); v.gain.exponentialRampToValueAtTime(.0001, .003 + e); o.connect(v).connect(c.destination); o.start(0); o.stop(e + .05);
+      }
+      b.tape = await new Promise((ok, no) => { c.oncomplete = e => ok(e.renderedBuffer); c.startRendering()?.catch?.(no); });
+    } catch { /* sin grabación, suena la versión sencilla */ }
+  },
+  voices: [],
   bell(b, power, drowned) {
-    if (!this.ctx) return; const c = this.ctx, t = c.currentTime, out = c.createBiquadFilter(); out.type = 'lowpass'; out.frequency.value = drowned ? 260 : 9000; out.connect(this.pan(b.pos.x, b.pos.y, b.pos.z));
-    [[.5, .5, 9], [1, .55, 7], [1.183, .4, 5], [1.506, .22, 4], [2, .5, 3.6], [2.514, .2, 2.2], [2.662, .16, 1.9], [3.011, .16, 1.4], [4.166, .12, .9], [5.43, .08, .5]].forEach(([r, a, d]) => { this.tone('sine', b.freq * r, t, .003, a * power * .42, d * (drowned ? .25 : 1), out); this.tone('sine', b.freq * r * 1.0022, t, .003, a * power * .2, d * .9, out); });
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime; if (t - (b.struck ?? -1) < .05) return; b.struck = t;
+    // Golpear otra vez amortigua lo que aún sonaba, como en una campana real; y hay un tope de voces
+    this.voices = this.voices.filter(v => v.end > t); const same = this.voices.filter(v => v.b === b), drop = new Set(same.slice(0, -2)); if (this.voices.length > 7) drop.add(this.voices[0]);
+    for (const v of same) v.g.gain.setTargetAtTime(.45, t, .04);
+    for (const v of drop) { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, .03); v.stop(t + .25); v.end = 0; }
+    const out = c.createBiquadFilter(), g = c.createGain(), long = drowned ? 2.4 : 9.1; out.type = 'lowpass'; out.frequency.value = drowned ? 260 : 9000; out.connect(g).connect(this.pan(b.pos.x, b.pos.y, b.pos.z));
+    const v = { b, g, end: t + long, stop() {} }; this.voices.push(v);
+    if (b.tape) {
+      const s = c.createBufferSource(), e = c.createGain(); s.buffer = b.tape; e.gain.setValueAtTime(power, t); if (drowned) e.gain.exponentialRampToValueAtTime(.0001, t + long); s.connect(e).connect(out); s.start(t); s.stop(t + long); v.stop = x => s.stop(x);
+    } else { const L = this.partials.slice(0, 5).map(([r, a, d]) => this.tone('sine', b.freq * r, t, .003, a * power * .55, Math.min(d, 4) * (drowned ? .25 : 1), out)); v.stop = x => L.forEach(o => o.stop(x)); }
     if (!drowned) this.burst(3200, .8, .35 * power, .05, out);
   },
   plink(x, z, y, f = 1) { if (!this.ctx) return; const t = this.ctx.currentTime, p = this.pan(x, y, z), o = this.tone('sine', 520 * f, t, .002, .28, .22, p); o.frequency.exponentialRampToValueAtTime(1500 * f, t + .09); this.burst(1500, .7, .5, .16, p); },
