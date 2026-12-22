@@ -120,10 +120,10 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
 .seg button{min-height:40px}#gfx{grid-template-columns:repeat(6,1fr)}#gfx button{grid-column:span 2}#gfx button:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 #judge .btn{width:100%;min-height:42px;margin-bottom:12px;color:var(--brass);padding:0 10px}
-#fx label,#fpsw{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
-:is(#fx,#fpsw) input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
-:is(#fx,#fpsw) input::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
-:is(#fx,#fpsw) input:checked{background:#2f9d8c}:is(#fx,#fpsw) input:checked::after{transform:translateX(16px)}
+#fx label,#fpsw,#buzzw{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
+:is(#fx,#fpsw,#buzzw) input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
+:is(#fx,#fpsw,#buzzw) input::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
+:is(#fx,#fpsw,#buzzw) input:checked{background:#2f9d8c}:is(#fx,#fpsw,#buzzw) input:checked::after{transform:translateX(16px)}
 #stats{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 #stats b{color:var(--bone);font-weight:400;text-align:right}
 
@@ -142,7 +142,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #pNote{color:var(--dim);margin:10px 0 0;font-size:14px}
 #gfxl{color:var(--dim);margin:18px 0 6px}
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
-#fpsw{min-height:40px}
+#fpsw,#buzzw{min-height:40px}#buzzw[hidden]{display:none}
 .paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden])) #pmenu{visibility:hidden}
 .paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
 @media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
@@ -183,7 +183,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 23</p>
+  <p class="ver">Versión 24</p>
 </section>
 
 <div id="pause" hidden>
@@ -195,6 +195,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="smoothplus" aria-label="Fluido más">Fluido +</button><button data-g="balanced">Equilibrado</button><button data-g="high">Alto</button><button data-g="sharp">Nítido</button></div>
     <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
+    <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
     <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button></div>
   </div>
 </div>
@@ -236,7 +237,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 23</p>
+    <p class="ver">Versión 24</p>
   </div>
 </div>
 
@@ -5961,7 +5962,7 @@ function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.
 function ringBell(b, power = 1, dir) {
   const under = U.uTide.value > b.mouth + .3; b.vel += (dir ? Math.sign(dir.x * Math.sin(b.pivot.rotation.y) + dir.z * Math.cos(b.pivot.rotation.y)) || 1 : 1) * (under ? .25 : 1.5) * power; snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast('El mar la ahoga. Baja la luna para que se retire el agua.'); return; }
-  b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
+  b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (buzz.on && navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
   if (!b.rung) {
     b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
@@ -6311,7 +6312,7 @@ function setGfx(name) {
   document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(LOW ? 3 : 0); governor.hold = 2;
 }
 function wireUI() {
-  fpsView.init(); pause.init();
+  fpsView.init(); buzz.init(); pause.init();
   $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('fx').innerHTML = Object.entries(FX_INFO).map(([k, t]) => `<label>${t}<input type="checkbox" role="switch" name="${k}" checked></label>`).join('');
@@ -6347,6 +6348,12 @@ const governor = {
   set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
 };
 /** Visor de FPS: media real de cada medio segundo. Se recuerda para la próxima visita. */
+/** Vibración al tocar las campanas; el interruptor solo aparece donde el aparato puede vibrar. */
+const buzz = {
+  on: true,
+  set(v) { this.on = v; $('buzzon').checked = v; if (!v) navigator.vibrate?.(0); try { localStorage.setItem('marea-buzz', v ? 1 : 0); } catch { /* sin almacenamiento */ } },
+  init() { let v = true; try { v = localStorage.getItem('marea-buzz') !== '0'; } catch { /* almacenamiento bloqueado */ } this.set(v); $('buzzw').hidden = !(MOBILE && navigator.vibrate); $('buzzon').onchange = e => { this.set(e.target.checked); if (this.on) navigator.vibrate?.(18); }; },
+};
 const fpsView = {
   on: true, t: 0, n: 0,
   toggle(v = !this.on) { this.on = v; this.t = this.n = 0; $('fps').textContent = '… FPS'; $('fps').hidden = !v; $('fpson').checked = v; try { localStorage.setItem('marea-fps', v ? 1 : 0); } catch { /* sin almacenamiento */ } },
