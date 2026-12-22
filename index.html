@@ -154,6 +154,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #pmenu h2{font:400 34px/1 var(--serif);margin-bottom:18px}
 #pmenu .btn{width:100%}#pmenu .cta{gap:8px;margin-top:12px}
 #pNote{color:var(--dim);margin:10px 0 0;font-size:14px}
+#pUpdate{margin-top:8px;border-color:var(--glow);color:var(--glow)}#pUpdate[hidden]{display:none}
 #skyw{display:flex;align-items:center;gap:14px;color:var(--dim);margin:10px 0 4px}#skyw .seg{flex:1;margin:0}
 #gfxl{color:var(--dim);margin:18px 0 6px}
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
@@ -198,13 +199,14 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
-  <p class="ver">Versión 31</p>
+  <p class="ver">Versión 32</p>
 </section>
 
 <div id="pause" hidden>
   <div id="pmenu" role="dialog" aria-labelledby="ptitle">
     <h2 id="ptitle">Pausa</h2>
     <button class="btn go" id="pGo">Continuar</button>
+    <button class="btn" id="pUpdate" hidden>Actualizar</button>
     <p id="pNote" hidden>Tu navegador usa Esc para salir de pantalla completa. Con <kbd>O</kbd> pausas sin salir.</p>
     <p id="gfxl">Gráficos</p>
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="smoothplus" aria-label="Fluido más">Fluido +</button><button data-g="balanced">Equilibrado</button><button data-g="high">Alto</button><button data-g="sharp">Nítido</button></div>
@@ -259,7 +261,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 31</p>
+    <p class="ver">Versión 32</p>
   </div>
 </div>
 
@@ -6597,7 +6599,7 @@ const pause = {
   toggle(v = !this.on, look = true) {
     if (v === this.on || (v && (mode === 'intro' || photo.on)) || (!v && look && performance.now() - this.at < 250)) return;
     this.on = v; this.at = performance.now(); $('pause').hidden = !v; document.body.classList.toggle('paused', v); keys.clear(); joy.jump = 0; canvas.style.cursor = '';
-    if (v) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); lock.free(); snd.ctx?.suspend(); $('toast').classList.remove('on'); $('pmenu').scrollTop = 0; $('pGo').focus({ preventScroll: true }); return; }
+    if (v) { update.check(); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); lock.free(); snd.ctx?.suspend(); $('toast').classList.remove('on'); $('pmenu').scrollTop = 0; $('pGo').focus({ preventScroll: true }); return; }
     snd.ctx?.resume(); canvas.focus(); governor.hold = Math.max(governor.hold, 1); const back = full.back; full.goBack(false); if (!look || judge.open) return; lock.take(); if (back && navigator.userActivation?.isActive !== false) full.toggle();
     // tras Esc, el navegador tarda algo más de un segundo en volver a ceder el ratón
     const idle = () => !lock.on && !lock.broken && !this.on && !judge.open && !photo.on && $('help').hidden && mode !== 'intro';
@@ -6647,6 +6649,38 @@ const app = {
       say(/iPhone|iPad|Macintosh/.test(ua) ? 'Toca Compartir y luego «Añadir a pantalla de inicio».' : /; wv\)|FBAN|Instagram|WhatsApp/.test(ua) ? 'Abre esta página en Chrome o Brave para poder instalarla.' : 'Abre el menú ⋮ del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».');
     };
     if (isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin copia sin conexión, la página funciona igual */ });
+  },
+};
+/** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
+const update = {
+  mine: +'32', next: 0, last: 0, busy: false,
+  async check() {
+    if (this.busy || !/^http/.test(location.protocol) || !navigator.onLine || performance.now() - this.last < 20000 && this.last) return; this.last = performance.now();
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = +(await r.json()).version; if (!(v > this.mine) || v === this.next) return;
+      this.next = v; $('pUpdate').textContent = `Actualizar a la versión ${v}`; $('pUpdate').hidden = false;
+      if (mode === 'intro') { let tried; try { tried = sessionStorage.getItem('marea-tried'); sessionStorage.setItem('marea-tried', v); } catch { return; } if (tried !== String(v)) this.go(); }   // en la portada no hay nada que perder
+      else toast('Hay una versión nueva. Abre la pausa y toca «Actualizar».', 7000);
+    } catch { /* sin red: ya se mirará luego */ }
+  },
+  async go() {
+    if (this.busy) return; this.busy = true; const b = $('pUpdate'); b.disabled = true; b.textContent = 'Descargando…';
+    try {
+      const r = await fetch(`./?v=${this.next}&t=${Date.now()}`, { cache: 'no-store' }), copy = r.clone(); if (!r.ok || !(await r.text()).includes(`Versión ${this.next}<`)) throw Error('incompleta');
+      if (window.caches && await caches.has('marea-1')) await (await caches.open('marea-1')).put(new URL('./', location.href).href, copy);
+      if (mode !== 'intro') sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
+      location.reload();
+    } catch { this.busy = false; b.disabled = false; b.textContent = 'No se pudo descargar. Reintentar'; }
+  },
+  /** Tras actualizar: entra directamente donde lo dejaste. */
+  resume() {
+    let s; try { s = JSON.parse(sessionStorage.getItem('marea-resume')); sessionStorage.removeItem('marea-resume'); } catch { return; } if (!s || !Array.isArray(s.p)) return;
+    s.seen.forEach(k => seen.add(k)); seen.add('hi'); $('enter').click(); player.p.fromArray(s.p); player.v.set(0, 0, 0); player.yaw = s.yaw; player.pitch = s.pitch; player.dive = !!s.dive; if (s.dive) player.ground = false;
+    setMoon(s.el, s.az); moon.el = s.el; moon.az = s.az; U.uTide.value = s.tide; if (s.muted) $('bMute').click(); toast(`Actualizado a la versión ${this.mine}`, 4000);
+  },
+  init() {
+    $('pUpdate').onclick = () => this.go(); this.resume(); this.check(); setInterval(() => document.hidden || this.check(), 300000);
+    document.addEventListener('visibilitychange', () => document.hidden || this.check()); addEventListener('online', () => this.check());
   },
 };
 app.init();
@@ -6775,10 +6809,10 @@ for (let i = 0; i < steps.length; i++) { $('loadmsg').textContent = steps[i][0];
 await new Promise(r => setTimeout(r, 350));
 $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200); $('intro').hidden = false;
 $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los primeros segundos YA enseñan el antes y el después
-requestAnimationFrame(t => { last = t; frame(t); });
+requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple, song, whale, weather, hunt, relics, life, layers };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple, song, whale, weather, update, hunt, relics, life, layers };   // para curiosos en la consola
 
 </script>
 </body>
