@@ -4909,9 +4909,47 @@ function makeHeightTexture() {
    ══════════════════════════════════════════════════════════════════════ */
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, .15, 2600);
-const solids = [];                       // cilindros sólidos {x, z, r, top}
+const solids = [];                       // huella de las columnas en el agua {x, z, r}: frena las ondas
 const layers = { grass: [], particles: [], water: [], noReflect: [] };
 const bells = [], bodies = [], lampSources = [];
+
+/* ── Formas de choque: cada una da su distancia con signo d(x, y, z) en espacio local y su radio envolvente R ── */
+const SHAPE = {
+  ball: r => ({ R: r, d: (x, y, z) => Math.hypot(x, y, z) - r }),
+  box: (a, b, c, e = .04) => ({ R: Math.hypot(a, b, c), d(x, y, z) { x = Math.abs(x) - a + e; y = Math.abs(y) - b + e; z = Math.abs(z) - c + e; return Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0) - e; } }),
+  /** Sólido de revolución: media altura h y radio rad(t), con t de −1 (base) a 1 (tapa). */
+  cyl: (h, rad) => ({ R: Math.hypot(h, Math.max(rad(-1), rad(0), rad(1))), d(x, y, z) { const q = Math.hypot(x, z) - rad(clamp(y / h, -1, 1)), v = Math.abs(y) - h; return Math.hypot(Math.max(q, 0), Math.max(v, 0)) + Math.min(Math.max(q, v), 0); } }),
+  /** Roca: radio medido en la propia malla según la dirección (tabla de 24 × 12 rumbos). */
+  rock(geo) {
+    const A = 24, B = 12, T = new Float32Array(A * B), p = geo.attributes.position, D = []; let R = 0;
+    for (let i = 0; i < p.count; i++) { const v = V3().fromBufferAttribute(p, i), l = v.length(); R = Math.max(R, l); D.push([v.divideScalar(l), l]); }
+    for (let b = 0; b < B; b++) for (let a = 0; a < A; a++) { // media de los vértices más alineados con cada rumbo
+      const e = (b + .5) / B * Math.PI - Math.PI / 2, o = a / A * 6.28319, u = V3(Math.sin(o) * Math.cos(e), Math.sin(e), Math.cos(o) * Math.cos(e)); let s = 0, w = 0;
+      for (const [v, l] of D) { const c = v.dot(u); if (c > .8) { const k = Math.exp((c - 1) * 90); s += l * k; w += k; } } T[b * A + a] = w ? s / w : R * .8;
+    }
+    return { R, soft: .55, d(x, y, z) {
+      const l = Math.hypot(x, y, z) || 1e-6, u = (Math.atan2(x, z) / 6.28319 + 1) * A, v = clamp((Math.asin(clamp(y / l, -1, 1)) / Math.PI + .5) * B - .5, 0, B - 1.001), i = Math.floor(u), j = v | 0, f = u - i, g = v - j, a = i % A, b = (i + 1) % A;
+      return l - lerp(lerp(T[j * A + a], T[j * A + b], f), lerp(T[j * A + A + a], T[j * A + A + b], f), g);
+    } };
+  },
+};
+const walls = [], wallGrid = new Map(), CELL = 4, NONE = [];   // escenario fijo, repartido en una rejilla para consultar solo lo cercano
+const cellKey = (x, z) => Math.floor(x / CELL) * 4096 + Math.floor(z / CELL);
+function wall(shape, m, extra) {
+  const w = { shape, p: V3(), q: new THREE.Quaternion(), ...extra }, R = shape.R + 1; m.decompose(w.p, w.q, V3()); walls.push(w);
+  for (let x = Math.floor((w.p.x - R) / CELL); x <= (w.p.x + R) / CELL; x++) for (let z = Math.floor((w.p.z - R) / CELL); z <= (w.p.z + R) / CELL; z++) { const k = x * 4096 + z; wallGrid.has(k) ? wallGrid.get(k).push(w) : wallGrid.set(k, [w]); }
+}
+const wallsNear = (x, z) => wallGrid.get(cellKey(x, z)) || NONE;
+const _pl = V3(), _pq = new THREE.Quaternion();
+/** Distancia del punto a la forma de o (un muro o un cuerpo). Deja en _pl el punto local. */
+function distTo(o, x, y, z) { _pl.set(x - o.p.x, y - o.p.y, z - o.p.z).applyQuaternion(_pq.copy(o.q).conjugate()); return o.shape.d(_pl.x, _pl.y, _pl.z); }
+/** Penetración de una esfera de radio r en o (≤ 0 si no se tocan); la normal de salida queda en n. */
+function probe(o, x, y, z, r, n) {
+  const dx = x - o.p.x, dy = y - o.p.y, dz = z - o.p.z, S = o.shape.R + r; if (dx * dx + dy * dy + dz * dz > S * S) return 0;
+  const d = distTo(o, x, y, z); if (d >= r) return 0; const { x: a, y: b, z: c } = _pl, f = o.shape.d, e = .004;
+  n.set(f(a + e, b, c) - f(a - e, b, c), f(a, b + e, c) - f(a, b - e, c), f(a, b, c + e) - f(a, b, c - e)); const g = n.length(); if (g < 1e-7) n.set(0, 1, 0); else n.divideScalar(g);
+  n.applyQuaternion(o.q); return r - d / Math.max(1, g / (2 * e));
+}
 const add = (o, raw, cast = true) => { if (raw !== undefined) o.userData.raw = raw; if (o.isMesh) { o.castShadow = cast; o.receiveShadow = true; } scene.add(o); return o; };
 
 /** Normaliza geometrías para poder fusionarlas en una sola llamada de dibujo. */
@@ -4995,11 +5033,11 @@ function buildTerrain() {
 
   // Farallones en mar abierto: dan escala y silueta contra la luna
   const rocks = [], big = [[-31, -66, 7, 15], [-23, -74, 4, 8], [36, -84, 8, 21], [27, -92, 5, 10], [-64, -96, 11, 25], [84, -120, 14, 33], [-6, -118, 5, 9]];
-  for (const [x, z, r, h] of big) { rocks.push(prep(erode(new THREE.IcosahedronGeometry(1, LOW ? 8 : 14).scale(r, h, r * .8), r * .55, 1.7 / r, x), mat4(x, -3, z, rnd(6))).clone()); solids.push({ x, z, r: r * .9, top: h }); }
+  for (const [x, z, r, h] of big) { const g = erode(new THREE.IcosahedronGeometry(1, LOW ? 8 : 14).scale(r, h, r * .8), r * .55, 1.7 / r, x), m = mat4(x, -3, z, rnd(6)); wall(SHAPE.rock(g), m); rocks.push(prep(g, m).clone()); solids.push({ x, z, r: r * .9, top: h }); }
   for (let i = 0; i < 90; i++) {
     const a = rnd(6.283), r = rnd(30, 74), x = Math.sin(a) * r, z = Math.cos(a) * r, y = terrainAt(x, z), s = rnd(.35, 1.9);
     if (y < -3.5 || (Math.abs(x) < 6 && z > 0) || Math.hypot(x - LIGHTHOUSE.x, z - LIGHTHOUSE.z) < 6) continue;
-    rocks.push(prep(erode(new THREE.IcosahedronGeometry(1, 4).scale(s, s * rnd(.5, .95), s * rnd(.7, 1.2)), s * .5, 1.1 / s, i * 7), mat4(x, y + s * .12, z, rnd(6)))); if (s > .8) solids.push({ x, z, r: s * .85, top: y + s * .8 });
+    const g = erode(new THREE.IcosahedronGeometry(1, 4).scale(s, s * rnd(.5, .95), s * rnd(.7, 1.2)), s * .5, 1.1 / s, i * 7), m = mat4(x, y + s * .12, z, rnd(6)); wall(SHAPE.rock(g), m); rocks.push(prep(g, m)); if (s > .8) solids.push({ x, z, r: s * .85, top: y + s * .8 });
   }
   add(new THREE.Mesh(merge(rocks), pbr('stone')), rawMat(0x7c7f80));
 }
@@ -5015,10 +5053,11 @@ const astro = { rings: [], spin: 0, core: null, group: new THREE.Group() };
 
 function buildTemple() {
   const S = [];
-  const block = (w, h, d, m, e = .05) => S.push(prep(erode(new THREE.BoxGeometry(w, h, d, Math.ceil(w * 3), Math.ceil(h * 3), Math.ceil(d * 3)), e, 1.4, rnd(99)), m));
+  const post = (h, r, m) => wall(SHAPE.cyl(h / 2, t => r * (.92 - .08 * t)), m.clone().multiply(mat4(0, h / 2, 0)));
+  const block = (w, h, d, m, e = .05, solid = true) => { if (solid) wall(SHAPE.box(w / 2, h / 2, d / 2), m); S.push(prep(erode(new THREE.BoxGeometry(w, h, d, Math.ceil(w * 3), Math.ceil(h * 3), Math.ceil(d * 3)), e, 1.4, rnd(99)), m)); };
   const col = (x, z, y0, h, r = .42) => {
     S.push(prep(column(h, r), mat4(x, y0, z, rnd(6)))); block(r * 2.7, .28, r * 2.7, mat4(x, y0 + .14, z, Math.atan2(x, z))); block(r * 2.5, .3, r * 2.5, mat4(x, y0 + h - .1, z, Math.atan2(x, z)));
-    solids.push({ x, z, r: r + .08, top: y0 + h });
+    solids.push({ x, z, r: r + .08, top: y0 + h }); post(h, r, mat4(x, y0, z));
   };
   // Portal de entrada
   for (const s of [-1, 1]) { col(s * 2.3, 10, DAIS_Y, 6.9, .5); }
@@ -5033,13 +5072,18 @@ function buildTemple() {
     const parts = [prep(new THREE.LatheGeometry(prof, 40)), prep(new THREE.TorusGeometry(.12, .035, 8, 16), mat4(0, -.06, 0)), prep(new THREE.SphereGeometry(.1 * s, 12, 8), mat4(0, -1.16 * s - .1, 0)), prep(new THREE.CylinderGeometry(.02, .02, s, 6), mat4(0, -.65 * s - .1, 0))];
     for (const y of [-.52, -.88]) parts.push(prep(new THREE.TorusGeometry((y < -.7 ? .505 : .40) * s, .014, 6, 40).rotateX(Math.PI / 2), mat4(0, y * s - .14, 0)));
     const bell = new THREE.Mesh(merge(parts), pbr('bronze')); bell.castShadow = bell.receiveShadow = true; bell.userData.raw = rawMat(0xb08040); swing.add(bell); scene.add(pivot);
+    wall(SHAPE.cyl(.575 * s, t => s * (.36 + .075 * (1 - t) ** 2)), mat4(cx, top - .12 - .575 * s, cz), { bell: idx });
     bells.push({ idx, pivot, swing, angle: 0, vel: 0, freq: NOTES[idx], rung: false, ring: 0, len: s, drowned, mouth: top - 1.2 * s, pos: V3(cx, top - .75 * s, cz), r: .95 * s });
   }
   // Pedestal, restos caídos y calzada
   S.push(prep(erode(new THREE.CylinderGeometry(1.25, 1.55, .7, 40, 2), .03, 2), mat4(0, DAIS_Y + .35, 0)));
-  for (const [x, z, ry, l] of [[-14.6, 5, .7, 4.2], [15, 6.5, 2.2, 3.2], [13.8, -6.5, 1.2, 2.6]]) S.push(prep(column(l, .44), mat4(x, terrainAt(x, z) + .25, z, ry, 1.5)));
+  for (const [x, z, ry, l] of [[-14.6, 5, .7, 4.2], [15, 6.5, 2.2, 3.2], [13.8, -6.5, 1.2, 2.6]]) { const m = mat4(x, terrainAt(x, z) + .25, z, ry, 1.5); post(l, .44, m); S.push(prep(column(l, .44), m)); }
   for (let i = 0; i < 26; i++) { const a = rnd(6.28), r = rnd(12.8, 19), s = rnd(.3, .95), x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < 2.6) continue; block(s * 1.4, s, s, mat4(x, terrainAt(x, z) + s * .3, z, rnd(6), rnd(-.4, .4), rnd(-.4, .4)), .09); }
-  for (let z = 11.6; z < 37; z += 1.42) for (const s of [-1, 1]) block(1.62, .5, 1.3, mat4(s * .86 + rnd(-.05, .05), DAIS_Y - .37 + rnd(-.035, .02), z, rnd(-.03, .03), rnd(-.02, .02), rnd(-.02, .02)), .035);
+  for (let z = 11.6; z < 37; z += 1.42) for (const s of [-1, 1]) block(1.62, .5, 1.3, mat4(s * .86 + rnd(-.05, .05), DAIS_Y - .37 + rnd(-.035, .02), z, rnd(-.03, .03), rnd(-.02, .02), rnd(-.02, .02)), .035, false);
+  // Plataforma, pedestal y calzada llegan hasta el fondo: nada queda atrapado debajo
+  for (const [r, y] of [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]]) wall(SHAPE.cyl(3, () => r), mat4(0, y - 3, 0), { base: true });
+  wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true }); wall(SHAPE.box(1.7, 3, 12.8), mat4(0, DAIS_Y - 3.12, 23.6), { base: true });
+  wall(SHAPE.ball(.62), mat4(0, 4.1, 0), { astro: true });
   add(new THREE.Mesh(merge(S), pbr('stone')), rawMat(0x9a9a92));
 
   const D = [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]].map(([r, y]) => prep(new THREE.CylinderGeometry(r, r + .12, y + 6, 96, 1).translate(0, y - (y + 6) / 2, 0)));
@@ -5072,7 +5116,7 @@ function buildLighthouse() {
   for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; M.push(prep(new THREE.CylinderGeometry(.03, .03, 1.7, 5), mat4(x + Math.sin(a) * 1.08, y + 12.2, z + Math.cos(a) * 1.08)), prep(new THREE.CylinderGeometry(.025, .025, .8, 5), mat4(x + Math.sin(a) * 1.68, y + 11.75, z + Math.cos(a) * 1.68))); }
   M.push(prep(new THREE.TorusGeometry(1.68, .035, 6, 40).rotateX(Math.PI / 2), mat4(x, y + 12.15, z)));
   add(new THREE.Mesh(merge(M), pbr('bronze')), rawMat(0x445544));
-  solids.push({ x, z, r: 2.4, top: y + 12 }); light.pos = V3(x, y + 12.3, z);
+  wall(SHAPE.cyl(5.75, t => t < -.88 ? 2.25 : lerp(1.95, 1.32, (t + .88) / 1.8)), mat4(x, y + 5.55, z)); solids.push({ x, z, r: 2.4, top: y + 12 }); light.pos = V3(x, y + 12.3, z);
   light.head.position.copy(light.pos); scene.add(light.head);
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(.42, 20, 14), shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `uniform float uOn;void main(){gl_FragColor=vec4(vec3(1.,.80,.50)*(.05+uOn*9.),1.);}`, { uOn: light.uOn = { value: 1 } }));
   lamp.userData.raw = new THREE.MeshBasicMaterial({ color: 0xffeeaa }); light.head.add(lamp);
@@ -5125,6 +5169,10 @@ function buildTrees() {
     const c = [V3(0, -.4, 0), V3(.15, 1.3, 0), V3(.75, 2.7, .2), V3(1.25, 4.2, -.1), V3(2.3, 5.2, .1)].map(p => p.multiplyScalar(S).add(V3(rnd(-.2, .2), 0, rnd(-.3, .3)))), tc = new THREE.CatmullRomCurve3(c);
     const tube = (curve, r0, r1, seg) => { const g = new THREE.TubeGeometry(curve, seg, 1, 9), p = g.attributes.position; for (let i = 0; i <= seg; i++) { const o = curve.getPointAt(i / seg), r = lerp(r0, r1, (i / seg) ** .7); for (let j = 0; j <= 9; j++) { const k = i * 10 + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * r, o.y + (p.getY(k) - o.y) * r, o.z + (p.getZ(k) - o.z) * r); } } return prep(g, mat4(x, y, z)); };
     bark.push(tube(tc, .34 * S, .09, 18)); trees.push(V3(x + 1.6, y + H, z)); solids.push({ x, z, r: .4 * S, top: y + 4 });
+    for (let i = 0; i < 6; i++) { // tronco curvo: seis tramos rectos
+      const a = tc.getPointAt(i / 6), b = tc.getPointAt((i + 1) / 6), r = lerp(.34, .09, ((i + .5) / 6) ** .7) * S, d = b.clone().sub(a), l = d.length();
+      wall(SHAPE.cyl(l / 2, () => r), new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)));
+    }
     for (let b = 0; b < 8; b++) {
       const s = tc.getPointAt(rnd(.42, .98)), a = rnd(-1.6, 1.6) + (b % 3 ? 0 : 2.6), L = rnd(1.3, 2.9) * S, e = s.clone().add(V3(Math.cos(a) * L + .5, rnd(.3, 1.2), Math.sin(a) * L)), m = s.clone().lerp(e, .5).add(V3(0, .25, 0));
       bark.push(tube(new THREE.CatmullRomCurve3([s, m, e]), .10 * S, .025, 7));
@@ -5550,27 +5598,29 @@ const snd = {
 };
 
 /* ══════════════════════════════════════════════════════════════════════
-   6. Física: cuerpos rígidos con flotabilidad por puntos, fricción e impulsos
+   6. Física: cuerpos rígidos con flotabilidad por puntos y choques contra formas reales
    ══════════════════════════════════════════════════════════════════════ */
 const seaY = (x, z) => U.uTide.value + waveY(x, z, U.uTime.value);
 const _r = V3(), _v = V3(), _n = V3(), _t = V3(), _i = V3(), _dq = new THREE.Quaternion();
 class Body {
-  /** pts: puntos de contacto [x, y, z, radio] en espacio local. */
-  constructor(mesh, x, z, mass, radius, inertia, density, pts, glass) {
-    Object.assign(this, { mesh, radius, density, glass, pts: pts.map(p => ({ l: V3(p[0], p[1], p[2]), r: p[3] })), im: 1 / mass, ii: 1 / (mass * inertia), mass, p: V3(x, Math.max(groundAt(x, z), U.uTide.value) + radius + .3, z), v: V3(), w: V3(), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(1), rnd(6), rnd(1))), wet: false, held: false, thud: 0 });
+  /** pts: puntos [x, y, z, radio] que flotan; con los de skin forman la piel que choca. shape: forma que ven los demás. */
+  constructor(mesh, x, z, mass, radius, inertia, density, shape, pts, glass, skin = []) {
+    const P = L => L.map(p => ({ l: V3(p[0], p[1], p[2]), r: p[3] })), base = P(pts);
+    Object.assign(this, { mesh, radius, density, glass, shape, pts: base, hull: base.concat(P(skin)), hit: 0, touch: 0, im: 1 / mass, ii: 1 / (mass * inertia), mass, p: V3(x, Math.max(groundAt(x, z), U.uTide.value) + radius + .3, z), v: V3(), w: V3(), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(1), rnd(6), rnd(1))), wet: false, held: false, thud: 0 });
     scene.add(mesh); bodies.push(this);
   }
   velAt(r, out) { return out.crossVectors(this.w, r).add(this.v); }
   impulse(j, r) { this.v.addScaledVector(j, this.im); this.w.addScaledVector(_i.crossVectors(r, j), this.ii); }
   /** Resuelve un contacto con normal n y penetración pen en el brazo r. */
   contact(r, n, pen, e, mu) {
-    this.p.addScaledVector(n, pen * .45); const vn = this.velAt(r, _v).dot(n); if (vn > 0) return 0;
+    this.touch++; this.p.addScaledVector(n, Math.max(0, pen - .003) * .4); const vn = this.velAt(r, _v).dot(n); if (vn > 0) return 0;
     const rn = _t.crossVectors(r, n).lengthSq(), j = -(1 + (vn < -.8 ? e : 0)) * vn / (this.im + this.ii * rn); this.impulse(_t.copy(n).multiplyScalar(j), r);
     const tv = this.velAt(r, _v); tv.addScaledVector(n, -tv.dot(n)); const s = tv.length();
     if (s > 1e-4) { const k = Math.min(mu * j, s / (this.im + this.ii * r.lengthSq())); this.impulse(_t.copy(tv).multiplyScalar(-k / s), r); }
     return -vn;
   }
-  step(dt) {
+  /** Gravedad, empuje del agua y corriente. */
+  forces(dt) {
     this.v.y -= 9.81 * dt; let sub = 0;
     const share = 1 / this.pts.length;
     for (const pt of this.pts) { // Arquímedes + arrastre, punto a punto
@@ -5581,27 +5631,62 @@ class Body {
     const vy = this.v.y;
     if (sub > .02 && !this.wet && vy < -1.2) { const k = Math.min(1, -vy / 7); ripple(this.p.x, this.p.z, this.radius * 1.4, -.28 * k); splash(this.p.x, U.uTide.value, this.p.z, 14 + 40 * k, 2 + 3.5 * k); snd.splash(this.p.x, U.uTide.value, this.p.z, k * 1.4); }
     this.wet = sub > .02; if (sub > .05 && sub < .98 && this.v.lengthSq() > .5 && Math.random() < .3) ripple(this.p.x, this.p.z, this.radius, .012 * Math.min(3, this.v.length()));
-    this.p.addScaledVector(this.v, dt); const wl = this.w.length(); if (wl > 14) this.w.multiplyScalar(14 / wl);
-    if (wl > 1e-5) this.q.premultiply(_dq.setFromAxisAngle(_t.copy(this.w).normalize(), Math.min(wl, 14) * dt)).normalize();
-    let hit = 0;
-    for (const pt of this.pts) {
-      _r.copy(pt.l).applyQuaternion(this.q); const x = this.p.x + _r.x, y = this.p.y + _r.y, z = this.p.z + _r.z; normalAt(x, z, _n); const g = groundAt(x, z), pen = (g - y) * _n.y + pt.r;
-      if (pen > 0) { if (g - y > .8) _n.set(x, 0, z).normalize(); hit = Math.max(hit, this.contact(_r.addScaledVector(_n, -pt.r), _n, Math.min(pen, .3), this.glass ? .42 : .22, .6)); }
-      for (const s of solids) { const dx = x - s.x, dz = z - s.z, d2 = dx * dx + dz * dz, R = s.r + pt.r; if (d2 < R * R && y < s.top) { const d = Math.sqrt(d2) || .01; _n.set(dx / d, 0, dz / d); hit = Math.max(hit, this.contact(_r.copy(pt.l).applyQuaternion(this.q), _n, R - d, .3, .4)); } }
-    }
-    if (this.glass) this.w.multiplyScalar(1 - .5 * dt);
-    this.v.multiplyScalar(1 - .06 * dt);
+    if (this.glass) this.w.multiplyScalar(1 - .5 * dt); this.v.multiplyScalar(1 - .06 * dt); if (this.v.length() > 24) this.v.setLength(24);
     const far = Math.hypot(this.p.x, this.p.z); if (far > 46 && this.wet) this.v.addScaledVector(_t.set(-this.p.x, 0, -this.p.z).normalize(), dt * 1.4);   // la corriente devuelve lo perdido
     if (far > 100 || this.p.y < -14) { this.p.set(rnd(-6, 6), 4, 20); this.v.set(0, 0, 0); }
-    if (hit > 1 && U.uTime.value - this.thud > .12) { this.thud = U.uTime.value; snd.knock(this.p.x, this.p.y, this.p.z, Math.min(1, hit / 6), this.glass); }
   }
+  /** Avanza un subpaso y resuelve los choques contra el terreno y el escenario. */
+  move(dt) {
+    this.p.addScaledVector(this.v, dt); const wl = this.w.length(); if (wl > 14) this.w.multiplyScalar(14 / wl);
+    if (wl > 1e-5) this.q.premultiply(_dq.setFromAxisAngle(_t.copy(this.w).normalize(), Math.min(wl, 14) * dt)).normalize();
+    const near = wallsNear(this.p.x, this.p.z), e = this.glass ? .42 : .22;
+    for (const pt of this.hull) {
+      _r.copy(pt.l).applyQuaternion(this.q); const x = this.p.x + _r.x, y = this.p.y + _r.y, z = this.p.z + _r.z, g = terrainAt(x, z);
+      if (g - y + pt.r > 0) { slopeAt(x, z, _n); const pen = (g - y) * _n.y + pt.r; if (pen > 0) this.hit = Math.max(this.hit, this.contact(_r.addScaledVector(_n, -pt.r), _n, Math.min(pen, .3), e, .6)); }
+    }
+    for (const o of near) {
+      const S = o.shape.R + this.shape.R; if (this.p.distanceToSquared(o.p) > S * S) continue;
+      for (const pt of this.hull) {
+        _r.copy(pt.l).applyQuaternion(this.q); const pen = probe(o, this.p.x + _r.x, this.p.y + _r.y, this.p.z + _r.z, pt.r, _n); if (pen <= 0) continue;
+        const k = this.contact(_r.addScaledVector(_n, -pt.r), _n, Math.min(pen, .3), e, .55); this.hit = Math.max(this.hit, k); if (k > 1.6) struck(o, k / 5, this.v);
+      }
+    }
+  }
+  /** Rozamiento de reposo: lo que apoya en tres puntos o más y apenas se mueve, se asienta. */
+  settle() {
+    this.hull.reverse(); // alternar el orden evita que las pilas deriven siempre hacia el mismo lado
+    if (this.touch > 2 && !this.held && !this.wet && this.v.lengthSq() < .12 && this.w.lengthSq() < .3) { const k = this.v.lengthSq() < .012 && this.w.lengthSq() < .02 ? 0 : .6; this.v.multiplyScalar(k); this.w.multiplyScalar(k); }
+    else if (this.glass && this.touch && !this.wet && !this.held) { this.v.x *= .992; this.v.z *= .992; this.w.multiplyScalar(.992); } // resistencia a rodar
+    this.touch = 0;
+  }
+  /** Un solo golpe sonoro por paso, el más fuerte. */
+  knock() { if (this.hit > 1 && U.uTime.value - this.thud > .12) { this.thud = U.uTime.value; snd.knock(this.p.x, this.p.y, this.p.z, Math.min(1, this.hit / 6), this.glass); } this.hit = 0; }
   sync() { this.mesh.position.copy(this.p); this.mesh.quaternion.copy(this.q); }
+}
+const slopeAt = (x, z, out) => { const e = .3; return out.set(terrainAt(x - e, z) - terrainAt(x + e, z), 2 * e, terrainAt(x, z - e) - terrainAt(x, z + e)).normalize(); };
+/** Algo golpea el escenario: las campanas suenan y el astrolabio gira. */
+function struck(o, power, dir) {
+  if (o.bell !== undefined) { const b = bells[o.bell]; if (b.ring < 1.8 && U.uTide.value < b.mouth + .3) ringBell(b, clamp(power, .35, 1), dir); }
+  else if (o.astro && astro.spin < .8) { astro.spin = 1.6; pulse(astro.group.position, .8); snd.chime(); }
+}
+const _ra = V3(), _rb = V3(), _vb = V3(), _j = V3();
+/** Contacto entre dos cuerpos en el punto c; n va de b hacia a. */
+function contactPair(a, b, c, n, pen) {
+  a.touch++; b.touch++; const m = a.im + b.im, fix = Math.max(0, Math.min(pen, .3) - .004) * .5 / m; a.p.addScaledVector(n, fix * a.im); b.p.addScaledVector(n, -fix * b.im);
+  _ra.subVectors(c, a.p); _rb.subVectors(c, b.p); a.velAt(_ra, _j); _j.sub(b.velAt(_rb, _vb)); const vn = _j.dot(n); if (vn > 0) return;
+  const k = m + a.ii * _t.crossVectors(_ra, n).lengthSq() + b.ii * _t.crossVectors(_rb, n).lengthSq(), j = -(1 + (vn < -.8 ? (a.glass || b.glass ? .4 : .2) : 0)) * vn / k;
+  _j.addScaledVector(n, -vn); const s = _j.length(), f = s > 1e-4 ? Math.min(.45 * j, s / (m + a.ii * _ra.lengthSq() + b.ii * _rb.lengthSq())) / s : 0; _j.multiplyScalar(-f).addScaledVector(n, j);
+  a.impulse(_j, _ra); b.impulse(_j.negate(), _rb); a.hit = Math.max(a.hit, -vn * 1.2);
+}
+const _c = V3();
+/** La piel de a contra la forma de b. */
+function skinHits(a, b) {
+  for (const pt of a.hull) { _r.copy(pt.l).applyQuaternion(a.q).add(a.p); const pen = probe(b, _r.x, _r.y, _r.z, pt.r, _n); if (pen > 0) contactPair(a, b, _c.copy(_r).addScaledVector(_n, -pt.r), _n, pen); }
 }
 function collideBodies() {
   for (let i = 0; i < bodies.length; i++) for (let j = i + 1; j < bodies.length; j++) {
-    const a = bodies[i], b = bodies[j], R = (a.radius + b.radius) * .96; _n.subVectors(a.p, b.p); const d = _n.length(); if (d > R || d < 1e-4) continue; _n.divideScalar(d); const m = a.im + b.im, pen = R - d;
-    a.p.addScaledVector(_n, pen * a.im / m * .6); b.p.addScaledVector(_n, -pen * b.im / m * .6); const vn = _v.subVectors(a.v, b.v).dot(_n); if (vn > 0) continue; const k = -1.35 * vn / m; a.v.addScaledVector(_n, k * a.im); b.v.addScaledVector(_n, -k * b.im); a.w.x += _n.z * vn * .3; b.w.z -= _n.x * vn * .3;
-    if (vn < -.7) snd.knock(a.p.x, a.p.y, a.p.z, Math.min(1, -vn / 5), a.glass || b.glass);
+    const a = bodies[i], b = bodies[j], S = a.shape.R + b.shape.R; if (a.p.distanceToSquared(b.p) > S * S) continue;
+    if (a.glass) skinHits(a, b); else { skinHits(b, a); if (!b.glass) skinHits(a, b); }
   }
 }
 function buildBodies() {
@@ -5611,17 +5696,18 @@ function buildBodies() {
     const R = [.42, .32, .52, .36][i % 4], c = tints[i % 5], g = new THREE.Group(), s = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 24), pbr('glass', { color: new THREE.Color(...c) })), net = [];
     for (let k = 0; k < 4; k++) net.push(prep(new THREE.TorusGeometry(R * 1.015, R * .035, 5, 40), new THREE.Matrix4().makeRotationY(k * Math.PI / 4))); for (const y of [-.5, 0, .5]) net.push(prep(new THREE.TorusGeometry(R * 1.015 * Math.sqrt(1 - y * y), R * .032, 5, 36).rotateX(Math.PI / 2), mat4(0, y * R * 1.01, 0))); net.push(prep(new THREE.TorusGeometry(R * .2, R * .06, 6, 14), mat4(0, R * 1.18, 0)));
     const n = new THREE.Mesh(merge(net), rope); s.userData.raw = rawMat(new THREE.Color(...c)); n.userData.raw = rawRope; for (const m of [s, n]) { m.castShadow = m.receiveShadow = true; g.add(m); }
-    const b = new Body(g, x, z, 18 * R, R, .4 * R * R, .30, [[0, 0, 0, R]], true); b.color = V3(...c); lampSources.push(b);
+    const b = new Body(g, x, z, 18 * R, R, .4 * R * R, .30, SHAPE.ball(R * 1.03), [[0, 0, 0, R * 1.03]], true); b.color = V3(...c); lampSources.push(b);
   });
   const wood = pbr('wood'), rw = rawMat(0x9a6b3f), corners = (a, h, r) => [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * (a - r), y * (h - r), z * (a - r), r])));
+  const faces = (a, r) => [-1, 0, 1].flatMap(x => [-1, 0, 1].flatMap(y => [-1, 0, 1].map(z => [x * (a - r), y * (a - r), z * (a - r), r]))).filter(p => { const n = !p[0] + !p[1] + !p[2]; return n === 1 || n === 2; }); // aristas y caras
   for (const [x, z, s] of [[-3.2, 30.5, .42], [-3.7, 32, .34], [5, 25.5, .46], [6.6, 33, .38], [-7.6, 20, .4], [8.5, 15, .36]]) {
     const f = [prep(new THREE.BoxGeometry(s * 1.88, s * 1.88, s * 1.88))]; for (const a of [-1, 1]) for (const b of [-1, 1]) f.push(prep(new THREE.BoxGeometry(s * 2, s * .26, s * .26), mat4(0, a * s * .88, b * s * .88)), prep(new THREE.BoxGeometry(s * .26, s * 2, s * .26), mat4(a * s * .88, 0, b * s * .88)), prep(new THREE.BoxGeometry(s * .26, s * .26, s * 2), mat4(a * s * .88, b * s * .88, 0)));
-    const m = new THREE.Mesh(merge(f), wood); m.castShadow = m.receiveShadow = true; m.userData.raw = rw; new Body(m, x, z, 60 * s, s * 1.22, .8 * s * s, .55, corners(s, s, s * .16), false);
+    const m = new THREE.Mesh(merge(f), wood); m.castShadow = m.receiveShadow = true; m.userData.raw = rw; new Body(m, x, z, 60 * s, s * 1.22, .8 * s * s, .55, SHAPE.box(s, s, s), corners(s, s, s * .16), false, faces(s, s * .16));
   }
   for (const [x, z] of [[4.2, 34.5], [-5.4, 28.2], [9.5, 30.5]]) {
     const R = .36, H = .5, prof = [[0, -H], [R * .82, -H], [R * .95, -H * .5], [R, 0], [R * .95, H * .5], [R * .82, H], [0, H]].map(q => new THREE.Vector2(...q)), parts = [prep(new THREE.LatheGeometry(prof, 28))]; for (const y of [-.36, -.14, .14, .36]) parts.push(prep(new THREE.TorusGeometry(R * (1 - Math.abs(y) * .28) + .008, .022, 6, 32).rotateX(Math.PI / 2), mat4(0, y, 0)));
     const m = new THREE.Mesh(merge(parts), wood); m.castShadow = m.receiveShadow = true; m.userData.raw = rw; const pts = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; for (const y of [-1, 1]) pts.push([Math.cos(a) * (R * .82 - .05), y * (H - .05), Math.sin(a) * (R * .82 - .05), .05]); pts.push([Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06), .06]); }
-    new Body(m, x, z, 26, .46, .13, .5, pts, false);
+    new Body(m, x, z, 26, .46, .13, .5, SHAPE.cyl(H, t => R * (1.02 - .18 * t * t)), pts, false, [[0, H - .05, 0, .05], [0, .05 - H, 0, .05]]);
   }
 }
 
@@ -5635,12 +5721,24 @@ function throwStone(target, bell = null) {
   const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(.18, d / (bell ? 30 : 24));
   s.on = true; s.t = 0; s.hops = 0; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
 }
+/** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
+function stoneHits(s, dt) {
+  const k = Math.ceil(s.v.length() * dt / .12) || 1, h = dt / k;
+  for (let i = 0; i < k; i++) {
+    s.p.addScaledVector(s.v, h);
+    for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
+      const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0) continue; s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
+      if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.set(0, 0, 0); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
+      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else struck(o, 1, s.v);
+      if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), !!b?.glass); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
+    }
+  }
+}
 function stepStones(dt) {
   for (const s of stones) {
-    s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; s.p.addScaledVector(s.v, dt); s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
-    const y = seaY(s.p.x, s.p.z), g = groundAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
+    s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; stoneHits(s, dt); s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
+    const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
     if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.r + .25) { ringBell(s.bell, 1, s.v); s.v.multiplyScalar(-.25); s.bell = null; }
-    for (const b of bodies) if (s.p.distanceTo(b.p) < b.radius + .1) { b.v.addScaledVector(s.v, .10); b.w.set(s.v.z, 0, -s.v.x).multiplyScalar(.3); snd.knock(s.p.x, s.p.y, s.p.z, .8, b.glass); s.v.multiplyScalar(-.3); s.v.y += 2; s.p.addScaledVector(s.v, .05); break; }
     if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
       ripple(s.p.x, s.p.z, .38, -.24); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
@@ -5739,25 +5837,54 @@ const trans = { t: 1, p: V3(), q: new THREE.Quaternion() };
 function setMode(m) { if (m === mode) return; trans.t = 0; trans.p.copy(camera.position); trans.q.copy(camera.quaternion); mode = m; $('bCam').setAttribute('aria-pressed', m === 'orbit'); if (m === 'orbit') orbit.idle = 0; }
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _look = new THREE.Object3D();
 
+const _s = { y: 0, body: null };
+/** Lo más alto que hay bajo los pies (rocas, bloques, cajas o barriles), si se puede pisar. */
+function support(p) {
+  _s.y = -Infinity; _s.body = null; const near = wallsNear(p.x, p.z);
+  for (const L of [near, bodies]) for (const o of L) {
+    if (o.base || o.glass || o.held || Math.hypot(p.x - o.p.x, p.z - o.p.z) > o.shape.R + .2) continue;
+    let y = p.y + .7; for (let i = 0; i < 40 && y > p.y - .6; i++) { const d = distTo(o, p.x, y, p.z) - .2; if (d < .006) { if (i && y - .2 > _s.y && probe(o, p.x, y, p.z, .22, _n) > 0 && _n.y > .62) { _s.y = y - .2; _s.body = L === bodies ? o : null; } break; } y -= Math.max(d * (o.shape.soft || 1), .006); }
+  }
+  return _s;
+}
+/** Un tramo de paso: avanza, sube escalones, resbala por paredes y empuja lo que encuentra. */
+function stepFeet(dt, swim) {
+  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, groundAt(ox, oz)) + (swim ? 2.6 : .75); p.x += v.x * dt; p.z += v.z * dt;
+  if (groundAt(p.x, p.z) > lim) { if (groundAt(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (groundAt(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
+  const t = terrainAt(p.x, p.z);
+  if (!swim && t > p.y - .3 && t >= groundAt(p.x, p.z)) { slopeAt(p.x, p.z, _n); if (_n.y < .58) { const h = Math.hypot(_n.x, _n.z), nx = _n.x / h, nz = _n.z / h, k = (p.x - ox) * nx + (p.z - oz) * nz; if (k < 0) { p.x -= k * nx; p.z -= k * nz; const w = v.x * nx + v.z * nz; v.x -= w * nx; v.z -= w * nz; } } } // laderas demasiado empinadas
+  for (let i = 0; i < 2; i++) {
+    for (const o of wallsNear(p.x, p.z)) if (!o.base) for (const h of [.84, 1.13, 1.42]) bump(o, null, h);
+    if (mode === 'walk') for (const b of bodies) if (!b.held) for (const h of [.34, .84, 1.42]) bump(b, b, h);
+  }
+}
+/** Separa al jugador (una cápsula de tres esferas) de un obstáculo; si es un objeto suelto, lo empuja. */
+function bump(o, b, h) {
+  const p = player.p, v = player.v, pen = probe(o, p.x, p.y + h, p.z, .32, _n); if (pen <= 0) return;
+  if (Math.abs(_n.y) > .7) { if (_n.y < 0 && v.y > 0 && !b) { v.y = 0; p.y -= pen; } return; }
+  const l = Math.hypot(_n.x, _n.z), nx = _n.x / l, nz = _n.z / l, k = Math.min(pen / l, .32), vn = v.x * nx + v.z * nz;
+  if (!b) { p.x += nx * k; p.z += nz * k; if (vn < 0) { v.x -= vn * nx; v.z -= vn * nz; } return; }
+  const own = b.glass ? .3 : .5; p.x += nx * k * own; p.z += nz * k * own; b.p.x -= nx * k * (1 - own); b.p.z -= nz * k * (1 - own);
+  const dv = b.v.x * nx + b.v.z * nz - vn; if (dv > 0) { b.impulse(_j.set(-nx, 0, -nz).multiplyScalar(dv * b.mass * .5), _ra.set(p.x - nx * .32 - b.p.x, p.y + h - b.p.y, p.z - nz * .32 - b.p.z)); v.x += nx * dv * .12; v.z += nz * dv * .12; }
+}
 function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
   const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - groundAt(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (swim ? .62 : 1 - .3 * clamp(wade));
   const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0;
   v.x += ((-sy * f + cy * s) / L * sp * active - v.x) * k; v.z += ((-cy * f - sy * s) / L * sp * active - v.z) * k;
-  const ox = p.x, oz = p.z; p.x += v.x * dt; p.z += v.z * dt;
-  for (const c of solids) { const dx = p.x - c.x, dz = p.z - c.z, R = c.r + .32, d = Math.hypot(dx, dz); if (d < R && p.y < c.top - .1) { p.x = c.x + dx / (d || 1) * R; p.z = c.z + dz / (d || 1) * R; } }
-  if (groundAt(p.x, p.z) - Math.max(p.y, groundAt(ox, oz)) > .75) { p.x = ox; p.z = oz; v.x = v.z = 0; }      // paredes de roca
+  for (let i = 0, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .12)); i < n; i++) stepFeet(dt / n, swim); // tramos cortos: a la carrera tampoco se atraviesa nada
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
-  const g = groundAt(p.x, p.z), floor = Math.max(g, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
+  const g = groundAt(p.x, p.z), on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
+  if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   if (keys.has('Space') && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
-  if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = floor; v.y = 0; player.ground = true; } }
-  else if (p.y - floor > .8) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
+  if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
+  else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
+  if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
   const moving = Math.hypot(v.x, v.z);
   if (player.ground && moving > .5) {
-    player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = g > terrainAt(p.x, p.z) + .05; snd.step(st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
+    player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = Math.max(g, on.y) > terrainAt(p.x, p.z) + .05; snd.step(st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
     if (wade > .04 && (player.rip -= dt) < 0) { player.rip = .09; ripple(p.x, p.z, .34, .035 * Math.min(2, moving / 3) * (player.side)); }
   }
-  for (const b of bodies) { _n.set(b.p.x - p.x, 0, b.p.z - p.z); const d = _n.length(), rr = b.radius + .38; if (!b.held && d < rr && Math.abs(b.p.y - p.y - .5) < 1.1) { _n.divideScalar(d || 1); b.p.addScaledVector(_n, (rr - d) * .5); b.v.addScaledVector(_n, Math.max(0, moving * .8 - b.v.dot(_n)) * .5); } }
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
 function updateCamera(dt, time) {
@@ -5767,6 +5894,7 @@ function updateCamera(dt, time) {
     if (mode === 'intro') { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
     else { orbit.idle += dt; if (orbit.idle > 3 && !CALM) orbit.yaw += dt * .06; ({ yaw, pitch, dist } = orbit); if (camera.aspect < 1) dist *= 1.35; }
     _look.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); _look.position.y = Math.max(_look.position.y, groundAt(_look.position.x, _look.position.z) + 1, U.uTide.value + .7);
+    for (const o of wallsNear(_look.position.x, _look.position.z)) { const k = probe(o, _look.position.x, _look.position.y, _look.position.z, .6, _n); if (k > 0) _look.position.addScaledVector(_n, k); } // la cámara no se mete en las piedras
     _look.up.set(0, 1, 0); _look.lookAt(0, ty, 0); _look.quaternion.multiply(_dq.set(0, 1, 0, 0)); // la cámara mira hacia −Z
   }
   if (trans.t < 1) { trans.t = Math.min(1, trans.t + dt / 2.1); const k = trans.t * trans.t * (3 - 2 * trans.t); camera.position.lerpVectors(trans.p, _look.position, k); camera.position.y += Math.sin(k * Math.PI) * 1.6; camera.quaternion.slerpQuaternions(trans.q, _look.quaternion, k); }
@@ -5777,9 +5905,18 @@ function updateCamera(dt, time) {
 const ray = (x, y) => V3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize();
 function raySphere(d, c, r) { _t.subVectors(c, camera.position); const b = _t.dot(d), k = _t.lengthSq() - b * b; return b > 0 && k < r * r ? b - Math.sqrt(r * r - k) : Infinity; }
 function rayGround(d, max = 240) { const o = camera.position; let t = .3, s = .3; for (; t < max; t += s) { s = Math.max(.15, t * .02); const x = o.x + d.x * t, z = o.z + d.z * t; if (o.y + d.y * t < Math.max(groundAt(x, z), U.uTide.value)) { t -= s * .5; return t; } } return Infinity; }
+/** Primer choque del rayo de la cámara con el escenario. */
+function rayWalls(d, max = 240) {
+  const o = camera.position; let best = max;
+  for (const w of walls) {
+    const x = w.p.x - o.x, y = w.p.y - o.y, z = w.p.z - o.z, b = x * d.x + y * d.y + z * d.z, k = w.shape.R ** 2 - (x * x + y * y + z * z - b * b); if (k < 0) continue; const h = Math.sqrt(k); if (b + h < 0 || b - h > best) continue;
+    let t = Math.max(.02, b - h); const end = Math.min(best, b + h); for (let i = 0; i < 64 && t < end; i++) { const q = distTo(w, o.x + d.x * t, o.y + d.y * t, o.z + d.z * t); if (q < .02) { if (i || t > .1) best = t; break; } t += Math.max(q * (w.shape.soft || 1), .02); }
+  }
+  return best < max ? best : Infinity;
+}
 const inMoon = d => d.angleTo(U.uMoonDir.value) < (MOBILE ? .13 : .085);
 function pick(x, y) {
-  const d = ray(x, y); let best = { kind: null, t: rayGround(d), d }, touch = MOBILE ? 1.35 : 1.08;
+  const d = ray(x, y); let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
   const test = (kind, c, r, ref) => { const t = raySphere(d, c, r); if (t < best.t + .25) best = { kind, t: Math.min(t, best.t), d, ref }; };
   for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); if (light.pos) test('light', light.pos, 2.2);
   if (best.kind === null && best.t < Infinity) best.kind = 'ground'; if (best.kind) { if (best.kind !== 'ground' || best.t < 200) return best; }
@@ -5862,8 +5999,10 @@ function hover(x, y) {
 }
 function setMoon(el, az) { moon.tel = clamp(el, 6, 62); if (az !== undefined) moon.taz = moon.az + Math.atan2(Math.sin(az - moon.az), Math.cos(az - moon.az)); $('moonr').value = moon.tel; }
 function stepWorld(dt) { // paso fijo de física
-  if (grab.body) { const b = grab.body; _t.subVectors(grab.target, b.p); b.v.lerp(_v.copy(_t).multiplyScalar(11), .35); b.w.multiplyScalar(.94); b.v.y += 9.81 * dt; }
-  for (const b of bodies) b.step(dt); collideBodies(); stepStones(dt);
+  if (grab.body) { const b = grab.body; _t.subVectors(grab.target, b.p); b.v.lerp(_v.copy(_t).multiplyScalar(11).clampLength(0, 14), .35); b.w.multiplyScalar(.94); b.v.y += 9.81 * dt; }
+  for (const b of bodies) b.forces(dt);
+  for (let i = 0; i < 2; i++) { for (const b of bodies) b.move(dt / 2); collideBodies(); for (const b of bodies) b.settle(); }
+  for (const b of bodies) b.knock(); stepStones(dt);
 }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro') return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
@@ -5990,7 +6129,7 @@ function stats(now) {
 let last = 0, phys = 0; const H = 1 / 60;
 /** Enfoque automático: distancia a lo que hay en el centro de la imagen. */
 function autofocus(dt) {
-  const d = V3(0, 0, -1).applyQuaternion(camera.quaternion); let t = view.focusLock || Math.min(rayGround(d, 90), raySphere(d, astro.group.position, 2.6)); if (!view.focusLock) for (const b of bells) t = Math.min(t, raySphere(d, b.pos, b.r)); if (grab.body) t = grab.dist;
+  const d = V3(0, 0, -1).applyQuaternion(camera.quaternion); let t = view.focusLock || Math.min(rayGround(d, 90), rayWalls(d, 90), raySphere(d, astro.group.position, 2.6)); if (!view.focusLock) for (const b of bells) t = Math.min(t, raySphere(d, b.pos, b.r)); if (grab.body) t = grab.dist;
   view.focus += (clamp(t, 1.2, 400) - view.focus) * (1 - Math.exp(-dt * 5)); const a = photo.on ? $('aper').value * 1.3 : mode === 'intro' ? .13 : .065; view.aperture += (a - view.aperture) * (1 - Math.exp(-dt * 5));
 }
 function simulate(dt) {
@@ -6026,7 +6165,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
+window.MAREA = { advance, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
 
 </script>
 </body>
