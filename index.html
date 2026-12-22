@@ -134,7 +134,18 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 /* Ayuda y foto */
 #help{inset:0;margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;background:#071920f5;border-radius:4px;padding:26px 28px;z-index:5}
 #help h2{font:400 28px/1.1 var(--serif);margin-bottom:14px}
-#gfxl{color:var(--brass);margin-bottom:6px}#help .seg{margin-bottom:10px}#fpsw{color:var(--brass);margin-bottom:14px}
+/* Pausa: el mundo queda congelado detrás */
+#pause{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#041016a6}
+#pmenu{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 176px);overflow:auto;background:#071920f5;border-radius:4px;padding:24px 26px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent}
+#pmenu h2{font:400 34px/1 var(--serif);margin-bottom:18px}
+#pmenu .btn{width:100%}#pmenu .cta{gap:8px;margin-top:12px}
+#gfxl{color:var(--dim);margin:18px 0 6px}
+#volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
+#fpsw{min-height:40px}
+.paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden])) #pmenu{visibility:hidden}
+.paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
+@media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
+@media (max-height:480px){#pmenu{width:min(620px,calc(100vw - 32px));padding:12px 22px}#pmenu h2{font-size:26px;margin-bottom:8px}#gfxl{margin-top:10px}#pmenu .cta{flex-wrap:nowrap}#pmenu .cta .btn{padding:0 8px}}
 #help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px}
 #help dt{color:var(--brass)}#help dd{margin:0;color:var(--dim)}
 #help .cta{margin-top:22px}
@@ -147,7 +158,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #hud:has(#judge.open) #toast{bottom:auto;top:calc(var(--st) + 150px)}
   #judge.open~:is(#joy,#jump){display:none}
   #split span{top:30%}
-  #bells{top:calc(var(--st) + 76px)}#tools{left:var(--sl);justify-content:space-between}
+  #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
 @media (max-height:480px){#joy{bottom:var(--sb)}#jump{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
@@ -170,13 +181,26 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 14</p>
+  <p class="ver">Versión 15</p>
 </section>
+
+<div id="pause" hidden>
+  <div id="pmenu" role="dialog" aria-labelledby="ptitle">
+    <h2 id="ptitle">Pausa</h2>
+    <button class="btn go" id="pGo">Continuar</button>
+    <p id="gfxl">Gráficos</p>
+    <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
+    <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
+    <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
+    <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button></div>
+  </div>
+</div>
 
 <div id="hud" class="off">
   <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="fps" hidden></span></div>
   <div id="tools">
     <button class="wide" id="bJudge" aria-keyshortcuts="J" aria-pressed="false" title="Modo juez (J)">Comparar<kbd aria-hidden="true">J</kbd></button>
+    <button id="bPause" aria-keyshortcuts="Escape" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
     <button id="bCam" aria-keyshortcuts="C" aria-pressed="false" title="Cámara orbital (C)" aria-label="Cámara orbital"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg><kbd aria-hidden="true">C</kbd></button>
     <button id="bPhoto" aria-keyshortcuts="P" title="Modo foto (P)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">P</kbd></button>
     <button id="bFull" aria-keyshortcuts="F" aria-pressed="false" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><kbd aria-hidden="true">F</kbd></button>
@@ -198,12 +222,10 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <div id="moon"><label for="moonr"><span>Altura de la luna</span><output id="tideout"></output></label><input id="moonr" type="range" min="6" max="62" step=".1"></div>
   <div id="help" hidden role="dialog" aria-label="Ayuda">
     <h2>Cómo se juega con el mar</h2>
-    <p id="gfxl">Gráficos</p>
-    <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
-    <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
-      <dt>Mirar</dt><dd>Mueve el ratón. <kbd>Esc</kbd> libera el cursor para usar los botones y un clic en la escena lo devuelve. En el móvil, desliza el dedo.</dd>
+      <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
+      <dt>Pausa</dt><dd><kbd>Esc</kbd> o el botón de pausa. Ahí cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira.</dd>
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
@@ -211,7 +233,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 14</p>
+    <p class="ver">Versión 15</p>
   </div>
 </div>
 
@@ -5572,11 +5594,11 @@ function renderFrame(now) {
    5. Sonido: todo sintetizado con Web Audio, espacializado y con reverberación
    ══════════════════════════════════════════════════════════════════════ */
 const snd = {
-  ctx: null, muted: false, shore: 0,
+  ctx: null, muted: false, vol: 1, shore: 0,
   start() {
     if (this.ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const c = this.ctx = new AC(), t = c.currentTime;
-    this.master = c.createGain(); this.master.gain.setValueAtTime(0, t); this.master.gain.linearRampToValueAtTime(this.muted ? 0 : .8, t + 2.5);
+    this.master = c.createGain(); this.master.gain.setValueAtTime(0, t); this.master.gain.linearRampToValueAtTime(this.muted ? 0 : .8 * this.vol, t + 2.5);
     const comp = c.createDynamicsCompressor(); this.master.connect(comp).connect(c.destination);
     // Reverberación: respuesta al impulso generada
     const L = c.sampleRate * 4, ir = c.createBuffer(2, L, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
@@ -5609,7 +5631,7 @@ const snd = {
     for (const [a, b, d] of [[210, 340, 1.8], [330, 150, 2.6], [160, 420, 1.5], [400, 120, 3.2]]) { for (const [m, g] of [[1, .22], [2.01, .07], [.5, .12]]) { const o = c.createOscillator(), e = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.frequency.setValueAtTime(a * m, t); o.frequency.exponentialRampToValueAtTime(b * m, t + d); l.frequency.value = 5.2; lg.gain.value = 5 * m; l.connect(lg).connect(o.frequency); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + d * .3); e.gain.linearRampToValueAtTime(0, t + d); o.connect(e).connect(p); o.start(t); l.start(t); o.stop(t + d); l.stop(t + d); } t += d * .92; }
   },
   chime() { NOTES.forEach((f, i) => setTimeout(() => this.star(i), i * 130)); },
-  setMuted(m) { this.muted = m; if (this.ctx) this.master.gain.setTargetAtTime(m ? 0 : .8, this.ctx.currentTime, .12); },
+  setMuted(m) { this.muted = m; if (this.ctx) this.master.gain.setTargetAtTime(m ? 0 : .8 * this.vol, this.ctx.currentTime, .12); },
   update(time) {
     const c = this.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime, L = c.listener, p = camera.position, f = V3(0, 0, -1).applyQuaternion(camera.quaternion);
     if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
@@ -5979,14 +6001,14 @@ let pinch0 = 0;
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
 const lock = {
   on: false, broken: MOBILE || !canvas.requestPointerLock, ever: false,
-  take() { if (this.broken || this.on || photo.on) return; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
+  take() { if (this.broken || this.on || photo.on || pause.on || mode === 'intro') return; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
   fail() { if (!this.ever) this.broken = true; },            // tras Esc el navegador impone una breve espera: eso no es un fallo
   free() { if (this.on) document.exitPointerLock(); },
 };
 document.addEventListener('pointerlockerror', () => lock.fail());
 document.addEventListener('pointerlockchange', () => {
   lock.on = document.pointerLockElement === canvas; if (lock.on) lock.ever = true; $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
-  if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && !judge.open && $('help').hidden && !photo.on) toast('Cursor libre. Haz clic en la escena para volver a mirar.'); }
+  if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && !judge.open && $('help').hidden && !photo.on && performance.now() - full.t > 900) pause.toggle(true); } // Esc suelta el ratón: es la pausa
 });
 document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021); });
 /** Gira la cámara. Con arrastre, el mundo sigue a la mano (signo contrario). */
@@ -5999,7 +6021,7 @@ function dragTo(p, d) {
   else if (p.role === 'grab') grab.target.copy(camera.position).addScaledVector(d, grab.dist);
   else if (p.role === 'star') { sky.live.copy(d); const i = nearStar(d, MOBILE ? .055 : .035); if (i >= 0 && i !== sky.from) linkStar(i); drawSky(); }
 }
-const free = { x: 0, y: 0, over: false, get on() { return lock.broken && !lock.on && !MOBILE && this.over && !ptrs.size && !judge.open && !photo.on && $('help').hidden && mode !== 'intro'; } };
+const free = { x: 0, y: 0, over: false, get on() { return lock.broken && !lock.on && !MOBILE && this.over && !ptrs.size && !judge.open && !photo.on && !pause.on && $('help').hidden && mode !== 'intro'; } };
 function edgeTurn(dt) { // junto al borde, el giro continúa solo
   if (!free.on) return; const e = v => Math.sign(v) * smooth(.8, 1, Math.abs(v)); turn(e(free.x / innerWidth * 2 - 1) * dt * 520, e(free.y / innerHeight * 2 - 1) * dt * 260, -.0021);
 }
@@ -6053,9 +6075,9 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.knock(); stepStones(dt);
 }
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro') return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
+  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyM', 'KeyF'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat) return;
-  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : toggleHelp(false); } })[e.code]?.();
+  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
@@ -6087,7 +6109,27 @@ function playLayers() {
   ['pbr', 'shadows', 'reflections', 'waves', 'fog', 'particles', 'bloom', 'rays', 'dof', 'grade'].forEach((k, i) => at(3000 + i * 1450, () => { fx[k] = 1; syncFx(); toast(FX_INFO[k], 1400); }));
   at(3000 + 10 * 1450 + 600, () => { stopLayers(); toast('Todo junto, en tiempo real'); });
 }
-function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; $('bReset').hidden = !bells.some(b => b.rung); v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else canvas.focus(); }
+function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; $('bReset').hidden = !bells.some(b => b.rung); v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else (pause.on ? $('pGo') : canvas).focus({ preventScroll: true }); }
+/** Menú de pausa: congela el mundo, la física y el sonido; la imagen solo se refresca cuatro veces por segundo. */
+const pause = {
+  on: false, at: 0, drawn: 0,
+  toggle(v = !this.on, look = true) {
+    if (v === this.on || (v && (mode === 'intro' || photo.on)) || (!v && look && performance.now() - this.at < 250)) return;
+    this.on = v; this.at = performance.now(); $('pause').hidden = !v; document.body.classList.toggle('paused', v); keys.clear(); joy.jump = 0; canvas.style.cursor = '';
+    if (v) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); lock.free(); snd.ctx?.suspend(); $('toast').classList.remove('on'); $('pmenu').scrollTop = 0; $('pGo').focus({ preventScroll: true }); return; }
+    snd.ctx?.resume(); canvas.focus(); governor.hold = Math.max(governor.hold, 1); if (!look || judge.open) return; lock.take();
+    // tras Esc, el navegador tarda algo más de un segundo en volver a ceder el ratón
+    const idle = () => !lock.on && !lock.broken && !this.on && !judge.open && !photo.on && $('help').hidden && mode !== 'intro';
+    setTimeout(() => idle() && lock.take(), 1400); setTimeout(() => idle() && toast('Haz clic en la escena para mirar con el ratón.'), 2000);
+  },
+  exit() { this.toggle(false, false); setMode('intro'); if (judge.open) toggleJudge(false); $('hud').classList.add('off'); $('intro').hidden = false; requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
+  init() {
+    $('bPause').onclick = () => this.toggle(); $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
+    for (const id of ['bJudge', 'bCam', 'bPhoto']) $(id).addEventListener('click', () => this.toggle(false, false), true); // elegir una herramienta también reanuda
+    try { const n = parseFloat(localStorage.getItem('marea-vol')); if (n >= 0 && n <= 1) snd.vol = n; } catch { /* almacenamiento bloqueado */ }
+    $('vol').value = snd.vol; $('vol').oninput = e => { snd.vol = +e.target.value; if (snd.muted && snd.vol) $('bMute').click(); else snd.setMuted(snd.muted); try { localStorage.setItem('marea-vol', snd.vol); } catch { /* sin almacenamiento */ } };
+  },
+};
 const photo = {
   on: false, keep: null,
   toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); lock.free(); } else { view.focusLock = 0; lock.take(); } },
@@ -6111,13 +6153,14 @@ const photo = {
 };
 /** Pantalla completa de toda la página (interfaz incluida), con prefijo para Safari. */
 const full = {
+  t: -1e4,
   root: document.documentElement, get on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
   get ok() { return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled); },
   toggle() {
-    if (!this.ok) return toast('Este navegador no permite pantalla completa. En iPhone: Compartir, Añadir a pantalla de inicio.', 6000);
+    this.t = performance.now(); if (!this.ok) return toast('Este navegador no permite pantalla completa. En iPhone: Compartir, Añadir a pantalla de inicio.', 6000);
     try { const p = this.on ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (this.root.requestFullscreen || this.root.webkitRequestFullscreen).call(this.root, { navigationUI: 'hide' }); p?.catch?.(() => toast('El navegador no ha permitido la pantalla completa.')); } catch { toast('El navegador no ha permitido la pantalla completa.'); }
   },
-  sync() { $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
+  sync() { $('pFull').textContent = full.on ? 'Salir de pantalla completa' : 'Pantalla completa'; $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
 };
 /** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
 function setGfx(name) {
@@ -6125,7 +6168,7 @@ function setGfx(name) {
   document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; view.w = 0; governor.set(0); governor.hold = 2;
 }
 function wireUI() {
-  fpsView.init();
+  fpsView.init(); pause.init();
   $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('fx').innerHTML = Object.entries(FX_INFO).map(([k, t]) => `<label>${t}<input type="checkbox" role="switch" name="${k}" checked></label>`).join('');
@@ -6141,10 +6184,10 @@ function wireUI() {
   $('moonr').value = moon.tel; $('moonr').oninput = e => { setMoon(+e.target.value); hint('tide', 'La marea sigue a la luna'); };
   const s = $('split'); let drag = false; s.addEventListener('pointerdown', e => { drag = true; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', e => drag && setSplit(e.clientX / innerWidth)); s.addEventListener('pointerup', () => drag = false); s.addEventListener('pointercancel', () => drag = false);
   s.addEventListener('keydown', e => { if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { setSplit(view.split + (e.code === 'ArrowLeft' ? -.03 : .03)); e.stopPropagation(); e.preventDefault(); } });
-  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = true, 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else lock.take(); if (!j) setTimeout(() => { const n = bells.filter(b => b.rung).length; if (n) hint('hi', n === 7 ? 'Las siete campanas siguen despiertas.' : `Tus campanas siguen despiertas: ${n} de 7.`, 5000); else hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Mira con el ratón y camina con WASD. Mantén el clic sobre la luna para moverla.', 6500); }, 2300); };
+  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else lock.take(); if (!j) setTimeout(() => { const n = bells.filter(b => b.rung).length; if (n) hint('hi', n === 7 ? 'Las siete campanas siguen despiertas.' : `Tus campanas siguen despiertas: ${n} de 7.`, 5000); else hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Mira con el ratón y camina con WASD. Mantén el clic sobre la luna para moverla.', 6500); }, 2300); };
   $('enter').onclick = () => enter(false); $('enterJudge').onclick = () => enter(true); addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', () => { if (snd.ctx) document.hidden ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
-  addEventListener('pointerdown', () => { if (snd.ctx?.state === 'suspended') snd.ctx.resume(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden && !judge.open) pause.toggle(true); if (snd.ctx) document.hidden || pause.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
+  addEventListener('pointerdown', () => { if (!pause.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
 }
 
 /** Ajusta la resolución interna para sostener la fluidez en cualquier equipo. */
@@ -6191,7 +6234,7 @@ function simulate(dt) {
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
+  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   if (judge.auto !== null) { judge.auto += dt; const k = smooth(1.3, 4, judge.auto); setSplit(1 - k); if (k >= 1) { judge.auto = null; $('split').hidden = true; } }
   simulate(dt); sim.step(dt); renderFrame(ms / 1000);
   $('tideout').textContent = `Marea ${(U.uTide.value < 0 ? '−' : '+') + Math.abs(U.uTide.value).toFixed(1).replace('.', ',')} m`; stats(ms / 1000);
@@ -6217,7 +6260,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
 
 </script>
 </body>
