@@ -61,6 +61,7 @@ h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.035em;margi
 #bells li{width:11px;height:14px;opacity:.4;transition:opacity .4s,color .4s}
 #bells li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}
 #bells span{display:block;color:var(--dim);font-size:13px;margin-top:7px;text-shadow:0 1px 6px #000a}
+#bells #fps{color:var(--bone);font-variant-numeric:tabular-nums}
 #tools{top:var(--st);right:var(--sr);display:flex;gap:4px;background:var(--panel);border-radius:4px;padding:4px}
 #tools button{height:44px;min-width:44px;display:grid;place-items:center;border-radius:3px;transition:background .2s,color .2s}
 #tools button:hover{background:#efe6d21c}
@@ -103,10 +104,10 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
 .seg button{min-height:40px}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 #judge .btn{width:100%;min-height:42px;margin-bottom:12px;color:var(--brass);padding:0 10px}
-#fx label{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
-#fx input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
-#fx input::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
-#fx input:checked{background:#2f9d8c}#fx input:checked::after{transform:translateX(16px)}
+#fx label,#fpsw{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
+:is(#fx,#fpsw) input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
+:is(#fx,#fpsw) input::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
+:is(#fx,#fpsw) input:checked{background:#2f9d8c}:is(#fx,#fpsw) input:checked::after{transform:translateX(16px)}
 #stats{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:13.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 #stats b{color:var(--bone);font-weight:400;text-align:right}
 
@@ -117,7 +118,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 /* Ayuda y foto */
 #help{inset:0;margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;background:#071920f5;border-radius:4px;padding:26px 28px;z-index:5}
 #help h2{font:400 28px/1.1 var(--serif);margin-bottom:14px}
-#gfxl{color:var(--brass);margin-bottom:6px}#help .seg{margin-bottom:18px}
+#gfxl{color:var(--brass);margin-bottom:6px}#help .seg{margin-bottom:10px}#fpsw{color:var(--brass);margin-bottom:14px}
 #help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px}
 #help dt{color:var(--brass)}#help dd{margin:0;color:var(--dim)}
 #help .cta{margin-top:22px}
@@ -156,7 +157,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </section>
 
 <div id="hud" class="off">
-  <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span></div>
+  <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="fps" hidden></span></div>
   <div id="tools">
     <button class="wide" id="bJudge" aria-keyshortcuts="J" aria-pressed="false" title="Modo juez (J)">Comparar<kbd aria-hidden="true">J</kbd></button>
     <button id="bCam" aria-keyshortcuts="C" aria-pressed="false" title="Cámara orbital (C)" aria-label="Cámara orbital"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg><kbd aria-hidden="true">C</kbd></button>
@@ -181,6 +182,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <h2>Cómo se juega con el mar</h2>
     <p id="gfxl">Gráficos</p>
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
+    <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. <kbd>Esc</kbd> libera el cursor para usar los botones y un clic en la escena lo devuelve. En el móvil, desliza el dedo.</dd>
@@ -188,7 +190,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
-      <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio.</dd>
+      <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
   </div>
@@ -5866,7 +5868,7 @@ function stepWorld(dt) { // paso fijo de física
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro') return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat) return;
-  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), Escape: () => { photo.on ? photo.toggle(false) : toggleHelp(false); } })[e.code]?.();
+  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : toggleHelp(false); } })[e.code]?.();
 });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
@@ -5933,6 +5935,7 @@ function setGfx(name) {
   document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; view.w = 0; governor.set(0); governor.hold = 2;
 }
 function wireUI() {
+  fpsView.init();
   $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('fx').innerHTML = Object.entries(FX_INFO).map(([k, t]) => `<label>${t}<input type="checkbox" role="switch" name="${k}" checked></label>`).join('');
@@ -5965,6 +5968,16 @@ const governor = {
   },
   set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
 };
+/** Visor de FPS: media real de cada medio segundo. Se recuerda para la próxima visita. */
+const fpsView = {
+  on: true, t: 0, n: 0,
+  toggle(v = !this.on) { this.on = v; this.t = this.n = 0; $('fps').textContent = '… FPS'; $('fps').hidden = !v; $('fpson').checked = v; try { localStorage.setItem('marea-fps', v ? 1 : 0); } catch { /* sin almacenamiento */ } },
+  init() { let v = true; try { v = localStorage.getItem('marea-fps') !== '0'; } catch { /* almacenamiento bloqueado */ } this.toggle(v); $('fpson').onchange = e => this.toggle(e.target.checked); },
+  tick(ms) {
+    if (!this.on) return; if (ms > 1000) { this.t = this.n = 0; return; } // la pestaña estaba oculta
+    this.t += ms; this.n++; if (this.t < 500) return; $('fps').textContent = `${Math.round(this.n * 1000 / this.t)} FPS`; this.t = this.n = 0;
+  },
+};
 let statT = 0, gpu = '';
 function stats(now) {
   if (!judge.open || now - statT < .4) return; statT = now; const f = n => Math.round(n).toLocaleString('es');
@@ -5987,7 +6000,7 @@ function simulate(dt) {
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw);
+  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   if (judge.auto !== null) { judge.auto += dt; const k = smooth(1.3, 4, judge.auto); setSplit(1 - k); if (k >= 1) { judge.auto = null; $('split').hidden = true; } }
   simulate(dt); sim.step(dt); renderFrame(ms / 1000);
   $('tideout').textContent = `Marea ${(U.uTide.value < 0 ? '−' : '+') + Math.abs(U.uTide.value).toFixed(1).replace('.', ',')} m`; stats(ms / 1000);
