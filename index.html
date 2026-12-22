@@ -72,6 +72,9 @@ h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.035em;margi
 #bells li{width:11px;height:14px;opacity:.4;transition:opacity .4s,color .4s}
 #bells li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}
 #bells span{display:block;color:var(--dim);font-size:13px;margin-top:7px;text-shadow:0 1px 6px #000a}
+#bells li.cue{opacity:1;color:#fff;transform:scale(1.5);filter:drop-shadow(0 0 9px var(--brass))}
+#songt:empty{display:none!important}#bells #songt{color:var(--bone)}
+#songb{pointer-events:auto;margin-top:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:#07192099;color:var(--bone);font-size:13px}#songb[hidden]{display:none}#songb kbd{color:var(--brass);margin-left:4px}@media (pointer:coarse){#songb{min-height:44px}#songb kbd{display:none}}
 #bells #fps{color:var(--bone);font-variant-numeric:tabular-nums}
 #tools{top:var(--st);right:var(--sr);display:flex;gap:4px;background:var(--panel);border-radius:4px;padding:4px}
 #tools button{height:44px;min-width:44px;display:grid;place-items:center;border-radius:3px;transition:background .2s,color .2s}
@@ -98,11 +101,13 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #tip.on{opacity:1}
 #joy{left:calc(var(--sl) + 4px);bottom:calc(var(--sb) + 92px);width:118px;height:118px;border-radius:50%;border:1px solid var(--line);background:#07192066;touch-action:none;display:none}
 #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#efe6d2c9}
+#dive{right:calc(var(--sl) + 100px);bottom:calc(var(--sb) + 112px)}
 #jump{right:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 112px);width:78px;height:78px;padding:0;border-radius:50%;border:1px solid var(--line);background:#07192066;color:var(--bone);touch-action:none;display:none;place-items:center;-webkit-tap-highlight-color:transparent}
-#jump svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#jump.on{background:#efe6d2c9;color:var(--ink)}
-@media (pointer:coarse){#joy{display:block}#jump{display:grid}}
-#hud.orbit :is(#joy,#jump){display:none}
+#dive{width:78px;height:78px;padding:0;border-radius:50%;border:1px solid var(--line);background:#07192066;color:var(--bone);touch-action:none;display:none;place-items:center;-webkit-tap-highlight-color:transparent}
+:is(#jump,#dive) svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#jump,#dive).on{background:#efe6d2c9;color:var(--ink)}
+@media (pointer:coarse){#joy{display:block}#jump,.swim #dive{display:grid}}
+#hud.orbit :is(#joy,#jump,#dive){display:none}
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){#toast{bottom:calc(var(--sb) + 226px)}}
 
 #aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
@@ -158,12 +163,12 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #judge{left:var(--sl);width:auto;top:auto;bottom:calc(var(--sb) + 84px);max-height:46dvh;padding:12px 14px}
   #judge h2{display:none}#split::after{top:36%}#judge #stats{font-size:12.5px}
   #hud:has(#judge.open) #toast{bottom:auto;top:calc(var(--st) + 150px)}
-  #judge.open~:is(#joy,#jump){display:none}
+  #judge.open~:is(#joy,#jump,#dive){display:none}
   #split span{top:30%}
   #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
-@media (max-height:480px){#joy{bottom:var(--sb)}#jump{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
+@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -183,7 +188,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 24</p>
+  <p class="ver">Versión 25</p>
 </section>
 
 <div id="pause" hidden>
@@ -201,7 +206,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </div>
 
 <div id="hud" class="off">
-  <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="fps" hidden></span></div>
+  <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
   <div id="tools">
     <button class="wide" id="bJudge" aria-keyshortcuts="J" aria-pressed="false" title="Modo juez (J)">Comparar<kbd aria-hidden="true">J</kbd></button>
     <button id="bPause" aria-keyshortcuts="Escape O" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
@@ -219,6 +224,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <div id="stats"></div>
   </div>
   <div id="joy" aria-hidden="true"><i></i></div>
+  <button id="dive" aria-label="Bucear"><svg viewBox="0 0 24 24"><path d="M3 6c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M12 10v9M7.500 14.500L12 19l4.500-4.500"/></svg></button>
   <button id="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="M12 17V5M6.500 10.500L12 5l5.500 5.500M6 20.500h12"/></svg></button>
   <div id="toast" role="status"></div>
   <div id="aim" aria-hidden="true"></div>
@@ -228,16 +234,18 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <h2>Cómo se juega con el mar</h2>
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
+      <dt>Bucear</dt><dd>Nadando, mantén <kbd>Q</kbd> para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>Esc</kbd>, <kbd>O</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>O</kbd>. En la pausa cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira.</dd>
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
+      <dt>La melodía</dt><dd>Con las siete campanas despiertas, la ballena canta. Pulsa <kbd>E</kbd> o «Escuchar», mira qué campanas brillan y tócalas en el mismo orden.</dd>
       <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 24</p>
+    <p class="ver">Versión 25</p>
   </div>
 </div>
 
@@ -4667,7 +4675,7 @@ const U = {
   uPulse: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPulseA: { value: [0, 0, 0, 0] },
   uLamp: { value: Array.from({ length: Q.lamps }, () => new THREE.Vector4(0, -99, 0, 0)) },
   uLampC: { value: Array.from({ length: Q.lamps }, () => V3()) },
-  uPlayer: { value: V3() }, uPx: { value: 900 }, uFxP: { value: 1 },
+  uPlayer: { value: V3() }, uPx: { value: 900 }, uUnder: { value: 0 }, uMeteor: { value: 0 }, uFxP: { value: 1 },
 };
 
 const GLSL_COMMON = /* glsl */`
@@ -5137,7 +5145,7 @@ function buildTemple() {
     const parts = [prep(new THREE.LatheGeometry(prof, 40)), prep(new THREE.TorusGeometry(.12, .035, 8, 16), mat4(0, -.06, 0)), prep(new THREE.SphereGeometry(.1 * s, 12, 8), mat4(0, -1.16 * s - .1, 0)), prep(new THREE.CylinderGeometry(.02, .02, s, 6), mat4(0, -.65 * s - .1, 0))];
     for (const y of [-.52, -.88]) parts.push(prep(new THREE.TorusGeometry((y < -.7 ? .505 : .40) * s, .014, 6, 40).rotateX(Math.PI / 2), mat4(0, y * s - .14, 0)));
     const bell = new THREE.Mesh(merge(parts), pbr('bronze')); bell.castShadow = bell.receiveShadow = true; bell.userData.raw = rawMat(0xb08040); swing.add(bell); scene.add(pivot);
-    wall(SHAPE.cyl(.575 * s, t => s * (.36 + .075 * (1 - t) ** 2)), mat4(cx, top - .12 - .575 * s, cz), { bell: idx });
+    wall(SHAPE.cyl(.575 * s, t => s * (.36 + .075 * (1 - t) ** 2)), mat4(cx, top - .12 - .575 * s, cz), { bell: idx, mat: 'metal' });
     bells.push({ idx, pivot, swing, angle: 0, vel: 0, freq: NOTES[idx], rung: false, ring: 0, len: s, drowned, mouth: top - 1.2 * s, pos: V3(cx, top - .75 * s, cz), r: .95 * s });
   }
   // Pedestal, restos caídos y calzada
@@ -5148,8 +5156,8 @@ function buildTemple() {
   // Plataforma, pedestal y calzada llegan hasta el fondo: nada queda atrapado debajo
   for (const [r, y] of [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]]) wall(SHAPE.cyl(3, () => r), mat4(0, y - 3, 0), { base: true });
   wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true }); wall(SHAPE.box(1.7, 3, 12.8), mat4(0, DAIS_Y - 3.12, 23.6), { base: true });
-  astro.solid = [[2.585, .2], [2.08, .16], [1.575, .13]].map(([r, w]) => wall(SHAPE.ring(r, .06, w), mat4(0, 4.1, 0), { astro: true, spin: V3() })); // giran: su postura se copia de cada anillo
-  astro.ball = wall(SHAPE.ball(.62), mat4(0, 4.1, 0), { astro: true });
+  astro.solid = [[2.585, .2], [2.08, .16], [1.575, .13]].map(([r, w]) => wall(SHAPE.ring(r, .06, w), mat4(0, 4.1, 0), { astro: true, spin: V3(), mat: 'metal' })); // giran: su postura se copia de cada anillo
+  astro.ball = wall(SHAPE.ball(.62), mat4(0, 4.1, 0), { astro: true, mat: 'metal' });
   add(new THREE.Mesh(merge(S), pbr('stone')), rawMat(0x9a9a92));
 
   const D = [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]].map(([r, y]) => prep(new THREE.CylinderGeometry(r, r + .12, y + 6, 96, 1).translate(0, y - (y + 6) / 2, 0)));
@@ -5247,11 +5255,16 @@ function buildTrees() {
     bark.push(tube(tc, .34 * S, .09, 18)); trees.push(V3(x + 1.6, y + H, z)); solids.push({ x, z, r: .4 * S, top: y + 4 });
     for (let i = 0; i < 6; i++) { // tronco curvo: seis tramos rectos
       const a = tc.getPointAt(i / 6), b = tc.getPointAt((i + 1) / 6), r = lerp(.34, .09, ((i + .5) / 6) ** .7) * S, d = b.clone().sub(a), l = d.length();
-      wall(SHAPE.cyl(l / 2, () => r), new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)));
+      wall(SHAPE.cyl(l / 2, () => r), new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)), { mat: 'wood' });
     }
     for (let b = 0; b < 8; b++) {
       const s = tc.getPointAt(rnd(.42, .98)), a = rnd(-1.6, 1.6) + (b % 3 ? 0 : 2.6), L = rnd(1.3, 2.9) * S, e = s.clone().add(V3(Math.cos(a) * L + .5, rnd(.3, 1.2), Math.sin(a) * L)), m = s.clone().lerp(e, .5).add(V3(0, .25, 0));
-      bark.push(tube(new THREE.CatmullRomCurve3([s, m, e]), .10 * S, .025, 7));
+      const bc = new THREE.CatmullRomCurve3([s, m, e]); bark.push(tube(bc, .10 * S, .025, 7));
+      for (let i = 0; i < 3; i++) { // la rama choca en tres tramos, con puntos propios a lo largo para que nada ancho la salte
+        const a = bc.getPointAt(i / 3), c = bc.getPointAt((i + 1) / 3), r = Math.max(.03, lerp(.10 * S, .025, ((i + .5) / 3) ** .7)), d = c.clone().sub(a), l = d.length(), h = l / 2, shape = SHAPE.cyl(h, () => r);
+        shape.t = r; shape.skin = []; for (let k = 0, n = Math.ceil(l / .09); k <= n; k++) shape.skin.push(V3(0, lerp(-h, h, k / n), 0));
+        wall(shape, new THREE.Matrix4().compose(a.add(c).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)), { mat: 'wood', twig: true });
+      }
       const n = Q.leaves / 8 | 0, w = rnd(.95, 1.5) * S;
       for (let l = 0; l < n * 3; l++) { const u = rnd(6.283), v = Math.acos(rnd(-1, 1)), R = Math.cbrt(rnd(.25, 1)), q = V3(Math.sin(v) * Math.cos(u) * R * w * 1.25, Math.cos(v) * R * w * .42, Math.sin(v) * Math.sin(u) * R * w); pos.push(x + e.x + q.x, y + e.y + .15 + q.y, z + e.z + q.z); tint.push(clamp(rnd(.0, .55) + (q.y / w + .4) * .55 + (ti % 3) * .08)); }
     }
@@ -5282,6 +5295,21 @@ function buildDrift() {
     `void main(){float f=fract(uTime*.045*(.7+aS)+aS*7.);vec3 p=position+vec3(f*17.+sin(uTime+aS*30.)*.6,-f*8.5,f*4.+cos(uTime*1.3+aS*20.)*.7);
       vA=smoothstep(0.,.06,f)*smoothstep(1.,.85,f)*(.55+.45*sin(uTime*5.*(.5+aS)+aS*50.));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=uPx*.11/-m.z;}`,
     `void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(vec2(p.x*1.7+p.y*.5,p.y));if(r>1.)discard;gl_FragColor=vec4(vec3(.50,.14,.035)*(.25+vA*.75)*uMoonCol*1.2,vA);}`, THREE.NormalBlending);
+  // Bajo el agua: plancton que flota y burbujas que suben, siempre alrededor de quien bucea
+  layers.motes = mk(LOW ? 160 : 520, () => [rnd(14), rnd(14), rnd(14)],
+    `void main(){float b=step(.82,aS);vec3 p=position+vec3(sin(uTime*.3+aS*40.)*.5,uTime*mix(.05,1.1+aS*.5,b),cos(uTime*.27+aS*30.)*.5);
+      p=cameraPosition+mod(p-cameraPosition,14.)-7.;float l=distance(p,cameraPosition);vA=smoothstep(7.,3.,l)*smoothstep(.25,.9,l)*step(p.y,uTide-.05)*mix(.35+.65*sin(uTime*2.+aS*50.)*sin(uTime*2.+aS*50.),1.,b);
+      vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(uPx*mix(.022,.045,b)/-m.z,26.);}`,
+    `void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.35,1.,.85)*max(1.-r,0.)*vA*.8,1.);}`, THREE.AdditiveBlending);
+  // Haz que señala la campana de la melodía
+  const bg = new THREE.CylinderGeometry(.55, .95, 9, 20, 1, true).translate(0, 4.5, 0);
+  layers.cue = new THREE.Mesh(bg, shader(`varying vec2 vQ;varying vec3 vN2,vV;void main(){vQ=uv;vec4 m=modelViewMatrix*vec4(position,1.);vN2=normalMatrix*normal;vV=-m.xyz;gl_Position=projectionMatrix*m;}`,
+    `uniform float uCue;varying vec2 vQ;varying vec3 vN2,vV;void main(){float f=abs(dot(normalize(vN2),normalize(vV)));gl_FragColor=vec4(vec3(1.,.74,.36)*pow(f,1.6)*pow(1.-vQ.y,1.7)*uCue*1.5,1.);}`, { uCue: { value: 0 } }, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); layers.cue.visible = false; layers.cue.renderOrder = 6; scene.add(layers.cue); layers.particles.push(layers.cue);
+  const mn = LOW ? 7 : 12, mp = [], ms = []; for (let i = 0; i < mn; i++) for (const e of [0, 1]) { mp.push(e, 0, 0); ms.push(i / mn + .013 * i); }
+  const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3)); mg.setAttribute('aS', new THREE.Float32BufferAttribute(ms, 1));
+  layers.meteors = new THREE.LineSegments(mg, shader(`attribute float aS;varying float vA;void main(){float T=uTime/(4.5+aS*5.)+aS*9.,k=floor(T),a=fract(T)/.22;float az=hash1(vec2(k,aS*37.))*6.283,el=.45+hash1(vec2(k+3.,aS*17.))*.75;
+      vec3 d=vec3(cos(az)*cos(el),sin(el),sin(az)*cos(el)),s=normalize(vec3(-sin(az),-.55,cos(az)));vA=a<1.?sin(a*3.1416)*(1.-position.x):0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(normalize(d+s*(a-position.x*.35)*.42)*1300.,1.);}`,
+    `uniform float uMeteor;varying float vA;void main(){gl_FragColor=vec4(vec3(.8,1.,.95)*3.*vA*uMeteor,1.);}`, {}, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); layers.meteors.frustumCulled = false; layers.meteors.renderOrder = 11; layers.meteors.visible = false; skyGroup.add(layers.meteors);
 }
 
 /* ── La ballena: miles de puntos sobre una superficie paramétrica ── */
@@ -5512,8 +5540,20 @@ const RAYS = LOW ? 20 : 40;             // muestras de los rayos de luna
 const LV = LOW ? 5 : 6;                  // niveles del resplandor
 const P = {
   // Niebla volumétrica de altura, reconstruida desde la profundidad
-  fog: pass(GLSL_COMMON + GLSL_SKY + /* glsl */`uniform sampler2D tC,tD;uniform mat4 uInv;uniform vec3 uCam;uniform float uOn;
+  fog: pass(GLSL_COMMON + GLSL_SKY + /* glsl */`uniform sampler2D tC,tD;uniform mat4 uInv;uniform vec3 uCam;uniform float uOn,uUnder;
+  /* Bajo el agua: absorción por color, luz dispersa, haces de luna y la superficie vista desde abajo con su ventana de Snell */
+  vec3 deepSea(vec3 col,float z){
+    vec4 w=uInv*vec4(vec3(vUv,z)*2.-1.,1.);vec3 d=w.xyz/w.w-uCam;float L=length(d);d/=L;float dep=max(uTide-uCam.y,0.),t=d.y>.001?dep/d.y:1e5,S=min(L,t),moon=max(uMoonDir.y,.08);
+    if(t<L){vec2 p=uCam.xz+d.xz*t;float far=smoothstep(4.,45.,t);vec2 g=((texture2D(tN,p*.07+uTime*.02).yz-.5)*1.1+(texture2D(tN,p*.23-uTime*.035).yz-.5)*.8)*(1.-far*.7);
+      float k=smoothstep(.56,.76,d.y-dot(g,d.xz)*.9);vec3 sky=texture2D(tC,clamp(vUv+g*.06,.002,.998)).rgb;
+      col=mix(vec3(.004,.050,.056)*(.5+uMoonCol.g*moon),sky*vec3(.75,1.05,1.)+uMoonCol*.10*moon,k)+uMoonCol*pow(max(dot(normalize(vec3(-g.x,1.,-g.y)),d)*.5+.5,0.),18.)*.05;}
+    col*=exp(-S*vec3(.26,.075,.070));
+    float shaft=0.;for(int i=0;i<${LOW ? 4 : 8};i++){vec3 q=uCam+d*min(S,16.)*(float(i)+.5)/${LOW ? 4 : 8}.;float y=max(uTide-q.y,0.);vec2 s=q.xz+uMoonDir.xz/max(uMoonDir.y,.25)*y;shaft+=smoothstep(.52,.80,texture2D(tN,s*.10+uTime*.008).r)*exp(-y*.22);}
+    vec3 sc=vec3(.010,.088,.092)*(.35+uMoonCol*moon*1.5)*exp(-dep*.10)*(.72+.45*d.y)+uMoonCol*vec3(.10,.42,.40)*shaft/${LOW ? 4 : 8}.*.16*moon*(.6+pow(max(dot(d,uMoonDir),0.),5.)*2.5);
+    return col+sc*(1.-exp(-S*.13));
+  }
   void main(){vec4 c=texture2D(tC,vUv);float z=texture2D(tD,vUv).r;vec3 col=c.rgb;
+    if(uUnder>.5){gl_FragColor=vec4(min(deepSea(col,z),vec3(40.)),z);return;}
     if(z<1.&&uOn>0.){vec4 w=uInv*vec4(vec3(vUv,z)*2.-1.,1.);w.xyz/=w.w;vec3 d=w.xyz-uCam;float L=length(d);d/=L;
       float b=.17,h=max(uCam.y-uTide,0.),k=d.y*b;float base=exp(-h*b)*(abs(k)<1e-4?L:(1.-exp(-L*k))/k);
       vec2 q=mix(uCam.xz,w.xz,.65);float n=texture2D(tN,q*.011+uTime*vec2(.0032,.0014)).r*.65+texture2D(tN,q*.033-uTime*.004).r*.35;
@@ -5639,11 +5679,12 @@ function renderFrame(now) {
   const showFull = view.split < .999, u = P;
   layers.particles.forEach(o => o.visible = !!fx.particles); U.uFxP.value = fx.particles; U.uDetail.value = fx.pbr; scene.environmentIntensity = fx.pbr ? 1.15 : .55;
   if (LOW) for (const o of layers.grass) { const d = o.geometry.boundingSphere.center.distanceTo(camera.position); o.geometry.instanceCount = view.shot ? o.geometry.blades : Math.ceil(o.geometry.blades * (d < 24 ? 1 : d < 44 ? .6 : .35)); }
+  const deep = camera.position.y < U.uTide.value - .02 && fx.fog; U.uUnder.value = deep ? 1 : 0; layers.motes.visible = deep && !!fx.particles; layers.cue.visible = song.cue > .01; layers.cue.material.uniforms.uCue.value = song.cue; layers.meteors.visible = U.uMeteor.value > .01;
   sun.shadow.intensity = fx.shadows; waterU.uReflOn.value = fx.reflections; waterU.uSimOn.value = fx.waves;
   if (showFull) {
     // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos
     const all = !LOW || view.shot || view.n < 4, odd = view.n++ & 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || !odd || !!grab.body;
-    if (fx.reflections && (all || odd)) mirror.render();
+    if (fx.reflections && !deep && (all || odd)) mirror.render();
     const m = T.main, x0 = Math.floor(view.w * view.split); m.scissorTest = view.split > 0; m.scissor.set(x0, 0, view.w - x0, view.h);
     const steady = view.up && gfx.p.taa && view.split < .001, jit = steady ? taa.j[taa.i = (taa.i + 1) % 16] : null; view.taa = steady; taa.keep.copy(camera.projectionMatrix);
     if (jit) { const e = camera.projectionMatrix.elements; e[8] += 2 * jit[0] / view.w; e[9] += 2 * jit[1] / view.h; u.taa.uniforms.uJ.value.set(-jit[0] / view.w, -jit[1] / view.h); }
@@ -5662,7 +5703,7 @@ function renderFrame(now) {
     if (rays > 0) { f = u.rays.uniforms; f.tC.value = c; f.uM.value.set(mp.x * .5 + .5, mp.y * .5 + .5); f.uAsp.value = camera.aspect; draw(u.rays, T.rays); }
     const dof = fx.dof && (!LOW || photo.on || judge.open); // en móvil, jugando, prima la nitidez
     if (dof) { f = u.dof.uniforms; f.tC.value = c; f.uE.value.set(1.8 / view.h * (view.h / view.w), 1.8 / view.h).multiplyScalar(view.h / 1000); f.uF.value = view.focus; f.uA.value = view.aperture; draw(u.dof, T.dof); }
-    f = u.final.uniforms; f.tC.value = c; f.tB.value = T.bloom[0].texture; f.tR.value = T.rays.texture; f.tF.value = T.dof.texture; f.uBloom.value = fx.bloom ? .30 : 0; f.uRays.value = rays * .55; f.uDof.value = dof ? 1 : 0; f.uGrade.value = fx.grade;
+    f = u.final.uniforms; f.tC.value = c; f.tB.value = T.bloom[0].texture; f.tR.value = T.rays.texture; f.tF.value = T.dof.texture; f.uBloom.value = fx.bloom ? .30 : 0; f.uRays.value = rays * (deep ? .12 : .55); f.uDof.value = dof ? 1 : 0; f.uGrade.value = fx.grade;
   }
   if (view.split > .001) { renderRaw(); u.final.uniforms.tRaw.value = T.raw.texture; }
   u.final.uniforms.uSplit.value = view.split; draw(u.final, view.up ? T.ldr : null); // el color se compone a resolución interna
@@ -5689,7 +5730,7 @@ const snd = {
     // Techo suave: hasta .6 no toca nada; por encima redondea en vez de recortar. La curva cubre señales de hasta ±2
     for (let i = 0; i < 2049; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); curve[i] = Math.sign(x) * (a < .6 ? a : .6 + .34 * Math.tanh((a - .6) / .34)); }
     soft.curve = curve; pre.gain.value = .5; let bus = this.master; if (LOW) { const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 95; hp.Q.value = .5; bus = bus.connect(hp); } // un altavoz pequeño no da esos graves: solo vibra
-    bus.connect(comp).connect(pre).connect(soft).connect(c.destination); this.spots = [];
+    this.water = c.createBiquadFilter(); this.water.type = 'lowpass'; this.water.frequency.value = 18000; bus.connect(this.water).connect(comp).connect(pre).connect(soft).connect(c.destination); this.spots = [];
     // Reverberación: respuesta al impulso generada
     const CH = LOW ? 1 : 2, L = c.sampleRate * (LOW ? 2.6 : 4), ir = c.createBuffer(CH, L, c.sampleRate); for (let ch = 0; ch < CH; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
     this.rev = c.createConvolver(); this.rev.buffer = ir; if (LOW) { this.rev.channelCount = 1; this.rev.channelCountMode = 'explicit'; } const rg = c.createGain(); rg.gain.value = .55; this.rev.connect(rg).connect(this.master);
@@ -5744,8 +5785,24 @@ const snd = {
   },
   plink(x, z, y, f = 1) { if (!this.ctx) return; const t = this.ctx.currentTime, p = this.pan(x, y, z), o = this.tone('sine', 520 * f, t, .002, .28, .22, p); o.frequency.exponentialRampToValueAtTime(1500 * f, t + .09); this.burst(1500, .7, .5, .16, p); },
   splash(x, y, z, k) { if (this.ctx) { const p = this.pan(x, y, z); this.burst(700, .5, Math.min(1.2, k), .5, p, 'lowpass'); this.burst(3000, .5, Math.min(.45, k * .3), .35, p); } },
-  knock(x, y, z, k, glass) { if (!this.ctx) return; const t = this.ctx.currentTime, p = this.pan(x, y, z); if (glass) { this.tone('sine', 1900 + Math.random() * 500, t, .001, .10 * k, .3, p); this.tone('sine', 3700, t, .001, .05 * k, .16, p); } else { this.tone('triangle', 130 + Math.random() * 50, t, .002, .5 * k, .12, p); this.burst(500, 1, .5 * k, .08, p); } },
-  step(kind) { if (this.ctx) kind === 'water' ? this.burst(900, .6, .35, .22, this.master) : kind === 'stone' ? this.burst(1300, 1.2, .16, .06, this.master) : this.burst(2400, .5, .15, .13, this.master); },
+  /** Golpe: cada material tiene su voz. `a` es lo que golpea y `b` contra qué; se oyen los dos, el segundo más bajo. */
+  knock(x, y, z, k, a = 'wood', b) {
+    if (!this.ctx) return; const p = this.pan(x, y, z), t = this.ctx.currentTime, r = () => .92 + Math.random() * .16; this.hits.push(a + (b ? '>' + b : '')); if (this.hits.length > 20) this.hits.shift();
+    for (const [m, g] of b && b !== a ? [[a, k], [b, k * .75]] : [[a, k]]) {
+      if (m === 'glass') { const f = r(); this.tone('sine', 2150 * f, t, .001, .10 * g, .32, p); this.tone('sine', 3700 * f, t, .001, .05 * g, .16, p); this.tone('sine', 5300 * f, t, .001, .02 * g, .08, p); }
+      else if (m === 'metal') { const f = r(); for (const [q, w, d] of [[523, .13, 1.1], [1289, .10, .8], [2310, .06, .5], [3570, .035, .3]]) this.tone('sine', q * f, t, .001, w * g, d, p); this.burst(4200, 1, .22 * g, .03, p); }
+      else if (m === 'stone') { const f = r(); this.tone('sine', 880 * f, t, .001, .16 * g, .045, p); this.tone('triangle', 230 * f, t, .001, .30 * g, .06, p); this.burst(2400 * f, 1.6, .75 * g, .035, p); }
+      else if (m === 'sand') { this.burst(320, .5, .9 * g, .13, p, 'lowpass'); this.burst(2600, .5, .10 * g, .10, p); }
+      else { const f = r(); this.tone('triangle', 155 * f, t, .002, .5 * g, .13, p); this.tone('sine', 410 * f, t, .001, .16 * g, .07, p); this.burst(620, 1.4, .45 * g, .06, p); }
+    }
+  },
+  hits: [],
+  /** Una nota del canto de la ballena, para la melodía. */
+  sing(pos, f, d) {
+    if (!this.ctx) return; const c = this.ctx, p = this.pan(pos.x, pos.y, pos.z, 70), t = c.currentTime + .02;
+    for (const [m, g] of [[1, .30], [2, .16], [3, .05]]) { const o = c.createOscillator(), e = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.frequency.setValueAtTime(f * m * .9, t); o.frequency.exponentialRampToValueAtTime(f * m, t + .11); l.frequency.value = 5.4; lg.gain.value = 2.2 * m; l.connect(lg).connect(o.frequency); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + .07); e.gain.setValueAtTime(g, t + d * .55); e.gain.linearRampToValueAtTime(0, t + d); o.connect(e).connect(p); o.start(t); l.start(t); o.stop(t + d); l.stop(t + d); }
+  },
+  step(kind) { if (this.ctx) kind === 'water' ? this.burst(900, .6, .35, .22, this.master) : kind === 'stone' ? this.burst(1300, 1.2, .16, .06, this.master) : kind === 'wood' ? (this.tone('triangle', 140 + Math.random() * 30, this.ctx.currentTime, .002, .16, .08, this.master), this.burst(520, 1.4, .16, .05, this.master)) : this.burst(2400, .5, .15, .13, this.master); },
   star(i) { if (!this.ctx) return; const f = [587.33, 698.46, 783.99, 880, 1046.5, 1174.66, 1396.91][i % 7] * (i % 3 ? 1 : 2), t = this.ctx.currentTime; this.tone('sine', f, t, .005, .12, 1.8, this.rev); this.tone('sine', f * 2.01, t, .005, .04, .9, this.rev); this.tone('sine', f, t, .005, .05, .6, this.master); },
   whale(pos) { // canto: glissandos largos con vibrato
     if (!this.ctx) return; const c = this.ctx, p = this.pan(pos.x, pos.y, pos.z, 40); let t = c.currentTime + .05;
@@ -5757,6 +5814,7 @@ const snd = {
     const c = this.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime, L = c.listener, p = camera.position, f = V3(0, 0, -1).applyQuaternion(camera.quaternion);
     if (LOW) { if (t - (this.placed || 0) > .1) { this.placed = t; this.spots = this.spots.filter(o => o.end > t); for (const o of this.spots) this.place(o, .07); } }
     else if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
+    const deep = p.y < U.uTide.value - .02; if (deep !== !!this.deep) { this.deep = deep; this.water.frequency.setTargetAtTime(deep ? 620 : 18000, t, deep ? .05 : .12); }   // bajo el agua todo se oye apagado
     const sw = .5 + .5 * Math.sin(time * .62), near = 1 - smooth(1, 14, p.y - U.uTide.value);
     this.surf.g.setTargetAtTime((.16 + sw * .22) * (.35 + near * .65), t, .3); this.surf.f.setTargetAtTime(420 + sw * 700, t, .3); this.hiss.g.setTargetAtTime(sw ** 3 * .05 * near, t, .3); this.wind.g.setTargetAtTime(.10 + .10 * smooth(2, 16, p.y) + .05 * Math.sin(time * .23), t, .5); this.wind.f.setTargetAtTime(380 + 160 * Math.sin(time * .31), t, .5);
     this.padF.frequency.setTargetAtTime(320 + U.uMoonT.value * 900 + U.uAwake.value * 500, t, .6);
@@ -5816,7 +5874,7 @@ class Body {
     const near = wallsNear(this.p.x, this.p.z), e = this.glass ? .42 : .22;
     for (const pt of this.hull) {
       _r.copy(pt.l).applyQuaternion(this.q); const x = this.p.x + _r.x, y = this.p.y + _r.y, z = this.p.z + _r.z, g = terrainAt(x, z);
-      if (g - y + pt.r > 0) { slopeAt(x, z, _n); const pen = (g - y) * _n.y + pt.r; if (pen > 0) this.hit = Math.max(this.hit, this.contact(_r.addScaledVector(_n, -pt.r), _n, Math.min(pen, .3), e, .6)); }
+      if (g - y + pt.r > 0) { slopeAt(x, z, _n); const pen = (g - y) * _n.y + pt.r; if (pen > 0) this.bang(this.contact(_r.addScaledVector(_n, -pt.r), _n, Math.min(pen, .3), e, .6), 'sand'); }
     }
     for (const o of near) {
       const S = o.shape.R + this.shape.R; if (this.p.distanceToSquared(o.p) > S * S) continue;
@@ -5831,7 +5889,7 @@ class Body {
   }
   /** Choque con una pieza del escenario; solo cuenta como golpe si es el objeto quien llega con impulso. */
   meet(o, r, pen, e) {
-    const own = -this.v.dot(_n), k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.hit = Math.max(this.hit, k); if (k > 1.6 && own > 1.6) struck(o, k / 5, this.v);
+    const own = -this.v.dot(_n), k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.bang(k, o.mat || 'stone'); if (k > 1.6 && own > 1.6) struck(o, k / 5, this.v);
   }
   /** Rozamiento de reposo: lo que apoya en tres puntos o más y apenas se mueve, se asienta. */
   settle() {
@@ -5840,8 +5898,10 @@ class Body {
     else if (this.glass && this.touch && !this.wet && !this.held) { this.v.x *= .992; this.v.z *= .992; this.w.multiplyScalar(.992); } // resistencia a rodar
     this.touch = 0;
   }
+  bang(k, on) { if (k > this.hit) { this.hit = k; this.on = on; } }
+  get mat() { return this.glass ? 'glass' : 'wood'; }
   /** Un solo golpe sonoro por paso, el más fuerte. */
-  knock() { if (this.hit > 1 && U.uTime.value - this.thud > .12) { this.thud = U.uTime.value; snd.knock(this.p.x, this.p.y, this.p.z, Math.min(1, this.hit / 6), this.glass); } this.hit = 0; }
+  knock() { if (this.hit > 1 && U.uTime.value - this.thud > .12) { this.thud = U.uTime.value; snd.knock(this.p.x, this.p.y, this.p.z, Math.min(1, this.hit / 6), this.mat, this.on); } this.hit = 0; }
   /** Guarda la postura antes de cada paso; sync dibuja entre la anterior y la actual, para que no vibre a más de 60 FPS. */
   mark() { (this.pp ||= V3()).copy(this.p); (this.pq ||= new THREE.Quaternion()).copy(this.q); }
   sync(k = 1) {
@@ -5862,7 +5922,7 @@ function contactPair(a, b, c, n, pen) {
   _ra.subVectors(c, a.p); _rb.subVectors(c, b.p); a.velAt(_ra, _j); _j.sub(b.velAt(_rb, _vb)); const vn = _j.dot(n); if (vn > 0) return;
   const k = m + a.ii * _t.crossVectors(_ra, n).lengthSq() + b.ii * _t.crossVectors(_rb, n).lengthSq(), j = -(1 + (vn < -.8 ? (a.glass || b.glass ? .4 : .2) : 0)) * vn / k;
   _j.addScaledVector(n, -vn); const s = _j.length(), f = s > 1e-4 ? Math.min(.45 * j, s / (m + a.ii * _ra.lengthSq() + b.ii * _rb.lengthSq())) / s : 0; _j.multiplyScalar(-f).addScaledVector(n, j);
-  a.impulse(_j, _ra); b.impulse(_j.negate(), _rb); a.hit = Math.max(a.hit, -vn * 1.2);
+  a.impulse(_j, _ra); b.impulse(_j.negate(), _rb); a.bang(-vn * 1.2, b.mat);
 }
 const _c = V3();
 /** La piel de a contra la forma de b. */
@@ -5905,7 +5965,7 @@ function buildStones() {
 }
 function throwStone(target, bell = null) {
   const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
-  s.on = true; s.t = 0; s.hops = 0; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
+  s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
 function stoneHits(s, dt) {
@@ -5913,10 +5973,11 @@ function stoneHits(s, dt) {
   for (let i = 0; i < k; i++) {
     s.p.addScaledVector(s.v, h);
     for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
+      if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
       const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0) continue; s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
       if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.copy(surface(o, s.p)); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
-      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); s.bell = null; } else struck(o, 1, s.v);
-      if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), !!b?.glass); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
+      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.bell = null; } else struck(o, 1, s.v);
+      if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), 'stone', b ? b.mat : o.mat || 'stone'); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
     }
   }
 }
@@ -5924,8 +5985,9 @@ function stepStones(dt) {
   for (const s of stones) {
     s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; stoneHits(s, dt); s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
-    if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); s.v.multiplyScalar(-.25); s.bell = null; }
-    if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
+    if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
+    if (s.deep) { if (s.p.y > y) { s.deep = false; splash(s.p.x, y, s.p.z, 10, 2); } else if (s.p.y < g + .05) { if (s.t < 5) snd.knock(s.p.x, s.p.y, s.p.z, .3, 'stone', 'sand'); s.on = false; } }   // lanzada bajo el agua
+    else if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
       ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
       if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
@@ -5957,8 +6019,9 @@ function saveBells() { try { localStorage.setItem('marea-bells', bells.filter(b 
 function loadBells() {
   let s = ''; try { s = localStorage.getItem('marea-bells') || ''; } catch { /* almacenamiento bloqueado */ }
   for (const b of bells) b.rung = s.includes(b.idx); if (bells.every(b => b.rung)) { awakened = whale.calling = true; whale.target = 2.1; }
+  try { if (awakened && localStorage.getItem('marea-song') === '1') song.done = true; } catch { /* almacenamiento bloqueado */ } song.draw();
 }
-function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.calling = false; whale.target = 1; saveBells(); drawBells(); }
+function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.calling = false; whale.target = 1; saveBells(); song.reset(); drawBells(); }
 function ringBell(b, power = 1, dir) {
   const under = U.uTide.value > b.mouth + .3; b.vel += (dir ? Math.sign(dir.x * Math.sin(b.pivot.rotation.y) + dir.z * Math.cos(b.pivot.rotation.y)) || 1 : 1) * (under ? .25 : 1.5) * power; snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast('El mar la ahoga. Baja la luna para que se retire el agua.'); return; }
@@ -5966,9 +6029,47 @@ function ringBell(b, power = 1, dir) {
   if (!b.rung) {
     b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
-    else if (!awakened) { awakened = true; toast('Las siete. Mira al cielo.', 7000); whale.target = 2.1; whale.calling = true; setTimeout(() => { snd.whale(whale.obj.position); snd.chime(); }, 1800); }
+    else if (!awakened) { awakened = true; toast('Las siete. Mira al cielo.', 7000); whale.target = 2.1; whale.calling = true; song.state = 'soon'; song.t = 9; song.draw(); setTimeout(() => { snd.whale(whale.obj.position); snd.chime(); }, 1800); }
   }
 }
+/* ── La melodía: la ballena canta, un haz señala cada campana y el visitante la repite ── */
+const song = {
+  state: 'off', round: 0, seq: [], i: 0, k: 0, t: 0, cue: 0, done: false, extra: 0, last: null, sizes: [3, 4, 5, 6],   // off | soon | listen | repeat | wait | finale
+  compose() {
+    const dry = bells.filter(b => !b.drowned), n = this.done ? Math.min(9, 5 + this.extra) : this.sizes[this.round], s = [];
+    while (s.length < n) { const b = dry[Math.random() * dry.length | 0]; if (b !== s[s.length - 1]) s.push(b); }   // nunca dos iguales seguidas
+    if (!this.done && this.round === 3) { const w = bells.filter(b => b.drowned); if (Math.random() < .5) w.reverse(); s[1] = w[0]; s[4] = w[1]; if (s[2] === s[3]) s[3] = dry.find(b => b !== s[2]); }
+    this.seq = s;
+  },
+  start() { if (!awakened || this.state === 'listen' || this.state === 'finale' || mode === 'intro') return; if (!this.seq.length) this.compose(); this.listen(.5); },
+  listen(delay) { this.state = 'listen'; this.k = 0; this.i = 0; this.last = null; this.t = delay; this.draw(); },
+  wait(s, fresh) { this.state = 'wait'; this.t = s; if (fresh) this.seq = []; this.draw(); },
+  show(b, d) { this.cue = 1; layers.cue.position.set(b.pos.x, Math.max(b.pos.y - .6, U.uTide.value - .3), b.pos.z); pulse(b.pos, .8); snd.sing(whale.obj.position, b.freq, d); const li = $('belldots').children[b.idx]; if (li) { li.classList.add('cue'); setTimeout(() => li.classList.remove('cue'), d * 900); } },
+  update(dt) {
+    this.cue = Math.max(0, this.cue - dt * 1.5); U.uMeteor.value += ((this.done ? 1 : 0) - U.uMeteor.value) * (1 - Math.exp(-dt * .8));
+    if (this.state === 'off') { if (awakened && !this.done && mode === 'walk') hint('song', MOBILE ? 'La ballena quiere cantar contigo. Toca «Escuchar».' : 'La ballena quiere cantar contigo. Pulsa E.', 6000); return; }
+    if (this.state === 'repeat') return; this.t -= dt; if (this.t > 0) return;
+    if (this.state === 'soon' || this.state === 'wait') { if (!this.seq.length) this.compose(); if (!this.done && this.round === 3) toast('Esta vez cantan también las hundidas. Tendrás que bajar la luna.', 6000); else if (this.state === 'soon') toast('La ballena canta. Escucha, mira qué campanas brillan y repítelas.', 6000); return this.listen(this.state === 'soon' ? 2 : 1); }
+    const L = this.state === 'finale' ? [...bells, ...bells.slice(0, -1).reverse()] : this.seq, step = this.state === 'finale' ? .24 : this.done ? .62 : .86 - this.round * .07;
+    if (this.k < L.length) { this.show(L[this.k++], step * .92); this.t = this.k < L.length ? step : step + .15; return; }
+    if (this.state === 'finale') { this.state = 'off'; this.seq = []; this.round = 0; this.draw(); return; }
+    this.state = 'repeat'; this.i = 0; this.draw(); hint('turn', 'Tu turno: toca las campanas en el mismo orden.');
+  },
+  /** Una piedra lanzada a propósito ha hecho sonar b. */
+  hit(b) {
+    if (this.state !== 'repeat' || U.uTide.value > b.mouth + .3) return; if (b === this.last && b !== this.seq[this.i]) return;   // el rebote en la misma no cuenta como error
+    if (b !== this.seq[this.i]) { toast('Esa no era. Escúchala otra vez.'); snd.sing(whale.obj.position, 98, .9); this.wait(1.6); return; }
+    this.last = b; this.i++; this.draw(); if (this.i < this.seq.length) return;
+    if (this.done) { this.extra = Math.min(4, this.extra + 1); toast(`¡Bien! ${this.seq.length} notas sin fallar. La siguiente es más larga.`); this.wait(3, true); }
+    else if (++this.round < this.sizes.length) { toast(['', 'Te ha oído. Va otra, un poco más larga.', 'Muy bien. Quedan dos.', 'Una más, la más difícil.'][this.round]); this.wait(3, true); }
+    else { this.done = true; try { localStorage.setItem('marea-song', '1'); } catch { /* sin almacenamiento */ } toast('Has cantado con la ballena. Mira el cielo.', 8000); this.state = 'finale'; this.k = 0; this.t = 1.6; whale.target = 3; setTimeout(() => snd.whale(whale.obj.position), 5200); this.draw(); }
+  },
+  reset() { Object.assign(this, { state: 'off', round: 0, seq: [], i: 0, done: false, extra: 0, cue: 0 }); try { localStorage.removeItem('marea-song'); } catch { /* sin almacenamiento */ } this.draw(); },
+  draw() {
+    const b = $('songb'), n = this.seq.length, on = this.state === 'repeat'; b.hidden = !awakened; b.firstChild.textContent = this.state === 'listen' || this.state === 'finale' ? 'La ballena canta… ' : on || n ? 'Escuchar otra vez ' : this.done ? 'Otra melodía ' : 'Escuchar ';
+    $('songt').textContent = !awakened || this.state === 'off' || this.state === 'soon' ? '' : on ? `Tu turno: ${this.i} de ${n}` : this.done ? '' : `Melodía ${Math.min(4, this.round + 1)} de 4`;
+  },
+};
 function updateBells(dt) {
   U.uAwake.value = lerp(U.uAwake.value, bells.filter(b => b.rung).length / 7, 1 - Math.exp(-dt * .9));
   for (const b of bells) {
@@ -6066,11 +6167,21 @@ function bump(o, b, h) {
 }
 function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
-  const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - groundAt(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (swim ? .62 : 1 - .3 * clamp(wade));
-  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0;
-  v.x += ((-sy * f + cy * s) / L * sp * active - v.x) * k; v.z += ((-cy * f - sy * s) / L * sp * active - v.z) * k;
+  const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - groundAt(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (player.dive ? .6 : swim ? .62 : 1 - .3 * clamp(wade));
+  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ'), up = active && (keys.has('Space') || performance.now() < joy.jump);
+  if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén Q para bucear y Espacio para subir.', 5000); }
+  if (down && swim && !player.dive) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
+  const flat = player.dive ? Math.cos(player.pitch) : 1;   // buceando se nada hacia donde se mira
+  v.x += ((-sy * f * flat + cy * s) / L * sp * active - v.x) * k; v.z += ((-cy * f * flat - sy * s) / L * sp * active - v.z) * k;
   for (let i = 0, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .12)); i < n; i++) stepFeet(dt / n, swim); // tramos cortos: a la carrera tampoco se atraviesa nada
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
+  if (player.dive) {
+    const g = groundAt(p.x, p.z), top = U.uTide.value - 1.25, want = active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0)) + .14; v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
+    if (p.y < g - 1.15) { p.y = g - 1.15; v.y = Math.max(0, v.y); }   // tumbado: los ojos bajan hasta medio metro del fondo
+    if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
+    player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
+    U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0)); return;
+  }
   const g = groundAt(p.x, p.z), on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
   if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   if ((keys.has('Space') || performance.now() < joy.jump) && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
@@ -6079,13 +6190,13 @@ function updatePlayer(dt) {
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
   const moving = Math.hypot(v.x, v.z);
   if (player.ground && moving > .5) {
-    player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = Math.max(g, on.y) > terrainAt(p.x, p.z) + .05; snd.step(st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
+    player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = Math.max(g, on.y) > terrainAt(p.x, p.z) + .05; snd.step(on.body && on.y >= g ? 'wood' : st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
     if (wade > .04 && (player.rip -= dt) < 0) { player.rip = .09; ripple(p.x, p.z, .34, .035 * Math.min(2, moving / 3) * (player.side), true); }
   }
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
 function updateCamera(dt, time) {
-  if (mode === 'walk') { const bob = CALM ? 0 : Math.sin(player.walk / .82 * Math.PI) * .035 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.y += 1.68 + bob; _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
+  if (mode === 'walk') { const bob = CALM || player.dive ? 0 : Math.sin(player.walk / .82 * Math.PI) * .035 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.y += 1.68 + bob; _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
     let yaw, pitch, dist, ty = 2.7;
     if (mode === 'intro') { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
@@ -6101,7 +6212,7 @@ function updateCamera(dt, time) {
 /* ── Selección por rayo contra formas simples: exacta y casi gratis ── */
 const ray = (x, y) => V3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize();
 function raySphere(d, c, r) { _t.subVectors(c, camera.position); const b = _t.dot(d), k = _t.lengthSq() - b * b; return b > 0 && k < r * r ? b - Math.sqrt(r * r - k) : Infinity; }
-function rayGround(d, max = 240) { const o = camera.position; let t = .3, s = .3; for (; t < max; t += s) { s = Math.max(.15, t * .02); const x = o.x + d.x * t, z = o.z + d.z * t; if (o.y + d.y * t < Math.max(groundAt(x, z), U.uTide.value)) { t -= s * .5; return t; } } return Infinity; }
+function rayGround(d, max = 240) { const o = camera.position; let t = .3, s = .3; const sea = o.y < U.uTide.value ? -1e9 : U.uTide.value; for (; t < max; t += s) { s = Math.max(.15, t * .02); const x = o.x + d.x * t, z = o.z + d.z * t; if (o.y + d.y * t < Math.max(groundAt(x, z), sea)) { t -= s * .5; return t; } } return Infinity; }
 /** Primer choque del rayo de la cámara con el escenario. */
 function rayWalls(d, max = 240) {
   const o = camera.position; let best = max;
@@ -6186,9 +6297,9 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'orbit'
 function act(h) {
   if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); throwStone(h.ref.pos, h.ref); } // hundida: avisa de que el mar la ahoga
   else if (h.kind === 'astro') throwStone(astro.group.position);
-  else if (h.kind === 'light') { light.on = !light.on; snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, false); toast(light.on ? 'El faro vuelve a girar' : 'Faro apagado. Ahora manda la luna.'); }
-  else if (h.kind === 'whale') { snd.whale(whale.obj.position); pulse(whale.obj.position, 1); }
-  else if (h.kind === 'body') { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.glass); }
+  else if (h.kind === 'light') { light.on = !light.on; snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, 'metal'); toast(light.on ? 'El faro vuelve a girar' : 'Faro apagado. Ahora manda la luna.'); }
+  else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
+  else if (h.kind === 'body') { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
   else if (h.kind === 'ground' && h.t < 200) throwStone(V3().copy(camera.position).addScaledVector(h.d, h.t));
 }
 let hoverT = 0;
@@ -6208,12 +6319,15 @@ function stepWorld(dt) { // paso fijo de física
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyO', 'KeyM', 'KeyF'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat) return;
-  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyO: () => pause.toggle(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
+  ({ KeyJ: () => toggleJudge(), KeyC: () => setMode(mode === 'orbit' ? 'walk' : 'orbit'), KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyO: () => pause.toggle(), KeyE: () => song.start(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
   el.addEventListener('pointerdown', e => { joy.id = e.pointerId; el.setPointerCapture(e.pointerId); mv(e); }); el.addEventListener('pointermove', e => e.pointerId === joy.id && mv(e));
   const up = () => { joy.id = null; joy.x = joy.y = 0; k.style.transform = ''; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+{ const el = $('dive'), up = () => { keys.delete('KeyQ'); el.classList.remove('on'); };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('KeyQ'); el.classList.add('on'); });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, up); el.addEventListener('contextmenu', e => e.preventDefault()); }
 { const el = $('jump'), up = () => { keys.delete('Space'); el.classList.remove('on'); }; // mantenerlo pulsado sigue saltando
   el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('Space'); joy.jump = performance.now() + 180; el.classList.add('on'); });
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => e.preventDefault()); el.addEventListener('click', e => { if (!e.detail) joy.jump = performance.now() + 180; }); }
@@ -6255,7 +6369,7 @@ const pause = {
   },
   exit() { this.toggle(false, false); setMode('intro'); if (judge.open) toggleJudge(false); $('hud').classList.add('off'); $('intro').hidden = false; requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
   init() {
-    $('bPause').onclick = () => this.toggle(); $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
+    $('bPause').onclick = () => this.toggle(); $('songb').onclick = () => { song.start(); canvas.focus({ preventScroll: true }); }; $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
     for (const id of ['bJudge', 'bCam', 'bPhoto']) $(id).addEventListener('click', () => this.toggle(false, false), true); // elegir una herramienta también reanuda
     try { const n = parseFloat(localStorage.getItem('marea-vol')); if (n >= 0 && n <= 1) snd.vol = n; } catch { /* almacenamiento bloqueado */ }
     $('vol').value = snd.vol; $('vol').oninput = e => { snd.vol = +e.target.value; if (snd.muted && snd.vol) $('bMute').click(); else snd.setMuted(snd.muted); try { localStorage.setItem('marea-vol', snd.vol); } catch { /* sin almacenamiento */ } };
@@ -6381,7 +6495,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -6411,7 +6525,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple, song, whale };   // para curiosos en la consola
 
 </script>
 </body>
