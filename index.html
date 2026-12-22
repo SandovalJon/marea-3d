@@ -54,7 +54,12 @@ kbd{font:inherit;color:var(--brass)}
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
   padding:0 var(--sr) calc(var(--sb) + 4vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
-.ver{font-size:14px;color:var(--bone);opacity:.8}#intro .ver{position:absolute;top:calc(var(--st) + 4px);right:calc(var(--sb) + 4px);text-shadow:0 1px 4px #000a}#help .ver{margin-top:16px}
+.ver{font-size:14px;color:var(--bone);opacity:.8}#intro .ver{position:absolute;top:calc(var(--st) + 4px);right:calc(var(--sb) + 4px);text-shadow:0 1px 4px #000a}#help .ver{margin-top:16px}#bNews{min-height:44px;margin-top:-12px}
+#news{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}#news[open]{display:flex;flex-direction:column}
+#news::backdrop{background:#041016c0}#news h2{font:400 32px/1.1 var(--serif)}#newslist{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+#news h3{font:400 20px/1.2 var(--serif);margin:0}#news section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}#news h4{font:inherit;margin:12px 0 4px;color:var(--bone)}#news h4.nuevo{color:var(--glow)}#news h4.corregido{color:var(--brass)}
+#news ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}#news li+li{margin-top:5px}#news li::marker{color:var(--line)}#news summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}
+@media (max-height:480px){#news{width:min(620px,calc(100vw - 32px));padding:14px 22px}#news h2{font-size:26px}#newslist{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041016d0);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.035em;margin-left:-.05em;text-shadow:0 4px 60px #02101688}
@@ -159,7 +164,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #gfxl{color:var(--dim);margin:18px 0 6px}
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
 #fpsw,#buzzw{min-height:40px}#buzzw[hidden]{display:none}
-.paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden])) #pmenu{visibility:hidden}
+.paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden]),#news[open]) #pmenu{visibility:hidden}
 .paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
 @media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
 @media (max-height:480px) and (min-width:560px){#gfx{grid-template-columns:repeat(5,1fr)}#gfx button,#gfx button:nth-child(n+4){grid-column:auto;border-top:0}}
@@ -199,8 +204,13 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <p class="ver">Versión 35</p>
+  <button class="ver" id="bNews">Versión 36 · <u>Novedades</u></button>
 </section>
+<dialog id="news" aria-labelledby="newst">
+  <h2 id="newst">Novedades</h2>
+  <div id="newslist"><div id="newsnow"></div><details id="newsmore"><summary>Versiones anteriores</summary><div id="newsold"></div></details></div>
+  <button class="btn go" id="newsok">Entendido</button>
+</dialog>
 
 <div id="pause" hidden>
   <div id="pmenu" role="dialog" aria-labelledby="ptitle">
@@ -262,7 +272,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 35</p>
+    <p class="ver">Versión 36</p>
   </div>
 </div>
 
@@ -6690,9 +6700,32 @@ const app = {
     if (isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin copia sin conexión, la página funciona igual */ });
   },
 };
+/** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
+const news = {
+  list: [{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'36', ingame: false,
+  known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
+  save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
+  /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
+  pending() { let s; try { s = +localStorage.getItem('marea-version'); } catch { return []; } if (!s) s = this.known ? this.mine - 1 : this.mine; return this.list.filter(e => e.v > s && e.v <= this.mine); },
+  block(e) {
+    const el = (t, x, c) => { const n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; }, s = el('section'); s.append(el('h3', `Versión ${e.v}`));
+    for (const [k, t] of [['nuevo', 'Nuevo'], ['mejorado', 'Mejorado'], ['corregido', 'Corregido']]) if (e[k]?.length) { const u = el('ul'); u.append(...e[k].map(x => el('li', x))); s.append(el('h4', t, k), u); }
+    return s;
+  },
+  open(show = this.list.slice(0, 1)) {
+    const d = $('news'), old = this.list.filter(e => !show.includes(e)); if (d.open || !show.length) return;
+    $('newsnow').replaceChildren(...show.map(e => this.block(e))); $('newsold').replaceChildren(...old.map(e => this.block(e))); $('newsmore').hidden = !old.length; $('newsmore').open = false;
+    this.ingame = mode !== 'intro'; if (this.ingame) pause.toggle(true); lock.free(); d.showModal(); $('newslist').scrollTop = 0; $('newsok').textContent = this.ingame ? 'Seguir jugando' : 'Entendido'; $('newsok').focus({ preventScroll: true });
+  },
+  init() {
+    const d = $('news'); $('newsok').onclick = () => d.close(); $('bNews').onclick = () => this.open(); d.addEventListener('click', e => e.target === d && d.close()); for (const n of ['keydown', 'keyup']) d.addEventListener(n, e => e.stopPropagation());
+    d.addEventListener('close', () => { this.save(); if (this.ingame) pause.toggle(false); else $('enter').focus({ preventScroll: true }); this.ingame = false; });
+    const p = this.pending(); if (p.length) setTimeout(() => this.open(p), mode === 'intro' ? 500 : 900); else this.save();
+  },
+};
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'35', next: 0, last: 0, busy: false, asking: false, timer: 0,
+  mine: +'36', next: 0, last: 0, busy: false, asking: false, timer: 0,
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -6733,10 +6766,10 @@ const update = {
   resume() {
     let s; try { s = JSON.parse(sessionStorage.getItem('marea-resume')); sessionStorage.removeItem('marea-resume'); } catch { return; } if (!s || !Array.isArray(s.p)) return;
     s.seen.forEach(k => seen.add(k)); seen.add('hi'); $('enter').click(); player.p.fromArray(s.p); player.v.set(0, 0, 0); player.yaw = s.yaw; player.pitch = s.pitch; player.dive = !!s.dive; if (s.dive) player.ground = false;
-    setMoon(s.el, s.az); moon.el = s.el; moon.az = s.az; U.uTide.value = s.tide; if (s.muted) $('bMute').click(); toast(`Actualizado a la versión ${this.mine}`, 4000);
+    setMoon(s.el, s.az); moon.el = s.el; moon.az = s.az; U.uTide.value = s.tide; if (s.muted) $('bMute').click();
   },
   init() {
-    for (const id of ['bUpdate', 'pCheck', 'pUpdate']) $(id).onclick = () => this.press(); this.paint(); this.resume(); this.check(); setInterval(() => document.hidden || this.check(), 300000);
+    for (const id of ['bUpdate', 'pCheck', 'pUpdate']) $(id).onclick = () => this.press(); this.paint(); this.resume(); news.init(); this.check(); setInterval(() => document.hidden || this.check(), 300000);
     document.addEventListener('visibilitychange', () => document.hidden || this.check()); addEventListener('online', () => this.check());
   },
 };
@@ -6869,7 +6902,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple, song, whale, weather, update, hunt, relics, life, layers };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, relics, life, layers };   // para curiosos en la consola
 
 </script>
 </body>
