@@ -155,7 +155,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 11</p>
+  <p class="ver">Versión 12</p>
 </section>
 
 <div id="hud" class="off">
@@ -195,7 +195,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 11</p>
+    <p class="ver">Versión 12</p>
   </div>
 </div>
 
@@ -5721,7 +5721,7 @@ function buildStones() {
   for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; s.userData.raw = new THREE.MeshBasicMaterial({ color: 0xffffff }); scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, bell: null, hops: 0, t: 0 }); }
 }
 function throwStone(target, bell = null) {
-  const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(.18, d / (bell ? 30 : 24));
+  const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
   s.on = true; s.t = 0; s.hops = 0; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
@@ -5732,7 +5732,7 @@ function stoneHits(s, dt) {
     for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
       const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0) continue; s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
       if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.set(0, 0, 0); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
-      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else struck(o, 1, s.v);
+      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); s.bell = null; } else struck(o, 1, s.v);
       if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), !!b?.glass); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
     }
   }
@@ -5741,7 +5741,7 @@ function stepStones(dt) {
   for (const s of stones) {
     s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; stoneHits(s, dt); s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
-    if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.r + .25) { ringBell(s.bell, 1, s.v); s.v.multiplyScalar(-.25); s.bell = null; }
+    if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); s.v.multiplyScalar(-.25); s.bell = null; }
     if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
       ripple(s.p.x, s.p.z, .38, -.24); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
@@ -5988,7 +5988,7 @@ canvas.addEventListener('pointerup', release); canvas.addEventListener('pointerc
 canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'orbit') { orbit.dist = clamp(orbit.dist * Math.exp(e.deltaY * .001), 9, 70); orbit.idle = 0; } else if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, 14); }, { passive: false });
 function act(h) {
-  if (h.kind === 'bell') { h.t < 7 ? ringBell(h.ref, 1, h.d) : throwStone(h.ref.pos, h.ref); }
+  if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); throwStone(h.ref.pos, h.ref); } // hundida: avisa de que el mar la ahoga
   else if (h.kind === 'astro') { astro.spin = 1.6; pulse(astro.group.position, .8); snd.chime(); }
   else if (h.kind === 'light') { light.on = !light.on; snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, false); toast(light.on ? 'El faro vuelve a girar' : 'Faro apagado. Ahora manda la luna.'); }
   else if (h.kind === 'whale') { snd.whale(whale.obj.position); pulse(whale.obj.position, 1); }
@@ -6168,7 +6168,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
+window.MAREA = { advance, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
 
 </script>
 </body>
