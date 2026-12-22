@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#06141a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Marea">
 <link rel="canonical" href="https://sandovaljon.github.io/marea-3d/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -107,6 +110,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 :is(#jump,#dive) svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :is(#jump,#dive).on{background:#efe6d2c9;color:var(--ink)}
 @media (pointer:coarse){#joy{display:block}#jump,.swim #dive{display:grid}}
+#bInstall[hidden],.app :is(#bFull,#pFull){display:none!important}
 #hud.orbit :is(#joy,#jump,#dive){display:none}
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){#toast{bottom:calc(var(--sb) + 226px)}}
 
@@ -187,8 +191,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 <section id="intro" hidden>
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 26</p>
+  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
+  <p class="ver">Versión 27</p>
 </section>
 
 <div id="pause" hidden>
@@ -242,10 +246,11 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>La melodía</dt><dd>Con las siete campanas despiertas, la ballena canta. Pulsa <kbd>E</kbd> o «Escuchar», mira qué campanas brillan y tócalas en el mismo orden.</dd>
       <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
+      <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 26</p>
+    <p class="ver">Versión 27</p>
   </div>
 </div>
 
@@ -6410,6 +6415,18 @@ const photo = {
   },
 };
 /** Pantalla completa de toda la página (interfaz incluida), con prefijo para Safari. */
+/** App instalable: copia sin conexión y botón Instalar cuando el navegador lo permite. */
+const app = {
+  ask: null,
+  init() {
+    if (MOBILE && !document.fullscreenElement && matchMedia('(display-mode: fullscreen)').matches) document.body.classList.add('app');   // instalada ya abre a pantalla completa
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; $('bInstall').hidden = false; });
+    addEventListener('appinstalled', () => { this.ask = null; $('bInstall').hidden = true; toast('Instalada. Ya puedes jugar sin internet.', 6000); });
+    $('bInstall').onclick = async () => { const e = this.ask; if (!e) return; this.ask = null; $('bInstall').hidden = true; await e.prompt(); };
+    if (isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin copia sin conexión, la página funciona igual */ });
+  },
+};
+app.init();
 const full = {
   t: -1e4,
   root: document.documentElement, get on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },

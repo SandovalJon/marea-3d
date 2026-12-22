@@ -16,3 +16,5 @@ Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va inc
 | Cámara orbital, foto, pantalla completa, silencio | C, P, F, M | Botones |
 
 `?q=low` y `?q=high` fuerzan la calidad gráfica.
+
+Se puede instalar como app (PWA) y jugar sin internet: `manifest.webmanifest`, `sw.js` e iconos acompañan a `index.html`.

@@ -1,0 +1,23 @@
+{
+  "id": "/marea-3d/",
+  "name": "MAREA · la luna obedece",
+  "short_name": "Marea",
+  "description": "Un mundo 3D donde arrastras la luna y el mar te sigue. Funciona sin conexión.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#06141a",
+  "theme_color": "#06141a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "portada.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide", "label": "El templo bajo la luna" },
+    { "src": "captura-movil.jpg", "sizes": "720x1480", "type": "image/jpeg", "form_factor": "narrow", "label": "Marea en el celular" }
+  ]
+}
