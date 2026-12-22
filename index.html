@@ -66,7 +66,11 @@ h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.035em;margi
 #tools button:hover{background:#efe6d21c}
 #tools button[aria-pressed=true]{color:var(--ink);background:var(--bone)}
 #tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#tools .wide{padding:0 14px;color:var(--brass)}
+#tools .wide{padding-inline:14px;color:var(--brass)}
+#tools kbd{font-size:12px;line-height:1;color:var(--dim)}
+#tools button[aria-pressed=true] kbd{color:inherit}
+@media (hover:hover) and (pointer:fine){#tools button{height:56px;padding-top:7px;padding-bottom:7px;align-content:space-between}}
+@media (pointer:coarse){#tools kbd{display:none}}
 #moon{bottom:var(--sb);left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 36px));background:var(--panel);border-radius:4px;padding:9px 16px 7px}
 #moon label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim)}
 #moon output{color:var(--bone);font-variant-numeric:tabular-nums}
@@ -94,7 +98,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #split span{position:absolute;top:38%;padding:5px 12px;background:var(--panel);border-radius:3px;white-space:nowrap;font-size:14px;pointer-events:none}
 #split .l{right:36px}#split .r{left:36px;color:var(--brass)}
 #split.auto{pointer-events:none}#split.auto::after{display:none}
-#judge{top:calc(var(--st) + 64px);right:var(--sr);width:292px;max-height:calc(100dvh - 190px);overflow:auto;background:var(--panel);border-radius:4px;padding:16px;overscroll-behavior:contain}
+#judge{top:calc(var(--st) + 76px);right:var(--sr);width:292px;max-height:calc(100dvh - 202px);overflow:auto;background:var(--panel);border-radius:4px;padding:16px;overscroll-behavior:contain}
 #judge h2{font:400 21px/1.2 var(--serif);margin-bottom:12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
 .seg button{min-height:40px}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
@@ -125,7 +129,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #hud:has(#judge.open) #toast{bottom:auto;top:calc(var(--st) + 150px)}
   #judge.open~#joy{display:none}
   #split span{top:30%}
-  #bells{top:calc(var(--st) + 62px)}#tools{left:var(--sl);justify-content:space-between}
+  #bells{top:calc(var(--st) + 76px)}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
 @media (max-height:480px){#joy{bottom:var(--sb)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
@@ -153,12 +157,12 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 <div id="hud" class="off">
   <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span></div>
   <div id="tools">
-    <button class="wide" id="bJudge" aria-pressed="false" title="Modo juez (J)">Comparar</button>
-    <button id="bCam" aria-pressed="false" title="Cámara orbital (C)" aria-label="Cámara orbital"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg></button>
-    <button id="bPhoto" title="Modo foto (P)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
-    <button id="bFull" aria-pressed="false" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-    <button id="bMute" aria-pressed="false" title="Silenciar (M)" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path id="waves" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path id="cross" d="M16 9.500l5 5M21 9.500l-5 5" hidden/></svg></button>
-    <button id="bHelp" title="Ayuda (H)" aria-label="Ayuda"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 117 0c0 2.300-3.500 2.700-3.500 5.200M12 18.500v.01"/></svg></button>
+    <button class="wide" id="bJudge" aria-keyshortcuts="J" aria-pressed="false" title="Modo juez (J)">Comparar<kbd aria-hidden="true">J</kbd></button>
+    <button id="bCam" aria-keyshortcuts="C" aria-pressed="false" title="Cámara orbital (C)" aria-label="Cámara orbital"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3"/></svg><kbd aria-hidden="true">C</kbd></button>
+    <button id="bPhoto" aria-keyshortcuts="P" title="Modo foto (P)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">P</kbd></button>
+    <button id="bFull" aria-keyshortcuts="F" aria-pressed="false" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><kbd aria-hidden="true">F</kbd></button>
+    <button id="bMute" aria-keyshortcuts="M" aria-pressed="false" title="Silenciar (M)" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path id="waves" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path id="cross" d="M16 9.500l5 5M21 9.500l-5 5" hidden/></svg><kbd aria-hidden="true">M</kbd></button>
+    <button id="bHelp" aria-keyshortcuts="H" title="Ayuda (H)" aria-label="Ayuda"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 117 0c0 2.300-3.500 2.700-3.500 5.200M12 18.500v.01"/></svg><kbd aria-hidden="true">H</kbd></button>
   </div>
   <div id="judge" hidden>
     <h2>Compruébalo tú</h2>
