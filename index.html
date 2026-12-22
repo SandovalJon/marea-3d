@@ -183,7 +183,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 22</p>
+  <p class="ver">Versión 23</p>
 </section>
 
 <div id="pause" hidden>
@@ -236,7 +236,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 22</p>
+    <p class="ver">Versión 23</p>
   </div>
 </div>
 
@@ -5682,12 +5682,16 @@ const snd = {
   ctx: null, muted: false, vol: 1, shore: 0,
   start() {
     if (this.ctx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const c = this.ctx = new AC({ latencyHint: LOW ? 'balanced' : 'interactive' }), t = c.currentTime;
+    const c = this.ctx = new AC({ latencyHint: LOW ? .06 : 'interactive' }), t = c.currentTime;
     this.master = c.createGain(); this.master.gain.setValueAtTime(0, t); this.master.gain.linearRampToValueAtTime(this.muted ? 0 : .8 * this.vol, t + 2.5);
-    const comp = c.createDynamicsCompressor(); this.master.connect(comp).connect(c.destination);
+    const comp = c.createDynamicsCompressor(), pre = c.createGain(), soft = c.createWaveShaper(), curve = new Float32Array(2049);
+    // Techo suave: hasta .6 no toca nada; por encima redondea en vez de recortar. La curva cubre señales de hasta ±2
+    for (let i = 0; i < 2049; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); curve[i] = Math.sign(x) * (a < .6 ? a : .6 + .34 * Math.tanh((a - .6) / .34)); }
+    soft.curve = curve; pre.gain.value = .5; let bus = this.master; if (LOW) { const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 95; hp.Q.value = .5; bus = bus.connect(hp); } // un altavoz pequeño no da esos graves: solo vibra
+    bus.connect(comp).connect(pre).connect(soft).connect(c.destination); this.spots = [];
     // Reverberación: respuesta al impulso generada
-    const L = c.sampleRate * 4, ir = c.createBuffer(2, L, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
-    this.rev = c.createConvolver(); this.rev.buffer = ir; const rg = c.createGain(); rg.gain.value = .55; this.rev.connect(rg).connect(this.master);
+    const CH = LOW ? 1 : 2, L = c.sampleRate * (LOW ? 2.6 : 4), ir = c.createBuffer(CH, L, c.sampleRate); for (let ch = 0; ch < CH; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
+    this.rev = c.createConvolver(); this.rev.buffer = ir; if (LOW) { this.rev.channelCount = 1; this.rev.channelCountMode = 'explicit'; } const rg = c.createGain(); rg.gain.value = .55; this.rev.connect(rg).connect(this.master);
     const N = c.sampleRate * 5, nb = this.noise = c.createBuffer(1, N, c.sampleRate), d = nb.getChannelData(0); let b = 0; for (let i = 0; i < N; i++) { b = b * .97 + (Math.random() * 2 - 1) * .1; d[i] = b * 1.6; }
     const bed = (type, f, q, rate) => { const s = c.createBufferSource(); s.buffer = nb; s.loop = true; s.playbackRate.value = rate; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = c.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(this.master); s.start(0, Math.random() * 4); return { g: g.gain, f: fl.frequency }; };
     this.surf = bed('lowpass', 700, .4, 1); this.hiss = bed('highpass', 2600, .3, 1.6); this.wind = bed('bandpass', 420, 1.6, .7);
@@ -5696,7 +5700,16 @@ const snd = {
     this.pad = [0, 1, 2, 3].map(i => [-4, 4].map(det => { const o = c.createOscillator(); o.type = i ? 'triangle' : 'sine'; o.detune.value = det + i; o.frequency.value = 73.4 * (i + 1); const g = c.createGain(); g.gain.value = i ? .5 : .9; o.connect(g).connect(this.padF); o.start(); return o; }));
     this.nextChord = 0; this.cast();
   },
-  pan(x, y, z) { const p = this.ctx.createPanner(); p.panningModel = LOW ? 'equalpower' : 'HRTF'; p.refDistance = 9; p.rolloffFactor = .8; p.positionX.value = x; p.positionY.value = y; p.positionZ.value = z; p.connect(this.master); p.connect(this.rev); return p; },
+  /** Coloca un sonido en el mundo. En móvil, con volumen y balance propios: mucho más ligero y sin saltos al girar la cámara. */
+  pan(x, y, z, ref = 9) {
+    if (LOW) { const c = this.ctx, g = c.createGain(), s = c.createStereoPanner?.(), o = { g: g.gain, s: s?.pan, x, y, z, ref, end: c.currentTime + 11 }; g.connect(this.rev); (s ? g.connect(s) : g).connect(this.master); this.place(o); this.spots.push(o); return g; }
+    const p = this.ctx.createPanner(); p.panningModel = LOW ? 'equalpower' : 'HRTF'; p.refDistance = ref; p.rolloffFactor = .8; p.positionX.value = x; p.positionY.value = y; p.positionZ.value = z; p.connect(this.master); p.connect(this.rev); return p;
+  },
+  place(o, k) {
+    const p = camera.position, dx = o.x - p.x, dy = o.y - p.y, dz = o.z - p.z, d = Math.hypot(dx, dy, dz) || 1, m = camera.matrixWorld.elements, t = this.ctx.currentTime;
+    const g = o.ref / (o.ref + .8 * (Math.max(d, o.ref) - o.ref)), s = clamp((dx * m[0] + dy * m[1] + dz * m[2]) / d, -1, 1) * .8;
+    if (k) { o.g.setTargetAtTime(g, t, k); o.s?.setTargetAtTime(s, t, k); } else { o.g.value = g; if (o.s) o.s.value = s; }
+  },
   env(node, t, a, peak, dec) { const g = this.ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); node.connect(g); return g; },
   tone(type, f, t, a, peak, dec, out) { const o = this.ctx.createOscillator(); o.type = type; o.frequency.value = f; this.env(o, t, a, peak, dec).connect(out); o.start(t); o.stop(t + a + dec + .05); return o; },
   burst(f, q, peak, dec, out, type = 'bandpass') { const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(); s.buffer = this.noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q; s.connect(fl); this.env(fl, c.currentTime, .004, peak, dec).connect(out); s.start(0, Math.random() * 3, dec + .1); },
@@ -5705,7 +5718,7 @@ const snd = {
   /* Cada campana se graba una vez en memoria, fuera del hilo de sonido. Sintetizar cada golpe en vivo son 20 osciladores
      durante 9 s: con varios seguidos, un móvil modesto no llega y se queda mudo. */
   async cast() {
-    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 24000; if (!OC) return;
+    const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = this.ctx?.sampleRate || 48000; if (!OC) return; // a la misma frecuencia que la salida: no hay que convertir nada
     for (const b of bells) try {
       const c = new OC(1, sr * 9.2, sr);
       for (const [r, a, d] of this.partials) for (const [f, g, e] of [[r, a * .42, d], [r * 1.0022, a * .2, d * .9]]) {
@@ -5724,24 +5737,25 @@ const snd = {
     const out = c.createBiquadFilter(), g = c.createGain(), long = drowned ? 2.4 : 9.1; out.type = 'lowpass'; out.frequency.value = drowned ? 260 : 9000; out.connect(g).connect(this.pan(b.pos.x, b.pos.y, b.pos.z));
     const v = { b, g, end: t + long, stop() {} }; this.voices.push(v);
     if (b.tape) {
-      const s = c.createBufferSource(), e = c.createGain(); s.buffer = b.tape; e.gain.setValueAtTime(power, t); if (drowned) e.gain.exponentialRampToValueAtTime(.0001, t + long); s.connect(e).connect(out); s.start(t); s.stop(t + long); v.stop = x => s.stop(x);
-    } else { const L = this.partials.slice(0, 5).map(([r, a, d]) => this.tone('sine', b.freq * r, t, .003, a * power * .55, Math.min(d, 4) * (drowned ? .25 : 1), out)); v.stop = x => L.forEach(o => o.stop(x)); }
+      const s = c.createBufferSource(), e = c.createGain(); s.buffer = b.tape; e.gain.setValueAtTime(power * .8, t); if (drowned) e.gain.exponentialRampToValueAtTime(.0001, t + long); s.connect(e).connect(out); s.start(t); s.stop(t + long); v.stop = x => s.stop(x);
+    } else { const L = this.partials.slice(0, 5).map(([r, a, d]) => this.tone('sine', b.freq * r, t, .003, a * power * .45, Math.min(d, 4) * (drowned ? .25 : 1), out)); v.stop = x => L.forEach(o => o.stop(x)); }
     if (!drowned) this.burst(3200, .8, .35 * power, .05, out);
   },
   plink(x, z, y, f = 1) { if (!this.ctx) return; const t = this.ctx.currentTime, p = this.pan(x, y, z), o = this.tone('sine', 520 * f, t, .002, .28, .22, p); o.frequency.exponentialRampToValueAtTime(1500 * f, t + .09); this.burst(1500, .7, .5, .16, p); },
-  splash(x, y, z, k) { if (this.ctx) { this.burst(700, .5, Math.min(1.6, k), .5, this.pan(x, y, z), 'lowpass'); this.burst(3000, .5, Math.min(.6, k * .4), .35, this.pan(x, y, z)); } },
+  splash(x, y, z, k) { if (this.ctx) { const p = this.pan(x, y, z); this.burst(700, .5, Math.min(1.2, k), .5, p, 'lowpass'); this.burst(3000, .5, Math.min(.45, k * .3), .35, p); } },
   knock(x, y, z, k, glass) { if (!this.ctx) return; const t = this.ctx.currentTime, p = this.pan(x, y, z); if (glass) { this.tone('sine', 1900 + Math.random() * 500, t, .001, .10 * k, .3, p); this.tone('sine', 3700, t, .001, .05 * k, .16, p); } else { this.tone('triangle', 130 + Math.random() * 50, t, .002, .5 * k, .12, p); this.burst(500, 1, .5 * k, .08, p); } },
   step(kind) { if (this.ctx) kind === 'water' ? this.burst(900, .6, .35, .22, this.master) : kind === 'stone' ? this.burst(1300, 1.2, .16, .06, this.master) : this.burst(2400, .5, .15, .13, this.master); },
   star(i) { if (!this.ctx) return; const f = [587.33, 698.46, 783.99, 880, 1046.5, 1174.66, 1396.91][i % 7] * (i % 3 ? 1 : 2), t = this.ctx.currentTime; this.tone('sine', f, t, .005, .12, 1.8, this.rev); this.tone('sine', f * 2.01, t, .005, .04, .9, this.rev); this.tone('sine', f, t, .005, .05, .6, this.master); },
   whale(pos) { // canto: glissandos largos con vibrato
-    if (!this.ctx) return; const c = this.ctx, p = this.pan(pos.x, pos.y, pos.z); p.refDistance = 40; let t = c.currentTime + .05;
+    if (!this.ctx) return; const c = this.ctx, p = this.pan(pos.x, pos.y, pos.z, 40); let t = c.currentTime + .05;
     for (const [a, b, d] of [[210, 340, 1.8], [330, 150, 2.6], [160, 420, 1.5], [400, 120, 3.2]]) { for (const [m, g] of [[1, .22], [2.01, .07], [.5, .12]]) { const o = c.createOscillator(), e = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.frequency.setValueAtTime(a * m, t); o.frequency.exponentialRampToValueAtTime(b * m, t + d); l.frequency.value = 5.2; lg.gain.value = 5 * m; l.connect(lg).connect(o.frequency); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + d * .3); e.gain.linearRampToValueAtTime(0, t + d); o.connect(e).connect(p); o.start(t); l.start(t); o.stop(t + d); l.stop(t + d); } t += d * .92; }
   },
   chime() { NOTES.forEach((f, i) => setTimeout(() => this.star(i), i * 130)); },
   setMuted(m) { this.muted = m; if (this.ctx) this.master.gain.setTargetAtTime(m ? 0 : .8 * this.vol, this.ctx.currentTime, .12); },
   update(time) {
     const c = this.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime, L = c.listener, p = camera.position, f = V3(0, 0, -1).applyQuaternion(camera.quaternion);
-    if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
+    if (LOW) { if (t - (this.placed || 0) > .1) { this.placed = t; this.spots = this.spots.filter(o => o.end > t); for (const o of this.spots) this.place(o, .07); } }
+    else if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
     const sw = .5 + .5 * Math.sin(time * .62), near = 1 - smooth(1, 14, p.y - U.uTide.value);
     this.surf.g.setTargetAtTime((.16 + sw * .22) * (.35 + near * .65), t, .3); this.surf.f.setTargetAtTime(420 + sw * 700, t, .3); this.hiss.g.setTargetAtTime(sw ** 3 * .05 * near, t, .3); this.wind.g.setTargetAtTime(.10 + .10 * smooth(2, 16, p.y) + .05 * Math.sin(time * .23), t, .5); this.wind.f.setTargetAtTime(380 + 160 * Math.sin(time * .31), t, .5);
     this.padF.frequency.setTargetAtTime(320 + U.uMoonT.value * 900 + U.uAwake.value * 500, t, .6);
@@ -5947,7 +5961,7 @@ function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.
 function ringBell(b, power = 1, dir) {
   const under = U.uTide.value > b.mouth + .3; b.vel += (dir ? Math.sign(dir.x * Math.sin(b.pivot.rotation.y) + dir.z * Math.cos(b.pivot.rotation.y)) || 1 : 1) * (under ? .25 : 1.5) * power; snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast('El mar la ahoga. Baja la luna para que se retire el agua.'); return; }
-  b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(18);
+  b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
   if (!b.rung) {
     b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
