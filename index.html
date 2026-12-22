@@ -97,6 +97,11 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gr
 input[type=range]::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--brass),var(--bone),var(--glow))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--bone) 55%,#b9ad92);box-shadow:0 0 14px #efe6d299}
 input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radius:50%;background:var(--bone);box-shadow:0 0 14px #efe6d299}
+@media (pointer:coarse){ /* en el móvil: una sola fila fina */
+  #moon{display:flex;align-items:center;gap:10px;width:206px;height:40px;padding:0 12px 0 14px;border-radius:20px;background:#07192080}
+  #moon label{order:2;flex:none;font-size:12px}#moon label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #moon output{min-width:42px;text-align:right}#moon input{flex:1;min-width:0;height:40px}
+}
 #toast{bottom:calc(var(--sb) + 84px);left:50%;transform:translate(-50%,8px);max-width:min(480px,calc(100vw - 36px));text-align:center;
   font:400 18px/1.35 var(--serif);text-shadow:0 1px 10px #000,0 0 3px #000;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;text-wrap:balance}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -172,7 +177,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
-@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
+@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -192,7 +197,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
-  <p class="ver">Versión 30</p>
+  <p class="ver">Versión 29</p>
 </section>
 
 <div id="pause" hidden>
@@ -250,7 +255,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 30</p>
+    <p class="ver">Versión 29</p>
   </div>
 </div>
 
@@ -6537,7 +6542,7 @@ function frame(ms) {
   requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   if (judge.auto !== null) { judge.auto += dt; const k = smooth(1.3, 4, judge.auto); setSplit(1 - k); if (k >= 1) { judge.auto = null; $('split').hidden = true; } }
   simulate(dt); sim.step(dt); renderFrame(ms / 1000);
-  $('tideout').textContent = `Marea ${(U.uTide.value < 0 ? '−' : '+') + Math.abs(U.uTide.value).toFixed(1).replace('.', ',')} m`; stats(ms / 1000);
+  $('tideout').textContent = `${MOBILE ? '' : 'Marea '}${(U.uTide.value < 0 ? '−' : '+') + Math.abs(U.uTide.value).toFixed(1).replace('.', ',')} m`; stats(ms / 1000);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
 function phase(p) { const k = Math.cos(p * Math.PI) * 46; $('phase').setAttribute('d', `M50 4A46 46 0 0 1 50 96A${Math.abs(k)} 46 0 0 ${k > 0 ? 0 : 1} 50 4Z`); }
