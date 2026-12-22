@@ -9,6 +9,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#06141a">
+<link rel="canonical" href="https://sandovaljon.github.io/marea-3d/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://sandovaljon.github.io/marea-3d/">
+<meta property="og:image" content="https://sandovaljon.github.io/marea-3d/portada.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un templo con campanas en una laguna, bajo una gran luna, junto al título Marea">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="MAREA · la luna obedece">
 <meta property="og:description" content="Arrastra la luna: cambian la marea, la luz y la música. Mundo 3D en un solo archivo HTML.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306141a'/%3E%3Ccircle cx='16' cy='12' r='7' fill='%23efe6d2'/%3E%3Cpath d='M4 23q6-4 12 0t12 0' stroke='%236ff0d8' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
@@ -88,7 +98,12 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #tip.on{opacity:1}
 #joy{left:calc(var(--sl) + 4px);bottom:calc(var(--sb) + 92px);width:118px;height:118px;border-radius:50%;border:1px solid var(--line);background:#07192066;touch-action:none;display:none}
 #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#efe6d2c9}
-@media (pointer:coarse){#joy{display:block}}
+#jump{right:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 112px);width:78px;height:78px;padding:0;border-radius:50%;border:1px solid var(--line);background:#07192066;color:var(--bone);touch-action:none;display:none;place-items:center;-webkit-tap-highlight-color:transparent}
+#jump svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#jump.on{background:#efe6d2c9;color:var(--ink)}
+@media (pointer:coarse){#joy{display:block}#jump{display:grid}}
+#hud.orbit :is(#joy,#jump){display:none}
+@media (pointer:coarse) and (max-width:640px) and (min-height:481px){#toast{bottom:calc(var(--sb) + 226px)}}
 
 #aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
 #hud.locked #aim{opacity:.85}#aim.hot{transform:scale(2);background:var(--glow)}
@@ -130,12 +145,12 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #judge{left:var(--sl);width:auto;top:auto;bottom:calc(var(--sb) + 84px);max-height:46dvh;padding:12px 14px}
   #judge h2{display:none}#split::after{top:36%}#judge #stats{font-size:12.5px}
   #hud:has(#judge.open) #toast{bottom:auto;top:calc(var(--st) + 150px)}
-  #judge.open~#joy{display:none}
+  #judge.open~:is(#joy,#jump){display:none}
   #split span{top:30%}
   #bells{top:calc(var(--st) + 76px)}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
-@media (max-height:480px){#joy{bottom:var(--sb)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
+@media (max-height:480px){#joy{bottom:var(--sb)}#jump{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 74px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -155,7 +170,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 13</p>
+  <p class="ver">Versión 14</p>
 </section>
 
 <div id="hud" class="off">
@@ -176,6 +191,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <div id="stats"></div>
   </div>
   <div id="joy" aria-hidden="true"><i></i></div>
+  <button id="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="M12 17V5M6.500 10.500L12 5l5.500 5.500M6 20.500h12"/></svg></button>
   <div id="toast" role="status"></div>
   <div id="aim" aria-hidden="true"></div>
   <div id="tip"></div>
@@ -186,7 +202,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <dl>
-      <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda.</dd>
+      <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. <kbd>Esc</kbd> libera el cursor para usar los botones y un clic en la escena lo devuelve. En el móvil, desliza el dedo.</dd>
       <dt>Mover la luna</dt><dd>Apúntale, mantén el clic y mueve el ratón. Alta, sube la marea; baja, se retira.</dd>
       <dt>Lanzar piedras</dt><dd>Haz clic en el agua. Si el ángulo es rasante, rebotan.</dd>
@@ -194,8 +210,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
-    <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 13</p>
+    <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
+    <p class="ver">Versión 14</p>
   </div>
 </div>
 
@@ -5787,12 +5803,19 @@ function updateMoon(dt, instant) {
 let pulseI = 0;
 function pulse(p, a) { const i = pulseI = (pulseI + 1) % 4; U.uPulse.value[i].set(p.x, p.y, p.z, .1); U.uPulseA.value[i] = a; }
 let awakened = false;
+/** Las campanas despiertas se guardan en el navegador y siguen ahí en la próxima visita. */
+function saveBells() { try { localStorage.setItem('marea-bells', bells.filter(b => b.rung).map(b => b.idx).join('')); } catch { /* sin almacenamiento */ } }
+function loadBells() {
+  let s = ''; try { s = localStorage.getItem('marea-bells') || ''; } catch { /* almacenamiento bloqueado */ }
+  for (const b of bells) b.rung = s.includes(b.idx); if (bells.every(b => b.rung)) { awakened = whale.calling = true; whale.target = 2.1; }
+}
+function sleepBells() { for (const b of bells) b.rung = false; awakened = whale.calling = false; whale.target = 1; saveBells(); drawBells(); }
 function ringBell(b, power = 1, dir) {
   const under = U.uTide.value > b.mouth + .3; b.vel += (dir ? Math.sign(dir.x * Math.sin(b.pivot.rotation.y) + dir.z * Math.cos(b.pivot.rotation.y)) || 1 : 1) * (under ? .25 : 1.5) * power; snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast('El mar la ahoga. Baja la luna para que se retire el agua.'); return; }
   b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(18);
   if (!b.rung) {
-    b.rung = true; const n = bells.filter(q => q.rung).length; drawBells();
+    b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
     else if (!awakened) { awakened = true; toast('Las siete. Mira al cielo.', 7000); whale.target = 2.1; whale.calling = true; setTimeout(() => { snd.whale(whale.obj.position); snd.chime(); }, 1800); }
   }
@@ -5857,9 +5880,9 @@ function linkStar(i) {
 let mode = 'intro';                      // intro | walk | orbit
 const player = { p: V3(0, 0, 36.5), v: V3(), yaw: 0, pitch: .03, ground: true, walk: 0, side: 1, eye: 0, rip: 0 };
 const orbit = { yaw: .5, pitch: .16, dist: 27, idle: 9 };
-const keys = new Set(), joy = { x: 0, y: 0, id: null };
+const keys = new Set(), joy = { x: 0, y: 0, id: null, jump: 0 };      // jump: hasta cuándo vale un toque en Saltar
 const trans = { t: 1, p: V3(), q: new THREE.Quaternion() };
-function setMode(m) { if (m === mode) return; trans.t = 0; trans.p.copy(camera.position); trans.q.copy(camera.quaternion); mode = m; $('bCam').setAttribute('aria-pressed', m === 'orbit'); if (m === 'orbit') orbit.idle = 0; }
+function setMode(m) { if (m === mode) return; trans.t = 0; trans.p.copy(camera.position); trans.q.copy(camera.quaternion); mode = m; $('bCam').setAttribute('aria-pressed', m === 'orbit'); $('hud').classList.toggle('orbit', m === 'orbit'); if (m === 'orbit') orbit.idle = 0; }
 const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _look = new THREE.Object3D();
 
 const _s = { y: 0, body: null };
@@ -5901,7 +5924,7 @@ function updatePlayer(dt) {
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
   const g = groundAt(p.x, p.z), on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
   if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
-  if (keys.has('Space') && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
+  if ((keys.has('Space') || performance.now() < joy.jump) && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
   if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
   else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
@@ -6038,6 +6061,9 @@ addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', ()
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
   el.addEventListener('pointerdown', e => { joy.id = e.pointerId; el.setPointerCapture(e.pointerId); mv(e); }); el.addEventListener('pointermove', e => e.pointerId === joy.id && mv(e));
   const up = () => { joy.id = null; joy.x = joy.y = 0; k.style.transform = ''; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+{ const el = $('jump'), up = () => { keys.delete('Space'); el.classList.remove('on'); }; // mantenerlo pulsado sigue saltando
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('Space'); joy.jump = performance.now() + 180; el.classList.add('on'); });
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => e.preventDefault()); el.addEventListener('click', e => { if (!e.detail) joy.jump = performance.now() + 180; }); }
 
 /* ══════════════════════════════════════════════════════════════════════
    9. Interfaz y modo juez
@@ -6061,7 +6087,7 @@ function playLayers() {
   ['pbr', 'shadows', 'reflections', 'waves', 'fog', 'particles', 'bloom', 'rays', 'dof', 'grade'].forEach((k, i) => at(3000 + i * 1450, () => { fx[k] = 1; syncFx(); toast(FX_INFO[k], 1400); }));
   at(3000 + 10 * 1450 + 600, () => { stopLayers(); toast('Todo junto, en tiempo real'); });
 }
-function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else canvas.focus(); }
+function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; $('bReset').hidden = !bells.some(b => b.rung); v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else canvas.focus(); }
 const photo = {
   on: false, keep: null,
   toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); lock.free(); } else { view.focusLock = 0; lock.take(); } },
@@ -6108,13 +6134,14 @@ function wireUI() {
   $('seg').addEventListener('click', e => { if (e.target.dataset.m) { stopLayers(); setJudge(e.target.dataset.m); } });
   $('bLayers').onclick = playLayers; $('bJudge').onclick = () => toggleJudge(); $('bCam').onclick = () => setMode(mode === 'orbit' ? 'walk' : 'orbit'); $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
   $('bHelp').onclick = () => toggleHelp(); $('helpClose').onclick = () => toggleHelp(false);
+  { let armed = 0; $('bReset').onclick = () => { if (performance.now() > armed) { armed = performance.now() + 4000; $('bReset').textContent = 'Toca otra vez para confirmar'; setTimeout(() => $('bReset').textContent = 'Dormir las campanas', 4000); return; } armed = 0; $('bReset').textContent = 'Dormir las campanas'; sleepBells(); toggleHelp(false); toast('Las siete campanas duermen otra vez.'); }; }
   $('bMute').onclick = () => { const m = !snd.muted; snd.setMuted(m); $('bMute').setAttribute('aria-pressed', m); $('waves').toggleAttribute('hidden', m); $('cross').toggleAttribute('hidden', !m); $('waves').style.display = m ? 'none' : ''; $('cross').style.display = m ? '' : 'none'; };
   $('cross').style.display = 'none';
   $('bShare').onclick = async () => { if (!sky.links.length) { toggleHelp(false); toast('Primero une dos estrellas arrastrando de una a otra.'); return; } try { await navigator.clipboard.writeText(location.href); toggleHelp(false); toast('Enlace copiado. Quien lo abra verá tu constelación.'); } catch { prompt('Copia tu enlace:', location.href); } };
   $('moonr').value = moon.tel; $('moonr').oninput = e => { setMoon(+e.target.value); hint('tide', 'La marea sigue a la luna'); };
   const s = $('split'); let drag = false; s.addEventListener('pointerdown', e => { drag = true; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', e => drag && setSplit(e.clientX / innerWidth)); s.addEventListener('pointerup', () => drag = false); s.addEventListener('pointercancel', () => drag = false);
   s.addEventListener('keydown', e => { if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { setSplit(view.split + (e.code === 'ArrowLeft' ? -.03 : .03)); e.stopPropagation(); e.preventDefault(); } });
-  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = true, 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else lock.take(); if (!j) setTimeout(() => hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Mira con el ratón y camina con WASD. Mantén el clic sobre la luna para moverla.', 6500), 2300); };
+  const enter = j => { if (mode !== 'intro') return; judge.auto = null; setJudge('full'); snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = true, 700); $('hud').classList.remove('off'); canvas.focus(); if (j) toggleJudge(true); else lock.take(); if (!j) setTimeout(() => { const n = bells.filter(b => b.rung).length; if (n) hint('hi', n === 7 ? 'Las siete campanas siguen despiertas.' : `Tus campanas siguen despiertas: ${n} de 7.`, 5000); else hint('hi', MOBILE ? 'Arrastra la luna con el dedo. Toca el agua.' : 'Mira con el ratón y camina con WASD. Mantén el clic sobre la luna para moverla.', 6500); }, 2300); };
   $('enter').onclick = () => enter(false); $('enterJudge').onclick = () => enter(true); addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (snd.ctx) document.hidden ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
   addEventListener('pointerdown', () => { if (snd.ctx?.state === 'suspended') snd.ctx.resume(); });
@@ -6179,7 +6206,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); buildStones(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { collectRaw(); wireUI(); drawBells(); resize(); try { const g = renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).replace(/ANGLE \(([^,]+), ([^,]+?)( \(0x\w+\))?( Direct3D.*)?(,.*)?\)$/, '$2') : ''; } catch { gpu = ''; }
+  ['Soltando la luna', () => { collectRaw(); wireUI(); loadBells(); drawBells(); resize(); try { const g = renderer.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)).replace(/ANGLE \(([^,]+), ([^,]+?)( \(0x\w+\))?( Direct3D.*)?(,.*)?\)$/, '$2') : ''; } catch { gpu = ''; }
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); view.split = .5; renderFrame(1); view.split = 1; }], // calienta todos los shaders
 ];
 phase(.03);
