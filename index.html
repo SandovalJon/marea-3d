@@ -198,7 +198,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
-  <p class="ver">Versión 30</p>
+  <p class="ver">Versión 31</p>
 </section>
 
 <div id="pause" hidden>
@@ -259,7 +259,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 30</p>
+    <p class="ver">Versión 31</p>
   </div>
 </div>
 
@@ -4973,7 +4973,7 @@ function makeHeightTexture() {
   const d = new Uint16Array(HN * HN * 4), F = THREE.DataUtils.toHalfFloat;
   for (let j = 0; j < HN; j++) for (let i = 0; i < HN; i++) {
     const x = ((i + .5) / HN - .5) * TER, z = ((j + .5) / HN - .5) * TER, k = (j * HN + i) * 4;
-    d[k] = F(groundAt(x, z)); d[k + 1] = F(solids.some(s => (s.x - x) ** 2 + (s.z - z) ** 2 < (s.r + .12) ** 2) ? 1 : 0);
+    d[k] = F((BR.at(x, z, .45) ? terrainAt : groundAt)(x, z)); /* bajo el puente hay agua */ d[k + 1] = F(solids.some(s => (s.x - x) ** 2 + (s.z - z) ** 2 < (s.r + .12) ** 2) ? 1 : 0);
   }
   const t = new THREE.DataTexture(d, HN, HN, THREE.RGBAFormat, THREE.HalfFloatType);
   t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
