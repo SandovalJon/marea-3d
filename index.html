@@ -117,6 +117,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 /* Ayuda y foto */
 #help{inset:0;margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;background:#071920f5;border-radius:4px;padding:26px 28px;z-index:5}
 #help h2{font:400 28px/1.1 var(--serif);margin-bottom:14px}
+#gfxl{color:var(--brass);margin-bottom:6px}#help .seg{margin-bottom:18px}
 #help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px}
 #help dt{color:var(--brass)}#help dd{margin:0;color:var(--dim)}
 #help .cta{margin-top:22px}
@@ -178,6 +179,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <div id="moon"><label for="moonr"><span>Altura de la luna</span><output id="tideout"></output></label><input id="moonr" type="range" min="6" max="62" step=".1"></div>
   <div id="help" hidden role="dialog" aria-label="Ayuda">
     <h2>Cómo se juega con el mar</h2>
+    <p id="gfxl">Gráficos</p>
+    <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="balanced">Equilibrado</button><button data-g="sharp">Nítido</button></div>
     <dl>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. En el móvil, el mando de la izquierda.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. <kbd>Esc</kbd> libera el cursor para usar los botones y un clic en la escena lo devuelve. En el móvil, desliza el dedo.</dd>
@@ -5355,6 +5358,7 @@ const mirror = {
 
 /* ── Cadena de posprocesado ── */
 const T = {};                            // render targets
+const RAYS = LOW ? 20 : 40;             // muestras de los rayos de luna
 const LV = LOW ? 5 : 6;                  // niveles del resplandor
 const P = {
   // Niebla volumétrica de altura, reconstruida desde la profundidad
@@ -5374,9 +5378,9 @@ const P = {
   void main(){vec3 c=s(0.,0.)*4.+(s(-1.,0.)+s(1.,0.)+s(0.,1.)+s(0.,-1.))*2.+s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.);gl_FragColor=vec4(c/16.*uK,1.);}`, { tC: { value: null }, uE: { value: new THREE.Vector2() }, uK: { value: 1 } }, { blending: THREE.AdditiveBlending, transparent: true }),
   // Rayos de luna: marcha radial sobre el cielo visible
   rays: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uM;uniform float uAsp;
-  void main(){vec2 d=(uM-vUv)/40.;float j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));vec2 p=vUv+d*j;vec3 a=vec3(0);float w=1.;
-    for(int i=0;i<40;i++){vec4 c=texture2D(tC,p);vec2 q=(p-uM)*vec2(uAsp,1.);a+=min(c.rgb,vec3(3.))*step(1.,c.a)*w*exp(-dot(q,q)*26.);w*=.975;p+=d;}
-    gl_FragColor=vec4(a/40.,1.);}`, { tC: { value: null }, uM: { value: new THREE.Vector2() }, uAsp: { value: 1 } }),
+  void main(){vec2 d=(uM-vUv)/${RAYS}.;float j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));vec2 p=vUv+d*j;vec3 a=vec3(0);float w=1.;
+    for(int i=0;i<${RAYS};i++){vec4 c=texture2D(tC,p);vec2 q=(p-uM)*vec2(uAsp,1.);a+=min(c.rgb,vec3(3.))*step(1.,c.a)*w*exp(-dot(q,q)*26.);w*=${LOW ? '.95' : '.975'};p+=d;}
+    gl_FragColor=vec4(a/${RAYS}.,1.);}`, { tC: { value: null }, uM: { value: new THREE.Vector2() }, uAsp: { value: 1 } }),
   // Desenfoque en espiral áurea, ponderado por el círculo de confusión de cada muestra
   dof: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uF,uA,uN,uFar,uCount;
   float coc(float z){float d=uN*uFar/(uFar-z*(uFar-uN));return clamp(abs(1./uF-1./max(d,.1))*8.*uA,0.,1.);}
@@ -5403,18 +5407,40 @@ const P = {
     }
     gl_FragColor=vec4(srgb(clamp(c,0.,1.)),1.);
   }`, { tC: { value: null }, tB: { value: null }, tR: { value: null }, tF: { value: null }, tRaw: { value: null }, uBloom: { value: 1 }, uRays: { value: 1 }, uDof: { value: 1 }, uGrade: { value: 1 }, uSplit: { value: 0 }, uTime: U.uTime, uMoonT: U.uMoonT, uMoonCol: U.uMoonCol }),
+  // Reescalado a la pantalla: Catmull-Rom de 5 lecturas con algo de enfoque, limitado por los vecinos para no crear halos
+  scale: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uSrc;
+  void main(){
+    vec2 e=1./uSrc,p=vUv*uSrc,b=floor(p-.5)+.5,f=p-b;
+    vec2 w0=f*(-.7+f*(1.4-.7*f)),w1=1.+f*f*(-2.3+1.3*f),w2=f*(.7+f*(1.6-1.3*f)),w3=f*f*(-.7+.7*f),w=w1+w2,m=(b+w2/w)*e,a=(b-1.)*e,z=(b+2.)*e;
+    vec3 c=texture2D(tC,m).rgb,l=texture2D(tC,vec2(a.x,m.y)).rgb,r=texture2D(tC,vec2(z.x,m.y)).rgb,d=texture2D(tC,vec2(m.x,a.y)).rgb,t=texture2D(tC,vec2(m.x,z.y)).rgb;
+    vec3 o=(c*w.x*w.y+(l*w0.x+r*w3.x)*w.y+(d*w0.y+t*w3.y)*w.x)/(w.x*w.y+(w0.x+w3.x)*w.y+(w0.y+w3.y)*w.x);
+    gl_FragColor=vec4(clamp(o,min(c,min(min(l,r),min(d,t))),max(c,max(max(l,r),max(d,t)))),1.);
+  }`, { tC: { value: null }, uSrc: { value: new THREE.Vector2(1, 1) } }),
 };
 
-const view = { w: 0, h: 0, scale: 1, shot: 0, split: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
+/** Perfiles gráficos: ms = tiempo por fotograma a partir del cual se baja resolución; floor = escala mínima. */
+const GFX = {
+  smooth: { ms: 19.5, up: 17.6, floor: .42, dpr: LOW ? 1.5 : 2, msaa: Q.msaa },
+  balanced: { ms: 27, up: 19, floor: .5, dpr: LOW ? 1.75 : 2, msaa: 4 },
+  sharp: { ms: 45, up: 24, floor: .72, dpr: LOW ? 2.25 : 2, msaa: 4 },
+};
+const gfx = { name: LOW ? 'balanced' : 'smooth', get p() { return GFX[this.name]; } };
+try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
+Q.msaa = gfx.p.msaa;
+const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, split: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
 function resize() { // view.shot: lado largo en píxeles mientras se toma una foto
-  const k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(devicePixelRatio || 1, Q.dpr) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
+  const k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(devicePixelRatio || 1, gfx.p.dpr) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
   camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 74 : 62; camera.updateProjectionMatrix();
+  // El lienzo va a la resolución máxima del perfil; la escena puede dibujarse más pequeña y reescalarse
+  const od = Math.min(devicePixelRatio || 1, gfx.p.dpr), ow = view.shot ? w : Math.max(w, Math.round(innerWidth * od)), oh = view.shot ? h : Math.max(h, Math.round(innerHeight * od));
+  if (ow !== view.ow || oh !== view.oh) { view.ow = ow; view.oh = oh; renderer.setSize(ow, oh, false); }
+  view.up = ow > w; P.scale.uniforms.uSrc.value.set(w, h);
   if (w === view.w && h === view.h) return;
-  view.w = w; view.h = h; renderer.setSize(w, h, false);
+  view.w = w; view.h = h;
   for (const k in T) Array.isArray(T[k]) ? T[k].forEach(t => t.dispose()) : T[k].dispose();
   const depth = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
   T.main = rt(w, h, { depthBuffer: true, samples: Q.msaa, depthTexture: depth }); T.raw = null; delete T.raw;
-  T.fog = rt(w, h); T.dof = rt(w / 2, h / 2); T.rays = rt(w / 4, h / 4); T.bloom = [];
+  T.ldr = rt(w, h, { type: THREE.UnsignedByteType }); T.fog = rt(w, h); T.dof = rt(w / 2, h / 2); T.rays = rt(w / 4, h / 4); T.bloom = [];
   for (let i = 0; i < LV; i++) T.bloom.push(rt(w >> i + 1, h >> i + 1));
   mirror.rt?.dispose(); mirror.rt = rt(w * Q.reflect, h * Q.reflect, { depthBuffer: true });
   U.uPx.value = h * .9;
@@ -5440,8 +5466,9 @@ function renderFrame(now) {
   layers.particles.forEach(o => o.visible = !!fx.particles); U.uFxP.value = fx.particles; U.uDetail.value = fx.pbr; scene.environmentIntensity = fx.pbr ? 1.15 : .55;
   sun.shadow.intensity = fx.shadows; waterU.uReflOn.value = fx.reflections; waterU.uSimOn.value = fx.waves;
   if (showFull) {
-    updateEnv(now); renderer.shadowMap.needsUpdate = true;
-    if (fx.reflections) mirror.render();
+    // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos
+    const all = !LOW || view.shot || view.n < 4, odd = view.n++ & 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || !odd;
+    if (fx.reflections && (all || odd)) mirror.render();
     const m = T.main, x0 = Math.floor(view.w * view.split); m.scissorTest = view.split > 0; m.scissor.set(x0, 0, view.w - x0, view.h);
     renderer.setRenderTarget(m); renderer.clear(); renderer.render(scene, camera);
     view.tris = renderer.info.render.triangles; view.calls = renderer.info.render.calls;
@@ -5456,11 +5483,13 @@ function renderFrame(now) {
     }
     const mp = V3().copy(U.uMoonDir.value).multiplyScalar(1000).add(camera.position).project(camera), front = V3(0, 0, -1).applyQuaternion(camera.quaternion).dot(U.uMoonDir.value), rays = fx.rays ? smooth(.35, .75, front) : 0;
     if (rays > 0) { f = u.rays.uniforms; f.tC.value = c; f.uM.value.set(mp.x * .5 + .5, mp.y * .5 + .5); f.uAsp.value = camera.aspect; draw(u.rays, T.rays); }
-    if (fx.dof) { f = u.dof.uniforms; f.tC.value = c; f.uE.value.set(1.8 / view.h * (view.h / view.w), 1.8 / view.h).multiplyScalar(view.h / 1000); f.uF.value = view.focus; f.uA.value = view.aperture; draw(u.dof, T.dof); }
-    f = u.final.uniforms; f.tC.value = c; f.tB.value = T.bloom[0].texture; f.tR.value = T.rays.texture; f.tF.value = T.dof.texture; f.uBloom.value = fx.bloom ? .30 : 0; f.uRays.value = rays * .55; f.uDof.value = fx.dof; f.uGrade.value = fx.grade;
+    const dof = fx.dof && (!LOW || photo.on || judge.open); // en móvil, jugando, prima la nitidez
+    if (dof) { f = u.dof.uniforms; f.tC.value = c; f.uE.value.set(1.8 / view.h * (view.h / view.w), 1.8 / view.h).multiplyScalar(view.h / 1000); f.uF.value = view.focus; f.uA.value = view.aperture; draw(u.dof, T.dof); }
+    f = u.final.uniforms; f.tC.value = c; f.tB.value = T.bloom[0].texture; f.tR.value = T.rays.texture; f.tF.value = T.dof.texture; f.uBloom.value = fx.bloom ? .30 : 0; f.uRays.value = rays * .55; f.uDof.value = dof ? 1 : 0; f.uGrade.value = fx.grade;
   }
   if (view.split > .001) { renderRaw(); u.final.uniforms.tRaw.value = T.raw.texture; }
-  u.final.uniforms.uSplit.value = view.split; draw(u.final, null);
+  u.final.uniforms.uSplit.value = view.split; draw(u.final, view.up ? T.ldr : null); // el color se compone a resolución interna
+  if (view.up) { u.scale.uniforms.tC.value = T.ldr.texture; draw(u.scale, null); }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -5866,14 +5895,14 @@ function playLayers() {
   ['pbr', 'shadows', 'reflections', 'waves', 'fog', 'particles', 'bloom', 'rays', 'dof', 'grade'].forEach((k, i) => at(3000 + i * 1450, () => { fx[k] = 1; syncFx(); toast(FX_INFO[k], 1400); }));
   at(3000 + 10 * 1450 + 600, () => { stopLayers(); toast('Todo junto, en tiempo real'); });
 }
-function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) $('helpClose').focus(); else canvas.focus(); }
+function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else canvas.focus(); }
 const photo = {
   on: false, keep: null,
   toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); lock.free(); } else { view.focusLock = 0; lock.take(); } },
   busy: false,
   /** Ajusta la calidad para una sola imagen o la devuelve a la del juego. */
   quality(long) {
-    this.keep ||= { msaa: Q.msaa, reflect: Q.reflect }; view.shot = long; Q.msaa = long ? 4 : this.keep.msaa; Q.reflect = long ? Math.max(.5, this.keep.reflect) : this.keep.reflect; P.dof.uniforms.uCount.value = long ? 96 : Q.dof;
+    if (long && !view.shot) this.keep = { msaa: Q.msaa, reflect: Q.reflect }; view.shot = long; Q.msaa = long ? 4 : this.keep.msaa; Q.reflect = long ? Math.max(.5, this.keep.reflect) : this.keep.reflect; P.dof.uniforms.uCount.value = long ? 96 : Q.dof;
     const n = long ? Math.max(2048, Q.shadow) : Q.shadow; if (sun.shadow.mapSize.x !== n) { sun.shadow.mapSize.setScalar(n); sun.shadow.map?.dispose(); sun.shadow.map = null; } resize();
   },
   /** Redibuja la escena congelada en alta resolución y la descarga; el juego sigue luego a la suya. */
@@ -5898,7 +5927,13 @@ const full = {
   },
   sync() { $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
 };
+/** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
+function setGfx(name) {
+  gfx.name = name; Q.msaa = gfx.p.msaa; try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
+  document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; view.w = 0; governor.set(0); governor.hold = 2;
+}
 function wireUI() {
+  $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('fx').innerHTML = Object.entries(FX_INFO).map(([k, t]) => `<label>${t}<input type="checkbox" role="switch" name="${k}" checked></label>`).join('');
   $('more').open = innerWidth > 640 && innerHeight > 640;
@@ -5924,8 +5959,9 @@ const governor = {
   tick(ms) {
     if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
     this.acc += ms; this.n++; if (this.acc < 1000) return; const avg = this.acc / this.n; this.acc = this.n = 0;
-    if (avg > 19.5 && this.i < this.steps.length - 1) { this.failed = this.i; this.set(this.i + (avg > 32 ? 2 : 1)); }
-    else if (avg < 17.6 && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
+    const g = gfx.p, low = this.steps.findLastIndex(s => s >= g.floor);
+    if (avg > g.ms && this.i < low) { this.failed = this.i; this.set(Math.min(low, this.i + (avg > g.ms * 1.6 ? 2 : 1))); }
+    else if (avg < g.up && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
   },
   set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
 };
@@ -5977,7 +6013,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
+window.MAREA = { advance, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
 
 </script>
 </body>
