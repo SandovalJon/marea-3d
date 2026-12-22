@@ -2,7 +2,7 @@
 
 **[Abrir en vivo](https://sandovaljon.github.io/marea-3d/)**
 
-Un mundo 3D en un solo archivo HTML. Arrastras la luna por el cielo y cambian la marea, la luz, las sombras y la música. Hay siete campanas en la laguna; dos solo suenan con marea baja.
+Un juego 3D en un solo archivo HTML. El farero desapareció una noche de tormenta y ahora te toca a ti: recupera la luna, el faro y las estrellas, despierta siete campanas y trae de vuelta a la ballena. Al mover la luna cambian la marea, la luz, las sombras y la música.
 
 Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va incrustado, así que `index.html` también funciona sin conexión.
 
@@ -11,6 +11,7 @@ Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va inc
 | Moverse | WASD, Mayús, Espacio | Mando izquierdo |
 | Mirar | Mover el ratón (Esc libera el cursor) | Deslizar |
 | Mover la luna, lanzar objetos, unir estrellas | Apuntar y mantener el clic | Arrastrar |
+| Diario del farero | J | Pausa |
 | Subir o bajar la luna sin mirarla | R, G | |
 | Lanzar piedras, tocar campanas | Clic | Toque |
 | Cámara orbital, foto, pantalla completa, silencio | C, P, F, M | Botones |
