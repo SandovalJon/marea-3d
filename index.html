@@ -5796,7 +5796,7 @@ canvas.addEventListener('pointermove', e => {
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy); const d = p.role === 'look' ? null : ray(p.x, p.y);
   if (p.role === 'look') {
     const z = pinch(); if (z) { if (mode === 'orbit' && pinch0) orbit.dist = clamp(orbit.dist * pinch0 / z, 9, 70); pinch0 = z; }
-    turn(dx, dy, e.pointerType === 'touch' ? .0052 : .0032);
+    e.pointerType === 'touch' ? turn(-dx, -dy, .0052) : turn(dx, dy, .0032); // en táctil, la vista va hacia donde va el dedo
   } else dragTo(p, d);
 });
 function release(e) {
