@@ -191,7 +191,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   </div>
 </div>
 
-<div id="photo" hidden><label>Apertura<input id="aper" type="range" min="0" max="1" step=".01" value=".55"></label><button class="btn go" id="snap">Guardar foto</button><button class="btn" id="photoX">Salir</button></div>
+<div id="photo" hidden><label>Desenfoque<input id="aper" type="range" min="0" max="1" step=".01" value=".25"></label><button class="btn go" id="snap">Guardar foto</button><button class="btn" id="photoX">Salir</button></div>
 
 <!-- Three.js (licencia MIT) incrustado para que el archivo no dependa de ninguna red -->
 <script>var THREE=(()=>{var _o=Object.defineProperty;var vu=Object.getOwnPropertyDescriptor;var yu=Object.getOwnPropertyNames;var Mu=Object.prototype.hasOwnProperty;var Su=(i,t)=>{for(var e in t)_o(i,e,{get:t[e],enumerable:!0})},bu=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of yu(t))!Mu.call(i,s)&&s!==e&&_o(i,s,{get:()=>t[s],enumerable:!(n=vu(t,s))||n.enumerable});return i};var Au=i=>bu(_o({},"__esModule",{value:!0}),i);var __={};Su(__,{AdditiveBlending:()=>Bs,AmbientLight:()=>Us,BackSide:()=>Ae,BoxGeometry:()=>qn,BufferAttribute:()=>Ne,BufferGeometry:()=>he,CatmullRomCurve3:()=>Vi,ClampToEdgeWrapping:()=>Ke,Color:()=>Ft,CylinderGeometry:()=>ys,DataTexture:()=>ui,DataUtils:()=>Os,DepthTexture:()=>mn,DirectionalLight:()=>Ns,DoubleSide:()=>rn,DynamicDrawUsage:()=>Tl,Euler:()=>tn,Float32BufferAttribute:()=>qt,FloatType:()=>Te,FrontSide:()=>An,Group:()=>Nn,HalfFloatType:()=>We,IcosahedronGeometry:()=>bs,InstancedBufferAttribute:()=>Wn,InstancedBufferGeometry:()=>Fs,InstancedMesh:()=>ps,LatheGeometry:()=>As,LineSegments:()=>ms,LinearFilter:()=>be,LinearMipmapLinearFilter:()=>Bn,LinearSRGBColorSpace:()=>li,Matrix3:()=>Dt,Matrix4:()=>Zt,Mesh:()=>Oe,MeshBasicMaterial:()=>ki,MeshLambertMaterial:()=>Cs,MeshStandardMaterial:()=>Rs,NearestFilter:()=>ie,NoBlending:()=>Fn,NoColorSpace:()=>gn,NoToneMapping:()=>an,NormalBlending:()=>Kn,Object3D:()=>ge,OrthographicCamera:()=>pi,PCFShadowMap:()=>mi,PCFSoftShadowMap:()=>ya,PMREMGenerator:()=>Yi,PerspectiveCamera:()=>Se,Plane:()=>ke,PlaneGeometry:()=>di,PointLight:()=>Ds,Points:()=>gs,Quaternion:()=>je,REVISION:()=>va,RGBAFormat:()=>Xe,RepeatWrapping:()=>Ui,SRGBColorSpace:()=>De,Scene:()=>ds,ShaderMaterial:()=>sn,Sphere:()=>en,SphereGeometry:()=>Ts,SpotLight:()=>Ls,TorusGeometry:()=>Es,TubeGeometry:()=>ws,UnsignedByteType:()=>Ie,UnsignedIntType:()=>He,VSMShadowMap:()=>$n,Vector2:()=>_t,Vector3:()=>L,Vector4:()=>Qt,WebGLRenderTarget:()=>Ue,WebGLRenderer:()=>uo,mergeGeometries:()=>uu,mergeVertices:()=>fu});/**
@@ -5185,7 +5185,7 @@ function buildWhale() {
       vC=mix(vec3(.10,.46,.72),vec3(.50,1.,.86),rim)*(.30+rim*.72+wave*.55)*aK.y*(.5+tw*.7);
       vC=mix(vC,vec3(1.,.72,.38)*2.4*step(.05,dot(n,v)),step(4.,aK.y));
       vC*=uGlow*smoothstep(uTide-.1,uTide+.9,w.y)*.62;
-      vec4 e=viewMatrix*w;gl_Position=projectionMatrix*e;gl_PointSize=clamp(uPx*(.13+.07*tw)/-e.z,1.3,13.)*(1.+step(4.,aK.y)*.3);}`,
+      vec4 e=viewMatrix*w;gl_Position=projectionMatrix*e;gl_PointSize=clamp(uPx*(.13+.07*tw)/-e.z,1.3,13.*max(1.,uPx/900.))*(1.+step(4.,aK.y)*.3);}`,
     `varying vec3 vC;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vC*max(exp(-r*r*3.)-.05,0.),1.);}`, { uGlow: whale.u }, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   m.frustumCulled = false; m.renderOrder = 4; whale.obj.add(m); whale.obj.scale.setScalar(1.35); scene.add(whale.obj); layers.particles.push(whale.obj);
 }
@@ -5378,12 +5378,12 @@ const P = {
     for(int i=0;i<40;i++){vec4 c=texture2D(tC,p);vec2 q=(p-uM)*vec2(uAsp,1.);a+=min(c.rgb,vec3(3.))*step(1.,c.a)*w*exp(-dot(q,q)*26.);w*=.975;p+=d;}
     gl_FragColor=vec4(a/40.,1.);}`, { tC: { value: null }, uM: { value: new THREE.Vector2() }, uAsp: { value: 1 } }),
   // Desenfoque en espiral áurea, ponderado por el círculo de confusión de cada muestra
-  dof: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uF,uA,uN,uFar;
+  dof: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uF,uA,uN,uFar,uCount;
   float coc(float z){float d=uN*uFar/(uFar-z*(uFar-uN));return clamp(abs(1./uF-1./max(d,.1))*8.*uA,0.,1.);}
   void main(){vec4 c=texture2D(tC,vUv);float k=coc(c.a),R=13.;vec3 a=c.rgb;float t=1.;float th=fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)*6.28;
-    for(int i=1;i<${Q.dof};i++){float r=sqrt(float(i)/${Q.dof}.)*R;th+=2.39996;vec4 s=texture2D(tC,vUv+vec2(cos(th),sin(th))*r*max(k,.12)*uE);float sk=coc(s.a);
+    for(int i=1;i<96;i++){if(float(i)>=uCount)break;float r=sqrt(float(i)/uCount)*R;th+=2.39996;vec4 s=texture2D(tC,vUv+vec2(cos(th),sin(th))*r*max(k,.12)*uE);float sk=coc(s.a);
       float w=smoothstep(r-2.,r+2.,max(sk*R,min(k,sk+.35)*R))*(1.+min(dot(s.rgb,vec3(.33)),4.)*.8);a+=s.rgb*w;t+=w;}
-    gl_FragColor=vec4(a/t,k);}`, { tC: { value: null }, uE: { value: new THREE.Vector2() }, uF: { value: 12 }, uA: { value: .2 }, uN: { value: .15 }, uFar: { value: 2600 } }),
+    gl_FragColor=vec4(a/t,k);}`, { tC: { value: null }, uE: { value: new THREE.Vector2() }, uF: { value: 12 }, uA: { value: .2 }, uN: { value: .15 }, uFar: { value: 2600 }, uCount: { value: Q.dof } }),
   // Composición final: óptica, tono, color, grano y división antes/después
   final: pass(/* glsl */`uniform sampler2D tC,tB,tR,tF,tRaw;uniform float uBloom,uRays,uDof,uGrade,uSplit,uTime,uMoonT;uniform vec3 uMoonCol;
   vec3 aces(vec3 v){v=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.432951)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}
@@ -5405,9 +5405,9 @@ const P = {
   }`, { tC: { value: null }, tB: { value: null }, tR: { value: null }, tF: { value: null }, tRaw: { value: null }, uBloom: { value: 1 }, uRays: { value: 1 }, uDof: { value: 1 }, uGrade: { value: 1 }, uSplit: { value: 0 }, uTime: U.uTime, uMoonT: U.uMoonT, uMoonCol: U.uMoonCol }),
 };
 
-const view = { w: 0, h: 0, scale: 1, split: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
-function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, Q.dpr), w = Math.max(2, Math.round(innerWidth * dpr * view.scale)), h = Math.max(2, Math.round(innerHeight * dpr * view.scale));
+const view = { w: 0, h: 0, scale: 1, shot: 0, split: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
+function resize() { // view.shot: lado largo en píxeles mientras se toma una foto
+  const k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(devicePixelRatio || 1, Q.dpr) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
   camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 74 : 62; camera.updateProjectionMatrix();
   if (w === view.w && h === view.h) return;
   view.w = w; view.h = h; renderer.setSize(w, h, false);
@@ -5868,9 +5868,25 @@ function playLayers() {
 }
 function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) $('helpClose').focus(); else canvas.focus(); }
 const photo = {
-  on: false, shot: false,
+  on: false, keep: null,
   toggle(v = !this.on) { this.on = v; $('photo').hidden = !v; $('hud').classList.toggle('off', v); if (v) { if (judge.open) toggleJudge(false); lock.free(); } else { view.focusLock = 0; lock.take(); } },
-  save() { canvas.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'marea.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); },
+  busy: false,
+  /** Ajusta la calidad para una sola imagen o la devuelve a la del juego. */
+  quality(long) {
+    this.keep ||= { msaa: Q.msaa, reflect: Q.reflect }; view.shot = long; Q.msaa = long ? 4 : this.keep.msaa; Q.reflect = long ? Math.max(.5, this.keep.reflect) : this.keep.reflect; P.dof.uniforms.uCount.value = long ? 96 : Q.dof;
+    const n = long ? Math.max(2048, Q.shadow) : Q.shadow; if (sun.shadow.mapSize.x !== n) { sun.shadow.mapSize.setScalar(n); sun.shadow.map?.dispose(); sun.shadow.map = null; } resize();
+  },
+  /** Redibuja la escena congelada en alta resolución y la descarga; el juego sigue luego a la suya. */
+  async save() {
+    if (this.busy) return; this.busy = true; const b = $('snap'), label = b.textContent; b.textContent = 'Guardando…'; await new Promise(r => setTimeout(r, 60));
+    const gl = renderer.getContext(), max = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE); let blob = null;
+    for (const long of MOBILE ? [2560, 1920, 1280] : [3840, 2560]) { // si falta memoria gráfica, prueba un tamaño menor
+      if (long > max) continue; while (gl.getError() !== gl.NO_ERROR && !gl.isContextLost()); this.quality(long); renderFrame(performance.now() / 1000);
+      if (gl.isContextLost()) break; if (gl.getError() === gl.NO_ERROR) blob = await new Promise(r => canvas.toBlob(r, 'image/png')); if (blob) break;
+    }
+    this.quality(0); governor.hold = 2; this.busy = false; b.textContent = label; if (!blob) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'marea.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+  },
 };
 /** Pantalla completa de toda la página (interfaz incluida), con prefijo para Safari. */
 const full = {
@@ -5888,7 +5904,7 @@ function wireUI() {
   $('more').open = innerWidth > 640 && innerHeight > 640;
   $('fx').addEventListener('change', e => { const v = e.target.checked, k = e.target.name; stopLayers(); fx[k] = v ? 1 : 0; syncFx(); if (judge.m === 'raw') setJudge('full'); });
   $('seg').addEventListener('click', e => { if (e.target.dataset.m) { stopLayers(); setJudge(e.target.dataset.m); } });
-  $('bLayers').onclick = playLayers; $('bJudge').onclick = () => toggleJudge(); $('bCam').onclick = () => setMode(mode === 'orbit' ? 'walk' : 'orbit'); $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.shot = true;
+  $('bLayers').onclick = playLayers; $('bJudge').onclick = () => toggleJudge(); $('bCam').onclick = () => setMode(mode === 'orbit' ? 'walk' : 'orbit'); $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
   $('bHelp').onclick = () => toggleHelp(); $('helpClose').onclick = () => toggleHelp(false);
   $('bMute').onclick = () => { const m = !snd.muted; snd.setMuted(m); $('bMute').setAttribute('aria-pressed', m); $('waves').toggleAttribute('hidden', m); $('cross').toggleAttribute('hidden', !m); $('waves').style.display = m ? 'none' : ''; $('cross').style.display = m ? '' : 'none'; };
   $('cross').style.display = 'none';
@@ -5935,9 +5951,9 @@ function simulate(dt) {
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); const raw = ms - last; last = ms; const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw);
+  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw);
   if (judge.auto !== null) { judge.auto += dt; const k = smooth(1.3, 4, judge.auto); setSplit(1 - k); if (k >= 1) { judge.auto = null; $('split').hidden = true; } }
-  simulate(dt); sim.step(dt); renderFrame(ms / 1000); if (photo.shot) { photo.shot = false; photo.save(); }
+  simulate(dt); sim.step(dt); renderFrame(ms / 1000);
   $('tideout').textContent = `Marea ${(U.uTide.value < 0 ? '−' : '+') + Math.abs(U.uTide.value).toFixed(1).replace('.', ',')} m`; stats(ms / 1000);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
