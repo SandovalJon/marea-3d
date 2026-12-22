@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#06141a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
-<meta name="apple-mobile-web-app-title" content="Marea">
+<meta name="apple-mobile-web-app-title" content="MAREA">
 <link rel="canonical" href="https://sandovaljon.github.io/marea-3d/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -20,7 +20,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un templo con campanas en una laguna, bajo una gran luna, junto al título Marea">
+<meta property="og:image:alt" content="Un templo con campanas en una laguna, bajo una gran luna, junto al título MAREA">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="MAREA · la luna obedece">
 <meta property="og:description" content="Arrastra la luna: cambian la marea, la luz y la música. Mundo 3D en un solo archivo HTML.">
@@ -62,7 +62,8 @@ kbd{font:inherit;color:var(--brass)}
 @media (max-height:480px){:is(#news,#upd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd) h2{font-size:26px}#newslist{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041016d0);pointer-events:none;z-index:-1}
-h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.035em;margin-left:-.05em;text-shadow:0 4px 60px #02101688}
+h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
+.by{margin:14px 0 0;font:400 clamp(16px,1.6vw,21px)/1.2 var(--serif);font-style:italic;color:var(--brass);text-shadow:0 1px 6px #021016}
 #intro .lead{font:400 clamp(18px,2.1vw,25px)/1.35 var(--serif);max-width:29em;margin:18px 0 24px;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{min-height:48px;padding:0 24px;border-radius:3px;border:1px solid var(--line);background:#071920a6;transition:background .2s,border-color .2s,color .2s}
@@ -185,7 +186,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
-@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:64px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
+@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:64px}.by{margin-top:6px}#intro .lead{margin:8px 0 12px}#judge{max-height:calc(100dvh - 90px)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 </head>
@@ -202,10 +203,11 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </div>
 
 <section id="intro" hidden>
-  <h1>Marea</h1>
+  <h1>MAREA</h1>
+  <p class="by">by SandovalJon × Opus 5.6</p>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 38 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 39 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -238,7 +240,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </div>
 
 <div id="hud" class="off">
-  <div id="bells"><b>Marea</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
+  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="belltxt"></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
   <div id="tools">
     <button class="wide" id="bJudge" aria-keyshortcuts="J" aria-pressed="false" title="Modo juez (J)">Comparar<kbd aria-hidden="true">J</kbd></button>
     <button id="bPause" aria-keyshortcuts="Escape O" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
@@ -280,7 +282,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Empezar de cero</button></div>
-    <p class="ver">Versión 38</p>
+    <p class="ver">Versión 39</p>
   </div>
 </div>
 
@@ -6703,7 +6705,7 @@ const app = {
     if (inside && MOBILE) document.body.classList.add('app');   // instalada ya abre a pantalla completa
     const show = () => { btn.hidden = inside || !(this.ask || MOBILE); }; show();   // Android avisa tarde de que se puede instalar: en el móvil el botón está siempre
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; show(); });
-    addEventListener('appinstalled', () => { this.ask = null; btn.hidden = true; say('Instalada. Busca el icono de Marea en tu pantalla de inicio; funciona sin internet.'); });
+    addEventListener('appinstalled', () => { this.ask = null; btn.hidden = true; say('Instalada. Busca el icono de MAREA en tu pantalla de inicio; funciona sin internet.'); });
     btn.onclick = async () => {
       const e = this.ask, ua = navigator.userAgent; if (e) { this.ask = null; await e.prompt(); show(); return; }
       say(/iPhone|iPad|Macintosh/.test(ua) ? 'Toca Compartir y luego «Añadir a pantalla de inicio».' : /; wv\)|FBAN|Instagram|WhatsApp/.test(ua) ? 'Abre esta página en Chrome o Brave para poder instalarla.' : 'Abre el menú ⋮ del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».');
@@ -6713,7 +6715,7 @@ const app = {
 };
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'38', ingame: false,
+  list: [{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'39', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -6736,7 +6738,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'38', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'39', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
