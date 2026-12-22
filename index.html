@@ -153,7 +153,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
 #fpsw,#buzzw{min-height:40px}#buzzw[hidden]{display:none}
 .paused #hud>:not(#help,#tools,#bells,#toast),.paused #split,body:has(#help:not([hidden])) #pmenu{visibility:hidden}
-.paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
+body:has(#help:not([hidden])) #toast{z-index:6}
+:is(.paused,body:has(#help:not([hidden]))) #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
 @media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
 @media (max-height:480px) and (min-width:560px){#gfx{grid-template-columns:repeat(5,1fr)}#gfx button,#gfx button:nth-child(n+4){grid-column:auto;border-top:0}}
 @media (max-height:480px){#pmenu{width:min(620px,calc(100vw - 32px));padding:12px 22px}#pmenu h2{font-size:26px;margin-bottom:8px}#gfxl{margin-top:10px}#pmenu .cta{flex-wrap:nowrap}#pmenu .cta .btn{padding:0 8px}}
@@ -191,8 +192,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 <section id="intro" hidden>
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" hidden>Instalar</button></div>
-  <p class="ver">Versión 28</p>
+  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button><button class="btn" id="bInstall" data-install hidden>Instalar</button></div>
+  <p class="ver">Versión 29</p>
 </section>
 
 <div id="pause" hidden>
@@ -205,7 +206,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
     <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
-    <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button></div>
+    <div class="cta"><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pExit">Volver a la portada</button><button class="btn" data-install hidden>Instalar</button></div>
   </div>
 </div>
 
@@ -246,11 +247,11 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>La melodía</dt><dd>Con las siete campanas despiertas, la ballena canta. Pulsa <kbd>E</kbd> o «Escuchar», mira qué campanas brillan y tócalas en el mismo orden.</dd>
       <dt>Escribir en el cielo</dt><dd>Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
-      <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
+      <dt>Instalar</dt><dd>Usa el botón Instalar (en la portada, en la pausa o aquí abajo) o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
-    <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 28</p>
+    <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button><button class="btn" data-install hidden>Instalar</button></div>
+    <p class="ver">Versión 29</p>
   </div>
 </div>
 
@@ -6419,15 +6420,16 @@ const photo = {
 const app = {
   ask: null,
   init() {
-    const inside = !document.fullscreenElement && ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true, btn = $('bInstall'), say = t => { document.querySelector('#intro .lead').textContent = t; };
+    const inside = !document.fullscreenElement && ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true, btns = document.querySelectorAll('[data-install]'), hide = v => btns.forEach(b => { b.hidden = v; }), say = t => { if (mode === 'intro') document.querySelector('#intro .lead').textContent = t; else toast(t, 7000); };
     if (inside && MOBILE) document.body.classList.add('app');   // instalada ya abre a pantalla completa
-    const show = () => { btn.hidden = inside || !(this.ask || MOBILE); }; show();   // Android avisa tarde de que se puede instalar: en el móvil el botón está siempre
+    const show = () => { hide(inside || !(this.ask || MOBILE)); }; show();   // Android avisa tarde de que se puede instalar: en el móvil el botón está siempre
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; show(); });
-    addEventListener('appinstalled', () => { this.ask = null; btn.hidden = true; say('Instalada. Busca el icono de Marea en tu pantalla de inicio; funciona sin internet.'); });
-    btn.onclick = async () => {
+    addEventListener('appinstalled', () => { this.ask = null; hide(true); say('Instalada. Busca el icono de Marea en tu pantalla de inicio; funciona sin internet.'); });
+    const install = async () => {
       const e = this.ask, ua = navigator.userAgent; if (e) { this.ask = null; await e.prompt(); show(); return; }
       say(/iPhone|iPad|Macintosh/.test(ua) ? 'Toca Compartir y luego «Añadir a pantalla de inicio».' : /; wv\)|FBAN|Instagram|WhatsApp/.test(ua) ? 'Abre esta página en Chrome o Brave para poder instalarla.' : 'Abre el menú ⋮ del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».');
     };
+    btns.forEach(b => { b.onclick = install; });
     if (isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin copia sin conexión, la página funciona igual */ });
   },
 };
