@@ -182,7 +182,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 18</p>
+  <p class="ver">Versión 19</p>
 </section>
 
 <div id="pause" hidden>
@@ -234,7 +234,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 18</p>
+    <p class="ver">Versión 19</p>
   </div>
 </div>
 
@@ -4657,7 +4657,8 @@ const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 /** Uniforms globales: todos los materiales referencian ESTOS objetos, así que basta escribirlos una vez por fotograma. */
 const U = {
-  tN: { value: null }, tH: { value: null }, tSim: { value: null },
+  tN: { value: null }, tH: { value: null }, tSim: { value: null }, tSea: { value: null }, uSea: { value: new THREE.Vector3() },   // uSea: centro de las ondas de mar abierto y si están activas
+ 
   uTime: { value: 0 }, uTide: { value: -.35 }, uWet: { value: 0 }, uAwake: { value: 0 }, uDetail: { value: 1 },
   uMoonDir: { value: V3(0, .4, -1).normalize() }, uMoonCol: { value: V3(1, 1, 1) }, uMoonT: { value: .3 },
   uPulse: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPulseA: { value: [0, 0, 0, 0] },
@@ -5349,12 +5350,13 @@ function buildWater() {
   for (let i = 0; i < NR - 1; i++) for (let j = 0; j < NA; j++) { const a = 1 + i * NA + j, b = 1 + i * NA + (j + 1) % NA, c = a + NA, d = b + NA; idx.push(a, b, c, b, d, c); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
   const terms = WAVES.map(([x, z, k, w, a]) => `{float p=dot(vec2(${x.toFixed(3)},${z.toFixed(3)}),q)*${k.toFixed(3)}+uTime*${w.toFixed(3)};r+=${a.toFixed(4)}*vec3(sin(p),cos(p)*${(k * x).toFixed(4)},cos(p)*${(k * z).toFixed(4)});}`).join('');
-  const m = new THREE.Mesh(g, shader(/* glsl */`uniform sampler2D tSim;uniform float uSimOn;varying vec3 vP;
+  const m = new THREE.Mesh(g, shader(/* glsl */`uniform sampler2D tSim,tSea;uniform vec3 uSea;uniform float uSimOn;varying vec3 vP;
     vec3 waves(vec2 q){vec3 r=vec3(0);${terms}return r*(.4+.9*smoothstep(26.,80.,length(q)));}
     void main(){vec2 q=position.xz+cameraPosition.xz;float fade=1.-smoothstep(150.,500.,length(position.xz));float y=uTide+waves(q).x*fade;
-      vec2 s=q/SIM+.5;if(all(lessThan(abs(q),vec2(SIM*.49))))y+=texture2D(tSim,s).r*uSimOn;
+      vec2 s=q/SIM+.5;if(all(lessThan(abs(q),vec2(SIM*.49)))){float n=max(abs(q.x),abs(q.y))/SIM,k=uSea.z*smoothstep(.44,.40,max(abs(q.x-uSea.x),abs(q.y-uSea.y))/SIM)*smoothstep(.37,.43,n);y+=mix(texture2D(tSim,s).r,texture2D(tSea,(q-uSea.xy)/SIM+.5).r,k)*uSimOn;}
+      else if(uSea.z>.5&&all(lessThan(abs(q-uSea.xy),vec2(SIM*.49))))y+=texture2D(tSea,(q-uSea.xy)/SIM+.5).r*uSimOn;
       vP=vec3(q.x,y,q.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    GLSL_SKY + /* glsl */`uniform sampler2D tSim,tH,tRefl;uniform mat4 uReflM;uniform float uReflOn,uSimOn;varying vec3 vP;
+    GLSL_SKY + /* glsl */`uniform sampler2D tSim,tSea,tH,tRefl;uniform vec3 uSea;uniform mat4 uReflM;uniform float uReflOn,uSimOn;varying vec3 vP;
     vec3 waves(vec2 q){vec3 r=vec3(0);${terms}return r*(.4+.9*smoothstep(26.,80.,length(q)));}
     void main(){
       vec2 q=vP.xz;float dist=distance(cameraPosition,vP);vec3 V=(cameraPosition-vP)/dist;
@@ -5363,9 +5365,11 @@ function buildWater() {
       vec2 r1=texture2D(tN,q*.045+uTime*vec2(.011,.006)).yz-.5,r2=texture2D(tN,q*.13-uTime*vec2(.014,-.02)).yz-.5,r3=texture2D(tN,q*.016+uTime*.004).yz-.5;
       float calm=mix(.42,1.,smoothstep(22.,64.,length(q)));
       g+=(r1*.42*(1.-far*.5)+r2*.26*(1.-far)+r3*.36)*calm;
-      vec4 s=vec4(0);vec2 su=q/SIM+.5;float in_=smoothstep(.49,.45,max(abs(su.x-.5),abs(su.y-.5)))*uSimOn;
-      if(in_>0.){s=texture2D(tSim,su)*in_;float e=1./float(textureSize(tSim,0).x);
-        g+=vec2(texture2D(tSim,su+vec2(e,0)).r-texture2D(tSim,su-vec2(e,0)).r,texture2D(tSim,su+vec2(0,e)).r-texture2D(tSim,su-vec2(0,e)).r)/(2.*e*SIM)*1.5*in_;}
+      // Laguna y mar abierto: se funden antes de que la laguna amortigüe sus ondas en el borde
+      vec4 s=vec4(0);vec2 su=q/SIM+.5,sv=(q-uSea.xy)/SIM+.5;float e=1./float(textureSize(tSim,0).x),m=max(abs(su.x-.5),abs(su.y-.5));
+      float k=uSea.z*smoothstep(.44,.40,max(abs(sv.x-.5),abs(sv.y-.5))),in_=smoothstep(.49,.45,m)*(1.-k*smoothstep(.37,.43,m));k=(max(k,uSea.z*smoothstep(.49,.45,max(abs(sv.x-.5),abs(sv.y-.5)))))*(1.-in_)*uSimOn;in_*=uSimOn;
+      if(in_>0.){s=texture2D(tSim,su)*in_;g+=vec2(texture2D(tSim,su+vec2(e,0)).r-texture2D(tSim,su-vec2(e,0)).r,texture2D(tSim,su+vec2(0,e)).r-texture2D(tSim,su-vec2(0,e)).r)/(2.*e*SIM)*1.5*in_;}
+      if(k>0.){s+=texture2D(tSea,sv)*k;g+=vec2(texture2D(tSea,sv+vec2(e,0)).r-texture2D(tSea,sv-vec2(e,0)).r,texture2D(tSea,sv+vec2(0,e)).r-texture2D(tSea,sv-vec2(0,e)).r)/(2.*e*SIM)*1.5*k;}
       vec3 N=normalize(vec3(-g.x,1.,-g.y));
       vec4 H=texture2D(tH,q/TER+.5);float inside=step(max(abs(q.x),abs(q.y)),TER*.5);float depth=mix(14.,max(vP.y-H.r,0.),inside);
       float nv=max(dot(N,V),.02),F=.02+.98*pow(1.-nv,5.);F=min(F,.94);
@@ -5425,32 +5429,48 @@ function draw(mat, target) { fsq.mesh.material = mat; renderer.setRenderTarget(t
 /* ── Ecuación de onda en GPU: altura, altura previa y brillo del plancton ── */
 const DROPS = 12;
 const sim = {
+  // Dos zonas con el mismo detalle: la laguna, fija, y otra que acude a donde se agita el mar abierto
   a: rt(Q.sim, Q.sim), b: rt(Q.sim, Q.sim), queue: [], acc: 0,
-  mat: pass(GLSL_COMMON + /* glsl */`uniform sampler2D tS,tH;uniform vec2 uE;uniform vec4 uD[${DROPS}];
+  sea: { a: rt(Q.sim, Q.sim), b: rt(Q.sim, Q.sim), queue: [], c: new THREE.Vector2(), to: new THREE.Vector2(), idle: 99 },
+  mat: pass(GLSL_COMMON + /* glsl */`uniform sampler2D tS,tH;uniform vec2 uE,uC,uShift;uniform vec4 uD[${DROPS}];
   void main(){
-    vec4 s=texture2D(tS,vUv);vec2 w=(vUv-.5)*SIM;vec4 H=texture2D(tH,w/TER+.5);
-    vec4 l=texture2D(tS,vUv-vec2(uE.x,0)),r=texture2D(tS,vUv+vec2(uE.x,0)),d=texture2D(tS,vUv-vec2(0,uE.y)),u=texture2D(tS,vUv+vec2(0,uE.y));
+    vec2 o=vUv+uShift;vec4 s=texture2D(tS,o);vec2 w=(vUv-.5)*SIM+uC;vec4 H=texture2D(tH,w/TER+.5);
+    vec4 l=texture2D(tS,o-vec2(uE.x,0)),r=texture2D(tS,o+vec2(uE.x,0)),d=texture2D(tS,o-vec2(0,uE.y)),u=texture2D(tS,o+vec2(0,uE.y));
     float v=(s.r-s.g)*.9935,h=s.r+v+(l.r+r.r+d.r+u.r-4.*s.r)*.13,add=0.;
     for(int i=0;i<${DROPS};i++){vec2 q=w-uD[i].xy;float e=exp(-dot(q,q)/(uD[i].z*uD[i].z));h+=uD[i].w*e;add+=abs(uD[i].w)*e;}
     float edge=smoothstep(.5,.44,max(abs(vUv.x-.5),abs(vUv.y-.5)));
-    float solid=max(step(uTide+.02,H.r),step(.5,H.g));h*=mix(.98,.999,edge)*(1.-solid);
+    float solid=max(step(uTide+.02,H.r),step(.5,H.g))*step(max(abs(w.x),abs(w.y)),TER*.5);h*=mix(.98,.999,edge)*(1.-solid);
     float g=mix(s.b,(l.b+r.b+d.b+u.b)*.25,.10)*.982;
     g=max(g,min(1.25,abs(v)*34.*smoothstep(.0035,.020,abs(v))+add*7.))*(1.-solid);
     gl_FragColor=vec4(clamp(h,-.8,.8)*edge,s.r*edge,g*edge,1.);
-  }`, { ...U, tS: { value: null }, uE: { value: new THREE.Vector2(1 / Q.sim, 1 / Q.sim) }, uD: { value: Array.from({ length: DROPS }, () => new THREE.Vector4()) } }),
+  }`, { ...U, tS: { value: null }, uE: { value: new THREE.Vector2(1 / Q.sim, 1 / Q.sim) }, uC: { value: new THREE.Vector2() }, uShift: { value: new THREE.Vector2() }, uD: { value: Array.from({ length: DROPS }, () => new THREE.Vector4()) } }),
+  run(z) { // un paso de la ecuación en una zona
+    const u = this.mat.uniforms;
+    for (let i = 0; i < DROPS; i++) { const d = z.queue.shift(); d ? u.uD.value[i].set(d[0], d[1], d[2], d[3]) : u.uD.value[i].set(0, 0, 1, 0); }
+    u.tS.value = z.a.texture; draw(this.mat, z.b); [z.a, z.b] = [z.b, z.a];
+  },
   step(dt) {
-    if (!fx.waves) { this.queue.length = 0; return; }
+    const sea = this.sea, u = this.mat.uniforms; if (!fx.waves) { this.queue.length = sea.queue.length = 0; return; }
     this.acc = Math.min(this.acc + dt, 1 / 30);
     while (this.acc >= 1 / 60 - 1e-4) {
-      this.acc -= 1 / 60; const u = this.mat.uniforms;
-      for (let i = 0; i < DROPS; i++) { const d = this.queue.shift(); d ? u.uD.value[i].set(d[0], d[1], d[2], d[3]) : u.uD.value[i].set(0, 0, 1, 0); }
-      u.tS.value = this.a.texture; draw(this.mat, this.b);[this.a, this.b] = [this.b, this.a];
+      this.acc -= 1 / 60; u.uC.value.set(0, 0); u.uShift.value.set(0, 0); this.run(this);
+      sea.idle += 1 / 60; if (sea.idle > 12) continue;               // en calma no cuesta nada
+      u.uC.value.copy(sea.to); u.uShift.value.copy(sea.to).sub(sea.c).divideScalar(SIM); sea.c.copy(sea.to); this.run(sea);
     }
-    U.tSim.value = this.a.texture;
+    U.tSim.value = this.a.texture; U.tSea.value = sea.a.texture; U.uSea.value.set(sea.c.x, sea.c.y, sea.idle < 12 ? 1 : 0);
   },
 };
-/** Perturba el agua: posición, radio e impulso en metros. */
-const ripple = (x, z, r, amp) => { if (sim.queue.length < DROPS * 3 && Math.abs(x) < SIM / 2 && Math.abs(z) < SIM / 2) sim.queue.push([x, z, r, amp]); };
+/** Perturba el agua: posición, radio e impulso en metros. `mine`: lo ha causado el visitante, así que la zona de mar abierto acude. */
+const ripple = (x, z, r, amp, mine) => {
+  const far = Math.max(Math.abs(x), Math.abs(z)), sea = sim.sea, off = () => Math.max(Math.abs(x - sea.to.x), Math.abs(z - sea.to.y));
+  if (far < SIM / 2 && sim.queue.length < DROPS * 3) sim.queue.push([x, z, r, amp]);
+  if (far < SIM / 2 - 24 || sea.queue.length >= DROPS * 3) return;   // cerca del límite va a las dos zonas y la onda lo cruza sin corte
+  if (off() > SIM * .36 && (mine || sea.idle > 4)) {
+    const p = player.p, near = Math.max(Math.abs(x - p.x), Math.abs(z - p.z)) < SIM * .7, cell = SIM / Q.sim, snap = v => Math.round(v / cell) * cell;
+    sea.to.set(snap(near ? (x + p.x) / 2 : x), snap(near ? (z + p.z) / 2 : z));   // entre el visitante y el impacto, para que quepan ambos
+  }
+  if (off() < SIM * .46) { sea.queue.push([x, z, r, amp]); sea.idle = 0; }
+};
 
 /* ── Entorno PBR: el cielo procedural prefiltrado; se renueva cuando mueves la luna ── */
 const env = { pmrem: null, rt: null, dir: V3(), t: 0 };
@@ -5736,7 +5756,7 @@ class Body {
     }
     if (sub > 0) this.w.multiplyScalar(1 - 1.2 * dt * sub);
     const vy = this.v.y;
-    if (sub > .02 && !this.wet && vy < -1.2) { const k = Math.min(1, -vy / 7); ripple(this.p.x, this.p.z, this.radius * 1.4, -.28 * k); splash(this.p.x, U.uTide.value, this.p.z, 14 + 40 * k, 2 + 3.5 * k); snd.splash(this.p.x, U.uTide.value, this.p.z, k * 1.4); }
+    if (sub > .02 && !this.wet && vy < -1.2) { const k = Math.min(1, -vy / 7); ripple(this.p.x, this.p.z, this.radius * 1.4, -.28 * k, true); splash(this.p.x, U.uTide.value, this.p.z, 14 + 40 * k, 2 + 3.5 * k); snd.splash(this.p.x, U.uTide.value, this.p.z, k * 1.4); }
     this.wet = sub > .02; if (sub > .05 && sub < .98 && this.v.lengthSq() > .5 && Math.random() < .3) ripple(this.p.x, this.p.z, this.radius, .012 * Math.min(3, this.v.length()));
     if (this.glass) this.w.multiplyScalar(1 - .5 * dt); this.v.multiplyScalar(1 - .06 * dt); if (this.v.length() > 24) this.v.setLength(24);
     const far = Math.hypot(this.p.x, this.p.z); if (far > 46 && this.wet) this.v.addScaledVector(_t.set(-this.p.x, 0, -this.p.z).normalize(), dt * 1.4);   // la corriente devuelve lo perdido
@@ -5855,7 +5875,7 @@ function stepStones(dt) {
     if (s.bell && s.p.distanceTo(s.bell.pos) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); s.v.multiplyScalar(-.25); s.bell = null; }
     if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
-      ripple(s.p.x, s.p.z, .38, -.24); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
+      ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
       if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
     }
     if (s.t > 7) s.on = false;
@@ -6002,13 +6022,13 @@ function updatePlayer(dt) {
   const g = groundAt(p.x, p.z), on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
   if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   if ((keys.has('Space') || performance.now() < joy.jump) && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
-  if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
+  if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
   else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
   const moving = Math.hypot(v.x, v.z);
   if (player.ground && moving > .5) {
     player.walk += moving * dt; if (player.walk > (swim ? 2.2 : .82)) { player.walk = 0; player.side *= -1; if (wade > .06) { snd.step('water'); splash(p.x, U.uTide.value, p.z, 5, 1.6); } else { const st = Math.max(g, on.y) > terrainAt(p.x, p.z) + .05; snd.step(st ? 'stone' : 'sand'); if (!st && g < 3) footprint(p.x, p.z, player.yaw, player.side); } }
-    if (wade > .04 && (player.rip -= dt) < 0) { player.rip = .09; ripple(p.x, p.z, .34, .035 * Math.min(2, moving / 3) * (player.side)); }
+    if (wade > .04 && (player.rip -= dt) < 0) { player.rip = .09; ripple(p.x, p.z, .34, .035 * Math.min(2, moving / 3) * (player.side), true); }
   }
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
@@ -6320,7 +6340,7 @@ $('split').hidden = false; setSplit(1); judge.auto = CALM ? 3.9 : 0;    // los p
 requestAnimationFrame(t => { last = t; frame(t); });
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, setJudge, setSplit,  scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, orbit, setMode, view, U, governor, sim, ripple };   // para curiosos en la consola
 
 </script>
 </body>
