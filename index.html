@@ -188,7 +188,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>Marea</h1>
   <p class="lead">Aquí la luna se mueve con la mano, y el mar la sigue. Siete campanas duermen en la laguna. Dos solo suenan cuando baja el agua.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="enterJudge">Comparar antes y después</button></div>
-  <p class="ver">Versión 25</p>
+  <p class="ver">Versión 26</p>
 </section>
 
 <div id="pause" hidden>
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> comparar, <kbd>C</kbd> cámara orbital, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button><button class="btn" id="bReset" hidden>Dormir las campanas</button></div>
-    <p class="ver">Versión 25</p>
+    <p class="ver">Versión 26</p>
   </div>
 </div>
 
@@ -4918,6 +4918,8 @@ function terrainAt(x, z) {
   const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * HN + i;
   return lerp(lerp(heights[k], heights[k + 1], a), lerp(heights[k + HN], heights[k + HN + 1], a), b);
 }
+/** El puente es una losa: por debajo se puede bucear. BR.low es lo más alto que llegan los ojos bajo ella. */
+const BR = { top: DAIS_Y - .12, low: DAIS_Y - .95, over: DAIS_Y + .39, at: (x, z, m = 0) => Math.abs(x) < 1.75 + m && z > 10 && z < 37 + m && x * x + z * z > 158 };
 /** Suelo pisable: terreno + templo + calzada. */
 function groundAt(x, z) {
   const r = Math.hypot(x, z); let h = terrainAt(x, z);
@@ -5153,9 +5155,9 @@ function buildTemple() {
   for (const [x, z, ry, l] of [[-14.6, 5, .7, 4.2], [15, 6.5, 2.2, 3.2], [13.8, -6.5, 1.2, 2.6]]) { const m = mat4(x, terrainAt(x, z) + .25, z, ry, 1.5); post(l, .44, m); S.push(prep(column(l, .44), m)); }
   for (let i = 0; i < 26; i++) { const a = rnd(6.28), r = rnd(12.8, 19), s = rnd(.3, .95), x = Math.sin(a) * r, z = Math.cos(a) * r; if (Math.abs(x) < 2.6) continue; block(s * 1.4, s, s, mat4(x, terrainAt(x, z) + s * .3, z, rnd(6), rnd(-.4, .4), rnd(-.4, .4)), .09); }
   for (let z = 11.6; z < 37; z += 1.42) for (const s of [-1, 1]) block(1.62, .5, 1.3, mat4(s * .86 + rnd(-.05, .05), DAIS_Y - .37 + rnd(-.035, .02), z, rnd(-.03, .03), rnd(-.02, .02), rnd(-.02, .02)), .035, false);
-  // Plataforma, pedestal y calzada llegan hasta el fondo: nada queda atrapado debajo
+  // Plataforma y pedestal llegan hasta el fondo; el puente es solo su losa
   for (const [r, y] of [[11, DAIS_Y], [11.8, DAIS_Y - .35], [12.6, DAIS_Y - .7]]) wall(SHAPE.cyl(3, () => r), mat4(0, y - 3, 0), { base: true });
-  wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true }); wall(SHAPE.box(1.7, 3, 12.8), mat4(0, DAIS_Y - 3.12, 23.6), { base: true });
+  wall(SHAPE.cyl(.35, t => 1.4 - .15 * t), mat4(0, DAIS_Y + .35, 0), { base: true }); wall(SHAPE.box(1.7, .26, 12.8), mat4(0, DAIS_Y - .38, 23.6), { base: true });
   astro.solid = [[2.585, .2], [2.08, .16], [1.575, .13]].map(([r, w]) => wall(SHAPE.ring(r, .06, w), mat4(0, 4.1, 0), { astro: true, spin: V3(), mat: 'metal' })); // giran: su postura se copia de cada anillo
   astro.ball = wall(SHAPE.ball(.62), mat4(0, 4.1, 0), { astro: true, mat: 'metal' });
   add(new THREE.Mesh(merge(S), pbr('stone')), rawMat(0x9a9a92));
@@ -5862,6 +5864,7 @@ class Body {
     if (sub > 0) this.w.multiplyScalar(1 - 1.2 * dt * sub);
     const vy = this.v.y;
     if (sub > .02 && !this.wet && vy < -1.2) { const k = Math.min(1, -vy / 7); ripple(this.p.x, this.p.z, this.radius * 1.4, -.28 * k, true); splash(this.p.x, U.uTide.value, this.p.z, 14 + 40 * k, 2 + 3.5 * k); snd.splash(this.p.x, U.uTide.value, this.p.z, k * 1.4); }
+    if (sub > .3 && !this.held && this.p.y < BR.top && BR.at(this.p.x, this.p.z, this.radius)) this.v.x += (this.p.x < 0 ? -1 : 1) * dt * 1.8;   // la corriente saca lo que flota bajo el puente
     this.wet = sub > .02; if (sub > .05 && sub < .98 && this.v.lengthSq() > .5 && Math.random() < .3) ripple(this.p.x, this.p.z, this.radius, .012 * Math.min(3, this.v.length()));
     if (this.glass) this.w.multiplyScalar(1 - .5 * dt); this.v.multiplyScalar(1 - .06 * dt); if (this.v.length() > 24) this.v.setLength(24);
     const far = Math.hypot(this.p.x, this.p.z); if (far > 46 && this.wet) this.v.addScaledVector(_t.set(-this.p.x, 0, -this.p.z).normalize(), dt * 1.4);   // la corriente devuelve lo perdido
@@ -6145,12 +6148,19 @@ function support(p) {
   }
   return _s;
 }
+const isUnder = p => BR.at(p.x, p.z, .25) && p.y + 1.68 <= BR.low + .03;
+/** Suelo para el jugador a la altura a la que va: bajo el puente cuenta el fondo; Infinity = no cabe. */
+function footing(x, z) {
+  const p = player.p, eye = p.y + 1.68, t = terrainAt(x, z); if (!BR.at(x, z, .25)) { const g = groundAt(x, z); return player.dive && g > t + .1 && eye < g + .5 ? Infinity : g; }   // buceando, el borde del templo es pared
+  if (eye <= BR.low + .03 && Math.max(t + (player.dive ? .55 : 1.68), player.dive ? -99 : U.uTide.value + .43) <= BR.low) return t;
+  return player.dive && eye < BR.over ? Infinity : groundAt(x, z);
+}
 /** Un tramo de paso: avanza, sube escalones, resbala por paredes y empuja lo que encuentra. */
 function stepFeet(dt, swim) {
-  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, groundAt(ox, oz)) + (swim ? 2.6 : .75); p.x += v.x * dt; p.z += v.z * dt;
-  if (groundAt(p.x, p.z) > lim) { if (groundAt(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (groundAt(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
+  const p = player.p, v = player.v, ox = p.x, oz = p.z, lim = Math.max(p.y, footing(ox, oz)) + (swim ? 2.6 : .75); p.x += v.x * dt; p.z += v.z * dt;
+  if (footing(p.x, p.z) > lim) { if (footing(ox, p.z) <= lim) { p.x = ox; v.x = 0; } else if (footing(p.x, oz) <= lim) { p.z = oz; v.z = 0; } else { p.x = ox; p.z = oz; v.x = v.z = 0; } }
   const t = terrainAt(p.x, p.z);
-  if (!swim && t > p.y - .3 && t >= groundAt(p.x, p.z)) { slopeAt(p.x, p.z, _n); if (_n.y < .58) { const h = Math.hypot(_n.x, _n.z), nx = _n.x / h, nz = _n.z / h, k = (p.x - ox) * nx + (p.z - oz) * nz; if (k < 0) { p.x -= k * nx; p.z -= k * nz; const w = v.x * nx + v.z * nz; v.x -= w * nx; v.z -= w * nz; } } } // laderas demasiado empinadas
+  if (!swim && t > p.y - .3 && t >= footing(p.x, p.z)) { slopeAt(p.x, p.z, _n); if (_n.y < .58) { const h = Math.hypot(_n.x, _n.z), nx = _n.x / h, nz = _n.z / h, k = (p.x - ox) * nx + (p.z - oz) * nz; if (k < 0) { p.x -= k * nx; p.z -= k * nz; const w = v.x * nx + v.z * nz; v.x -= w * nx; v.z -= w * nz; } } } // laderas demasiado empinadas
   for (let i = 0; i < 2; i++) {
     for (const o of wallsNear(p.x, p.z)) if (!o.base) for (const h of [.84, 1.13, 1.42]) bump(o, null, h);
     if (mode === 'walk') for (const b of bodies) if (!b.held || grab.stuck) for (const h of [.34, .84, 1.42]) bump(b, b, h);
@@ -6167,7 +6177,7 @@ function bump(o, b, h) {
 }
 function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
-  const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - groundAt(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (player.dive ? .6 : swim ? .62 : 1 - .3 * clamp(wade));
+  const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (player.dive ? .6 : swim ? .62 : 1 - .3 * clamp(wade));
   const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ'), up = active && (keys.has('Space') || performance.now() < joy.jump);
   if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén Q para bucear y Espacio para subir.', 5000); }
   if (down && swim && !player.dive) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
@@ -6175,18 +6185,21 @@ function updatePlayer(dt) {
   v.x += ((-sy * f * flat + cy * s) / L * sp * active - v.x) * k; v.z += ((-cy * f * flat - sy * s) / L * sp * active - v.z) * k;
   for (let i = 0, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .12)); i < n; i++) stepFeet(dt / n, swim); // tramos cortos: a la carrera tampoco se atraviesa nada
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
+  const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
-    const g = groundAt(p.x, p.z), top = U.uTide.value - 1.25, want = active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0)) + .14; v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
+    const top = U.uTide.value - 1.25, want = active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0)) + .14 + (BR.at(p.x, p.z, 1.6) && p.y + 1.68 > BR.low && p.y + 1.68 < BR.over && Math.hypot(v.x, v.z) > .4 ? (p.y + 1.68 < DAIS_Y - .3 ? -2.2 : 2.2) : !isUnder(p) && Math.hypot(p.x, p.z) < 13.6 && p.y + 1.68 > DAIS_Y - 1.2 && p.y + 1.68 < DAIS_Y + .6 && Math.hypot(v.x, v.z) > .4 ? 2.2 : 0); v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
     if (p.y < g - 1.15) { p.y = g - 1.15; v.y = Math.max(0, v.y); }   // tumbado: los ojos bajan hasta medio metro del fondo
-    if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
+    if (low && roof < top) { if (p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); } }   // techo: la losa
+    else if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
     player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
     U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0)); return;
   }
-  const g = groundAt(p.x, p.z), on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
+  const on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 : 0));
   if (p.y < g - 1.2) p.y = g - 1.2; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   if ((keys.has('Space') || performance.now() < joy.jump) && player.ground && active) { v.y = swim ? 3 : 4.6; player.ground = false; }
   if (!player.ground) { v.y -= 12 * dt; p.y += v.y * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); v.y = 0; player.ground = true; } }
   else if (p.y - floor > .5) player.ground = false; else p.y += (floor - p.y) * (1 - Math.exp(-dt * 14));
+  if (low && p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); }
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
   const moving = Math.hypot(v.x, v.z);
   if (player.ground && moving > .5) {
@@ -6212,7 +6225,7 @@ function updateCamera(dt, time) {
 /* ── Selección por rayo contra formas simples: exacta y casi gratis ── */
 const ray = (x, y) => V3(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, .5).unproject(camera).sub(camera.position).normalize();
 function raySphere(d, c, r) { _t.subVectors(c, camera.position); const b = _t.dot(d), k = _t.lengthSq() - b * b; return b > 0 && k < r * r ? b - Math.sqrt(r * r - k) : Infinity; }
-function rayGround(d, max = 240) { const o = camera.position; let t = .3, s = .3; const sea = o.y < U.uTide.value ? -1e9 : U.uTide.value; for (; t < max; t += s) { s = Math.max(.15, t * .02); const x = o.x + d.x * t, z = o.z + d.z * t; if (o.y + d.y * t < Math.max(groundAt(x, z), sea)) { t -= s * .5; return t; } } return Infinity; }
+function rayGround(d, max = 240) { const o = camera.position; let t = .3, s = .3; const sea = o.y < U.uTide.value ? -1e9 : U.uTide.value; for (; t < max; t += s) { s = Math.max(.15, t * .02); const x = o.x + d.x * t, z = o.z + d.z * t; const y = o.y + d.y * t; if (y < Math.max(y < BR.top - .52 && BR.at(x, z) ? terrainAt(x, z) : groundAt(x, z), sea)) { t -= s * .5; return t; } } return Infinity; }
 /** Primer choque del rayo de la cámara con el escenario. */
 function rayWalls(d, max = 240) {
   const o = camera.position; let best = max;
