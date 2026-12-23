@@ -55,17 +55,22 @@ kbd{font:inherit;color:var(--brass)}
   padding:0 var(--sr) calc(var(--sb) + 4vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#intro .ver{position:absolute;top:calc(var(--st) + 4px);right:calc(var(--sb) + 4px);text-shadow:0 1px 4px #000a}#help .ver{margin-top:16px}#bNews{min-height:44px;margin-top:-12px}
-:is(#news,#upd,#diary,#aidd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
-:is(#news,#upd,#diary,#aidd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd) h4.corregido{color:var(--brass)}
-:is(#news,#upd,#diary,#aidd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd) h2{font-size:26px}#newslist,#diaryl,#aidl{margin:8px 0 10px}}
+:is(#news,#upd,#diary,#aidd,#tune){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune)[open]{display:flex;flex-direction:column}
+:is(#news,#upd,#diary,#aidd,#tune)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune) h4.corregido{color:var(--brass)}
+:is(#news,#upd,#diary,#aidd,#tune) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune) h2{font-size:26px}#newslist,#diaryl,#aidl{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041016d0);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
 .by{margin:14px 0 0;font:400 clamp(16px,1.6vw,21px)/1.2 var(--serif);font-style:italic;color:var(--brass);text-shadow:0 1px 6px #021016}
 #intro .lead{font:400 clamp(18px,2.1vw,25px)/1.35 var(--serif);max-width:29em;margin:18px 0 24px;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+#tune p{margin:12px 0 0;line-height:1.45}#tune .dim{color:var(--dim)}#tune .cta{margin-top:18px}#tunemsg{color:var(--glow)}#tunemsg:empty{display:none}#tunemsg.bad{color:var(--brass)}#tunebar{width:100%;height:6px;margin-top:18px;appearance:none;border:0;background:var(--line);border-radius:3px;overflow:hidden}#tunebar::-webkit-progress-bar{background:var(--line)}#tunebar::-webkit-progress-value{background:var(--glow)}#tunebar::-moz-progress-bar{background:var(--glow)}#tunepick:disabled{opacity:.5}
+#gig{position:fixed;z-index:21;left:50%;bottom:var(--sb);transform:translateX(-50%);width:min(760px,calc(100vw - var(--sl) - var(--sr)));box-sizing:border-box;padding:12px 18px 14px;border-radius:4px;background:#071920d9;opacity:0;transition:opacity .6s}#gig[hidden]{display:none}#gig.on{opacity:1}#gig.on.rest{opacity:0}
+#gigtop{display:flex;justify-content:space-between;gap:16px}#gigname{font:400 20px/1.3 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gigtime{flex:none;color:var(--dim);font-variant-numeric:tabular-nums}
+#gigrow{display:flex;align-items:center;gap:10px;margin-top:4px}#gigrow .btn{padding:0 18px;white-space:nowrap}#gigplay{min-width:104px}#gigmixw{flex:1;display:flex;align-items:center;gap:12px;color:var(--dim);white-space:nowrap;margin:0 8px}
+@media (max-width:640px){#gigrow{flex-wrap:wrap}#gigmixw{order:-1;flex:1 0 100%;margin:0}#gigrow .btn{flex:1;padding:0 8px}#gigplay{min-width:0}}@media (max-height:480px){#gig{padding:6px 14px 8px}#gigrow{margin-top:0}#gigrow .btn{min-height:44px;padding:0 12px}#gigpos{height:24px}}
 .btn{min-height:48px;padding:0 24px;border-radius:3px;border:1px solid var(--line);background:#071920a6;transition:background .2s,border-color .2s,color .2s}
 .btn:hover{border-color:var(--bone)}
 .btn.go{background:var(--bone);color:var(--ink);border-color:var(--bone)}
@@ -229,8 +234,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>MAREA</h1>
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.13 · <u>Novedades</u></button>
+  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bTune">Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
+  <button class="ver" id="bNews">Versión 2.14 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -244,6 +249,20 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <button class="btn go" id="newsok">Entendido</button>
 </dialog>
 
+<dialog id="tune" aria-labelledby="tunet">
+  <h2 id="tunet">Tu canción en campanas</h2>
+  <p>Elige una canción guardada en tu celular o PC. Las siete campanas del templo la tocarán para ti.</p>
+  <p class="dim">Tiene que ser un archivo, como MP3, M4A o WAV. No sale de tu aparato. Las melodías claras son las que mejor suenan.</p>
+  <progress id="tunebar" max="1" value="0" aria-label="Progreso" hidden></progress>
+  <p id="tunemsg" role="status"></p>
+  <input id="tunefile" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden>
+  <div class="cta"><button class="btn go" id="tunepick">Elegir canción</button><button class="btn" id="tunex">Cerrar</button></div>
+</dialog>
+<div id="gig" role="region" aria-label="Concierto" hidden>
+  <div id="gigtop"><b id="gigname"></b><span id="gigtime"></span></div>
+  <input id="gigpos" type="range" min="0" max="1" step=".001" value="0" aria-label="Punto de la canción">
+  <div id="gigrow"><button class="btn go" id="gigplay">Pausa</button><label id="gigmixw">Canción original<input id="gigmix" type="range" min="0" max="1" step=".05" value="0"></label><button class="btn" id="gigother">Otra canción</button><button class="btn" id="gigx">Volver</button></div>
+</div>
 <dialog id="aidd" aria-labelledby="aidt">
   <h2 id="aidt">¿Cuánta ayuda quieres?</h2>
   <div id="aidl" role="radiogroup" aria-labelledby="aidt"></div>
@@ -331,7 +350,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.13</p><!--Versión 213<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.14</p><!--Versión 214<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6300,7 +6319,7 @@ const snd = {
     const bed = (type, f, q, rate) => { const s = c.createBufferSource(); s.buffer = nb; s.loop = true; s.playbackRate.value = rate; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = c.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(this.master); s.start(0, Math.random() * 4); return { g: g.gain, f: fl.frequency }; };
     this.surf = bed('lowpass', 700, .4, 1); this.hiss = bed('highpass', 2600, .3, 1.6); this.wind = bed('bandpass', 420, 1.6, .7); this.rain = bed('highpass', 1500, .2, 1.3);
     // Acorde de fondo: cuatro voces que cambian con la altura de la luna
-    this.padF = c.createBiquadFilter(); this.padF.type = 'lowpass'; this.padF.frequency.value = 500; const pg = c.createGain(); pg.gain.value = .05; this.padF.connect(pg); pg.connect(this.master); pg.connect(this.rev);
+    this.padF = c.createBiquadFilter(); this.padF.type = 'lowpass'; this.padF.frequency.value = 500; const pg = this.padG = c.createGain(); pg.gain.value = .05; this.padF.connect(pg); pg.connect(this.master); pg.connect(this.rev);
     this.pad = [0, 1, 2, 3].map(i => [-4, 4].map(det => { const o = c.createOscillator(); o.type = i ? 'triangle' : 'sine'; o.detune.value = det + i; o.frequency.value = 73.4 * (i + 1); const g = c.createGain(); g.gain.value = i ? .5 : .9; o.connect(g).connect(this.padF); o.start(); return o; }));
     this.nextChord = 0; this.cast();
   },
@@ -6349,7 +6368,7 @@ const snd = {
   splash(x, y, z, k) { if (this.ctx) { const p = this.pan(x, y, z); this.burst(700, .5, Math.min(1.2, k), .5, p, 'lowpass'); this.burst(3000, .5, Math.min(.45, k * .3), .35, p); } },
   /** Golpe: cada material tiene su voz. `a` es lo que golpea y `b` contra qué; se oyen los dos, el segundo más bajo. */
   knock(x, y, z, k, a = 'wood', b) {
-    if (!this.ctx) return; const p = this.pan(x, y, z), t = this.ctx.currentTime, r = () => .92 + Math.random() * .16; this.hits.push(a + (b ? '>' + b : '')); if (this.hits.length > 20) this.hits.shift();
+    if (!this.ctx || concert.on) return; const p = this.pan(x, y, z), t = this.ctx.currentTime, r = () => .92 + Math.random() * .16; this.hits.push(a + (b ? '>' + b : '')); if (this.hits.length > 20) this.hits.shift();
     for (const [m, g] of b && b !== a ? [[a, k], [b, k * .75]] : [[a, k]]) {
       if (m === 'glass') { const f = r(); this.tone('sine', 2150 * f, t, .001, .10 * g, .32, p); this.tone('sine', 3700 * f, t, .001, .05 * g, .16, p); this.tone('sine', 5300 * f, t, .001, .02 * g, .08, p); }
       else if (m === 'metal') { const f = r(); for (const [q, w, d] of [[523, .13, 1.1], [1289, .10, .8], [2310, .06, .5], [3570, .035, .3]]) this.tone('sine', q * f, t, .001, w * g, d, p); this.burst(4200, 1, .22 * g, .03, p); }
@@ -6385,8 +6404,9 @@ const snd = {
     if (LOW) { if (t - (this.placed || 0) > .1) { this.placed = t; this.spots = this.spots.filter(o => o.end > t); for (const o of this.spots) this.place(o, .07); } }
     else if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
     const deep = p.y < U.uTide.value - .02; if (deep !== !!this.deep) { this.deep = deep; this.water.frequency.setTargetAtTime(deep ? 620 : 18000, t, deep ? .05 : .12); }   // bajo el agua todo se oye apagado
+    const calm = concert.on ? .22 : 1, hush = home.hush * calm; if (calm !== this.calm) { this.calm = calm; this.padG.gain.setTargetAtTime(concert.on ? 0 : .05, t, .4); }   // en el concierto solo se oyen las campanas y un mar lejano
     const sw = .5 + .5 * Math.sin(time * .62), near = 1 - smooth(1, 14, p.y - U.uTide.value);
-    this.surf.g.setTargetAtTime((.16 + sw * .22) * (.35 + near * .65) * home.hush, t, .3); this.surf.f.setTargetAtTime(420 + sw * 700, t, .3); this.hiss.g.setTargetAtTime(sw ** 3 * .05 * near, t, .3); this.rain.g.setTargetAtTime(U.uStorm.value * (LOW ? .26 : .34) * home.hush, t, .4); this.wind.g.setTargetAtTime(home.hush * (.22 * U.uStorm.value + .10 + .10 * smooth(2, 16, p.y) + .05 * Math.sin(time * .23)), t, .5); this.wind.f.setTargetAtTime(380 + 160 * Math.sin(time * .31), t, .5);
+    this.surf.g.setTargetAtTime((.16 + sw * .22) * (.35 + near * .65) * hush, t, .3); this.surf.f.setTargetAtTime(420 + sw * 700, t, .3); this.hiss.g.setTargetAtTime(sw ** 3 * .05 * near * calm, t, .3); this.rain.g.setTargetAtTime(U.uStorm.value * (LOW ? .26 : .34) * hush, t, .4); this.wind.g.setTargetAtTime(hush * (.22 * U.uStorm.value + .10 + .10 * smooth(2, 16, p.y) + .05 * Math.sin(time * .23)), t, .5); this.wind.f.setTargetAtTime(380 + 160 * Math.sin(time * .31), t, .5);
     this.padF.frequency.setTargetAtTime(320 + U.uMoonT.value * 900 + U.uAwake.value * 500, t, .6);
     if (time > this.nextChord) { // luna baja: acordes cálidos; luna alta: abiertos y fríos
       this.nextChord = time + 9; const warm = [[73.4, 110, 146.8, 185], [98, 123.5, 146.8, 220], [82.4, 123.5, 164.8, 196]], cold = [[73.4, 110, 174.6, 261.6], [58.3, 116.5, 174.6, 220], [65.4, 98, 196, 293.7]], C = (U.uMoonT.value < .3 ? warm : cold)[Math.random() * 3 | 0];
@@ -6866,12 +6886,13 @@ function updatePlayer(dt) {
 function updateCamera(dt, time) {
   if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
-    let yaw, pitch, dist, ty = 2.7;
-    if (mode === 'intro') { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
+    let yaw, pitch, dist, ty = 2.7, aim = 0;
+    if (mode === 'intro' && !concert.on) { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
+    else if (concert.on) { yaw = CALM ? 0 : Math.sin(time * .05) * .3; pitch = .52; const w = Math.tan(camera.fov * Math.PI / 360); ty = .6; dist = Math.max(24, 13 / (w * camera.aspect)); aim = -dist * w * (camera.aspect < 1 ? .2 : innerHeight < 480 ? .3 : .12); }   // desde arriba, para que las columnas no tapen las campanas
     else { yaw = 0; ty = 2; [pitch, dist] = choir.frame(); }
     _look.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); _look.position.y = Math.max(_look.position.y, groundAt(_look.position.x, _look.position.z) + 1, U.uTide.value + .7 * U.uSwell.value);
     for (const o of wallsNear(_look.position.x, _look.position.z)) { const k = probe(o, _look.position.x, _look.position.y, _look.position.z, .6, _n); if (k > 0) _look.position.addScaledVector(_n, k); } // la cámara no se mete en las piedras
-    _look.up.set(0, 1, 0); _look.lookAt(0, ty, 0); _look.quaternion.multiply(_dq.set(0, 1, 0, 0)); // la cámara mira hacia −Z
+    _look.up.set(0, 1, 0); _look.lookAt(0, ty + aim, 0); _look.quaternion.multiply(_dq.set(0, 1, 0, 0)); // la cámara mira hacia −Z
   }
   if (trans.t < 1) { trans.t = Math.min(1, trans.t + dt / 2.1); const k = trans.t * trans.t * (3 - 2 * trans.t); camera.position.lerpVectors(trans.p, _look.position, k); camera.position.y += Math.sin(k * Math.PI) * 1.6; camera.quaternion.slerpQuaternions(trans.q, _look.quaternion, k); }
   else { camera.position.copy(_look.position); camera.quaternion.copy(_look.quaternion); }
@@ -7389,6 +7410,174 @@ const choir = {
     addEventListener('keydown', e => { const n = /^(?:Digit|Numpad)([1-7])$/.exec(e.code); if (n && this.on && !e.repeat && !pause.on && !document.querySelector('dialog[open]')) this.hit(bells[n[1] - 1]); });
   },
 };
+/* ── El oído: saca las notas de una canción. Corre en un hilo aparte (Worker), así que no puede usar nada de fuera ── */
+function listen(x, sr, tell) {
+  // x: mono. Tres pasos: espectro → qué tan presente está cada nota → melodía, bajo y acordes
+  const HOP = 512, N = 4096, S = 1024, LO = 36, HI = 96, P = HI - LO, T = Math.max(1, Math.floor(x.length / HOP)), dt = HOP / sr;
+  const plan = n => { const rev = new Uint32Array(n), c = new Float64Array(n / 2), s = new Float64Array(n / 2), w = new Float64Array(n), b = Math.log2(n); for (let i = 0; i < n; i++) { let r = 0; for (let j = 0; j < b; j++) r |= (i >> j & 1) << (b - 1 - j); rev[i] = r; w[i] = .5 - .5 * Math.cos(2 * Math.PI * i / n); } for (let i = 0; i < n / 2; i++) { c[i] = Math.cos(2 * Math.PI * i / n); s[i] = -Math.sin(2 * Math.PI * i / n); } return { n, rev, c, s, w, re: new Float64Array(n), im: new Float64Array(n), mag: new Float64Array(n / 2) }; };
+  const fft = (p, at) => {
+    const { n, rev, c, s, w, re, im, mag } = p; for (let i = 0; i < n; i++) { const k = rev[i], q = at + k; re[i] = q >= 0 && q < x.length ? x[q] * w[k] : 0; im[i] = 0; }
+    for (let z = 2; z <= n; z *= 2) { const h = z / 2, st = n / z; for (let i = 0; i < n; i += z) for (let j = 0, k = 0; j < h; j++, k += st) { const a = i + j, b = a + h, r = re[b] * c[k] - im[b] * s[k], m = re[b] * s[k] + im[b] * c[k]; re[b] = re[a] - r; im[b] = im[a] - m; re[a] += r; im[a] += m; } }
+    for (let i = 0; i < n / 2; i++) mag[i] = Math.hypot(re[i], im[i]) * 4 / n; return mag;
+  };
+  const big = plan(N), small = plan(S), odf = new Float32Array(T), loud = new Float32Array(T), was = new Float64Array(S / 2), pk = [];
+  let peak = 0; for (let i = 0; i < x.length; i += 7) peak = Math.max(peak, Math.abs(x[i])); if (peak < .001) return { notes: [], dur: x.length / sr };
+  const gain = 1 / peak; let cx = 0, cy = 0;
+  for (let t = 0; t < T; t++) {
+    const mid = t * HOP, a = fft(small, mid - S / 2); let f = 0, e = 0; for (let i = 2; i < S / 2; i++) { const l = Math.log1p(300 * a[i] * gain); if (l > was[i]) f += l - was[i]; was[i] = l; e += a[i] * a[i]; } odf[t] = f / (S / 2); loud[t] = Math.sqrt(e) * gain;
+    // Solo los picos que sobresalen de sus vecinos: la batería es ancha y se queda fuera
+    const m = fft(big, mid - N / 2), F = [], A = []; let top = 0; const lim = Math.min(N / 2 - 8, Math.floor(5000 * N / sr)); for (let i = 8; i < lim; i++) top = Math.max(top, m[i]);
+    for (let i = 10; i < lim; i++) if (m[i] > m[i - 1] && m[i] >= m[i + 1] && m[i] > top * .012 && m[i] * gain > .0004) {
+      const r = Math.min(24, 5 + (i >> 4)); let av = 0, c = 0; for (let j = Math.max(3, i - r); j <= i + r && j < N / 2; j++) if (Math.abs(j - i) > 2) { av += m[j]; c++; } if (m[i] < 2 * av / c) continue;
+      const l = Math.log(m[i - 1] + 1e-12), k = Math.log(m[i]), q = Math.log(m[i + 1] + 1e-12), d = .5 * (l - q) / (l - 2 * k + q || 1), hz = (i + d) * sr / N, n = 69 + 12 * Math.log2(hz / 440); F.push(n); A.push(m[i] * gain); const w = m[i], g = (n - Math.round(n)) * 2 * Math.PI; if (n > 52) { cx += w * Math.cos(g); cy += w * Math.sin(g); }
+    }
+    pk.push([F, A]); if (t % 200 === 0) tell(t / T * .8);
+  }
+  // Afinación propia de la grabación: no todas están en La 440
+  const tune = Math.atan2(cy, cx) / (2 * Math.PI), sal = new Float32Array(T * P), raw = new Float32Array(T * P), H = [0, 12, 19.02, 24, 27.86, 31.02, 33.69, 36], W = [1, .8, .6, .45, .32, .25, .18, .14];
+  for (let t = 0; t < T; t++) { const [F, A] = pk[t]; for (let i = 0; i < F.length; i++) { const v = Math.sqrt(A[i]), n = F[i] - tune - LO; { const p = Math.round(n); if (p >= 0 && p < P) raw[t * P + p] = Math.max(raw[t * P + p], v); } for (let h = 0; h < 8; h++) { const q = n - H[h], p = Math.round(q); if (p >= 0 && p < P) sal[t * P + p] += v * W[h] * (1 - Math.abs(q - p)); } } }
+  // Sin fundamental no hay nota: evita oír una octava por debajo de la real
+  for (let i = 0; i < sal.length; i++) sal[i] *= raw[i] > 0 ? .55 + .45 * Math.min(1, raw[i] * 2.2 / (sal[i] + 1e-6)) : .3;
+  // Tonalidad: lo que no pertenece a la escala tiene que ganárselo
+  const chroma = new Float64Array(12); for (let t = 0; t < T; t++) for (let p = 0; p < P; p++) chroma[(p + LO) % 12] += raw[t * P + p] ** 2; const major = [0, 2, 4, 5, 7, 9, 11]; let key = 0, best = -1; for (let k = 0; k < 12; k++) { let s = 0; for (const m of major) s += chroma[(k + m) % 12]; if (s > best) { best = s; key = k; } }
+  const inKey = n => major.includes(((n - key) % 12 + 12) % 12); for (let p = 0; p < P; p++) if (!inKey(p + LO)) for (let t = 0; t < T; t++) sal[t * P + p] *= .85;
+  // Ataques: picos claros sobre la media de alrededor
+  const hit = new Float32Array(T); for (let t = 1; t < T - 1; t++) { let s = 0, c = 0; for (let j = Math.max(0, t - 18); j <= Math.min(T - 1, t + 18); j++) { s += odf[j]; c++; } const m = s / c; if (odf[t] >= odf[t - 1] && odf[t] > odf[t + 1] && odf[t] > m * 1.5 + .012) hit[t] = odf[t] / (m + .02); }
+  // Entradas suaves (flauta, voz): el volumen cae un instante y vuelve a subir
+  for (let t = 3; t < T - 3; t++) { const lo = Math.min(loud[t], loud[t - 1]), up = Math.max(loud[t + 1], loud[t + 2]); if (!hit[t] && loud[t] <= loud[t - 1] && loud[t] <= loud[t + 1] && up > lo * 1.6 && up > .015) hit[t] = 1.2; }
+  for (let t = 0; t < T; t++) if (hit[t]) for (let j = t + 1; j < Math.min(T, t + 4); j++) if (hit[j]) { if (hit[j] > hit[t]) hit[t] = 0; else hit[j] = 0; }
+  tell(.85);
+  // Melodía: el camino más convincente por el tiempo (Viterbi). Saltar cuesta, y saltar mucho cuesta más
+  const A0 = 55 - LO, A1 = 89 - LO, M = A1 - A0, sum = new Float32Array(T); let ref = 0; { const all = []; for (let t = 0; t < T; t++) { let b = 0; for (let p = A0; p < A1; p++) b = Math.max(b, sal[t * P + p]); sum[t] = b; if (b > 0) all.push(b); } all.sort((a, b) => a - b); ref = all[all.length * .7 | 0] || 1; }
+  let cost = new Float64Array(M + 1), next = new Float64Array(M + 1); const from = new Uint8Array(T * (M + 1));
+  for (let t = 0; t < T; t++) {
+    const ease = hit[t] || hit[t - 1] ? .45 : 1; let bi = 0; for (let i = 0; i <= M; i++) if (cost[i] > cost[bi]) bi = i;
+    for (let i = 0; i <= M; i++) {
+      let b = cost[i], f = i; const o = cost[bi] - 1.5 * ease; if (o > b) { b = o; f = bi; } if (i < M) for (let j = Math.max(0, i - 12); j <= Math.min(M - 1, i + 12); j++) { const v = cost[j] - ease * (.75 + .05 * Math.abs(i - j)); if (j !== i && v > b) { b = v; f = j; } }
+      const s = i < M ? sal[t * P + A0 + i] / ref * (.9 + .2 * Math.min(1, i / 17)) : .42; next[i] = b + s; from[t * (M + 1) + i] = f;
+    }
+    [cost, next] = [next, cost];
+  }
+  const line = new Int16Array(T); { let i = 0; for (let j = 0; j <= M; j++) if (cost[j] > cost[i]) i = j; for (let t = T - 1; t >= 0; t--) { line[t] = i === M ? -1 : i + A0; i = from[t * (M + 1) + i]; } }
+  tell(.93);
+  const notes = [], at = (t, p) => t >= 0 && t < T ? raw[t * P + p] : 0, mean = (p, a, b) => { let s = 0, c = 0; for (let t = Math.max(0, a); t < Math.min(T, b); t++) { s += sal[t * P + p]; c++; } return c ? s / c : 0; };
+  const snap = t => { for (const d of [0, 1, -1, 2, -2, 3]) if (hit[t + d]) return t + d; return t; };   // la ventana larga emborrona: el ataque manda
+  for (let t = 0; t < T;) {
+    const p = line[t]; let e = t; while (e < T && line[e] === p) e++; if (p < 0 || e - t < 4) { t = e; continue; }
+    const cut = [snap(t)]; for (let j = t + 5; j < e - 3; j++) if (hit[j] && j - cut[cut.length - 1] >= 5 && (Math.max(loud[j + 1], loud[j + 2]) > 1.6 * Math.min(loud[j], loud[j - 1]) && hit[j] === Math.fround(1.2) || Math.max(at(j + 2, p), at(j + 3, p), at(j + 4, p)) > 1.12 * Math.min(at(j - 1, p), at(j - 2, p), at(j - 3, p)))) cut.push(j);
+    cut.forEach((c, i) => notes.push({ t: c * dt, n: p + LO, d: ((cut[i + 1] ?? e) - c) * dt, v: mean(p, c, c + 8) / ref, k: 0 })); t = e;
+  }
+  // Acompañamiento: en cada golpe claro, el bajo y dos notas del acorde que no sean armónicos de otra
+  let last = -99; const old = new Map();
+  for (let t = 0; t < T; t++) if (hit[t] > 1.9 && (t - last) * dt > .17) {
+    last = t; const v = []; for (let p = 0; p < 79 - LO; p++) v.push(mean(p, t + 2, t + 9)); const mel = line[Math.min(T - 1, t + 4)], got = []; const say = (p, k) => { const o = old.get(p); if (o !== undefined && (t - o) * dt < .3) return; old.set(p, t); got.push(p); notes.push({ t: t * dt, n: p + LO, d: .5, v: v[p] / ref, k }); };
+    let b = -1; for (let p = 0; p < 54 - LO; p++) if (v[p] > ref * .3 && (b < 0 || v[p] > v[b] * 1.1)) b = p; if (b >= 0) say(b, 1);
+    const c = []; for (let p = 50 - LO; p < v.length; p++) if (v[p] > ref * .38 && v[p] >= (v[p - 1] || 0) && v[p] >= (v[p + 1] || 0) && p !== mel && Math.abs(p - mel) > 2 && inKey(p + LO)) c.push(p);
+    c.sort((i, j) => v[j] - v[i]); for (const p of c) { if (got.length >= 3) break; if ([b, mel, ...got].some(q => q >= 0 && [12, 19, 24, 28, 31].includes(p - q) && v[p] < v[q] * 1.1) || got.some(q => Math.abs(q - p) < 3)) continue; say(p, 2); }
+  }
+  notes.sort((a, b) => a.t - b.t); tell(1); return { notes, dur: x.length / sr, key, tune };
+}
+/* ── Tu canción: se elige un archivo, se sacan sus notas y las siete campanas dan el concierto ── */
+const concert = {
+  on: false, busy: 0, notes: [], dur: 0, pos: 0, i: 0, seen: 0, playing: false, mix: 0, samples: null, live: [], MAX: 600,
+  say(t, bad) { $('tunemsg').textContent = t; $('tunemsg').classList.toggle('bad', !!bad); },
+  open() { const d = $('tune'); if (d.open) return; this.play(false); this.idle(); this.say(''); d.showModal(); $('tunepick').focus({ preventScroll: true }); },
+  idle() { this.busy++; this.worker?.terminate(); this.worker = null; $('tunebar').hidden = true; $('tunepick').disabled = false; },
+  bar(k) { $('tunebar').hidden = false; $('tunebar').value = k; },
+  /** Duración sin descomprimir: una canción larguísima dejaría sin memoria a un celular. */
+  length(url) { return new Promise(ok => { const a = new Audio(), t = setTimeout(() => ok(0), 6000), end = v => { clearTimeout(t); a.removeAttribute('src'); ok(v); }; a.preload = 'metadata'; a.onloadedmetadata = () => end(isFinite(a.duration) ? a.duration : 0); a.onerror = () => end(0); a.src = url; }); },
+  async load(file) {
+    this.idle(); const me = this.busy, stale = () => me !== this.busy || !$('tune').open;   // cerrar la ventana cancela
+    snd.start(); snd.ctx?.resume(); if (!snd.ctx) return this.say('Este navegador no puede reproducir sonido.', true);
+    $('tunepick').disabled = true; this.bar(.02); this.say('Abriendo la canción…');
+    try {
+      const url = URL.createObjectURL(file), len = await this.length(url); URL.revokeObjectURL(url); if (stale()) return;
+      if (len > this.MAX || file.size > 150e6) throw Error('larga');
+      const sr = LOW ? 22050 : 44100, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, data = await file.arrayBuffer(); let buf;
+      try { buf = await new Promise((ok, no) => { new OC(1, 1, sr).decodeAudioData(data, ok, no)?.catch?.(no); }); } catch { throw Error('formato'); } if (stale()) return; if (buf.duration > this.MAX) throw Error('larga');
+      const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, q = sr / 22050, x = new Float32Array(Math.floor(L.length / q)); for (let i = 0; i < x.length; i++) { const j = i * q; x[i] = q === 1 ? (L[j] + R[j]) / 2 : (L[j] + R[j] + L[j + 1] + R[j + 1]) / 4; }
+      this.say('Escuchando sus notas…'); const [out] = await Promise.all([this.hear(x), this.cast()]); if (stale()) return;
+      if (out.notes.filter(n => !n.k).length < 4) throw Error('vacia');
+      this.song = buf; this.arrange(out); $('gigname').textContent = file.name.replace(/\.[^.]+$/, ''); this.idle(); $('tune').close(); this.enter();
+    } catch (e) {
+      if (stale()) return; this.idle(); this.say({ larga: 'Es demasiado larga. Prueba con una de menos de 10 minutos.', formato: 'No pude abrir ese archivo. Prueba con un MP3, M4A o WAV.', vacia: 'No encontré notas claras en ese archivo. Prueba con otra canción.' }[e.message] || 'Algo falló al escucharla. Prueba otra vez.', true); $('tunepick').focus({ preventScroll: true });
+    }
+  },
+  hear(x) {
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(new Blob([`${listen};onmessage=e=>postMessage({out:listen(e.data,22050,k=>postMessage({k}))})`], { type: 'text/javascript' })), w = this.worker = new Worker(url);
+      w.onmessage = e => { if (e.data.out) { w.terminate(); URL.revokeObjectURL(url); ok(e.data.out); } else if (w === this.worker) this.bar(.05 + e.data.k * .95); }; w.onerror = () => { w.terminate(); no(Error('oído')); }; w.postMessage(x, [x.buffer]);
+    });
+  },
+  /** Las mismas campanas del templo, pero afinadas como un carillón: con la tercera menor suave y menos cola, los acordes no chocan. */
+  async cast() {
+    if (this.samples) return; const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = snd.ctx.sampleRate, S = [];
+    for (let n = 45; n <= 93; n += 6) {
+      const f = 440 * 2 ** ((n - 69) / 12), long = clamp(3.6 * 2 ** ((60 - n) / 24), 1.3, 4.2), c = new OC(1, Math.ceil(sr * (long + .1)), sr);
+      for (const [r, a, d] of [[.5, .16, .8], [1, .62, 1], [1.0022, .2, .9], [1.189, .05, .5], [1.498, .06, .45], [2, .42, .6], [2.004, .14, .5], [3, .12, .3], [4.1, .09, .16], [5.43, .06, .08]]) { if (f * r > sr * .45) continue; const o = c.createOscillator(), v = c.createGain(); o.frequency.value = f * r; v.gain.setValueAtTime(0, 0); v.gain.linearRampToValueAtTime(a * .6, .003); v.gain.exponentialRampToValueAtTime(.0001, .003 + long * d); o.connect(v).connect(c.destination); o.start(0); o.stop(.01 + long * d); }
+      S.push({ n, long, buf: await new Promise((ok, no) => { c.oncomplete = e => ok(e.renderedBuffer); c.startRendering()?.catch?.(no); }) });
+    }
+    this.samples = S;
+  },
+  /** Reparte las notas entre las siete campanas: graves a la primera, agudas a la séptima. */
+  arrange({ notes, dur }) {
+    const mel = notes.filter(n => !n.k).map(n => n.n).sort((a, b) => a - b), cut = [1, 2, 3, 4, 5, 6].map(i => mel[Math.floor(mel.length * i / 7)]);
+    this.notes = notes.map(n => ({ t: n.t, k: n.k, n: n.n < 45 ? n.n + 12 : n.n, d: n.d, v: clamp(.55 + .4 * n.v, .5, 1) * [1, .42, .34][n.k], b: bells[cut.filter(c => n.n >= c).length] })); this.dur = dur; this.pos = 0;
+  },
+  enter() {
+    if (!this.on) { this.on = true; this.moon = [moon.taz, moon.tel]; moon.taz = .13; moon.tel = 6; trans.t = 0; trans.p.copy(camera.position); trans.q.copy(camera.quaternion); $('intro').classList.add('off'); $('intro').inert = true; $('gig').hidden = false; requestAnimationFrame(() => $('gig').classList.add('on')); document.addEventListener('keydown', this.key, true); }
+    this.seek(0); this.ended = false; this.play(true); $('gigplay').focus({ preventScroll: true }); this.wake();
+  },
+  leave() {
+    if (!this.on) return; this.play(false); this.on = false; this.song = null; this.notes = []; [moon.taz, moon.tel] = this.moon; trans.t = 0; trans.p.copy(camera.position); trans.q.copy(camera.quaternion);
+    document.removeEventListener('keydown', this.key, true); $('gig').classList.remove('on'); $('gig').hidden = true; $('intro').inert = false; $('intro').classList.remove('off'); $('bTune').focus({ preventScroll: true });
+  },
+  get now() { return this.playing ? clamp(snd.ctx.currentTime - this.t0, 0, this.dur) : this.pos; },
+  play(v) {
+    if (v === this.playing || (v && !this.notes.length)) return; const c = snd.ctx, t = c.currentTime;
+    if (v) { c.resume(); if (this.ended) { this.seek(0); this.ended = false; } this.t0 = c.currentTime + .12 - this.pos; this.playing = true; this.out ??= (() => { const g = c.createGain(), r = c.createGain(); r.gain.value = .32; g.connect(snd.master); g.connect(r).connect(snd.rev); return g; })(); this.back(); this.timer = setInterval(() => this.feed(), 60); this.feed(); }
+    else { this.pos = this.now; this.playing = false; clearInterval(this.timer); this.quiet(t); }
+    this.awake(v); $('gigplay').textContent = v ? 'Pausa' : this.ended ? 'Otra vez' : 'Seguir'; this.wake();
+  },
+  /** Mientras suena, la pantalla del celular no se apaga. */
+  async awake(v) { if (!v) { this.lamp?.release().catch(() => {}); this.lamp = null; return; } try { const l = await navigator.wakeLock?.request('screen'); if (this.playing && !this.lamp) this.lamp = l; else l?.release(); } catch { /* batería baja o sin permiso */ } },
+  quiet(t) { for (const v of this.live) { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, v.at > t ? .001 : .12); try { v.s.stop(t + .6); } catch { /* ya terminó */ } } this.live = []; if (this.track) { this.track.g.gain.setTargetAtTime(0, t, .04); this.track.s.stop(t + .3); this.track = null; } },
+  /** La canción original por debajo, si se pide: va con el mismo reloj que las campanas. */
+  back() { const c = snd.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = this.song; g.gain.value = this.mix * .7; s.connect(g).connect(snd.master); s.start(this.t0 + this.pos, this.pos); this.track = { s, g }; },
+  seek(p) { const was = this.playing; if (was) { this.pos = this.now; this.playing = false; clearInterval(this.timer); this.quiet(snd.ctx.currentTime); } this.pos = clamp(p, 0, Math.max(0, this.dur - .05)); this.ended = false; this.i = this.seen = this.first(this.pos); if (was) this.play(true); else if (this.on) $('gigplay').textContent = 'Seguir'; },
+  first(p) { const i = this.notes.findIndex(n => n.t >= p - .02); return i < 0 ? this.notes.length : i; },
+  /** Va dejando las notas en la cola del sonido con un poco de adelanto: el ritmo no depende de los FPS. */
+  feed() {
+    if (!this.playing) return; const c = snd.ctx, p = c.currentTime - this.t0; this.live = this.live.filter(v => v.end > c.currentTime);
+    for (; this.i < this.notes.length && this.notes[this.i].t < p + .45; this.i++) {
+      const n = this.notes[this.i], at = Math.max(c.currentTime, this.t0 + n.t); if (n.t < p - .1) continue;
+      const S = this.samples.reduce((a, b) => Math.abs(b.n - n.n) < Math.abs(a.n - n.n) ? b : a), r = 2 ** ((n.n - S.n) / 12), s = c.createBufferSource(), g = c.createGain(); s.buffer = S.buf; s.playbackRate.value = r; g.gain.value = n.v * .5; s.connect(g).connect(this.out); s.start(at);
+      const ring = Math.max(n.d, .35) + (n.k ? .3 : .15); g.gain.setTargetAtTime(0, at + ring, n.k ? .35 : .45); s.stop(at + ring + 2.4); // al acabar la nota se apaga la campana: así no se amontonan
+      this.live.push({ s, g, at, end: at + ring + 2.4 }); if (this.live.length > (LOW ? 20 : 44)) { const o = this.live.shift(); o.g.gain.cancelScheduledValues(at); o.g.gain.setTargetAtTime(0, at, .03); o.s.stop(at + .2); }
+    }
+    if (p >= this.dur + .8) { this.ended = true; this.play(false); this.pos = this.dur; }
+  },
+  strike(n) { const b = n.b, top = .64 * Math.sqrt(9.81 / b.len) * (n.k ? .35 : .8); b.vel = clamp(b.vel + (b.vel < 0 ? -1 : 1) * 1.1 * (n.k ? .4 : 1), Math.min(b.vel, -top), Math.max(b.vel, top)); b.ring = Math.max(b.ring, n.k ? .9 : 1.7); if (!n.k) { pulse(b.pos, .75); b.glow = 1; } },
+  wake() { this.still = 0; $('gig').classList.remove('rest'); },
+  key: e => {
+    if (document.querySelector('dialog[open]')) return; concert.wake();
+    if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); concert.leave(); } else if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) concert.play(!concert.playing); }
+  },
+  tick(dt) {
+    if (!this.on) return; const p = this.now;
+    if (this.playing) for (; this.seen < this.notes.length && this.notes[this.seen].t <= p; this.seen++) if (p - this.notes[this.seen].t < .25) this.strike(this.notes[this.seen]);
+    if (this.playing && (this.still += dt) > 4 && !$('gig').contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null)) $('gig').classList.add('rest');
+    const s = Math.floor(p), f = v => `${v / 60 | 0}:${String(Math.floor(v % 60)).padStart(2, '0')}`; if (!this.drag) $('gigpos').value = this.dur ? p / this.dur : 0; if (s !== this.sec) { this.sec = s; $('gigtime').textContent = `${f(p)} / ${f(this.dur)}`; $('gigpos').setAttribute('aria-valuetext', `${f(p)} de ${f(this.dur)}`); }
+  },
+  init() {
+    const d = $('tune'), i = $('tunefile'); $('bTune').onclick = () => this.open(); $('tunepick').onclick = () => i.click(); $('tunex').onclick = () => { this.idle(); d.close(); }; i.onchange = () => { const f = i.files[0]; i.value = ''; if (f) this.load(f); };
+    d.addEventListener('close', () => { if (this.worker || $('tunepick').disabled) this.idle(); }); d.addEventListener('click', e => { if (e.target === d) { this.idle(); d.close(); } });
+    $('gigplay').onclick = () => this.play(!this.playing); $('gigother').onclick = () => this.open(); $('gigx').onclick = () => this.leave();
+    $('gigpos').oninput = e => { this.drag = true; this.wake(); $('gigtime').textContent = `${(+e.target.value * this.dur / 60) | 0}:${String(Math.floor(+e.target.value * this.dur % 60)).padStart(2, '0')}`; }; $('gigpos').onchange = e => { this.drag = false; this.sec = -1; this.seek(+e.target.value * this.dur); };
+    $('gigmix').oninput = e => { this.mix = +e.target.value; this.wake(); this.track?.g.gain.setTargetAtTime(this.mix * .7, snd.ctx.currentTime, .05); };
+    for (const n of ['pointermove', 'pointerdown']) addEventListener(n, () => this.on && this.wake()); document.addEventListener('visibilitychange', () => document.hidden && this.play(false));
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    9. Interfaz y modo juez
@@ -7465,7 +7654,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":213,"corregido":["En el celular en vertical, los mensajes y el aviso de la puerta ya no tapan el botón de la luna."]},{"v":212,"mejorado":["El faro tiene piedra y pintura nuevas, con el desgaste donde toca.","La barca del farero está hecha de tablas de verdad, con la borda limpia.","Tus huellas en la arena ahora tienen forma de bota y se iluminan según dónde esté la luna."]},{"v":211,"corregido":["La barca, la cama, el baúl, el taburete y el banco ya no se atraviesan: te frenan, y si quieres subirte, salta.","A media marea, el agua ya no se mete en la barca: levanta primero la punta que toca el mar."]},{"v":210,"mejorado":["La casa del farero tiene piedra, madera, tejado y telas nuevos, con más detalle de cerca y relieve a la luz de los faroles."]},{"v":209,"corregido":["La puerta de tu casa ya no se puede atravesar cuando está abierta. Si te toca al moverse, te aparta."]},{"v":208,"mejorado":["Desde dentro de tu casa ya se ve llover fuera, por la puerta y las ventanas.","Si estás en medio de la puerta abierta, el juego te avisa de que te alejes para poder cerrarla."],"corregido":["La ballena, el haz del faro, las luciérnagas y el humo ya no se cortan en la línea del horizonte."]},{"v":207,"corregido":["La lluvia ya no se corta en la línea del horizonte ni se apaga delante de las rocas lejanas."]},{"v":206,"mejorado":["La C también sirve para dejar de cantar con la ballena y volver a caminar. Para oír otra vez la melodía mientras cantas, pulsa Espacio."]},{"v":205,"corregido":["La lluvia ya no se corta en el aire: vista desde arriba, al cantar con la ballena, las gotas desaparecían de golpe a cierta altura.","Al volver a caminar, los números de las campanas ya no se quedan flotando sobre el paisaje."]},{"v":204,"mejorado":["La E ya no empieza la canción de la ballena: ahora se canta con la C. La E queda solo para abrir, sentarte y leer."]},{"v":203,"nuevo":["Ya puedes entrar en tu casa: abre la puerta con E (en el celular, con el botón que aparece). Dentro hay chimenea, cama y el diario sobre la mesa.","Siéntate en el banco frente a la laguna o en el taburete junto al fuego. Para levantarte, pulsa E o camina.","Dentro de casa no llueve, y la tormenta se oye más lejos."],"corregido":["La mantarraya ya no se puede atravesar: te aparta al chocar con ella."]},{"v":202,"nuevo":["Ya tienes casa: una casita de piedra al pie del faro, con la luz encendida y humo en la chimenea.","Un banco junto a la casa para mirar la laguna y el templo.","La barca del farero, amarrada en la orilla: flota cuando sube la marea y descansa en la arena cuando baja.","El diario cuenta dónde vives."]},{"v":201,"corregido":["Al pausar mientras cantas con la ballena, los números de las campanas ya no se quedan un momento encima del menú."]},{"v":200,"mejorado":["Estrenamos numeración: después de la versión 60 viene la 2.0, y luego la 2.1, la 2.2…"]},{"v":60,"mejorado":["En PC, al cantar con la ballena la pantalla queda más limpia: ya no salen los botones que no se podían usar. Para volver a caminar, usa WASD."]},{"v":59,"nuevo":["El diario ahora explica qué es un farero y qué hacía el de esta isla."]},{"v":58,"mejorado":["En PC, los círculos y números de las campanas son más grandes al cantar con la ballena, y es más fácil acertarles."]},{"v":57,"mejorado":["Al cantar con la ballena, el número de cada campana lleva su propio color, con tonos más limpios y fáciles de distinguir.","Los números de las campanas ahora también se ven en el celular."],"corregido":["La canción ya no se queda trabada al completar una ronda después de fallar una nota."]},{"v":56,"mejorado":["Entrar y salir del agua es suave: la línea del mar sube y baja por la pantalla siguiendo las olas."],"corregido":["Con la vista justo en la línea del mar, la parte de abajo ya no pierde el color ni la profundidad del océano."]},{"v":55,"mejorado":["Nadar se siente como nadar: avanzas a brazadas, con la vista más cerca del agua.","Con el agua a la cintura corres menos y saltas menos."],"corregido":["Ya no se puede correr ni saltar sobre el agua. Para salir, camina hacia la orilla o trepa por un borde."]},{"v":54,"nuevo":["Aire al bucear: un anillo muestra cuánto te queda. Si se acaba no pierdes nada, el mar te devuelve a la superficie.","Llevas siete cuentas de vidrio, una por campana. Las que lanzas quedan flotando y las recuperas al pasar cerca.","Si te quedas sin cuentas, la marea te trae una."],"mejorado":["Encontrar un tesoro te da un respiro.","El nivel de ayuda decide cuánto aire tienes. En «Toda», el aire y las cuentas no se acaban."]},{"v":53,"corregido":["En el nivel de ayuda «Nada», los tesoros ya no se delatan desde la superficie, ni con el faro encendido. Hay que bucear para encontrarlos."]},{"v":52,"nuevo":["Cinco niveles de ayuda: Nada, Poca, Media, Mucha y Toda. Elige el tuyo en la portada o en la pausa, y cámbialo cuando quieras.","Con «Toda», la marca también te lleva a los tesoros que falten en el modo libre."]},{"v":51,"mejorado":["En la melodía de la ballena cantan las siete campanas por igual. Antes, las dos hundidas (3 y 5) casi no salían.","Si a la melodía le toca una hundida y la marea está alta, el juego te señala el astrolabio de inmediato."]},{"v":50,"nuevo":["Al cantar con la ballena, la vista se eleva y ves las siete campanas a la vez. Cada una tiene su color y su número.","En PC puedes tocarlas con el ratón o con las teclas 1 a 7."],"mejorado":["Las campanas de la melodía suenan al instante, sin esperar a que llegue la cuenta de vidrio.","Para volver a caminar basta con moverte."],"corregido":["Se quitaron el botón Vista y la tecla C, que ya no servían para nada."]},{"v":49,"nuevo":["Astrolabio de bolsillo: gira su anillo y la luna y el mar lo siguen, desde cualquier lugar y sin mirar al cielo.","En PC, mantén R y mueve el ratón. En el cel, toca su botón y gira el anillo con el dedo."],"mejorado":["La luna ya no se arrastra por el cielo: tocarla saca el astrolabio."]},{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'213', ingame: false,
+  list: [{"v":214,"nuevo":["«Toca tu canción», en la portada: elige una canción guardada en tu celular o PC y las siete campanas del templo la tocan para ti.","Puedes pausar, saltar a otra parte y subir la canción original por debajo de las campanas. Tu canción no sale de tu aparato."]},{"v":213,"corregido":["En el celular en vertical, los mensajes y el aviso de la puerta ya no tapan el botón de la luna."]},{"v":212,"mejorado":["El faro tiene piedra y pintura nuevas, con el desgaste donde toca.","La barca del farero está hecha de tablas de verdad, con la borda limpia.","Tus huellas en la arena ahora tienen forma de bota y se iluminan según dónde esté la luna."]},{"v":211,"corregido":["La barca, la cama, el baúl, el taburete y el banco ya no se atraviesan: te frenan, y si quieres subirte, salta.","A media marea, el agua ya no se mete en la barca: levanta primero la punta que toca el mar."]},{"v":210,"mejorado":["La casa del farero tiene piedra, madera, tejado y telas nuevos, con más detalle de cerca y relieve a la luz de los faroles."]},{"v":209,"corregido":["La puerta de tu casa ya no se puede atravesar cuando está abierta. Si te toca al moverse, te aparta."]},{"v":208,"mejorado":["Desde dentro de tu casa ya se ve llover fuera, por la puerta y las ventanas.","Si estás en medio de la puerta abierta, el juego te avisa de que te alejes para poder cerrarla."],"corregido":["La ballena, el haz del faro, las luciérnagas y el humo ya no se cortan en la línea del horizonte."]},{"v":207,"corregido":["La lluvia ya no se corta en la línea del horizonte ni se apaga delante de las rocas lejanas."]},{"v":206,"mejorado":["La C también sirve para dejar de cantar con la ballena y volver a caminar. Para oír otra vez la melodía mientras cantas, pulsa Espacio."]},{"v":205,"corregido":["La lluvia ya no se corta en el aire: vista desde arriba, al cantar con la ballena, las gotas desaparecían de golpe a cierta altura.","Al volver a caminar, los números de las campanas ya no se quedan flotando sobre el paisaje."]},{"v":204,"mejorado":["La E ya no empieza la canción de la ballena: ahora se canta con la C. La E queda solo para abrir, sentarte y leer."]},{"v":203,"nuevo":["Ya puedes entrar en tu casa: abre la puerta con E (en el celular, con el botón que aparece). Dentro hay chimenea, cama y el diario sobre la mesa.","Siéntate en el banco frente a la laguna o en el taburete junto al fuego. Para levantarte, pulsa E o camina.","Dentro de casa no llueve, y la tormenta se oye más lejos."],"corregido":["La mantarraya ya no se puede atravesar: te aparta al chocar con ella."]},{"v":202,"nuevo":["Ya tienes casa: una casita de piedra al pie del faro, con la luz encendida y humo en la chimenea.","Un banco junto a la casa para mirar la laguna y el templo.","La barca del farero, amarrada en la orilla: flota cuando sube la marea y descansa en la arena cuando baja.","El diario cuenta dónde vives."]},{"v":201,"corregido":["Al pausar mientras cantas con la ballena, los números de las campanas ya no se quedan un momento encima del menú."]},{"v":200,"mejorado":["Estrenamos numeración: después de la versión 60 viene la 2.0, y luego la 2.1, la 2.2…"]},{"v":60,"mejorado":["En PC, al cantar con la ballena la pantalla queda más limpia: ya no salen los botones que no se podían usar. Para volver a caminar, usa WASD."]},{"v":59,"nuevo":["El diario ahora explica qué es un farero y qué hacía el de esta isla."]},{"v":58,"mejorado":["En PC, los círculos y números de las campanas son más grandes al cantar con la ballena, y es más fácil acertarles."]},{"v":57,"mejorado":["Al cantar con la ballena, el número de cada campana lleva su propio color, con tonos más limpios y fáciles de distinguir.","Los números de las campanas ahora también se ven en el celular."],"corregido":["La canción ya no se queda trabada al completar una ronda después de fallar una nota."]},{"v":56,"mejorado":["Entrar y salir del agua es suave: la línea del mar sube y baja por la pantalla siguiendo las olas."],"corregido":["Con la vista justo en la línea del mar, la parte de abajo ya no pierde el color ni la profundidad del océano."]},{"v":55,"mejorado":["Nadar se siente como nadar: avanzas a brazadas, con la vista más cerca del agua.","Con el agua a la cintura corres menos y saltas menos."],"corregido":["Ya no se puede correr ni saltar sobre el agua. Para salir, camina hacia la orilla o trepa por un borde."]},{"v":54,"nuevo":["Aire al bucear: un anillo muestra cuánto te queda. Si se acaba no pierdes nada, el mar te devuelve a la superficie.","Llevas siete cuentas de vidrio, una por campana. Las que lanzas quedan flotando y las recuperas al pasar cerca.","Si te quedas sin cuentas, la marea te trae una."],"mejorado":["Encontrar un tesoro te da un respiro.","El nivel de ayuda decide cuánto aire tienes. En «Toda», el aire y las cuentas no se acaban."]},{"v":53,"corregido":["En el nivel de ayuda «Nada», los tesoros ya no se delatan desde la superficie, ni con el faro encendido. Hay que bucear para encontrarlos."]},{"v":52,"nuevo":["Cinco niveles de ayuda: Nada, Poca, Media, Mucha y Toda. Elige el tuyo en la portada o en la pausa, y cámbialo cuando quieras.","Con «Toda», la marca también te lleva a los tesoros que falten en el modo libre."]},{"v":51,"mejorado":["En la melodía de la ballena cantan las siete campanas por igual. Antes, las dos hundidas (3 y 5) casi no salían.","Si a la melodía le toca una hundida y la marea está alta, el juego te señala el astrolabio de inmediato."]},{"v":50,"nuevo":["Al cantar con la ballena, la vista se eleva y ves las siete campanas a la vez. Cada una tiene su color y su número.","En PC puedes tocarlas con el ratón o con las teclas 1 a 7."],"mejorado":["Las campanas de la melodía suenan al instante, sin esperar a que llegue la cuenta de vidrio.","Para volver a caminar basta con moverte."],"corregido":["Se quitaron el botón Vista y la tecla C, que ya no servían para nada."]},{"v":49,"nuevo":["Astrolabio de bolsillo: gira su anillo y la luna y el mar lo siguen, desde cualquier lugar y sin mirar al cielo.","En PC, mantén R y mueve el ratón. En el cel, toca su botón y gira el anillo con el dedo."],"mejorado":["La luna ya no se arrastra por el cielo: tocarla saca el astrolabio."]},{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'214', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -7488,7 +7677,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'213', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'214', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -7590,7 +7779,7 @@ function wireUI() {
   $('cross').style.display = 'none';
   $('bShare').onclick = async () => { if (!sky.links.length) { toggleHelp(false); toast(story.stars ? 'Primero une dos estrellas arrastrando de una a otra.' : 'Las estrellas no responden todavía. Hace falta algo que apunte hacia ellas.'); return; } try { await navigator.clipboard.writeText(location.href); toggleHelp(false); toast('Enlace copiado. Quien lo abra verá tu constelación.'); } catch { prompt('Copia tu enlace:', location.href); } };
   const enter = () => { if (mode !== 'intro') return; story.wait = 1.7; snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700); $('hud').classList.remove('off'); canvas.focus(); lock.take(); setTimeout(() => { if (!seen.has('hi')) { seen.add('hi'); story.begin(); } }, 1600); };
-  $('enter').onclick = enter; addEventListener('resize', resize);
+  concert.init(); $('enter').onclick = enter; addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden) pause.toggle(true); if (snd.ctx) document.hidden || pause.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
   addEventListener('pointerdown', () => { if (!pause.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
 }
@@ -7652,7 +7841,7 @@ function simulate(dt) {
 function frame(ms) {
   requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   simulate(dt); sim.step(dt); renderFrame(ms / 1000);
-  tide.tick(dt); dial.tick(dt); choir.tick();
+  tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
 function phase(p) { const k = Math.cos(p * Math.PI) * 46; $('phase').setAttribute('d', `M50 4A46 46 0 0 1 50 96A${Math.abs(k)} 46 0 0 ${k > 0 ? 0 : 1} 50 4Z`); }
@@ -7674,7 +7863,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers };   // para curiosos en la consola
 
 </script>
 </body>
