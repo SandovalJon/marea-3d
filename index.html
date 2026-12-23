@@ -55,11 +55,11 @@ kbd{font:inherit;color:var(--brass)}
   padding:0 var(--sr) calc(var(--sb) + 4vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#intro .ver{position:absolute;top:calc(var(--st) + 4px);right:calc(var(--sb) + 4px);text-shadow:0 1px 4px #000a}#help .ver{margin-top:16px}#bNews{min-height:44px;margin-top:-12px}
-:is(#news,#upd,#diary,#aidd,#tune){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
-:is(#news,#upd,#diary,#aidd,#tune) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune) h4.corregido{color:var(--brass)}
-:is(#news,#upd,#diary,#aidd,#tune) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune) h2{font-size:26px}#newslist,#diaryl,#aidl{margin:8px 0 10px}}
+:is(#news,#upd,#diary,#aidd,#tune,#free){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free)[open]{display:flex;flex-direction:column}
+:is(#news,#upd,#diary,#aidd,#tune,#free)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl,#freel{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.corregido{color:var(--brass)}
+:is(#news,#upd,#diary,#aidd,#tune,#free) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font-size:26px}#newslist,#diaryl,#aidl,#freel{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041016d0);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
@@ -131,8 +131,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 190px)}}
 @media (max-height:480px){#bDial{bottom:calc(var(--sb) + 108px);width:64px;height:64px;right:calc(var(--sl) + 19px)}#dial{width:212px;height:212px;margin-left:-106px;bottom:4px}.dialing #toast{top:calc(var(--st) + 78px)}}
 @media (prefers-reduced-motion:reduce){#dial.low .turn{animation:none}#dial{transition:none}}
-#aidl{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}#aidl button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}#aidl b{display:block;font:400 18px/1.25 var(--serif)}#aidl span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
-#aidl button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}#aidl button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl{grid-template-columns:1fr 1fr}}
+#freel,#aidl{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#aidl,#freel) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#aidl,#freel) b{display:block;font:400 18px/1.25 var(--serif)}:is(#aidl,#freel) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
+:is(#aidl,#freel) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#aidl,#freel) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl,#freel{grid-template-columns:1fr 1fr}}
 .noaid #goal{display:none!important}
 #dark{inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#01080c80 0,#01080cf2 62%,#01060a 100%);pointer-events:none!important}
 #air{left:50%;top:calc(var(--st) + 4px);width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .4s;pointer-events:none!important;color:var(--glow);background:radial-gradient(circle,#071920e0 57%,#0000 59%),conic-gradient(currentColor calc(var(--a,1)*360deg),#efe6d230 0)}
@@ -168,7 +168,13 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #choir i.cue::before,#choir i.ok::before{background:var(--c);opacity:1;transform:scale(1.38);box-shadow:0 0 34px var(--c)}#choir i.no::before{background:#b3203a;border-color:#ffd0d6;opacity:1;animation:shake .3s}
 #choir i.want::after{content:"";position:absolute;width:52px;height:52px;left:-29px;top:-29px;border-radius:50%;border:3px solid var(--bone);animation:ping 1.3s ease-out infinite}
 #choir b{position:absolute;left:-12px;top:-12px;width:24px;line-height:24px;text-align:center;font:600 21px/24px "Segoe UI",system-ui,sans-serif;color:var(--c);transition:color .15s,transform .15s}#choir i:is(.cue,.ok) b{color:#04121a;transform:scale(1.25)}#choir i.no b{color:#fff}
-#hud.locked.singing #tools{display:none}#choirx kbd{color:var(--brass);margin-left:6px}@media (pointer:coarse){#choirx kbd{display:none}}   
+#hud.locked.singing #tools{display:none}
+#freem{margin:12px 0 0;line-height:1.45}#free .cta{flex:none;margin:0}#freel b{display:flex;justify-content:space-between;gap:12px}#freel em{font:inherit;font-size:14px;line-height:1.6;color:var(--glow)}@media (max-height:480px){#freem{margin-top:6px;font-size:14px}}
+#duet{display:none;left:var(--sl);top:var(--st);flex-direction:column;align-items:flex-start;gap:5px;max-width:300px;text-shadow:0 1px 8px #041016}#hud.duet #duet{display:flex}#hud.duet>:is(#bells,#joy,#dive,#jump,#bDial,#dial,#use,#aim,#mark,#toast,#air,#tide,#tip),#hud.duet :is(#bPhoto,#bHelp){display:none!important}
+#dueln{font:400 26px/1.1 var(--serif)}#duelr{color:var(--dim);font-size:14px}#duelv{display:flex;gap:6px;margin-top:2px}#duelv[hidden]{display:none}#duelv i{width:10px;height:10px;border-radius:50%;border:1px solid var(--brass)}#duelv i.on{background:var(--brass)}#duets{margin:3px 0 0;font:400 19px/1.25 var(--serif);min-height:24px}
+#duela{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:#071920b0;color:var(--bone);font-size:14px}#duela kbd{color:var(--brass);margin-left:4px}@media (pointer:coarse){#duela kbd{display:none}}
+@media (max-width:640px) and (min-height:481px){#duet{top:calc(var(--st) + 64px)}}
+body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:var(--brass);margin-left:6px}@media (pointer:coarse){#choirx kbd{display:none}}   
 @media (pointer:fine){#choir{--d:clamp(58px,9.2vh,84px)}#choir i::before,#choir i.want::after{box-sizing:border-box;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2)}#choir b{width:40px;left:-20px;top:-17px;font-size:calc(var(--d)*.37);line-height:34px}}
 #choirx{pointer-events:auto;display:none;position:absolute;left:50%;top:calc(var(--st) + 4px);transform:translateX(-50%);min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:#071920c0;color:var(--bone);font-size:15px}
 #choir.on #choirx{display:block}@media (max-width:640px){#choirx{top:auto;bottom:calc(var(--sb) + 130px);left:auto;right:var(--sr);transform:none}}@media (max-height:480px){#choirx{top:auto;bottom:calc(var(--sb) + 40px);left:auto;right:var(--sr);transform:none}}
@@ -236,8 +242,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <h1>MAREA</h1>
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bTune">Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.17 · <u>Novedades</u></button>
+  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
+  <button class="ver" id="bNews">Versión 2.18 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -265,6 +271,12 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <input id="gigpos" type="range" min="0" max="1" step=".001" value="0" aria-label="Punto de la canción">
   <div id="gigrow"><button class="btn go" id="gigplay">Pausa</button><div class="seg" id="gigpart" role="group" aria-label="Qué se toca"><button data-p="ring">Tu canción</button><button data-p="solo" aria-label="Solo melodía"><span class="w">Solo </span>melodía</button></div><label id="gigmixw"><span class="r">Canción</span><span class="s">Original</span><input id="gigmix" type="range" min="0" max="1" step=".05" value=".5"><span class="r">Campana</span></label><button class="btn" id="gigother" aria-label="Otra canción">Otra<span class="w"> canción</span></button><button class="btn" id="gigx">Volver</button></div>
 </div>
+<dialog id="free" aria-labelledby="freet">
+  <h2 id="freet">Canto libre</h2>
+  <p id="freem"></p>
+  <div id="freel" role="radiogroup" aria-label="Dificultad"></div>
+  <div class="cta"><button class="btn go" id="freego">Empezar</button><button class="btn" id="freex">Cerrar</button></div>
+</dialog>
 <dialog id="aidd" aria-labelledby="aidt">
   <h2 id="aidt">¿Cuánta ayuda quieres?</h2>
   <div id="aidl" role="radiogroup" aria-labelledby="aidt"></div>
@@ -320,6 +332,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <div id="aim" aria-hidden="true"></div>
   <div id="tip"></div>
   <button id="use" aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span id="uset"></span></button>
+  <div id="duet"><b id="dueln"></b><span id="duelr"></span><span id="duelv" role="img"></span><p id="duets" role="status"></p><button id="duela" aria-keyshortcuts="Space">Escuchar otra vez <kbd aria-hidden="true">Espacio</kbd></button></div>
   <div id="choir"><button id="choirx" aria-keyshortcuts="C">Volver a caminar <kbd aria-hidden="true">C</kbd></button></div>
   <div id="mark" aria-hidden="true"><i></i><div><svg viewBox="0 0 24 24">
     <path class="go" d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/>
@@ -352,7 +365,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.17</p><!--Versión 217<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.18</p><!--Versión 218<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4781,6 +4794,7 @@ const U = {
   uMoonDir: { value: V3(0, .4, -1).normalize() }, uMoonCol: { value: V3(1, 1, 1) }, uMoonT: { value: .3 },
   uPulse: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPulseA: { value: [0, 0, 0, 0] },
   uLamp: { value: Array.from({ length: Q.lamps }, () => new THREE.Vector4(0, -99, 0, 0)) },
+  uPane: { value: new Array(16).fill(0) },
   uLampC: { value: Array.from({ length: Q.lamps }, () => V3()) },
   uPlayer: { value: V3() }, uPx: { value: 900 }, uUnder: { value: 0 }, uMeteor: { value: 0 }, uStorm: { value: 0 }, uSwell: { value: 1 }, uFlash: { value: 0 }, uGift: { value: 0 }, uFxP: { value: 1 },
 };
@@ -5760,7 +5774,7 @@ function drawBolt(az) {
 /* ── La casa del farero: casita de piedra al pie de la torre, con su banco y su barca ──
    Nada aquí usa rnd(): así el resto de la isla queda exactamente donde estaba. */
 const HOME = { x: 45.3, y: 5.5, z: -7.7, ry: 1.35, bench: { x: 44.8, z: -13.2 } };
-const home = { k: 0, lamp: V3(), boat: null, rope: null, post: V3(), rest: V3(), lie: new THREE.Quaternion(), flat: new THREE.Quaternion(), col: V3(1, .60, .27), fire: V3(), oil: V3(), inside: false, hush: 1, aim: null, said: '', seats: [], door: { open: false, k: 0, pivot: new THREE.Object3D(), at: V3(), leaf: V3(), solid: null }, book: V3() };
+const home = { k: 0, lamp: V3(), boat: null, rope: null, post: V3(), rest: V3(), lie: new THREE.Quaternion(), flat: new THREE.Quaternion(), col: V3(1, .60, .27), fire: V3(), oil: V3(), inside: false, hush: 1, aim: null, said: '', seats: [], panes: [], door: { open: false, k: 0, pivot: new THREE.Object3D(), at: V3(), leaf: V3(), solid: null }, book: V3() };
 /** ¿Cae el punto sobre la casa, sus escalones o el banco? Ahí no crece hierba. */
 function onHome(x, z) {
   const dx = x - HOME.x, dz = z - HOME.z, c = Math.cos(HOME.ry), s = Math.sin(HOME.ry), a = dx * c - dz * s, b = dx * s + dz * c;
@@ -5864,7 +5878,6 @@ function buildHome() {
   const run2 = (half, holes, put) => { let u = -half; for (const [c, w, y0, y1] of holes) { put(u, c - w / 2, 0, top0); if (y0) put(c - w / 2, c + w / 2, 0, y0); put(c - w / 2, c + w / 2, y1, top0); u = c + w / 2; } put(u, half, 0, top0); };
   run2(L, [[-1.35, .8, .95, 1.75], [.55, 1, 0, 1.94]], (a, b, c, d) => piece(a, b, c, d, D - th, D)); run2(L, [[-1.1, .8, .95, 1.75], [1.1, .8, .95, 1.75]], (a, b, c, d) => piece(a, b, c, d, -D, th - D));
   run2(D - th, [[0, .7, .95, 1.75]], (a, b, c, d) => piece(-L, th - L, c, d, a, b)); run2(D - th, [], (a, b, c, d) => piece(L - th, L, c, d, a, b));
-  for (const [a, b, w, d] of [[-1.35, D - .1, .4, .03], [-1.1, .1 - D, .4, .03], [1.1, .1 - D, .4, .03], [.1 - L, 0, .03, .35]]) wall(SHAPE.box(w, .4, d, .01), at(a, 1.35, b));   // cristales
   const tri = (x, f) => [[x, H, -D * f], [x, H, D * f], [x, top, 0]], X = L - .06, T = [...tri(-X, 1), ...tri(X, 1).reverse(), ...tri(-X + .2, 1).reverse(), ...tri(X - .2, 1)], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(T.flat(), 3)); g.computeVertexNormals(); S.push(prep(g, M));
   for (const x of [-1, 1]) for (const z of [-1, 1]) for (let i = 0; i < 6; i++) stone(i % 2 ? .27 : .6, .385, i % 2 ? .6 : .27, at(x * (L - (i % 2 ? .085 : .26)), .2 + i * .4, z * (D - (i % 2 ? .26 : .085))), .015);   // esquinas de sillar
   { // la luna no se cuela: un cuerpo invisible en mitad de los muros da sombra a todo el interior
@@ -5882,8 +5895,9 @@ function buildHome() {
   stone(.7, 6.4, 1, at(L + .3, 1.9, 0), .05); stone(.86, .2, 1.16, at(L + .3, 5.1, 0), .03); wall(SHAPE.box(.35, 3.2, .5), at(L + .3, 1.9, 0));
   // Ventanas: dintel, alféizar, cruceta y luz dentro
   const C = [], panes = [], win = (m, w = .8, h = .8) => {
-    const f = (...a) => m.clone().multiply(mat4(...a)); wall(SHAPE.box(w + .08, h / 2 + .1, .08, .02), f(0, 0, .1), { mat: 'wood' }); stone(w + .42, .2, .24, f(0, h / 2 + .13, .05), .02); stone(w + .36, .12, .32, f(0, -h / 2 - .08, .08), .015);
-    panes.push(new THREE.PlaneGeometry(w, h).applyMatrix4(f(0, 0, .03))); for (const s of [-1, 1]) C.push(box(.07, h + .06, .1, f(s * w / 2, 0, .08)), box(w + .06, .07, .1, f(0, s * h / 2, .08))); C.push(box(.04, h, .06, f(0, 0, .09)), box(w, .04, .06, f(0, .06, .09)));
+    const f = (...a) => m.clone().multiply(mat4(...a)); const W = { i: home.panes.length, w, h, m: f(0, 0, 0), inv: f(0, 0, 0).invert(), gone: [0, 0, 0, 0] }; home.panes.push(W); wall(SHAPE.box(w + .08, h / 2 + .1, .08, .02), f(0, 0, .1), { mat: 'wood', pane: W }); wall(SHAPE.box(w / 2, h / 2, .03, .01), f(0, 0, -.1), { mat: 'glass', pane: W });   // fuera y dentro
+    stone(w + .42, .2, .24, f(0, h / 2 + .13, .05), .02); stone(w + .36, .12, .32, f(0, -h / 2 - .08, .08), .015);
+    { const g = new THREE.PlaneGeometry(w, h).applyMatrix4(f(0, 0, .03)); g.setAttribute('aW', new THREE.Float32BufferAttribute(Array(4).fill(W.i), 1)); panes.push(g); } for (const s of [-1, 1]) C.push(box(.07, h + .06, .1, f(s * w / 2, 0, .08)), box(w + .06, .07, .1, f(0, s * h / 2, .08))); C.push(box(.04, h, .06, f(0, 0, .09)), box(w, .04, .06, f(0, .06, .09)));
     for (const s of [-1, 1]) C.push(box(w / 2, h + .02, .05, f(s * (w * .75 + .08), 0, .1, s * -.22)));   // postigos abiertos
   };
   win(at(-1.35, 1.35, D)); win(at(-1.1, 1.35, -D, Math.PI)); win(at(1.1, 1.35, -D, Math.PI)); win(at(-L, 1.35, 0, -Math.PI / 2), .7);
@@ -5908,8 +5922,12 @@ function buildHome() {
   add(new THREE.Mesh(merge(G), shader(`varying vec2 vQ;void main(){vQ=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     `varying vec2 vQ;void main(){float f=.9+.1*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(.95,.36,.10),vec3(1.,.68,.32),exp(-dot(vQ-vec2(.5,.35),vQ-vec2(.5,.35))*5.))*1.05*f,1.);}`)), false);
   // Cristales: de lejos brillan; de cerca dejan ver el interior, y desde dentro, la laguna
-  const glass = new THREE.Mesh(merge(panes), shader(`varying vec2 vQ;varying vec3 vP;void main(){vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    `varying vec2 vQ;varying vec3 vP;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);if(gl_FrontFacing){float f=.95+.05*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(1.,.66,.31),vec3(.95,.38,.11),e*1.2)*1.05*f,mix(.20,1.,smoothstep(2.,9.,d)));}else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); glass.renderOrder = 4; scene.add(glass);
+  const glass = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[16];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+    `varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);
+      vec2 k=step(vec2(.5,.575),vQ),lo=mix(vec2(0.),vec2(.5,.575),k),hi=mix(vec2(.5,.575),vec2(1.),k),c=(vQ-lo)/(hi-lo)*2.-1.;float br=mix(mix(vB.x,vB.y,k.x),mix(vB.z,vB.w,k.x),k.y),line=0.;
+      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+vW*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));   // roto: quedan picos alrededor del marco
+        if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(vec3(.62,.30,.12)*.8,far);return;}line=smoothstep(.06,.0,m-th);}
+      if(gl_FrontFacing){float f=.95+.05*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(1.,.66,.31),vec3(.95,.38,.11),e*1.2)*1.05*f,mix(.20,1.,smoothstep(2.,9.,d)));}else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));if(br>.5){gl_FragColor.rgb+=(uMoonCol*.5+vec3(.10,.12,.13))*line*.6;gl_FragColor.a=max(gl_FragColor.a,.30+.5*line);}}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); glass.renderOrder = 4; scene.add(glass);
   // Humo de la chimenea
   const n = LOW ? 14 : 30, o = V3(L + .3, 5.25, 0).applyMatrix4(M), sp = [], ss = []; for (let i = 0; i < n; i++) { sp.push(o.x, o.y, o.z); ss.push(i / n); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sg.setAttribute('aS', new THREE.Float32BufferAttribute(ss, 1));
@@ -5956,6 +5974,7 @@ home.find = function () {
   const door = () => { if (d.open && this.blocked()) { toast('Aléjate un poco para cerrar la puerta.'); return; } d.open = !d.open; snd.knock(d.at.x, d.at.y, d.at.z, .55, 'wood'); };
   test(d.at, 2.4, d.open ? 'Cerrar la puerta' : 'Abrir la puerta', door, true); if (d.open) test(d.leaf, 1.7, 'Cerrar la puerta', door, true);
   for (const q of this.seats) if (!!q.room === this.inside) test(q.look, 2.3, 'Sentarte', () => { player.sit = { q, t: 0, up: false }; player.v.set(0, 0, 0); });
+  for (const b of bodies) if (b.fire && !b.fire.on) { const r = b.held ? 3.2 : 2.3; if (c.distanceTo(b.p) > r) continue; const ok = blaze.can(b), n = bd; test(b.p, r, ok ? `Encender ${b.name}` : b.name === 'el barril' ? 'Está mojado: no prende' : 'Está mojada: no prende', () => blaze.light(b)); if (bd < n && !ok) best.warn = true; }
   if (this.inside) test(this.book, 1.9, 'Leer el diario', () => story.open());
   if (d.open && this.blocked() && (!best || best.go === door)) return { say: 'Aléjate un poco para cerrar la puerta', go: door, warn: true }; return best;   // avisa aunque no la estés mirando
 };
@@ -5990,6 +6009,8 @@ function buildBoat() {
   home.solid = wall(SHAPE.hull(2.07, .72), mat4(x, home.rest.y + .28, z), { mat: 'wood', firm: true });
   const px = x + 4.6, pz = z - .9, py = terrainAt(px, pz); home.post.set(px, py + .75, pz); wall(SHAPE.cyl(.7, () => .09), mat4(px, py + .3, pz), { mat: 'wood', firm: true });
   add(new THREE.Mesh(prep(new THREE.CylinderGeometry(.075, .09, 1.4, 24), mat4(px, py + .3, pz)), pbr('bark'))); home.rope = add(new THREE.Mesh(prep(new THREE.CylinderGeometry(.016, .016, 1, 10)), pbr('bark'))); home.rope.frustumCulled = false;
+  // La cuerda también es sólida: cápsula fina que sigue a la barca, con puntos propios para chocar con las cajas
+  const cord = home.cord = { h: 1, skin: Array.from({ length: 17 }, () => V3()) }; home.line = wall({ R: 3.4, t: .04, skin: cord.skin, d: (x, y, z) => Math.hypot(x, y - clamp(y, -cord.h, cord.h), z) - .04 }, mat4((x + px) / 2 + .9, py + .75, (z + pz) / 2), { mat: 'wood', firm: true, thin: true });
 }
 const _hq = new THREE.Quaternion(), _hv = V3(), _hy = V3(0, 1, 0);
 function updateHome(dt) {
@@ -6006,7 +6027,7 @@ function updateHome(dt) {
   b.position.set(r.x, f <= 0 ? r.y : f >= 1 ? y : (r.y + S + y) / 2, r.z);   // el agua levanta primero la punta baja; la otra sigue apoyada en la arena
   b.quaternion.copy(home.lie).slerp(_hq.setFromEuler(_he.set(Math.sin(t * .8) * .025 * roll, Math.PI / 2 + .25 + Math.sin(t * .13) * .12, Math.sin(t * 1.1 + 1) * .035 * roll)), f);
   home.solid.q.copy(b.quaternion); home.solid.p.copy(_hv.set(0, .28, 0).applyQuaternion(b.quaternion).add(b.position));
-  _hv.set(0, .74, 1.95).applyQuaternion(b.quaternion).add(b.position); const rope = home.rope; rope.position.copy(_hv).add(home.post).multiplyScalar(.5); _hv.subVectors(home.post, _hv); const l = _hv.length(); rope.scale.set(1, l, 1); rope.quaternion.setFromUnitVectors(_hy, _hv.divideScalar(l));
+  _hv.set(0, .74, 1.95).applyQuaternion(b.quaternion).add(b.position); const rope = home.rope; rope.position.copy(_hv).add(home.post).multiplyScalar(.5); _hv.subVectors(home.post, _hv); const l = _hv.length(); rope.scale.set(1, l, 1); rope.quaternion.setFromUnitVectors(_hy, _hv.divideScalar(l)); home.cord.h = l / 2; home.cord.skin.forEach((s, i) => s.set(0, (i / 16 - .5) * l, 0)); home.line.p.copy(rope.position); home.line.q.copy(rope.quaternion);
   if (mode === 'walk' && d < 9) hint('home', 'La casa del farero. La luz sigue encendida: ahora es la tuya.', 6000);
 }
 const _he = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -6379,6 +6400,8 @@ const snd = {
       else { const f = r(); this.tone('triangle', 155 * f, t, .002, .5 * g, .13, p); this.tone('sine', 410 * f, t, .001, .16 * g, .07, p); this.burst(620, 1.4, .45 * g, .06, p); }
     }
   },
+  /** Cristal que se rompe: chasquido y una lluvia de trocitos. */
+  shatter(x, y, z) { if (!this.ctx) return; const p = this.pan(x, y, z, 7), t = this.ctx.currentTime; this.burst(3200, .5, .9, .09, p, 'highpass'); this.burst(6200, .8, .5, .35, p); for (let i = 0; i < (LOW ? 7 : 14); i++) this.tone('sine', 2400 + Math.random() * 4600, t + Math.random() ** 1.6 * .7, .001, .05 + Math.random() * .06, .06 + Math.random() * .16, p); },
   /** Trueno: chasquido y retumbo largo. k: 1 encima, 0 lejos. */
   thunder(k) {
     if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.playbackRate.value = .55; f.type = 'lowpass'; f.frequency.setValueAtTime(300 + 1300 * k, t); f.frequency.exponentialRampToValueAtTime(LOW ? 190 : 90, t + 1.6);
@@ -6482,7 +6505,7 @@ class Body {
   }
   /** Choque con una pieza del escenario; solo cuenta como golpe si es el objeto quien llega con impulso. */
   meet(o, r, pen, e) {
-    const own = -this.v.dot(_n); if (o.hub) _bv.copy(this.v); const k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.bang(k, o.mat || 'stone'); if (o.hub) nudge(o, _sp.copy(this.p).add(r), _bv.sub(this.v).multiplyScalar(this.mass)); if (k > 1.6 && own > 1.6) struck(o, k / 5);
+    const own = -this.v.dot(_n); if (o.hub) _bv.copy(this.v); const k = this.contact(r, _n, Math.min(pen, .3), e, .55, surface(o, _sp.copy(this.p).add(r))); this.bang(k, o.mat || 'stone'); if (o.hub) nudge(o, _sp.copy(this.p).add(r), _bv.sub(this.v).multiplyScalar(this.mass)); if (o.pane && own > 2.4) shards.hit(o.pane, _sp.copy(this.p).add(r), _bv.copy(_n).multiplyScalar(-own), this.radius * .5); if (k > 1.6 && own > 1.6) struck(o, k / 5);
   }
   /** Rozamiento de reposo: lo que apoya en tres puntos o más y apenas se mueve, se asienta. */
   settle() {
@@ -6531,6 +6554,12 @@ function collideBodies() {
     if (a.glass) skinHits(a, b); else { skinHits(b, a); if (!b.glass) skinHits(a, b); }
   }
 }
+const spares = {};
+/** Leña seca junto a la casa. Va al final de la carga: así no cambia el sorteo con que se reparte el resto de la isla. */
+function stackHome() {
+  const c = Math.cos(HOME.ry), s = Math.sin(HOME.ry), at = (a, b) => [HOME.x + a * c + b * s, HOME.z - a * s + b * c];
+  for (const [k, a, b, z] of [['crate', -2.0, 2.75, .4], ['crate', -1.0, 2.8, .34], ['barrel', 2.2, 2.9]]) { const o = spares[k](...at(a, b), z); o.q.setFromAxisAngle(_hy, HOME.ry + a * .2); }
+}
 function buildBodies() {
   const tints = [[1, .50, .12], [.12, .85, .62], [.10, .52, 1], [1, .24, .13], [.55, .95, .30]], rope = pbr('bark');
   const spots = [[-2.7, 27], [3, 22.5], [-3.6, 19], [4.6, 29], [-6, 24], [7.5, 21], [-9, 31], [2.6, 33.5], [-4.5, 35.5], [10, 27], [-12, 14], [13, 11], [5.5, 5], [-5, -4.5]];
@@ -6540,17 +6569,19 @@ function buildBodies() {
     const n = new THREE.Mesh(merge(net), rope); for (const m of [s, n]) { m.castShadow = m.receiveShadow = true; g.add(m); }
     const b = new Body(g, x, z, 18 * R, R, .4 * R * R, .30, SHAPE.ball(R * 1.03), [[0, 0, 0, R * 1.03]], true); b.color = V3(...c); lampSources.push(b);
   });
-  const wood = pbr('wood'), corners = (a, h, r) => [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * (a - r), y * (h - r), z * (a - r), r])));
+  const corners = (a, h, r) => [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x * (a - r), y * (h - r), z * (a - r), r])));
   const faces = (a, r) => [-1, 0, 1].flatMap(x => [-1, 0, 1].flatMap(y => [-1, 0, 1].map(z => [x * (a - r), y * (a - r), z * (a - r), r]))).filter(p => { const n = !p[0] + !p[1] + !p[2]; return n === 1 || n === 2; }); // aristas y caras
-  for (const [x, z, s] of [[-3.2, 30.5, .42], [-3.7, 32, .34], [5, 25.5, .46], [6.6, 33, .38], [-7.6, 20, .4], [8.5, 15, .36]]) {
+  const crate = (x, z, s) => {
     const f = [prep(new THREE.BoxGeometry(s * 1.88, s * 1.88, s * 1.88))]; for (const a of [-1, 1]) for (const b of [-1, 1]) f.push(prep(new THREE.BoxGeometry(s * 2, s * .26, s * .26), mat4(0, a * s * .88, b * s * .88)), prep(new THREE.BoxGeometry(s * .26, s * 2, s * .26), mat4(a * s * .88, 0, b * s * .88)), prep(new THREE.BoxGeometry(s * .26, s * .26, s * 2), mat4(a * s * .88, b * s * .88, 0)));
-    const m = new THREE.Mesh(merge(f), wood); m.castShadow = m.receiveShadow = true; new Body(m, x, z, 60 * s, s * 1.22, .8 * s * s, .55, SHAPE.box(s, s, s), corners(s, s, s * .16), false, faces(s, s * .16));
-  }
-  for (const [x, z] of [[4.2, 34.5], [-5.4, 28.2], [9.5, 30.5]]) {
+    const u = { value: new THREE.Vector2() }, m = new THREE.Mesh(merge(f), crateWood(u)); m.castShadow = m.receiveShadow = true; const b = new Body(m, x, z, 60 * s, s * 1.22, .8 * s * s, .55, SHAPE.box(s, s, s), corners(s, s, s * .16), false, faces(s, s * .16)); b.burn = u; b.name = 'la caja'; return b;
+  };
+  for (const c of [[-3.2, 30.5, .42], [-3.7, 32, .34], [5, 25.5, .46], [6.6, 33, .38], [-7.6, 20, .4], [8.5, 15, .36]]) crate(...c);
+  const barrel = (x, z) => {
     const R = .36, H = .5, prof = [[0, -H], [R * .82, -H], [R * .95, -H * .5], [R, 0], [R * .95, H * .5], [R * .82, H], [0, H]].map(q => new THREE.Vector2(...q)), parts = [prep(new THREE.LatheGeometry(prof, 28))]; for (const y of [-.36, -.14, .14, .36]) parts.push(prep(new THREE.TorusGeometry(R * (1 - Math.abs(y) * .28) + .008, .022, 6, 32).rotateX(Math.PI / 2), mat4(0, y, 0)));
-    const m = new THREE.Mesh(merge(parts), wood); m.castShadow = m.receiveShadow = true; const pts = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; for (const y of [-1, 1]) pts.push([Math.cos(a) * (R * .82 - .05), y * (H - .05), Math.sin(a) * (R * .82 - .05), .05]); pts.push([Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06), .06]); }
-    new Body(m, x, z, 26, .46, .13, .5, SHAPE.cyl(H, t => R * (1.02 - .18 * t * t)), pts, false, [[0, H - .05, 0, .05], [0, .05 - H, 0, .05]]);
-  }
+    const u = { value: new THREE.Vector2() }, m = new THREE.Mesh(merge(parts), crateWood(u)); m.castShadow = m.receiveShadow = true; const pts = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; for (const y of [-1, 1]) pts.push([Math.cos(a) * (R * .82 - .05), y * (H - .05), Math.sin(a) * (R * .82 - .05), .05]); pts.push([Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06), .06]); }
+    const b = new Body(m, x, z, 26, .46, .13, .5, SHAPE.cyl(H, t => R * (1.02 - .18 * t * t)), pts, false, [[0, H - .05, 0, .05], [0, .05 - H, 0, .05]]); b.burn = u; b.name = 'el barril'; return b;
+  };
+  for (const c of [[4.2, 34.5], [-5.4, 28.2], [9.5, 30.5]]) barrel(...c); spares.crate = crate; spares.barrel = barrel;
 }
 
 /* ── Piedras luminosas: rebotan en el agua si llegan rasantes ── */
@@ -6572,7 +6603,9 @@ function stoneHits(s, dt) {
     s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k);
     for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
       if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
-      const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0) continue; s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
+      const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0 || o.pane && paneOpen(o, s.p.x, s.p.y, s.p.z, .03)) continue;
+      if (o.pane && s.v.dot(_n) < -2.5 && shards.hit(o.pane, s.p, s.v)) { s.v.multiplyScalar(.72); continue; }   // atraviesa el cristal y pierde algo de fuerza
+      s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
       if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.copy(surface(o, s.p)); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
       if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.bell = null; } else struck(o, 1, s.v);
       if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), 'stone', b ? b.mat : o.mat || 'stone'); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
@@ -6626,7 +6659,7 @@ function ringBell(b, power = 1, dir) {
   snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast(story.moon ? 'El mar la ahoga. Baja la luna para que se retire el agua.' : 'El mar la ahoga. Si alguien pudiera retirar el agua…'); return; }
   b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (buzz.on && navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
-  if (!b.rung) {
+  if (!b.rung && !duet.on) {
     b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
     else if (!awakened) { snd.chime(); if (story.has.includes('f')) story.call(); else story.tell(['Las siete campanas despiertas. La ballena las oye, pero no sabe volver.', 6000], [story.stars ? 'Necesita ver su figura en el cielo.' : story.key ? 'Hay que guiarla con el cielo. Busca la brújula sin norte.' : 'El farero dejó un cofre en el fondo. Sigue su resplandor en el agua.', 5500]); }
@@ -6652,7 +6685,7 @@ const song = {
   wait(s, fresh) { this.state = 'wait'; this.t = s; if (fresh) this.seq = []; this.draw(); },
   show(b, d) { this.cue = 1; layers.cue.position.set(b.pos.x, Math.max(b.pos.y - .6, U.uTide.value - .3), b.pos.z); pulse(b.pos, .8); snd.sing(whale.obj.position, b.freq, d); choir.flash(b, 'cue', d * 900); const li = $('belldots').children[b.idx]; if (li) { li.classList.add('cue'); setTimeout(() => li.classList.remove('cue'), d * 900); } },
   update(dt) {
-    this.cue = Math.max(0, this.cue - dt * 1.5); U.uMeteor.value += ((this.done ? 1 : 0) - U.uMeteor.value) * (1 - Math.exp(-dt * .8));
+    if (duet.on) return; this.cue = Math.max(0, this.cue - dt * 1.5); U.uMeteor.value += ((this.done ? 1 : 0) - U.uMeteor.value) * (1 - Math.exp(-dt * .8));
     if (this.state === 'off') { if (awakened && !this.done && mode === 'walk') hint('song', MOBILE ? 'La ballena quiere cantar contigo. Toca «Escuchar».' : 'La ballena quiere cantar contigo. Pulsa C.', 6000); return; }
     if (this.state === 'repeat') return; this.t -= dt; if (this.t > 0) return;
     if (this.state === 'soon' || this.state === 'wait') { if (!this.seq.length) this.compose(); if (this.sunk(this.seq) && aid.is.goal) toast('Esta vez cantan también las hundidas. Baja la luna con el astrolabio.', 6000); else if (this.state === 'soon' && aid.is.goal) toast('La ballena canta. Escucha, mira qué campanas brillan y repítelas.', 6000); return this.listen(this.state === 'soon' ? 2 : 1); }
@@ -6769,7 +6802,7 @@ const _s = { y: 0, body: null };
 function support(p) {
   _s.y = -Infinity; _s.body = null; const near = wallsNear(p.x, p.z);
   for (const L of [near, bodies]) for (const o of L) {
-    if (o.base || o.glass || o.held || o.spin || Math.hypot(p.x - o.p.x, p.z - o.p.z) > o.shape.R + .2) continue;
+    if (o.base || o.thin || o.glass || o.held || o.spin || Math.hypot(p.x - o.p.x, p.z - o.p.z) > o.shape.R + .2) continue;
     let y = p.y + .7; for (let i = 0; i < 40 && y > p.y - .6; i++) { const d = distTo(o, p.x, y, p.z) - .2; if (d < .006) { if (i && y - .2 > _s.y && !(o.firm && y - .2 > p.y + .15) && probe(o, p.x, y, p.z, .22, _n) > 0 && _n.y > .62) { _s.y = y - .2; _s.body = L === bodies ? o : null; } break; } y -= Math.max(d * (o.shape.soft || 1), .006); }
   }
   return _s;
@@ -6909,7 +6942,7 @@ function rayWalls(d, max = 240) {
   const o = camera.position; let best = max;
   for (const w of walls) {
     const x = w.p.x - o.x, y = w.p.y - o.y, z = w.p.z - o.z, b = x * d.x + y * d.y + z * d.z, k = w.shape.R ** 2 - (x * x + y * y + z * z - b * b); if (k < 0) continue; const h = Math.sqrt(k); if (b + h < 0 || b - h > best) continue;
-    let t = Math.max(.02, b - h); const end = Math.min(best, b + h); for (let i = 0; i < 64 && t < end; i++) { const q = distTo(w, o.x + d.x * t, o.y + d.y * t, o.z + d.z * t); if (q < .02) { if (i || t > .1) best = t; break; } t += Math.max(q * (w.shape.soft || 1), .02); }
+    let t = Math.max(.02, b - h); const end = Math.min(best, b + h); for (let i = 0; i < 64 && t < end; i++) { const q = distTo(w, o.x + d.x * t, o.y + d.y * t, o.z + d.z * t); if (q < .02) { if (w.pane && paneOpen(w, o.x + d.x * t, o.y + d.y * t, o.z + d.z * t, .03)) { t += .04; continue; } if (i || t > .1) best = t; break; } t += Math.max(q * (w.shape.soft || 1), .02); }
   }
   return best < max ? best : Infinity;
 }
@@ -6930,7 +6963,7 @@ const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), id: null };
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
 const lock = {
   on: false, broken: MOBILE || !canvas.requestPointerLock, loose: false, bad: 0, real: false, at: 0,
-  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || mode === 'intro') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
+  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || duet.on || mode === 'intro') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
   /* Sin un gesto reciente (al volver de una actualización) o justo tras Esc, el navegador dice que no: eso no es un fallo.
      Mientras tanto la vista sigue al cursor, y el siguiente clic o tecla lo vuelve a pedir. */
   fail() { if (this.on) return; this.loose = true; if (this.real && ++this.bad > 3) this.broken = true; this.real = false; },
@@ -6961,7 +6994,7 @@ function updateAim() {
   if (!lock.on) { ptrs.forEach(p => { if (p.role === 'grab') dragTo(p, ray(p.x, p.y)); }); return; } // con el dedo o el cursor quieto, lo agarrado también sigue a la cámara
   const C = choir.on, x = C ? choir.x : innerWidth / 2, y = C ? choir.y : innerHeight / 2; if (ptrs.size) { const d = ray(x, y); ptrs.forEach(p => dragTo(p, d)); } else hover(x, y); }
 canvas.addEventListener('pointerdown', e => {
-  if (mode === 'intro') return; if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
+  if (mode === 'intro') return; if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on && !duet.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
   const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0 };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && !story.stars) { if (lock.on) story.nope('star', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'); } else if (h.kind === 'star') { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
@@ -7020,8 +7053,8 @@ function stepWorld(dt) { // paso fijo de física
 }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyO', 'KeyM', 'KeyF'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
-  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat) return;
-  ({ KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyO: () => pause.toggle(), KeyE: () => home.use(), KeyC: () => choir.on ? choir.leave(true) : song.start(), Space: () => { if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyP', 'KeyH', 'KeyE', 'KeyJ'].includes(e.code)) return;
+  ({ KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyO: () => pause.toggle(), KeyE: () => home.use(), KeyC: () => choir.on ? choir.leave(true) : song.start(), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
@@ -7151,7 +7184,7 @@ const beads = {
     stones.forEach((s, i) => {
       if (s.rest) {
         s.t += dt; const r = Math.hypot(s.p.x, s.p.z); if (r > R) { s.p.x *= R / r; s.p.z *= R / r; }
-        const y = Math.max(seaY(s.p.x, s.p.z) + .03, (isUnder(s.p) ? terrainAt : groundAt)(s.p.x, s.p.z) + .08); s.p.y += clamp(y - s.p.y, -3 * dt, 1.6 * dt); s.m.position.copy(s.p); s.m.visible = true;
+        const y = Math.max(seaY(s.p.x, s.p.z) + .03, (isUnder(s.p) ? terrainAt : groundAt)(s.p.x, s.p.z) + .08, blaze.dry(s.p) ? HOME.y + .12 : -99); s.p.y += clamp(y - s.p.y, -3 * dt, 1.6 * dt); s.m.position.copy(s.p); s.m.visible = true;
         const near = mode === 'walk' && s.t > .7 && Math.hypot(s.p.x - p.x, s.p.z - p.z) < 2.4 && Math.abs(s.p.y - p.y - .8) < 2.6;
         if (this.free || near || s.t > aid.is.stay) this.back(s); else if (!old || s.t > old.t) old = s;
       }
@@ -7168,6 +7201,117 @@ const beads = {
       `varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.35,1.5,1.25)*vA*exp(-r*r*5.)*max(1.-r,0.),1.);}`, {}, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); h.frustumCulled = false; h.renderOrder = 5; scene.add(h); layers.noReflect.push(h);
   },
 };
+/* ══════════════════════════════════════════════════════════════════════
+   8d. Fuego en cajas y barriles: prende, se contagia, se consume, y la lluvia o el mar lo apagan
+   ══════════════════════════════════════════════════════════════════════ */
+/** Madera suelta con su propio estado de quemado. u: x = tizne (0…1), y = brasa viva (0…1). */
+function crateWood(u) {
+  SURF.crate ||= SURF.wood + `
+    float ch=smoothstep(a.r*.7+b.r*.3-.18,a.r*.7+b.r*.3+.16,uBurn.x*1.25),ck=smoothstep(.09,.0,abs(b.r-.5))*smoothstep(.35,.65,a.r);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.022,.020)*(.5+b.r),ch);bump+=g2*ch*.8;
+    emi+=vec3(1.,.27,.05)*(ck*1.25+.07*a.r)*ch*uBurn.y*(.75+.25*sin(uTime*5.+P.x*9.+P.y*7.));`;
+  const m = pbr('crate'), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s); s.uniforms.uBurn = u; s.fragmentShader = 'uniform vec2 uBurn;\n' + s.fragmentShader; }; return m;
+}
+const blaze = {
+  wood: [], flames: null, dust: null, F: 5, n: LOW ? 110 : 260, i: 0, near: [], fuel: 55,
+  build() {
+    this.wood = bodies.filter(b => !b.glass); for (const b of this.wood) b.fire = { on: false, k: 0, fuel: this.fuel, char: 0, heat: 0, soak: 0, gone: 0, x: b.p.x, z: b.p.z, u: b.burn, heap: null };
+    const N = this.wood.length * this.F, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv); g.instanceCount = 0;
+    for (const k of ['aP', 'aS']) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4).setUsage(THREE.DynamicDrawUsage));
+    const f = this.flames = new THREE.Mesh(g, shader(`attribute vec4 aP,aS;varying vec2 vQ;varying float vS,vK;void main(){vQ=uv;vS=aS.x;vK=aS.z;vec2 d=normalize(cameraPosition.xz-aP.xz+1e-4);vec3 p=aP.xyz+vec3(d.x,0.,d.y)*aP.w*.42+vec3(d.y,0.,-d.x)*position.x*aP.w+vec3(0.,position.y*aS.y,0.);
+        p.xz+=vec2(.8,.35)*position.y*position.y*aS.y*(.10+uStorm*.5)*(1.+.4*sin(uTime*3.+aS.x*9.));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+      `varying vec2 vQ;varying float vS,vK;void main(){float n=texture2D(tN,vec2(vS*.37+vQ.x*.10,vQ.y*.22-uTime*.36)).r*.65+texture2D(tN,vec2(vS*.61+vQ.x*.23,vQ.y*.4-uTime*.6)).r*.35,x=abs(vQ.x*2.-1.),h=(1.-x*x)*(1.05-vQ.y*1.15)+(n-.5)*1.7*(.25+vQ.y)-(1.-vK)*.55;
+        float a=smoothstep(.12,.55,h)*smoothstep(1.,.65,x)*smoothstep(1.,.75,vQ.y)*smoothstep(0.,.32,vQ.y)*smoothstep(0.,.2,vK);gl_FragColor=vec4(mix(vec3(1.,.20,.03),vec3(1.,.72,.28),smoothstep(.45,1.05,h))*a*.62,1.);}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+    f.frustumCulled = false; f.renderOrder = 5; f.visible = false; scene.add(f); layers.particles.push(f);
+    // Humo, vapor y chispas: una sola nube de puntos. aK: 0 humo, 1 chispa, 2 vapor
+    const n = this.n, d = this.dust = { pos: new Float32Array(n * 3).fill(-99), vel: new Float32Array(n * 3), life: new Float32Array(n), dec: new Float32Array(n), kind: new Float32Array(n), live: 0 }, dg = d.geo = new THREE.BufferGeometry();
+    for (const [k, a, s] of [['position', d.pos, 3], ['aL', d.life, 1], ['aK', d.kind, 1]]) dg.setAttribute(k, new THREE.BufferAttribute(a, s).setUsage(THREE.DynamicDrawUsage));
+    const m = d.mesh = new THREE.Points(dg, shader(`attribute float aL,aK;varying float vL,vK,vR;uniform float uPx;void main(){vL=aL;vK=aK;vR=fract(position.x*3.+aK*.3);vec4 e=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*e;float s=abs(aK-1.)<.5?.028:mix(1.35,.35,aL);gl_PointSize=aL<=0.?0.:min(uPx*s/-e.z,240.);}`,
+      `varying float vL,vK,vR;void main(){vec2 p=gl_PointCoord*2.-1.;if(abs(vK-1.)<.5){gl_FragColor=vec4(mix(vec3(1.,.18,.02),vec3(1.,.62,.2),vL)*max(1.-length(p),0.)*vL*3.,0.);return;}
+        float n=texture2D(tN,gl_PointCoord*.22).r,a=smoothstep(1.,.1,length(p)+(n-.5)*.9)*smoothstep(1.,.85,vL)*vL*(vK>1.5?.30:.26);if(a<.004)discard;gl_FragColor=vec4((vK>1.5?uMoonCol*.30+vec3(.10,.11,.12):uMoonCol*.06+vec3(.022,.020,.020))*a,a);}`,
+      {}, { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
+    m.frustumCulled = false; m.renderOrder = 5; m.visible = false; scene.add(m); layers.particles.push(m);
+    this.heapGeo = prep(erode(new THREE.SphereGeometry(1, 22, 12), .16, 3, 5)); this.heapMat = pbr('bark');
+  },
+  puff(kind, x, y, z, s, vy, life) { const d = this.dust, i = this.i = (this.i + 1) % this.n, r = () => (Math.random() - .5) * 2; d.pos.set([x + r() * s, y + r() * s * .5, z + r() * s], i * 3); d.vel.set([r() * .5 + .25, vy * (.7 + Math.random() * .6), r() * .5], i * 3); d.kind[i] = kind; d.life[i] = 1; d.dec[i] = 1 / (life * (.7 + Math.random() * .6)); d.live = 3; },
+  dry(p) { const [a, y, b] = inHome(p); return Math.abs(a) < 2.5 && Math.abs(b) < 1.9 && y > -.5 && y < 3; },   // bajo techo no llueve
+  sea: b => clamp((seaY(b.p.x, b.p.z) - b.p.y + b.radius * .6) / b.radius),
+  rains(b) { return U.uStorm.value > .3 && !this.dry(b.p); },
+  can(b) { return !b.fire.on && !b.fire.gone && b.fire.soak <= 0 && !this.rains(b) && this.sea(b) < .1; },
+  light(b) { if (!this.can(b)) return false; const f = b.fire; f.on = true; f.k = .06; f.heat = 0; if (snd.ctx) { const p = snd.pan(b.p.x, b.p.y, b.p.z, 5); snd.burst(420, .5, .9, .5, p, 'lowpass'); snd.burst(2300, .8, .2, .3, p); } return true; },
+  out(b) { const f = b.fire; f.on = false; f.k = 0; f.heat = 0; for (let i = 0; i < (LOW ? 9 : 18); i++) this.puff(2, b.p.x, b.p.y + b.radius * .4, b.p.z, b.radius * .7, 1.1, 1.8); if (snd.ctx) { const p = snd.pan(b.p.x, b.p.y, b.p.z, 5); snd.burst(3600, .4, .5, 1.1, p, 'highpass'); snd.burst(900, .5, .3, .5, p); } },
+  /** Se ha consumido: quedan cenizas, y al rato la marea trae otra. */
+  fall(b) {
+    const f = b.fire, p = b.p; f.on = false; f.k = 0; f.gone = 60; if (grab.body === b) { grab.body = null; b.held = false; } if (grab.last === b) grab.last = null; const i = bodies.indexOf(b); if (i >= 0) bodies.splice(i, 1); scene.remove(b.mesh);
+    for (let j = 0; j < (LOW ? 14 : 30); j++) this.puff(j % 3 ? 1 : 0, p.x, p.y, p.z, b.radius * .7, j % 3 ? 2.2 : .8, j % 3 ? 1.1 : 2); snd.knock(p.x, p.y, p.z, .6, 'wood', 'sand');
+    const y = this.dry(p) ? HOME.y + .06 : groundAt(p.x, p.z); if (p.y - y < 1.2 && y > U.uTide.value) { const h = f.heap = new THREE.Mesh(this.heapGeo, this.heapMat); h.position.set(p.x, y, p.z); h.scale.set(b.radius * 1.05, b.radius * .16, b.radius * .95); h.rotation.y = p.x * 7; h.receiveShadow = true; scene.add(h); }
+  },
+  renew(b) { const f = b.fire; if (f.heap) { scene.remove(f.heap); f.heap = null; } if (!bodies.includes(b)) { bodies.push(b); scene.add(b.mesh); b.p.set(f.x, Math.max(groundAt(f.x, f.z), U.uTide.value) + b.radius + .3, f.z); b.v.set(0, 0, 0); b.w.set(0, 0, 0); b.mark(); } Object.assign(f, { on: false, k: 0, fuel: this.fuel, char: 0, heat: 0, soak: 0, gone: 0 }); b.mesh.scale.setScalar(1); f.u.value.set(0, 0); },
+  reset() { for (const b of this.wood) this.renew(b); },
+  update(dt) {
+    const c = camera.position, lit = this.near; lit.length = 0; let n = 0; const g = this.flames.geometry, P = g.attributes.aP, S = g.attributes.aS, t = U.uTime.value;
+    for (const b of this.wood) {
+      const f = b.fire, p = b.p, R = b.radius;
+      if (f.gone) { f.gone = Math.max(.01, f.gone - dt); if (f.gone < .02 && Math.hypot(player.p.x - f.x, player.p.z - f.z) > 7) this.renew(b); continue; }
+      const sea = this.sea(b), rain = this.rains(b); if (sea > .1) f.soak = 9; else if (rain) f.soak = Math.min(9, f.soak + dt * 3); else f.soak = Math.max(0, f.soak - dt);
+      if (f.on) {
+        f.k = Math.min(1, f.k + dt * (sea > .1 || rain ? -(sea * 4 + (rain ? .26 : 0)) : .4)); f.fuel -= dt * f.k; f.char = Math.min(1, f.char + dt * f.k / 20);
+        if (f.k <= 0) this.out(b); else if (f.fuel <= 0) { this.fall(b); continue; }
+        const d = c.distanceTo(p); lit.push([d, b]); if (d < 45) { if (Math.random() < dt * 7 * f.k) this.puff(1, p.x, p.y + R * .6, p.z, R * .6, 2, 1.2); if (Math.random() < dt * (LOW ? 3 : 6) * f.k) this.puff(0, p.x, p.y + R * 1.7, p.z, R * .4, 1.3, 2.6); if (rain && Math.random() < dt * 8) this.puff(2, p.x, p.y + R * .6, p.z, R * .6, .9, 1.3); }
+        if (snd.ctx && d < 16 && Math.random() < dt * 7 * f.k) { const o = snd.pan(p.x, p.y, p.z, 3); Math.random() < .3 ? snd.burst(260, .4, .22 * f.k, .4, o, 'lowpass') : snd.burst(1600 + Math.random() * 2600, 2.5, .05 + Math.random() * .1, .03, o); }
+        for (let i = 0; i < this.F; i++, n++) { const a = i * 1.57 + p.x * .01, o = i ? R * .52 : 0, w = i ? .85 : 1.5; P.setXYZW(n, p.x + Math.cos(a) * o, p.y + (i ? -R * .25 : R * .25), p.z + Math.sin(a) * o, R * w); S.setXYZW(n, i * .23 + f.x * .37, R * (i ? 2.1 : 3) * (.45 + .55 * f.k), f.k, 0); }
+      } else { // calor de otra que arde cerca o de la chimenea de la casa
+        let q = p.distanceTo(home.fire) < 1.15 ? .6 : 0; for (const o of this.wood) if (o.fire.on && o.fire.k > .5 && p.distanceTo(o.p) < R + o.radius + .3) q += .3; f.heat = q ? f.heat + q * dt : Math.max(0, f.heat - dt * .3); if (f.heat > 1) { f.heat = 0; this.light(b); }
+      }
+      const s = 1 - .4 * smooth(6, 0, f.fuel); b.mesh.scale.setScalar(s); f.u.value.x = f.char; f.u.value.y += ((f.on ? f.k : 0) - f.u.value.y) * (1 - Math.exp(-dt * (f.on ? 4 : 1.2)));
+    }
+    g.instanceCount = n; this.flames.visible = n > 0; if (n) P.needsUpdate = S.needsUpdate = true;
+    // Las hogueras más cercanas alumbran: ocupan el hueco de las luces que quedan más lejos
+    if (lit.length) { lit.sort((a, b) => a[0] - b[0]); const top = Q.lamps - (Math.hypot(c.x - HOME.x, c.z - HOME.z) < 46 ? 3 : 0), L = U.uLamp.value, far = [...Array(top).keys()].sort((a, b) => (L[b].x - c.x) ** 2 + (L[b].z - c.z) ** 2 - (L[a].x - c.x) ** 2 - (L[a].z - c.z) ** 2);
+      lit.slice(0, LOW ? 2 : 4).forEach(([, b], i) => { const j = far[i], p = b.p, e = 1 + Math.sin(t * 9.1 + i) * .08 + Math.sin(t * 23.7 + i * 2 + Math.sin(t * 5)) * .06; L[j].set(p.x, p.y + b.radius * 1.5, p.z, 4.2 * b.fire.k * e); U.uLampC.value[j].set(1, .47, .16); }); }
+    const d = this.dust; if (d.live > 0) { d.live -= dt; for (let i = 0; i < this.n; i++) { if (d.life[i] <= 0) continue; d.live = 3; const k = i * 3; d.life[i] = Math.max(0, d.life[i] - dt * d.dec[i]); const w = d.kind[i] === 1 ? 1.5 : 1; d.pos[k] += (d.vel[k] * w + U.uStorm.value * 1.6) * dt; d.pos[k + 1] += d.vel[k + 1] * dt; d.pos[k + 2] += (d.vel[k + 2] * w + U.uStorm.value * .7) * dt; } for (const k of ['position', 'aL', 'aK']) d.geo.attributes[k].needsUpdate = true; } d.mesh.visible = d.live > 0;
+  },
+};
+
+/* ── Cristales rotos de la casa: cada ventana tiene cuatro, y las esquirlas caen y se quedan ── */
+const shards = {
+  n: LOW ? 60 : 168, i: 0, list: [], mesh: null, live: 0,
+  build() {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-.5, -.35, 0, .5, -.25, 0, -.08, .6, 0], 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3));
+    const m = this.mesh = new THREE.InstancedMesh(g, shader(`varying vec3 vP,vN;void main(){vec4 w=instanceMatrix*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`,
+      `varying vec3 vP,vN;void main(){vec3 V=normalize(cameraPosition-vP),n=normalize(vN);if(dot(n,V)<0.)n=-n;float f=pow(1.-max(dot(n,V),0.),3.),s=pow(max(dot(reflect(-V,n),uMoonDir),0.),30.);gl_FragColor=vec4(vec3(.05,.08,.09)+uMoonCol*(.10+f*.35+s*1.6)+lamps(vP,n)*.35,.35+f*.4+s*.25);}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide }), this.n);
+    m.frustumCulled = false; m.renderOrder = 3; scene.add(m); layers.particles.push(m); for (let i = 0; i < this.n; i++) this.list.push({ p: V3(), v: V3(), q: new THREE.Quaternion(), w: V3(), s: 0, t: 0 }); this.clear();
+  },
+  clear() { for (let i = 0; i < this.n; i++) { this.list[i].t = 0; this.mesh.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } this.mesh.instanceMatrix.needsUpdate = true; this.live = 0; },
+  /** Golpe en la ventana w: rompe el cristal tocado y los que alcance r. v es la velocidad de lo que golpea. */
+  hit(w, at, v, r = .05) {
+    const l = _lp.copy(at).applyMatrix4(w.inv), side = V3().copy(v).transformDirection(w.inv).z < 0 ? -1 : 1, power = Math.min(5, v.length() * .3); let any = false;
+    for (let i = 0; i < 4; i++) {
+      const x0 = i % 2 ? 0 : -w.w / 2, y0 = i > 1 ? .06 : -w.h / 2, x1 = i % 2 ? w.w / 2 : 0, y1 = i > 1 ? w.h / 2 : .06; if (w.gone[i] || l.x < x0 - r || l.x > x1 + r || l.y < y0 - r || l.y > y1 + r) continue;
+      any = true; w.gone[i] = 1; U.uPane.value[w.i * 4 + i] = 1;
+      for (let k = 0; k < (LOW ? 8 : 14); k++) { const s = this.list[this.i = (this.i + 1) % this.n], z = () => Math.random() - .5; s.p.set(lerp(x0 + .05, x1 - .05, Math.random()), lerp(y0 + .05, y1 - .05, Math.random()), .03).applyMatrix4(w.m); s.v.set(z() * 1.6, Math.random() * 1.2, side * (.6 + Math.random() * power)).transformDirection(w.m).multiplyScalar(.8 + Math.random() * power * .7); s.q.setFromEuler(new THREE.Euler(z() * 6, z() * 6, z() * 6)); s.w.set(z() * 16, z() * 16, z() * 16); s.s = .035 + Math.random() * .075; s.t = 6; }
+    }
+    if (any) { this.live = 6; snd.shatter(at.x, at.y, at.z); if (!seen.has('pane')) { seen.add('pane'); toast('El farero no lo va a echar en falta. Creo.'); } } return any;
+  },
+  reset() { for (const w of home.panes) w.gone.fill(0); U.uPane.value.fill(0); this.clear(); },
+  update(dt) {
+    if (this.live <= 0) return; this.live -= dt;
+    this.list.forEach((s, i) => {
+      if (s.t <= 0) return; s.t -= dt; s.v.y -= 9.81 * dt; s.p.addScaledVector(s.v, dt); const wl = s.w.length(); if (wl > .01) s.q.premultiply(_dq.setFromAxisAngle(_t.copy(s.w).divideScalar(wl), wl * dt)).normalize();
+      for (const o of wallsNear(s.p.x, s.p.z)) { if (o.pane) continue; const k = probe(o, s.p.x, s.p.y, s.p.z, .012, _n); if (k > 0) { s.p.addScaledVector(_n, k); const vn = s.v.dot(_n); if (vn < 0) s.v.addScaledVector(_n, -1.25 * vn).multiplyScalar(.7); if (_n.y > .7) this.lie(s, dt); } }
+      const y = (blaze.dry(s.p) ? HOME.y + .075 : terrainAt(s.p.x, s.p.z)) + .008; if (s.p.y < y) { s.p.y = y; s.v.y = Math.abs(s.v.y) * .2; s.v.x *= .6; s.v.z *= .6; this.lie(s, dt); }
+      this.mesh.setMatrixAt(i, _sm.compose(s.p, s.q, _t.setScalar(s.s)));
+    }); this.mesh.instanceMatrix.needsUpdate = true;
+  },
+  /** En el suelo dejan de girar y se tumban. */
+  lie(s, dt) { s.w.multiplyScalar(.6); _t.set(0, 0, 1).applyQuaternion(s.q); s.q.premultiply(_dq.setFromUnitVectors(_t, _r.set(0, _t.y < 0 ? -1 : 1, 0))).normalize(); if (s.v.lengthSq() < .02) s.v.set(0, 0, 0); },
+};
+const _lp = V3(), _sm = new THREE.Matrix4();
+/** ¿Pasa el punto por un cristal ya roto? La cruceta y el marco siguen frenando. */
+function paneOpen(o, x, y, z, r) {
+  const w = o.pane; if (!w) return false; _lp.set(x, y, z).applyMatrix4(w.inv); const ax = Math.abs(_lp.x), dy = _lp.y - .06;
+  return !!w.gone[(_lp.x > 0 ? 1 : 0) + (dy > 0 ? 2 : 0)] && ax > .02 + r && ax < w.w / 2 - .035 - r && Math.abs(dy) > .02 + r && Math.abs(_lp.y) < w.h / 2 - .035 - r;
+}
 
 /* ══════════════════════════════════════════════════════════════════════
    8c. La historia: cada poder tiene un porqué, un momento y un uso
@@ -7217,7 +7361,7 @@ const story = {
   cover() { $('enter').textContent = this.begun ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = !this.begun; },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
-    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); blaze.reset(); shards.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { choir.leave(); choir.walked = false; seen.add('hi'); this.begin(); }
   },
@@ -7307,6 +7451,7 @@ const story = {
     return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'moon' && !this.moon ? 'No te escucha' : k === 'light' ? (!this.key ? 'Cerrado con llave' : this.has.includes('l') ? 'Faro' : 'Encender el faro') : k === 'star' && !this.stars ? '' : TIPS[k];
   },
   update(dt) {
+    if (duet.on) return;
     if (mode === 'intro') { this.halo.visible = false; return; }
     if ((this.wait -= dt) <= 0) { this.wait = 0; const n = this.q.shift(); if (n) { toast(n[0], n[1]); n[2]?.(); this.wait = n[1] / 1000 + .5; } }
     this.halo.visible = U.uUnder.value < .5 && !!aid.is.goal && (this.glow || !!this.aim?.isVector3);
@@ -7387,7 +7532,7 @@ const choir = {
   x: 0, y: 0, walked: false, el: [], shown: false, hues: ['#ff7f73', '#ffa95c', '#f6dc62', '#86e38a', '#58dfe6', '#8fb2ff', '#e59bff'],   // brillo parejo: ninguna resalta más que otra
   get on() { return mode === 'choir'; },
   enter() { if (mode !== 'walk' || photo.on) return; dial.toggle(false); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); this.x = innerWidth / 2; this.y = innerHeight / 2; setMode('choir'); },
-  leave(own) { if (!this.on) return; if (own) this.walked = true; keys.delete('KeyQ'); $('aim').style.translate = ''; setMode('walk'); song.draw(); },
+  leave(own) { if (duet.on) return pause.exit(); if (!this.on) return; if (own) this.walked = true; keys.delete('KeyQ'); $('aim').style.translate = ''; setMode('walk'); song.draw(); },
   /** Distancia justa para que quepan todas, también con la pantalla en vertical. */
   frame() { return [.98, Math.max(27.5, 13.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect))]; },
   move(dx, dy) { this.x = clamp(this.x + dx, 0, innerWidth); this.y = clamp(this.y + dy, 0, innerHeight); $('aim').style.translate = `${this.x - innerWidth / 2}px ${this.y - innerHeight / 2}px`; },
@@ -7395,15 +7540,19 @@ const choir = {
   /** La campana más cercana al toque: basta con acertar a su círculo. */
   pick(x, y) { let best = null, d = MOBILE ? 46 : clamp(innerHeight * .062, 42, 56); for (const b of bells) { const [u, v] = this.spot(b), l = Math.hypot(u - x, v - y); if (l < d) { d = l; best = b; } } return best; },
   hit(b) {
+    if (duet.on) return duet.hit(b);
     const i = song.i, r = song.round, m = song.miss, st = song.state, wet = U.uTide.value > b.mouth + .3; ringBell(b, 1, _v.set(b.pos.x, 0, b.pos.z)); if (st !== 'repeat' || wet) return;
     song.hit(b); this.flash(b, song.i > i || song.round > r || song.done && song.state !== 'repeat' ? 'ok' : song.miss > m || song.state === 'wait' ? 'no' : 'ok');
   },
   flash(b, c, ms = 420) { const e = this.el[b.idx]; if (!e) return; e.classList.remove('ok', 'no', 'cue'); void e.offsetWidth; e.classList.add(c); clearTimeout(e.t); e.t = setTimeout(() => e.classList.remove(c), ms); },
   tick() {
-    const on = this.on && !photo.on; if (on !== this.shown) { this.shown = on; $('choir').classList.toggle('on', on); $('hud').classList.toggle('singing', on); } if (!on) return;
+    const on = this.on && !photo.on; if (on !== this.shown) { this.shown = on; $('choir').classList.toggle('on', on); $('hud').classList.toggle('singing', on); } if (!on) return; if (duet.on) { this.label(duet.state === 'repeat', duet.cue); return; }
     if (Math.hypot(joy.x, joy.y) > .3 || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].some(k => keys.has(k))) return this.leave(true);
     if (song.state === 'off') return this.leave();
-    $('choir').classList.toggle('yours', song.state === 'repeat'); const want = aid.cue ? song.seq[song.i] : null;
+    this.label(song.state === 'repeat', aid.cue ? song.seq[song.i] : null);
+  },
+  label(yours, want) {
+    $('choir').classList.toggle('yours', yours);
     for (const b of bells) { const e = this.el[b.idx], [x, y] = this.spot(b); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.classList.toggle('wet', U.uTide.value > b.mouth + .3); e.classList.toggle('want', b === want); }
   },
   init() {
@@ -7635,13 +7784,94 @@ const concert = {
     for (const n of ['pointermove', 'pointerdown']) addEventListener(n, () => this.on && this.wake()); document.addEventListener('visibilitychange', () => document.hidden && this.play(false));
   },
 };
+/* ── Canto libre: la ballena inventa melodías sin fin y tú la sigues; cinco niveles, sin historia ── */
+const duet = {
+  on: false, lv: 0, state: 'off', seq: [], k: 0, i: 0, t: 0, idle: 0, miss: 0, round: 0, lives: 0, best: [0, 0, 0, 0, 0], was: null,
+  /* from/to: notas al empezar y como máximo · grow: melodías hasta alargarse · beat: segundos por nota · leap: salto mayor · swing: cuánto juega con el ritmo
+     lives: fallos (0: sin límite) · help: segundos hasta señalar la campana · limit: segundos por nota · blind: solo se ilumina la primera · again: se puede volver a escuchar */
+  levels: [
+    { name: 'Calma', about: 'Melodías cortas y lentas, sin límite de fallos. Si dudas, se ilumina la campana.', from: 3, to: 6, grow: 3, beat: .95, leap: 1, swing: 0, lives: 0, help: 5, again: true },
+    { name: 'Brisa', about: 'Un poco más largas. Cinco vidas.', from: 3, to: 8, grow: 3, beat: .8, leap: 2, swing: .15, lives: 5, help: 10, again: true },
+    { name: 'Marea', about: 'Más notas y con ritmo. Cuatro vidas y ninguna pista.', from: 4, to: 10, grow: 2, beat: .66, leap: 3, swing: .35, lives: 4, again: true },
+    { name: 'Oleaje', about: 'Rápidas y con saltos. Tres vidas y 6 segundos por nota.', from: 5, to: 12, grow: 2, beat: .54, leap: 4, swing: .5, lives: 3, limit: 6 },
+    { name: 'Tormenta', about: 'De oído: solo se ilumina la primera nota. Dos vidas y 5 segundos por nota.', from: 5, to: 14, grow: 2, beat: .5, leap: 5, swing: .6, lives: 2, limit: 5, blind: true },
+  ],
+  get is() { return this.levels[this.lv]; },
+  get size() { const L = this.is; return Math.min(L.to, L.from + Math.floor(this.round / L.grow)); },
+  /** Inventa una frase: un motivo corto que se repite más arriba, al revés o en espejo, y descansa en una nota estable. */
+  compose() {
+    const L = this.is, n = this.size, r = k => Math.random() * k | 0, ok = d => d >= 0 && d <= 6, S = [r(7)], rest = [0, 3, 5], cell = 2 + r(Math.min(3, n - 1));
+    const step = a => { let b, k = 0; do b = a + (Math.random() < .5 ? -1 : 1) * (Math.random() < .6 ? 1 : 1 + r(L.leap)); while ((!ok(b) || b === S[S.length - 2] && Math.random() < .7) && k++ < 40); return ok(b) ? b : a ? a - 1 : 1; };
+    while (S.length < Math.min(cell, n)) S.push(step(S[S.length - 1]));
+    const jumps = S.slice(1).map((v, i) => v - S[i]);
+    while (S.length < n) { // desarrollo
+      const way = r(4), J = way === 1 ? jumps.map(v => -v) : way === 2 ? [...jumps].reverse() : jumps; S.push(step(S[S.length - 1])); if (way < 3) for (const j of J) { if (S.length >= n) break; const a = S[S.length - 1]; S.push(ok(a + j) ? a + j : step(a)); }
+    }
+    const prev = S[n - 2], end = rest.filter(v => v !== prev && Math.abs(v - prev) <= Math.max(2, L.leap)); if (end.length && Math.random() < .8) S[n - 1] = end[r(end.length)];
+    const D = []; while (D.length < n) { if (Math.random() < L.swing && D.length + 2 <= n) D.push(...(Math.random() < .5 ? [.6, .6] : [1.4, .6])); else D.push(1); } D[n - 1] = 1.5;
+    this.scale ||= [...bells].sort((a, b) => a.freq - b.freq); this.seq = S.map((d, i) => ({ b: this.scale[d], d: D[i] }));
+  },
+  open(over) {
+    const d = $('free'); if (d.open) return; lock.free(); $('freet').textContent = over ? 'La ballena se despide' : 'Canto libre'; $('freem').textContent = over || 'La ballena inventa una melodía distinta cada vez. Escúchala y repítela en las campanas.'; $('freego').textContent = over ? 'Otra vez' : 'Empezar'; $('freex').textContent = over ? 'Volver a la portada' : 'Cerrar';
+    this.paint(); d.showModal(); (over ? $('freego') : $('freel').children[this.lv]).focus({ preventScroll: true });
+  },
+  paint() { [...$('freel').children].forEach((b, i) => { b.setAttribute('aria-checked', i === this.lv); b.firstChild.lastChild.textContent = this.best[i] ? `Récord: ${this.best[i]}` : ''; }); },
+  pick(i) { this.lv = i; this.paint(); try { localStorage.setItem('marea-libre', i); } catch { /* sin almacenamiento */ } },
+  start() {
+    $('free').close('go'); if (!this.on) {
+      this.on = true; this.was = [moon.taz, moon.tel, whale.target]; moon.taz = .13; moon.tel = 6; whale.target = 2.1; snd.start(); setMode('choir'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700);
+      $('hud').classList.remove('off'); $('hud').classList.add('duet'); document.body.classList.add('duet'); $('choirx').firstChild.textContent = 'Terminar'; $('toast').classList.remove('on');
+    }
+    this.round = 0; this.lives = this.is.lives; this.next(2.6); canvas.focus({ preventScroll: true });
+  },
+  /** Vuelve la isla a como estaba; de la portada se encarga pause.exit. */
+  end() { if (!this.on) return; this.keep(); this.on = false; this.state = 'off'; [moon.taz, moon.tel, whale.target] = this.was; $('hud').classList.remove('duet'); document.body.classList.remove('duet'); $('choirx').firstChild.textContent = 'Volver a caminar '; if ($('free').open) $('free').close('go'); },
+  keep() { if (this.round > this.best[this.lv]) { this.best[this.lv] = this.round; try { localStorage.setItem('marea-libre-best', this.best.join()); } catch { /* sin almacenamiento */ } return true; } return false; },
+  next(wait) { this.compose(); this.miss = 0; this.listen(wait); },
+  listen(wait) { this.state = 'listen'; this.k = 0; this.i = 0; this.t = wait; this.draw(); },
+  again() { if (this.on && this.state === 'repeat' && this.is.again) this.listen(.5); },
+  say(s) { if ($('duets').textContent !== s) $('duets').textContent = s; },
+  draw() {
+    const L = this.is; $('dueln').textContent = L.name; $('duelr').textContent = `Melodía ${this.round + 1}` + (this.best[this.lv] ? ` · Récord ${this.best[this.lv]}` : ''); $('duelv').hidden = !L.lives; $('duelv').setAttribute('aria-label', `Vidas: ${this.lives}`);
+    $('duelv').replaceChildren(...Array.from({ length: L.lives }, (_, i) => { const e = document.createElement('i'); if (i < this.lives) e.className = 'on'; return e; })); $('duela').hidden = !L.again || this.state !== 'repeat';
+    if (this.state === 'listen') this.say('Escucha a la ballena…'); else if (this.state === 'repeat') this.say(`Tu turno: ${this.i} de ${this.seq.length}`);
+  },
+  hit(b) {
+    ringBell(b, 1, _v.set(b.pos.x, 0, b.pos.z)); if (this.state !== 'repeat') return; const want = this.seq[this.i].b; if (b !== want) return this.fail(b);
+    choir.flash(b, 'ok'); this.i++; this.idle = 0; this.draw(); if (this.i < this.seq.length) return;
+    this.round++; let s = ['Bien', 'Muy bien', 'Te sigue', 'Eso es', 'Precioso'][Math.random() * 5 | 0] + '.'; if (this.round % 5 === 0) { snd.whale(whale.obj.position); if (this.lives < this.is.lives) { this.lives++; s = 'Cinco más. Recuperas una vida.'; } } this.compose(); this.miss = 0; this.state = 'rest'; this.t = 1.4; this.draw(); this.say(s);
+  },
+  fail(b) {
+    if (b) choir.flash(b, 'no'); this.miss++; this.idle = 0; snd.sing(whale.obj.position, 98, .8); if (buzz.on && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(60);
+    if (this.is.lives && --this.lives <= 0) { this.lives = 0; this.state = 'over'; this.t = 1.6; this.draw(); return this.say('Se acabó.'); }
+    this.state = 'rest'; this.t = 1.5; this.draw(); this.say(b ? 'Esa no era. Escúchala otra vez.' : 'Se acabó el tiempo. Escúchala otra vez.');
+  },
+  /** Campana que se señala como ayuda, si el nivel la da. */
+  get cue() { return this.state === 'repeat' && this.is.help && (this.idle > this.is.help || this.lv === 0 && this.miss > 0 && this.idle > 1) ? this.seq[this.i].b : null; },
+  update(dt) {
+    if (!this.on || $('free').open) return; song.cue = Math.max(0, song.cue - dt * 1.5);
+    if (this.state === 'repeat') { this.idle += dt; const L = this.is; if (L.limit) { const left = L.limit - this.idle; if (left <= 0) return this.fail(); this.say(`Tu turno: ${this.i} de ${this.seq.length}` + (left < 3.05 ? ` · ${Math.ceil(left)}` : '')); } return; }
+    if (this.state === 'listen' && !this.k && song.sunk(bells)) this.t = Math.max(this.t, .4);   // la marea aún se retira
+    this.t -= dt; if (this.t > 0) return; if (this.state === 'rest') return this.listen(.3);
+    if (this.state === 'over') { const n = this.round, top = this.keep(); this.state = 'done'; return this.open(`Seguiste ${n} ${n === 1 ? 'melodía' : 'melodías'} en ${this.is.name}. ` + (top ? '¡Es tu nuevo récord!' : `Tu récord es ${this.best[this.lv]}.`)); }
+    if (this.state !== 'listen') return; const L = this.is; if (this.k < this.seq.length) { const { b, d } = this.seq[this.k], s = d * L.beat * Math.max(.78, .985 ** this.round); if (this.k && L.blind) snd.sing(whale.obj.position, b.freq, s * .92); else song.show(b, s * .92); this.k++; this.t = s; return; }
+    this.state = 'repeat'; this.idle = 0; this.i = 0; this.draw();
+  },
+  init() {
+    try { const v = localStorage.getItem('marea-libre'); if (/^[0-4]$/.test(v)) this.lv = +v; (localStorage.getItem('marea-libre-best') || '').split(',').forEach((n, i) => { if (i < 5 && +n > 0) this.best[i] = +n; }); } catch { /* almacenamiento bloqueado */ }
+    const d = $('free'); this.levels.forEach((l, i) => { const b = document.createElement('button'), a = document.createElement('b'), r = document.createElement('em'), s = document.createElement('span'); b.setAttribute('role', 'radio'); a.append(`${i + 1}. ${l.name}`, r); s.textContent = l.about; b.append(a, s); b.onclick = () => this.pick(i); $('freel').append(b); });
+    $('bFree').onclick = () => this.open(); $('freego').onclick = () => this.start(); $('freex').onclick = () => d.close(); d.addEventListener('click', e => e.target === d && !this.on && d.close()); $('duela').onclick = () => { this.again(); canvas.focus({ preventScroll: true }); };
+    d.addEventListener('close', () => { const go = d.returnValue === 'go'; d.returnValue = ''; if (go) return; if (this.on) pause.exit(); $('bFree').focus({ preventScroll: true }); });
+    for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); this.pick(clamp(this.lv + m, 0, 4)); $('freel').children[this.lv].focus(); } });
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    9. Interfaz y modo juez
    ══════════════════════════════════════════════════════════════════════ */
 let toastT = 0; const seen = new Set();
 function toast(s, ms = 3600) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
-function hint(id, s, ms) { if (pause.on || story.busy || !aid.is.goal) return; if (!seen.has(id)) { seen.add(id); toast(s, ms); } }
+function hint(id, s, ms) { if (pause.on || duet.on || story.busy || !aid.is.goal) return; if (!seen.has(id)) { seen.add(id); toast(s, ms); } }
 function drawBells() {
   $('belldots').innerHTML = bells.map(b => `<li class="${b.rung ? 'on' : ''}"><svg viewBox="0 0 11 14"><path fill="currentColor" d="M5.500 0c3 1 3 4 3.300 6.500L11 11H0l2.200-4.500C2.500 4 2.500 1 5.500 0zM4 12h3a1.500 1.500 0 01-3 0z"/></svg></li>`).join('');
 }
@@ -7655,10 +7885,10 @@ const pause = {
     if (v) { update.check(); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); lock.free(); snd.ctx?.suspend(); $('toast').classList.remove('on'); $('pmenu').scrollTop = 0; $('pGo').focus({ preventScroll: true }); return; }
     snd.ctx?.resume(); canvas.focus(); governor.hold = Math.max(governor.hold, 1); const back = full.back; full.goBack(false); if (!look) return; lock.take(); if (back && navigator.userActivation?.isActive !== false) full.toggle();
     // tras Esc, el navegador tarda algo más de un segundo en volver a ceder el ratón
-    const idle = () => !lock.on && !lock.broken && !this.on && !photo.on && $('help').hidden && mode !== 'intro';
+    const idle = () => !duet.on && !lock.on && !lock.broken && !this.on && !photo.on && $('help').hidden && mode !== 'intro';
     setTimeout(() => idle() && lock.take(), 1400); setTimeout(() => idle() && toast('Haz clic en la escena para mirar con el ratón.'), 2000);
   },
-  exit() { this.toggle(false, false); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
+  exit() { this.toggle(false, false); duet.end(); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
   init() {
     $('bPause').onclick = () => this.toggle(); $('songb').onclick = () => { song.start(); canvas.focus({ preventScroll: true }); }; $('use').onclick = () => { home.use(); canvas.focus({ preventScroll: true }); }; $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
     $('pQuit').hidden = !MOBILE; $('pQuit').onclick = () => { // cierra la app; si el sistema no lo permite, dice cómo
@@ -7711,7 +7941,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":217,"mejorado":["«Toca tu canción» funciona de otra manera: ahora es tu canción la que hace vibrar las campanas, así se reconoce mucho mejor.","Una barra elige entre más canción y más campana. «Solo melodía» sigue ahí; «Solo voz» y «Completo» se van."]},{"v":216,"nuevo":["«Solo voz» en «Toca tu canción»: las campanas tocan lo que canta la persona y callan cuando nadie canta. Va mejor si la voz destaca."]},{"v":215,"nuevo":["En «Toca tu canción» puedes elegir «Solo melodía» o «Completo», con bajo y acordes, también a media canción."],"mejorado":["Las campanas siguen la fuerza de tu canción: en las partes suaves suenan y se mueven menos, y en las fuertes, más."]},{"v":214,"nuevo":["«Toca tu canción», en la portada: elige una canción guardada en tu celular o PC y las siete campanas del templo la tocan para ti.","Puedes pausar, saltar a otra parte y subir la canción original por debajo de las campanas. Tu canción no sale de tu aparato."]},{"v":213,"corregido":["En el celular en vertical, los mensajes y el aviso de la puerta ya no tapan el botón de la luna."]},{"v":212,"mejorado":["El faro tiene piedra y pintura nuevas, con el desgaste donde toca.","La barca del farero está hecha de tablas de verdad, con la borda limpia.","Tus huellas en la arena ahora tienen forma de bota y se iluminan según dónde esté la luna."]},{"v":211,"corregido":["La barca, la cama, el baúl, el taburete y el banco ya no se atraviesan: te frenan, y si quieres subirte, salta.","A media marea, el agua ya no se mete en la barca: levanta primero la punta que toca el mar."]},{"v":210,"mejorado":["La casa del farero tiene piedra, madera, tejado y telas nuevos, con más detalle de cerca y relieve a la luz de los faroles."]},{"v":209,"corregido":["La puerta de tu casa ya no se puede atravesar cuando está abierta. Si te toca al moverse, te aparta."]},{"v":208,"mejorado":["Desde dentro de tu casa ya se ve llover fuera, por la puerta y las ventanas.","Si estás en medio de la puerta abierta, el juego te avisa de que te alejes para poder cerrarla."],"corregido":["La ballena, el haz del faro, las luciérnagas y el humo ya no se cortan en la línea del horizonte."]},{"v":207,"corregido":["La lluvia ya no se corta en la línea del horizonte ni se apaga delante de las rocas lejanas."]},{"v":206,"mejorado":["La C también sirve para dejar de cantar con la ballena y volver a caminar. Para oír otra vez la melodía mientras cantas, pulsa Espacio."]},{"v":205,"corregido":["La lluvia ya no se corta en el aire: vista desde arriba, al cantar con la ballena, las gotas desaparecían de golpe a cierta altura.","Al volver a caminar, los números de las campanas ya no se quedan flotando sobre el paisaje."]},{"v":204,"mejorado":["La E ya no empieza la canción de la ballena: ahora se canta con la C. La E queda solo para abrir, sentarte y leer."]},{"v":203,"nuevo":["Ya puedes entrar en tu casa: abre la puerta con E (en el celular, con el botón que aparece). Dentro hay chimenea, cama y el diario sobre la mesa.","Siéntate en el banco frente a la laguna o en el taburete junto al fuego. Para levantarte, pulsa E o camina.","Dentro de casa no llueve, y la tormenta se oye más lejos."],"corregido":["La mantarraya ya no se puede atravesar: te aparta al chocar con ella."]},{"v":202,"nuevo":["Ya tienes casa: una casita de piedra al pie del faro, con la luz encendida y humo en la chimenea.","Un banco junto a la casa para mirar la laguna y el templo.","La barca del farero, amarrada en la orilla: flota cuando sube la marea y descansa en la arena cuando baja.","El diario cuenta dónde vives."]},{"v":201,"corregido":["Al pausar mientras cantas con la ballena, los números de las campanas ya no se quedan un momento encima del menú."]},{"v":200,"mejorado":["Estrenamos numeración: después de la versión 60 viene la 2.0, y luego la 2.1, la 2.2…"]},{"v":60,"mejorado":["En PC, al cantar con la ballena la pantalla queda más limpia: ya no salen los botones que no se podían usar. Para volver a caminar, usa WASD."]},{"v":59,"nuevo":["El diario ahora explica qué es un farero y qué hacía el de esta isla."]},{"v":58,"mejorado":["En PC, los círculos y números de las campanas son más grandes al cantar con la ballena, y es más fácil acertarles."]},{"v":57,"mejorado":["Al cantar con la ballena, el número de cada campana lleva su propio color, con tonos más limpios y fáciles de distinguir.","Los números de las campanas ahora también se ven en el celular."],"corregido":["La canción ya no se queda trabada al completar una ronda después de fallar una nota."]},{"v":56,"mejorado":["Entrar y salir del agua es suave: la línea del mar sube y baja por la pantalla siguiendo las olas."],"corregido":["Con la vista justo en la línea del mar, la parte de abajo ya no pierde el color ni la profundidad del océano."]},{"v":55,"mejorado":["Nadar se siente como nadar: avanzas a brazadas, con la vista más cerca del agua.","Con el agua a la cintura corres menos y saltas menos."],"corregido":["Ya no se puede correr ni saltar sobre el agua. Para salir, camina hacia la orilla o trepa por un borde."]},{"v":54,"nuevo":["Aire al bucear: un anillo muestra cuánto te queda. Si se acaba no pierdes nada, el mar te devuelve a la superficie.","Llevas siete cuentas de vidrio, una por campana. Las que lanzas quedan flotando y las recuperas al pasar cerca.","Si te quedas sin cuentas, la marea te trae una."],"mejorado":["Encontrar un tesoro te da un respiro.","El nivel de ayuda decide cuánto aire tienes. En «Toda», el aire y las cuentas no se acaban."]},{"v":53,"corregido":["En el nivel de ayuda «Nada», los tesoros ya no se delatan desde la superficie, ni con el faro encendido. Hay que bucear para encontrarlos."]},{"v":52,"nuevo":["Cinco niveles de ayuda: Nada, Poca, Media, Mucha y Toda. Elige el tuyo en la portada o en la pausa, y cámbialo cuando quieras.","Con «Toda», la marca también te lleva a los tesoros que falten en el modo libre."]},{"v":51,"mejorado":["En la melodía de la ballena cantan las siete campanas por igual. Antes, las dos hundidas (3 y 5) casi no salían.","Si a la melodía le toca una hundida y la marea está alta, el juego te señala el astrolabio de inmediato."]},{"v":50,"nuevo":["Al cantar con la ballena, la vista se eleva y ves las siete campanas a la vez. Cada una tiene su color y su número.","En PC puedes tocarlas con el ratón o con las teclas 1 a 7."],"mejorado":["Las campanas de la melodía suenan al instante, sin esperar a que llegue la cuenta de vidrio.","Para volver a caminar basta con moverte."],"corregido":["Se quitaron el botón Vista y la tecla C, que ya no servían para nada."]},{"v":49,"nuevo":["Astrolabio de bolsillo: gira su anillo y la luna y el mar lo siguen, desde cualquier lugar y sin mirar al cielo.","En PC, mantén R y mueve el ratón. En el cel, toca su botón y gira el anillo con el dedo."],"mejorado":["La luna ya no se arrastra por el cielo: tocarla saca el astrolabio."]},{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'217', ingame: false,
+  list: [{"v":218,"nuevo":["«Canto libre», en la portada: la ballena inventa melodías distintas sin parar y tú la sigues en las campanas. Tiene cinco niveles, de Calma a Tormenta, y guarda tu récord en cada uno.","Las cajas y los barriles arden: acércate y pulsa E, o toca el botón en el celular. El fuego se contagia, los consume y al rato la marea trae otros.","La lluvia y el mar apagan el fuego. Lo que está mojado no prende hasta que se seca.","Los cristales de la casa se rompen con las canicas, con las bolas de vidrio y con lo que les lances."],"mejorado":["«Toca tu canción» queda escondida por ahora, y aquí solo se cuenta la última versión."],"corregido":["La cuerda de la barca ya no se atraviesa."]}], mine: +'218', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -7734,7 +7964,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'217', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'218', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -7776,7 +8006,7 @@ const update = {
     try {
       const r = await fetch(`./?v=${this.next}&t=${Date.now()}`, { cache: 'no-store' }), copy = r.clone(); if (!r.ok || !(await r.text()).includes(`Versión ${this.next}<`)) throw Error('incompleta');
       if (window.caches && await caches.has('marea-1')) await (await caches.open('marea-1')).put(new URL('./', location.href).href, copy);
-      if (mode !== 'intro') sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
+      if (mode !== 'intro' && !duet.on) sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
       location.reload();
     } catch { this.busy = false; this.paint('No se pudo descargar. Reintentar'); }
   },
@@ -7836,7 +8066,7 @@ function wireUI() {
   $('cross').style.display = 'none';
   $('bShare').onclick = async () => { if (!sky.links.length) { toggleHelp(false); toast(story.stars ? 'Primero une dos estrellas arrastrando de una a otra.' : 'Las estrellas no responden todavía. Hace falta algo que apunte hacia ellas.'); return; } try { await navigator.clipboard.writeText(location.href); toggleHelp(false); toast('Enlace copiado. Quien lo abra verá tu constelación.'); } catch { prompt('Copia tu enlace:', location.href); } };
   const enter = () => { if (mode !== 'intro') return; story.wait = 1.7; snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700); $('hud').classList.remove('off'); canvas.focus(); lock.take(); setTimeout(() => { if (!seen.has('hi')) { seen.add('hi'); story.begin(); } }, 1600); };
-  concert.init(); $('enter').onclick = enter; addEventListener('resize', resize);
+  concert.init(); duet.init(); $('enter').onclick = enter; addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden) pause.toggle(true); if (snd.ctx) document.hidden || pause.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
   addEventListener('pointerdown', () => { if (!pause.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
 }
@@ -7892,7 +8122,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); song.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateHome(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateHome(dt); blaze.update(dt); shards.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -7909,8 +8139,8 @@ const steps = [
   ['Encendiendo las estrellas', () => { buildSky(); buildConstellation(); }],
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
-  ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
+  ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
+  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -7920,7 +8150,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet };   // para curiosos en la consola
 
 </script>
 </body>
