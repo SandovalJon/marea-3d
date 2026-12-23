@@ -13,8 +13,8 @@ Todo se genera por código: geometría, texturas y sonido. Three.js (MIT) va inc
 | Lanzar objetos, unir estrellas | Apuntar y mantener el clic | Arrastrar |
 | Diario del farero | J | Pausa |
 | Girar el astrolabio (luna y marea) | Mantener R y mover el ratón | Tocar su botón y girar el anillo |
-| Lanzar piedras, tocar campanas | Clic | Toque |
-| Cámara orbital, foto, pantalla completa, silencio | C, P, F, M | Botones |
+| Lanzar cuentas de vidrio, tocar campanas | Clic (al cantar, también 1 a 7) | Toque |
+| Foto, pantalla completa, silencio | P, F, M | Botones |
 
 `?q=low` y `?q=high` fuerzan la calidad gráfica.
 
