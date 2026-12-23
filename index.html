@@ -126,6 +126,11 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #aidl{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}#aidl button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}#aidl b{display:block;font:400 18px/1.25 var(--serif)}#aidl span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
 #aidl button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}#aidl button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl{grid-template-columns:1fr 1fr}}
 .noaid #goal{display:none!important}
+#dark{inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#01080c80 0,#01080cf2 62%,#01060a 100%);pointer-events:none!important}
+#air{left:50%;top:calc(var(--st) + 4px);width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .4s;pointer-events:none!important;color:var(--glow);background:radial-gradient(circle,#071920e0 57%,#0000 59%),conic-gradient(currentColor calc(var(--a,1)*360deg),#efe6d230 0)}
+#air.on{opacity:1}#air.low{color:#ff7a66;animation:lowair .7s ease-in-out infinite}#air svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}@keyframes lowair{50%{transform:scale(1.14)}}
+#bells #beads{display:flex;gap:6px;margin-top:8px}#bells #beads[hidden]{display:none}#beads i{width:9px;height:9px;border-radius:50%;border:1px solid #6ff0d8aa;transition:background .2s,box-shadow .2s}#beads i.on{background:var(--glow);box-shadow:0 0 6px #6ff0d899}
+@media (max-width:640px){#air{left:auto;right:calc(var(--sr) + 4px);top:calc(var(--st) + 72px);margin:0}}@media (prefers-reduced-motion:reduce){#air.low{animation:none}}
 #mark{left:0;top:0;width:0;height:0;pointer-events:none!important;opacity:0;transition:opacity .4s;color:var(--ink)}#mark.on{opacity:.94}
 #mark>div{position:absolute;left:-21px;top:-64px;width:42px;height:42px;border-radius:50%;background:var(--brass);display:grid;place-items:center;box-shadow:0 0 18px #ffb84d99;animation:bob 1.5s ease-in-out infinite}
 #mark>div::after{content:"";position:absolute;left:14px;top:37px;border:7px solid transparent;border-top:9px solid var(--brass);border-bottom:0}
@@ -221,7 +226,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 53 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 54 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -265,7 +270,9 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 </div>
 
 <div id="hud" class="off">
-  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
+  <div id="dark" aria-hidden="true"></div>
+  <div id="air" role="img" aria-label="Aire"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><circle cx="17" cy="7" r="2.500"/></svg></div>
+  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="beads" role="img"></span><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="E" hidden>Escuchar <kbd aria-hidden="true">E</kbd></button><span id="fps" hidden></span></div>
   <div id="tools">
     <button id="bPause" aria-keyshortcuts="Escape O" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
     <button id="bPhoto" aria-keyshortcuts="P" title="Modo foto (P)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">P</kbd></button>
@@ -308,16 +315,17 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
       <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén <kbd>R</kbd> y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
       <dt>Lanzar cuentas</dt><dd>Haz clic en una campana para despertarla, o en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
-      <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo: se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
+      <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
       <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. Pulsa <kbd>E</kbd> o «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden (en PC también con las teclas <kbd>1</kbd> a <kbd>7</kbd>). Para volver a caminar, muévete.</dd>
       <dt>Escribir en el cielo</dt><dd>Hace falta la brújula sin norte. Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
+      <dt>Cuentas de vidrio</dt><dd>Llevas siete. Las que lanzas quedan flotando: pasa cerca para recogerlas. Si te quedas sin ninguna, la marea te trae una.</dd>
       <dt>Niveles de ayuda</dt><dd>En la portada y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 53</p>
+    <p class="ver">Versión 54</p>
   </div>
 </div>
 
@@ -6186,11 +6194,12 @@ function buildBodies() {
 const stones = [];
 function buildStones() {
   const g = new THREE.SphereGeometry(.09, 12, 8).scale(1, .55, 1), m = shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `void main(){gl_FragColor=vec4(vec3(.45,1.,.85)*3.2,1.);}`);
-  for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, bell: null, hops: 0, t: 0 }); }
+  for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, rest: false, bell: null, hops: 0, t: 0 }); }
 }
 function throwStone(target, bell = null) {
+  if (!beads.take()) return;
   if (bell) target = bell.now;
-  const s = stones.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
+  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
   s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
@@ -6209,7 +6218,7 @@ function stoneHits(s, dt) {
 }
 function stepStones(dt) {
   for (const s of stones) {
-    s.m.visible = s.on; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; if (s.bell) { _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); } stoneHits(s, dt);   // si la campana se balancea, la piedra va a donde estará
+    s.m.visible = s.on || s.rest; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; if (s.bell) { _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); } stoneHits(s, dt);   // si la campana se balancea, la piedra va a donde estará
     s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
     if (s.bell && s.p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
@@ -6219,7 +6228,7 @@ function stepStones(dt) {
       ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
       if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
     }
-    if (s.t > 7) s.on = false;
+    if (s.t > 7) s.on = false; if (!s.on) beads.drop(s);
   }
 }
 
@@ -6449,11 +6458,12 @@ function eyes(dt, step) {
 function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
   const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), swim = wade > 1.25, sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 7.2 : 4) * (player.dive ? .6 : swim ? .62 : 1 - .3 * clamp(wade));
-  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ'), up = active && (keys.has('Space') || performance.now() < joy.jump);
+  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ') && !lungs.out && !(!player.dive && lungs.a < .35), up = active && (keys.has('Space') || performance.now() < joy.jump);
   if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén Q para bucear y Espacio para subir.', 5000); }
   if (down && swim && !player.dive && p.y < U.uTide.value - 1.05) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
   const flat = player.dive ? Math.cos(player.pitch) : 1;   // buceando se nada hacia donde se mira
   let tx = (-sy * f * flat + cy * s) / L * sp * active, tz = (-cy * f * flat - sy * s) / L * sp * active, grip = k;
+  if (lungs.out && player.dive) { tx *= .25; tz *= .25; if (isUnder(p)) { tx = (Math.sign(p.x) || 1) * 4.5; tz = 0; } }   // sin aire, el mar lo empuja afuera y arriba
   if (player.ground && !swim && !player.dive && active && !player.stand) { // sobre el terreno: subir cuesta, bajar ayuda y lo muy empinado resbala
     const t = terrainAt(p.x, p.z); if (t > p.y - .3 && t >= groundAt(p.x, p.z) - .02) {
       slopeAt(p.x, p.z, _n); const h = Math.hypot(_n.x, _n.z), m = Math.hypot(tx, tz);
@@ -6472,7 +6482,7 @@ function updatePlayer(dt) {
   const R = Math.hypot(p.x, p.z); if (R > 88) { p.x *= 88 / R; p.z *= 88 / R; }
   const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
-    const top = U.uTide.value - 1.25, want = active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0)) + .14 + (BR.at(p.x, p.z, 1.6) && p.y + 1.68 > BR.low && p.y + 1.68 < BR.over && Math.hypot(v.x, v.z) > .4 ? (p.y + 1.68 < DAIS_Y - .3 ? -2.2 : 2.2) : !isUnder(p) && Math.hypot(p.x, p.z) < 13.6 && p.y + 1.68 > DAIS_Y - 1.2 && p.y + 1.68 < DAIS_Y + .6 && Math.hypot(v.x, v.z) > .4 ? 2.2 : 0); v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
+    const top = U.uTide.value - 1.25, want = (lungs.out ? 3.4 : active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0))) + .14 + (BR.at(p.x, p.z, 1.6) && p.y + 1.68 > BR.low && p.y + 1.68 < BR.over && Math.hypot(v.x, v.z) > .4 ? (p.y + 1.68 < DAIS_Y - .3 ? -2.2 : 2.2) : !isUnder(p) && Math.hypot(p.x, p.z) < 13.6 && p.y + 1.68 > DAIS_Y - 1.2 && p.y + 1.68 < DAIS_Y + .6 && Math.hypot(v.x, v.z) > .4 ? 2.2 : 0); v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
     if (p.y < g - 1.15) { p.y = g - 1.15; v.y = Math.max(0, v.y); }   // tumbado: los ojos bajan hasta medio metro del fondo
     if (low && roof < top) { if (p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); } }   // techo: la losa
     else if (p.y >= top) { p.y = top; if (down && swim) v.y = Math.min(0, v.y); else { player.dive = false; player.ground = true; v.y = 0; ripple(p.x, p.z, .6, .12, true); splash(p.x, U.uTide.value, p.z, 16, 2); snd.splash(p.x, U.uTide.value, p.z, .5); } }
@@ -6691,7 +6701,7 @@ const hunt = {
   reset() { for (const r of relics) { r.got = false; r.t = 0; } this.save(); this.draw(); },
   draw() { const n = this.n; $('relict').textContent = n || seen.has('hunt') ? `Tesoros: ${n} de 8` : ''; const a = life.glint.geometry.attributes.aOn; relics.forEach((r, i) => a.setX(i, r.got ? 0 : story.marked(r) || (story.glow && aid.is.goal) ? 2 : story.glow ? 1.2 : 1)); a.needsUpdate = true; },
   take(r) {
-    if (r.got) return; r.got = true; r.t = 1; this.save(); this.draw(); const n = this.n; story.found(r); pulse(r.sea, 1); snd.found(r.sea, n); if (buzz.on && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(30);
+    if (r.got) return; r.got = true; r.t = 1; this.save(); this.draw(); const n = this.n; story.found(r); lungs.breathe(.5); pulse(r.sea, 1); snd.found(r.sea, n); if (buzz.on && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(30);
   },
   update(dt) {
     U.uGift.value += ((this.n === 8 ? 1 : 0) - U.uGift.value) * (1 - Math.exp(-dt * .8)); const time = U.uTime.value, under = U.uUnder.value > .5, eye = camera.position; let best = 1e9, near = null;
@@ -6712,20 +6722,21 @@ const aid = {
   n: 3,
   names: ['Nada', 'Poca', 'Media', 'Mucha', 'Toda'],
   about: [
-    'Sin objetivo, marcas, brillos ni consejos. Descubre la isla por tu cuenta.',
-    'Lees el objetivo y ves brillar en el agua lo que buscas. Un consejo si te atoras mucho rato.',
-    'La marca dorada aparece solo cuando llevas un rato sin avanzar.',
-    'La marca dorada te guía siempre. El astrolabio y el faro se activan al acercarte.',
-    'Todo lo anterior, con consejos enseguida. La melodía va más lenta y te señala cada campana.',
+    'Sin objetivo, marcas, brillos ni consejos. Aire para 25 segundos.',
+    'Lees el objetivo y ves brillar en el agua lo que buscas. Aire para 35 segundos.',
+    'La marca dorada aparece solo si llevas un rato sin avanzar. Aire para 45 segundos.',
+    'La marca dorada te guía siempre. Aire para 60 segundos.',
+    'Consejos enseguida y melodía lenta, campana por campana. Aire y cuentas sin límite.',
   ],
   /* goal: objetivo escrito y resplandor · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
+     air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
      want: segundos hasta señalar la campana · miss: fallos hasta señalarla · forgive: fallos que reinician la melodía · slow: ritmo de la ballena */
   table: [
-    { goal: 0, mark: 1e9, say: 1e9, auto: 0, want: 1e9, miss: 1e9, forgive: 1e9, slow: .88 },
-    { goal: 1, mark: 1e9, say: 70, auto: 0, want: 1e9, miss: 1e9, forgive: 1e9, slow: 1 },
-    { goal: 1, mark: 25, say: 35, auto: 0, want: 15, miss: 3, forgive: 2, slow: 1 },
-    { goal: 1, mark: 0, say: 22, auto: 1, want: 7, miss: 1, forgive: 1, slow: 1 },
-    { goal: 1, mark: 0, say: 10, auto: 1, want: 1.2, miss: 1, forgive: 0, slow: 1.4 },
+    { goal: 0, mark: 1e9, say: 1e9, auto: 0, want: 1e9, miss: 1e9, forgive: 1e9, slow: .88, air: 25, tide: 14, stay: 1e9 },
+    { goal: 1, mark: 1e9, say: 70, auto: 0, want: 1e9, miss: 1e9, forgive: 1e9, slow: 1, air: 35, tide: 9, stay: 1e9 },
+    { goal: 1, mark: 25, say: 35, auto: 0, want: 15, miss: 3, forgive: 2, slow: 1, air: 45, tide: 6, stay: 1e9 },
+    { goal: 1, mark: 0, say: 22, auto: 1, want: 7, miss: 1, forgive: 1, slow: 1, air: 60, tide: 3, stay: 20 },
+    { goal: 1, mark: 0, say: 10, auto: 1, want: 1.2, miss: 1, forgive: 0, slow: 1.4, air: 1e9, tide: 0, stay: 0 },
   ],
   get is() { return this.table[this.n]; },
   /** ¿Toca señalar ya la siguiente campana de la melodía? */
@@ -6741,6 +6752,53 @@ const aid = {
     $('bAid').onclick = $('pAid').onclick = () => this.open(); $('aidx').onclick = () => d.close(); d.addEventListener('click', e => e.target === d && d.close());
     for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); this.set(clamp(this.n + m, 0, 4)); $('aidl').children[this.n].focus(); } });
     d.addEventListener('close', () => { if (mode !== 'intro') pause.at = performance.now(); }); this.set(n, false);
+  },
+};
+/* ── Límites del farero: el aire al bucear y las siete cuentas de vidrio ── */
+const lungs = {
+  a: 1, out: false, beat: 0, low: false, dark: 0, s: '',
+  get max() { return aid.is.air; },
+  breathe(k) { if (!this.out) this.a = Math.min(1, this.a + k); },
+  reset() { this.a = 1; this.out = false; this.dark = 0; },
+  update(dt) {
+    const wet = mode === 'walk' && player.dive && camera.position.y < U.uTide.value - .02;
+    if (wet && this.max < 1e6) { if (!this.out) { this.a = Math.max(0, this.a - dt / this.max); if (!this.a) { this.out = true; keys.delete('KeyQ'); toast('El mar no quiere perder a otro farero. Te devuelve a la superficie.', 5500); } } }
+    else { if (this.out && !player.dive) this.out = false; this.a = Math.min(1, this.a + dt / 1.8); }
+    if (wet && this.a < .3 && (this.beat -= dt) < 0) { this.beat = this.out ? .5 : .55 + this.a * 1.6; snd.knock(camera.position.x, camera.position.y, camera.position.z, .16, 'wood'); }
+    const want = this.out ? .96 : wet && this.a < .3 ? (.3 - this.a) * 2 : 0; this.dark += (want - this.dark) * (1 - Math.exp(-dt * (this.out ? 3 : 5)));
+    const on = this.max < 1e6 && (wet || this.a < .995) && mode === 'walk', s = `${on} ${this.a.toFixed(2)} ${this.dark.toFixed(2)}`; if (s === this.s) return; this.s = s;
+    const e = $('air'); e.classList.toggle('on', on); e.classList.toggle('low', this.a < .3); e.style.setProperty('--a', this.a.toFixed(3)); $('dark').style.opacity = this.dark < .01 ? 0 : this.dark.toFixed(2);
+  },
+};
+const beads = {
+  max: 7, t: 0, s: '',
+  get free() { return !aid.is.tide; },
+  get n() { return this.max - stones.filter(s => s.on || s.rest).length; },
+  /** ¿Queda alguna para lanzar? */
+  take() { if (this.free || this.n > 0) return true; story.nope('beads', 'No te quedan cuentas. Recoge las que flotan o espera: la marea te traerá una.'); return false; },
+  drop(s) { if (this.free) return; s.rest = true; s.t = 0; s.v.set(0, 0, 0); },
+  back(s) { s.rest = false; s.m.visible = false; snd.plink(player.p.x, player.p.z, player.p.y + 1, 1.7); },
+  reset() { for (const s of stones) { s.on = s.rest = false; s.m.visible = false; } },
+  update(dt) {
+    const p = player.p, a = this.halo.geometry.attributes, R = 86; let old = null;
+    stones.forEach((s, i) => {
+      if (s.rest) {
+        s.t += dt; const r = Math.hypot(s.p.x, s.p.z); if (r > R) { s.p.x *= R / r; s.p.z *= R / r; }
+        const y = Math.max(seaY(s.p.x, s.p.z) + .03, (isUnder(s.p) ? terrainAt : groundAt)(s.p.x, s.p.z) + .08); s.p.y += clamp(y - s.p.y, -3 * dt, 1.6 * dt); s.m.position.copy(s.p); s.m.visible = true;
+        const near = mode === 'walk' && s.t > .7 && Math.hypot(s.p.x - p.x, s.p.z - p.z) < 2.4 && Math.abs(s.p.y - p.y - .8) < 2.6;
+        if (this.free || near || s.t > aid.is.stay) this.back(s); else if (!old || s.t > old.t) old = s;
+      }
+      a.position.setXYZ(i, s.p.x, s.p.y, s.p.z); a.aOn.setX(i, s.rest ? 1 : 0);
+    });
+    a.position.needsUpdate = a.aOn.needsUpdate = true;
+    const n = this.n; if (n > 0 || !old) this.t = 0; else if ((this.t += dt) > aid.is.tide) { this.t = 0; this.back(old); }   // sin ninguna, la marea devuelve la más antigua
+    const t = this.free ? '' : String(n); if (t !== this.s) { this.s = t; const b = $('beads'); b.hidden = this.free; [...b.children].forEach((e, i) => e.classList.toggle('on', i < n)); b.setAttribute('aria-label', `Cuentas de vidrio: ${n} de ${this.max}`); }
+  },
+  init() {
+    for (let i = 0; i < this.max; i++) $('beads').append(document.createElement('i'));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(stones.length * 3), 3)); g.setAttribute('aOn', new THREE.BufferAttribute(new Float32Array(stones.length), 1));
+    const h = this.halo = new THREE.Points(g, shader(`attribute float aOn;varying float vA;uniform float uPx;void main(){vec4 m=viewMatrix*vec4(position,1.);vA=aOn*(.75+.25*sin(uTime*3.+position.x*5.))*smoothstep(60.,35.,-m.z);gl_Position=projectionMatrix*m;gl_PointSize=vA>0.?min(uPx*.62/max(-m.z,.1)+uPx*.006,160.):0.;}`,
+      `varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.35,1.5,1.25)*vA*exp(-r*r*5.)*max(1.-r,0.),1.);}`, {}, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); h.frustumCulled = false; h.renderOrder = 5; scene.add(h); layers.noReflect.push(h);
   },
 };
 
@@ -6792,7 +6850,7 @@ const story = {
   cover() { $('enter').textContent = this.begun ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = !this.begun; },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
-    sleepBells(); hunt.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { choir.leave(); choir.walked = false; seen.add('hi'); this.begin(); }
   },
@@ -6810,7 +6868,7 @@ const story = {
     const n = bells.filter(b => b.rung).length, left = 8 - hunt.n, M = MOBILE, swim = M ? 'Nada hasta la luz y mantén el botón de la ola para bajar.' : 'Nada hasta la luz y mantén Q para bajar.';
     if (this.free && left && aid.n === 4) return [`Tesoros por hallar: ${left}`, relics.filter(r => !r.got).reduce((a, b) => a.sea.distanceTo(camera.position) < b.sea.distanceTo(camera.position) ? a : b).sea, 'dive', swim];
     if (this.free) return [left ? `Modo libre. Tesoros por hallar: ${left}` : 'La isla está en paz', null];
-    if (!this.moon && !aid.is.auto) return ['Toca el astrolabio del templo', astro.group.position, 'go', 'Entra al templo, acércate al astrolabio y tócalo.'];
+    if (!this.moon && !aid.is.auto) return ['Toca el astrolabio del templo', astro.group.position, camera.position.distanceTo(astro.group.position) < 7.5 ? 'tap' : 'go', 'Entra al templo, acércate al astrolabio y tócalo.'];
     if (!this.moon) return ['Ve al astrolabio del templo', astro.group.position, 'go', M ? 'Usa el mando de la izquierda para ir hacia la marca dorada.' : 'Camina con W hacia la marca dorada.'];
     if (awakened) {
       if (song.state === 'off' && !song.done) return ['Vuelve al templo a cantar con la ballena', astro.group.position, 'go', 'La ballena te espera en el templo.'];
@@ -6824,7 +6882,7 @@ const story = {
       return [dry.length ? `Despierta las campanas: ${n} de 7` : `Toca las campanas hundidas: ${n} de 7`, near.pos, 'tap', M ? 'Toca la campana marcada con el dedo.' : 'Apunta a la campana marcada y haz clic.'];
     }
     if (!this.key) return ['Bucea hasta el cofre del farero', relics[KEY].sea, 'dive', swim];
-    if (!this.has.includes('l')) return ['Ve al faro y enciéndelo', light.pos, 'lamp', aid.is.auto ? 'Llega hasta la puerta de la torre: se enciende al acercarte.' : 'Está en la isla de la torre blanca y roja. Acércate y tócala.'];
+    if (!this.has.includes('l')) return ['Ve al faro y enciéndelo', light.pos, !aid.is.auto && Math.hypot(camera.position.x - light.pos.x, camera.position.z - light.pos.z) < 14 ? 'tap' : 'lamp', aid.is.auto ? 'Llega hasta la puerta de la torre: se enciende al acercarte.' : 'Está en la isla de la torre blanca y roja. Acércate y tócala.'];
     if (!this.stars) return ['Bucea hasta la brújula sin norte', relics[COMPASS].sea, 'dive', swim];
     return [`Une las estrellas de la ballena: ${this.lines} de ${FIGURE.length}`, 'sky', 'drag', M ? 'Pon el dedo en la estrella marcada y llévalo a la siguiente.' : 'Mantén el clic en la estrella marcada y mira hacia la siguiente.'];
   },
@@ -6844,7 +6902,7 @@ const story = {
     else if (A === 'sky') { // va de una estrella a la otra, como tiene que ir el dedo
       const open = ([a, b]) => !sky.links.some(l => l.includes(a) && l.includes(b)), e = (sky.from >= 0 && FIGURE.find(e => open(e) && e.includes(sky.from))) || FIGURE.find(open) || FIGURE[0], from = sky.from >= 0 && e[1] === sky.from ? 1 : 0;
       const k = sky.from >= 0 ? 1 : smooth(.25, .8, U.uTime.value * .55 % 1); v.lerpVectors(starPos[e[from]], starPos[e[1 - from]], k).normalize().multiplyScalar(500).add(camera.position);
-    } else { v.copy(A); if (this.icon === 'dive' && !player.dive) v.y = U.uTide.value + .6; else if (this.icon === 'lamp') v.y -= 8.5; far = v.distanceTo(camera.position); }
+    } else { v.copy(A); if (this.icon === 'dive' && !player.dive) v.y = U.uTide.value + .6; else if (A === light.pos) v.y -= 8.5; far = v.distanceTo(camera.position); }
     if (A === 'moon') { const q = $('bDial').getBoundingClientRect(); if (q.width) { el.classList.remove('out'); el.style.transform = `translate(${(q.left + q.width / 2).toFixed(1)}px,${(q.top - 2).toFixed(1)}px)`; if (this.dist) $('markd').textContent = this.dist = ''; return; } }
     v.applyMatrix4(camera.matrixWorldInverse); const back = v.z > 0, w = innerWidth, h = innerHeight, f = h / 2 / Math.tan(camera.fov * Math.PI / 360), z = Math.max(.1, Math.abs(v.z)); let x = v.x * f / z, y = -v.y * f / z;
     const L = w / 2 - 40, T = h / 2 - (h < 480 ? 76 : 120), D = h / 2 - (h < 480 ? 60 : 110); let out = back || Math.abs(x) > L || y < -T || y > D;
@@ -6906,7 +6964,8 @@ const story = {
     const part = (t, L) => { const s = el('section'); s.append(el('h3', t), L); box.append(s); }, ul = L => { const u = el('ul'); u.append(...L); return u; }, li = (ok, a, b) => { const i = el('li'); i.className = ok ? 'yes' : 'no'; i.append(el('b', a), el('span', b)); return i; };
     part('Ahora', el('p', aid.is.goal ? this.goal : 'Descúbrelo por tu cuenta. Si quieres pistas, sube el nivel de ayuda en la pausa.'));
     part('Lo que puedes hacer', ul([
-      li(true, 'Lanzar cuentas de vidrio', 'Eran del farero. Despiertan las campanas desde lejos.'),
+      li(true, 'Lanzar cuentas de vidrio', beads.free ? 'Eran del farero. Despiertan las campanas desde lejos.' : `Eran del farero: siete, una por campana. Te quedan ${beads.n}. Flotan, así que recógelas al pasar; si se acaban, la marea te trae una.`),
+      li(true, 'Bucear', aid.is.air > 1e6 ? 'El mar te deja respirar.' : `Aguantas ${aid.is.air} segundos. Si te quedas sin aire, el mar te devuelve a la superficie.`),
       li(this.moon, 'Mover la luna', this.moon ? 'Llevas un astrolabio de bolsillo atado a ella. Gira su anillo y el mar la sigue.' : 'La luna no te escucha. Algo en el templo la tiene atada.'),
       li(this.key, 'Encender el faro', this.key ? 'Tienes la llave. Con el faro encendido, los tesoros brillan bajo el agua.' : 'Está cerrado. El farero guardó la llave en su cofre, en el fondo del mar.'),
       li(this.stars, 'Dibujar constelaciones', this.stars ? 'La brújula apunta a las estrellas y te deja unirlas.' : 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'),
@@ -7058,7 +7117,7 @@ const app = {
 };
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":53,"corregido":["En el nivel de ayuda «Nada», los tesoros ya no se delatan desde la superficie, ni con el faro encendido. Hay que bucear para encontrarlos."]},{"v":52,"nuevo":["Cinco niveles de ayuda: Nada, Poca, Media, Mucha y Toda. Elige el tuyo en la portada o en la pausa, y cámbialo cuando quieras.","Con «Toda», la marca también te lleva a los tesoros que falten en el modo libre."]},{"v":51,"mejorado":["En la melodía de la ballena cantan las siete campanas por igual. Antes, las dos hundidas (3 y 5) casi no salían.","Si a la melodía le toca una hundida y la marea está alta, el juego te señala el astrolabio de inmediato."]},{"v":50,"nuevo":["Al cantar con la ballena, la vista se eleva y ves las siete campanas a la vez. Cada una tiene su color y su número.","En PC puedes tocarlas con el ratón o con las teclas 1 a 7."],"mejorado":["Las campanas de la melodía suenan al instante, sin esperar a que llegue la cuenta de vidrio.","Para volver a caminar basta con moverte."],"corregido":["Se quitaron el botón Vista y la tecla C, que ya no servían para nada."]},{"v":49,"nuevo":["Astrolabio de bolsillo: gira su anillo y la luna y el mar lo siguen, desde cualquier lugar y sin mirar al cielo.","En PC, mantén R y mueve el ratón. En el cel, toca su botón y gira el anillo con el dedo."],"mejorado":["La luna ya no se arrastra por el cielo: tocarla saca el astrolabio."]},{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'53', ingame: false,
+  list: [{"v":54,"nuevo":["Aire al bucear: un anillo muestra cuánto te queda. Si se acaba no pierdes nada, el mar te devuelve a la superficie.","Llevas siete cuentas de vidrio, una por campana. Las que lanzas quedan flotando y las recuperas al pasar cerca.","Si te quedas sin cuentas, la marea te trae una."],"mejorado":["Encontrar un tesoro te da un respiro.","El nivel de ayuda decide cuánto aire tienes. En «Toda», el aire y las cuentas no se acaban."]},{"v":53,"corregido":["En el nivel de ayuda «Nada», los tesoros ya no se delatan desde la superficie, ni con el faro encendido. Hay que bucear para encontrarlos."]},{"v":52,"nuevo":["Cinco niveles de ayuda: Nada, Poca, Media, Mucha y Toda. Elige el tuyo en la portada o en la pausa, y cámbialo cuando quieras.","Con «Toda», la marca también te lleva a los tesoros que falten en el modo libre."]},{"v":51,"mejorado":["En la melodía de la ballena cantan las siete campanas por igual. Antes, las dos hundidas (3 y 5) casi no salían.","Si a la melodía le toca una hundida y la marea está alta, el juego te señala el astrolabio de inmediato."]},{"v":50,"nuevo":["Al cantar con la ballena, la vista se eleva y ves las siete campanas a la vez. Cada una tiene su color y su número.","En PC puedes tocarlas con el ratón o con las teclas 1 a 7."],"mejorado":["Las campanas de la melodía suenan al instante, sin esperar a que llegue la cuenta de vidrio.","Para volver a caminar basta con moverte."],"corregido":["Se quitaron el botón Vista y la tecla C, que ya no servían para nada."]},{"v":49,"nuevo":["Astrolabio de bolsillo: gira su anillo y la luna y el mar lo siguen, desde cualquier lugar y sin mirar al cielo.","En PC, mantén R y mueve el ratón. En el cel, toca su botón y gira el anillo con el dedo."],"mejorado":["La luna ya no se arrastra por el cielo: tocarla saca el astrolabio."]},{"v":48,"nuevo":["Una marca dorada con dibujo señala siempre lo que toca hacer y a cuántos metros está. Se entiende sin leer.","Si te quedas parado, el juego te recuerda cómo seguir."],"mejorado":["El astrolabio y el faro se activan con solo acercarte.","La marca te enseña a bajar la luna, a bucear y a unir las estrellas.","La melodía es más amable: si fallas dos veces ya no vuelve a empezar, y se señala la campana que toca."]},{"v":47,"nuevo":["Botón «Nueva partida» en la portada y en la pausa, para vivir la historia desde el principio."],"mejorado":["Si ya tienes avance, la portada dice «Continuar»."]},{"v":46,"nuevo":["La isla tiene historia: eres el nuevo farero y hay que traer de vuelta a la ballena.","Cada poder se gana: el astrolabio te da la luna, el cofre la llave del faro y la brújula las estrellas.","Un objetivo con flecha te dice qué hacer y hacia dónde.","Diario del farero (tecla J o en la pausa): qué puedes hacer, por qué y lo que cuentan los tesoros.","Final nuevo y modo libre al terminar."],"mejorado":["Con el faro encendido, los tesoros brillan bajo el agua.","Conservas las campanas y los tesoros que ya tenías."]},{"v":45,"nuevo":["En PC, mantén R para subir la luna y G para bajarla, aunque no la tengas a la vista."],"mejorado":["La barra de la luna se fue: ahora un indicador pequeño muestra la marea solo cuando cambia."]},{"v":44,"mejorado":["La isla ahora es solo un juego: quitamos el modo de comparar antes y después."]},{"v":43,"corregido":["Después de actualizar, la cámara vuelve a girar con solo mover el ratón, sin arrastrar.","El cofre del farero ya tiene su tapa completa y el ánfora ya no se ve hueca."]},{"v":42,"corregido":["Ya no atraviesas la piedra del templo ni del puente al nadar o bucear pegado a ella.","El personaje ya no se sube solo a los bordes con la marea baja."],"mejorado":["Para trepar desde el agua, acércate al borde y mantén el botón de saltar."]},{"v":41,"mejorado":["La firma de la portada aclara el modelo: Opus 5.6 (Medio)."]},{"v":40,"nuevo":["Al salir del agua trepas por el borde.","Las laderas muy empinadas te hacen resbalar.","Los aros del astrolabio y las campanas te empujan si te golpean."],"mejorado":["Subir escalones y caer se siente más suave.","Cuesta más subir laderas que bajarlas.","El salto responde aunque lo pulses un instante antes de caer o justo al pasar un borde.","Las cajas y los barriles empujan más que los faroles, según su peso.","En las tormentas, las olas te arrastran al nadar."],"corregido":["La cámara ya no pega un salto al subir del agua al templo."]},{"v":39,"mejorado":["El título ahora es MAREA, con la firma de sus autores debajo."]},{"v":38,"nuevo":["Botón «Salir» en la pausa del celular para cerrar la app."]},{"v":37,"mejorado":["La app ya no se actualiza sola: te avisa y tú decides cuándo.","En el aviso puedes ver qué cambia antes de actualizar."]},{"v":36,"nuevo":["Este aviso: después de cada actualización verás aquí qué cambió.","Toca el número de versión en la portada para volver a leerlo."]},{"v":35,"corregido":["Las piedras y los objetos ya no se cuelan por los aros del astrolabio cuando giran rápido."],"mejorado":["Los aros lanzan con más fuerza lo que golpean."]},{"v":34,"nuevo":["El badajo de las campanas cuelga suelto y las golpea por dentro.","Puedes empujar las campanas hundidas nadando contra ellas."],"mejorado":["Las cajas y los barriles mueven las campanas según de dónde vienen y con qué fuerza.","El agua frena las campanas y las olas las mecen."],"corregido":["Las campanas se mueven hacia el lado correcto al golpearlas.","Ya no se atraviesa su borde cuando se balancean.","Ya no se quedan pegadas de lado tras muchos golpes seguidos."]},{"v":33,"nuevo":["Botón «Buscar actualizaciones» en la portada y en la pausa."]},{"v":32,"nuevo":["La app se actualiza sin cerrarla y te devuelve al mismo sitio."]},{"v":31,"corregido":["El agua y sus ondas pasan por debajo del puente."]},{"v":30,"nuevo":["Peces, medusas, algas y una manta gigante bajo el agua.","Ocho tesoros escondidos en el fondo del mar.","Tormentas con lluvia, rayos y olas grandes. Se eligen en la pausa, en Clima."]}], mine: +'54', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -7081,7 +7140,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'53', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'54', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -7239,7 +7298,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); song.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateLife(dt); hunt.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -7257,7 +7316,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); drawBells(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
+  ['Soltando la luna', () => { wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); drawBells(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -7267,7 +7326,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, dial, light, sky, get stars() { return starPos; }, relics, life, layers };   // para curiosos en la consola
+window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, get stars() { return starPos; }, relics, life, layers };   // para curiosos en la consola
 
 </script>
 </body>
