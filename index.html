@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.22 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.23 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.22</p><!--Versión 222<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.23</p><!--Versión 223<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5409,9 +5409,9 @@ function buildGrass() {
   const mat = pbr('grass', { side: THREE.DoubleSide }, vertex);
   const plant = (g, cull) => { const m = new THREE.Mesh(g, mat); m.frustumCulled = cull; m.receiveShadow = true; scene.add(m); layers.grass.push(m); layers.noReflect.push(m); };
   layers.thicken = f => { // más briznas junto a las que ya hay; se crean al pedirlas y sin tocar el azar de la isla
-    if (f > 1 && !g.extra) {
-      g.extra = true; const R = root.slice(), D = dat.slice(), z = () => (Math.random() - .5) * .7;
-      for (let c = 0; c < 2; c++) for (let i = 0; i < blades; i++) {
+    const more = f > 3 ? 3 : 2; if (f > 1 && !(g.extra >= more)) {
+      g.extra = more; const R = root.slice(), D = dat.slice(), z = () => (Math.random() - .5) * .7;
+      for (let c = 0; c < more; c++) for (let i = 0; i < blades; i++) {
         let x = root[i * 4] + z(), w = root[i * 4 + 2] + z(); if (onHome(x, w) || Math.hypot(x - LIGHTHOUSE.x, w - LIGHTHOUSE.z) < 2.7 || terrainAt(x, w) < 2.3) { x = root[i * 4]; w = root[i * 4 + 2]; }
         R.push(x, terrainAt(x, w) - .14, w, Math.random() * 6.2832); D.push(dat[i * 2] * (.7 + Math.random() * .4), clamp(dat[i * 2 + 1] + (Math.random() - .5) * .3));
       }
@@ -6155,8 +6155,8 @@ const mirror = {
     const k = this.clip.set(this.plane.normal.x, this.plane.normal.y, this.plane.normal.z, this.plane.constant), e = c.projectionMatrix.elements, q = this.q;
     q.set((Math.sign(k.x) + e[8]) / e[0], (Math.sign(k.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); k.multiplyScalar(2 / k.dot(q));
     e[2] = k.x; e[6] = k.y; e[10] = k.z + 1; e[14] = k.w; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-    const vis = layers.noReflect.map(o => o.visible); layers.noReflect.forEach(o => o.visible = false); for (const o of layers.tiles) o.visible = o.userData.top > y; // lo sumergido no se refleja
-    renderer.setRenderTarget(this.rt); renderer.clear(); renderer.render(scene, c); layers.noReflect.forEach((o, i) => o.visible = vis[i]); for (const o of layers.tiles) o.visible = true;
+    const vis = layers.noReflect.map(o => o.visible); layers.noReflect.forEach(o => o.visible = false); const lawn = gfx.p.rich && layers.grass[0], many = lawn && lawn.geometry.instanceCount; if (lawn) { lawn.visible = true; lawn.geometry.instanceCount = many / gfx.p.grass | 0; } for (const o of layers.tiles) o.visible = o.userData.top > y; // lo sumergido no se refleja
+    renderer.setRenderTarget(this.rt); renderer.clear(); renderer.render(scene, c); if (lawn) lawn.geometry.instanceCount = many; layers.noReflect.forEach((o, i) => o.visible = vis[i]); for (const o of layers.tiles) o.visible = true;
     waterU.tRefl.value = this.rt.texture;
   },
 };
@@ -6166,8 +6166,23 @@ const T = {};                            // render targets
 const RAYS = LOW ? 20 : 40;             // muestras de los rayos de luna
 const LV = LOW ? 5 : 6;                  // niveles del resplandor
 const P = {
+  /* Sombra de contacto (solo Nítido en PC): cuánto tapan a cada punto las superficies cercanas, medido en la profundidad a media resolución.
+     Sale r = luz que llega y g = distancia, para que el filtro no mezcle lo cercano con lo lejano. */
+  ao: pass(/* glsl */`uniform sampler2D tD;uniform vec2 uE;uniform vec4 uPr;
+  vec3 px(ivec2 i){ivec2 s=textureSize(tD,0);i=clamp(i,ivec2(0),s-1);float d=uPr.w/(texelFetch(tD,i,0).r*2.-1.+uPr.z);return vec3(((vec2(i)+.5)/vec2(s)*2.-1.)*uPr.xy*d,-d);} // el píxel exacto y su propio centro: si no casan, las paredes de lado salen a rayas
+  vec3 at(vec2 u){return px(ivec2(floor(u*vec2(textureSize(tD,0)))));}
+  void main(){
+    ivec2 c=ivec2(gl_FragCoord.xy)*2;vec3 p=px(c);float d0=-p.z;if(d0>70.){gl_FragColor=vec4(1.,d0,0.,1.);return;}
+    vec3 l=p-px(c-ivec2(1,0)),r=px(c+ivec2(1,0))-p,b=p-px(c-ivec2(0,1)),t=px(c+ivec2(0,1))-p;
+    vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
+    const float R=.85;float rad=min(R/(d0*uPr.y*2.),.16),a=0.,th=fract(52.9829*fract(dot(mod(gl_FragCoord.xy,4.),vec2(.06711,.00584)*17.)))*6.2832;
+    for(int i=0;i<18;i++){float k=(float(i)+.5)/18.;float g=th+float(i)*2.39996;vec2 o=vec2(cos(g)*uE.x/uE.y,sin(g))*rad*k;vec3 v=at(vUv+o)-p;float vv=dot(v,v),vn=dot(v,n)-.012-d0*.0015,f=max(R*R-vv,0.);a+=f*f*f*max(vn/(vv+.02),0.);}
+    gl_FragColor=vec4(mix(max(0.,1.-a*5./(pow(R,6.)*18.)),1.,smoothstep(40.,70.,d0)),d0,0.,1.);
+  }`, { tD: { value: null }, uE: { value: new THREE.Vector2() }, uPr: { value: new THREE.Vector4() } }),
+  aoBlur: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;
+  void main(){float d=texture2D(tC,vUv).g,s=0.,t=0.;for(int y=-2;y<2;y++)for(int x=-2;x<2;x++){vec2 c=texture2D(tC,vUv+vec2(x,y)*uE).rg;float w=exp(-abs(c.g-d)*6./(.3+d*.06))+1e-4;s+=c.r*w;t+=w;}gl_FragColor=vec4(s/t,d,0.,1.);}`, { tC: { value: null }, uE: { value: new THREE.Vector2() } }),
   // Niebla volumétrica de altura, reconstruida desde la profundidad
-  fog: pass(GLSL_COMMON + GLSL_SKY + /* glsl */`uniform sampler2D tC,tD;uniform mat4 uInv;uniform sampler2D tSim,tSea;uniform vec3 uSea,uCam,uLevel;uniform float uOn,uSplit;
+  fog: pass(GLSL_COMMON + GLSL_SKY + /* glsl */`uniform sampler2D tC,tD;uniform mat4 uInv;uniform sampler2D tSim,tSea;uniform vec3 uSea,uCam,uLevel;uniform float uOn,uSplit,uAO;uniform sampler2D tAO;uniform vec2 uAOp;
   /* Bajo el agua: absorción por color, luz dispersa, haces de luna y la superficie vista desde abajo con su ventana de Snell */
   vec3 deepSea(vec3 col,float z,vec3 eye,float top){
     vec4 w=uInv*vec4(vec3(vUv,z)*2.-1.,1.);vec3 d=w.xyz/w.w-eye;float L=length(d);d/=L;float dep=max(top-eye.y,0.),t=d.y>.001?dep/d.y:1e5,S=min(L,t),moon=max(uMoonDir.y,.08);
@@ -6180,6 +6195,10 @@ const P = {
     return col+sc*(1.-exp(-S*.13));
   }
   void main(){vec4 c=texture2D(tC,vUv);float z=texture2D(tD,vUv).r;vec3 col=c.rgb;
+${LOW ? '' : `    if(uAO>0.&&z<1.){ // cuatro vecinos de la media resolución, según lo parecida que sea su distancia; lo que brilla no se oscurece
+      vec2 q=vUv*vec2(textureSize(tAO,0))-.5,b=floor(q),f=q-b,e=1./vec2(textureSize(tAO,0));float d=uAOp.y/(z*2.-1.+uAOp.x),s=0.,t=0.;
+      for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec2 a=texture2D(tAO,(b+o+.5)*e).rg;float w=(abs(1.-o.x-f.x)*abs(1.-o.y-f.y)+.01)/(.02+abs(a.g-d)/(.2+d*.04));s+=a.r*w;t+=w;}
+      col*=mix(1.,s/t,uAO*(1.-smoothstep(.5,1.6,max(col.r,max(col.g,col.b)))));}`}
     // Cada punto de la pantalla decide por sí mismo si nace dentro o fuera del agua, según la ola que toca la cámara
     float air=1.;vec3 sea=vec3(0);
     if(uSplit>0.){vec4 e=uInv*vec4(vUv*2.-1.,-1.,1.);e.xyz/=e.w;float top=uLevel.x+dot(uLevel.yz,e.xz-uCam.xz);
@@ -6192,7 +6211,7 @@ const P = {
       vec2 q=mix(uCam.xz,w.xz,.65);float n=texture2D(tN,q*.011+uTime*vec2(.0032,.0014)).r*.65+texture2D(tN,q*.033-uTime*.004).r*.35;
       float f=1.-exp(-(base*.0100*smoothstep(.22,.8,n)*1.7+L*(.00115+uStorm*.0062)))*(1.-smoothstep(500.,1900.,L))+smoothstep(500.,1900.,L);
       col=mix(col,skyGrad(normalize(vec3(d.x,max(d.y,.015),d.z))),clamp(f,0.,1.)*uOn);}
-    gl_FragColor=vec4(mix(sea,min(col,vec3(40.)),air),z);}`, { ...U, uLevel: { value: V3() }, uSplit: { value: 0 }, tC: { value: null }, tD: { value: null }, uInv: { value: new THREE.Matrix4() }, uCam: { value: V3() }, uOn: { value: 1 } }),
+    gl_FragColor=vec4(mix(sea,min(col,vec3(40.)),air),z);}`, { ...U, uLevel: { value: V3() }, uSplit: { value: 0 }, uAO: { value: 0 }, tAO: { value: null }, uAOp: { value: new THREE.Vector2() }, tC: { value: null }, tD: { value: null }, uInv: { value: new THREE.Matrix4() }, uCam: { value: V3() }, uOn: { value: 1 } }),
   down: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uFirst;
   vec3 s(float x,float y){vec3 c=texture2D(tC,vUv+vec2(x,y)*uE).rgb;if(uFirst>.5){float l=max(c.r,max(c.g,c.b));c*=max(l-.85,0.)/max(l,1e-4)+.03;c/=1.+l*.12;}return c;}
   void main(){vec3 c=s(0.,0.)*.125+(s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.))*.125+(s(-2.,0.)+s(2.,0.)+s(0.,2.)+s(0.,-2.))*.0625+(s(-2.,-2.)+s(2.,-2.)+s(-2.,2.)+s(2.,2.))*.03125;gl_FragColor=vec4(c,1.);}`, { tC: { value: null }, uE: { value: new THREE.Vector2() }, uFirst: { value: 0 } }),
@@ -6280,13 +6299,13 @@ if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstrui
 else if (!LOW) { // PC: ss dibuja por encima de la pantalla; grass multiplica las briznas
   Object.assign(GFX.balanced, { shadow: 3072, reflect: .6, dof: 30, grass: 1.5 });
   Object.assign(GFX.high, { ss: 1.25, shadow: 4096, reflect: .7, dof: 36, grass: 2 });
-  Object.assign(GFX.sharp, { ss: 1.5, shadow: 4096, reflect: .85, dof: 48, grass: 3 });
+  Object.assign(GFX.sharp, { ss: 1.5, shadow: 4096, reflect: 1, dof: 64, grass: 4, ao: .65, rich: true });
 }
 const Q0 = { ...Q };
 /** Lleva a la escena lo que pide el perfil elegido. */
 function applyGfx() {
   const p = gfx.p; Q.msaa = p.msaa; if (LOW) return; for (const k of ['shadow', 'reflect', 'dof']) Q[k] = p[k] || Q0[k];
-  P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
+  P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
 const gfx = { name: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', get p() { return GFX[this.name]; } };
@@ -6306,7 +6325,7 @@ function resize() { // view.shot: lado largo en píxeles mientras se toma una fo
   for (const k in T) Array.isArray(T[k]) ? T[k].forEach(t => t.dispose()) : T[k].dispose();
   const depth = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
   T.main = rt(w, h, { depthBuffer: true, samples: Q.msaa, depthTexture: depth });
-  T.ldr = rt(w, h, { type: THREE.UnsignedByteType }); for (const k of ['h0', 'h1']) T[k] = rt(view.up && gfx.p.taa ? ow : 1, view.up && gfx.p.taa ? oh : 1, { type: THREE.UnsignedByteType }); T.fog = rt(w, h); T.dof = rt(w / 2, h / 2); T.rays = rt(w / 4, h / 4); T.bloom = [];
+  T.ldr = rt(w, h, { type: THREE.UnsignedByteType }); for (const k of ['h0', 'h1']) T[k] = rt(view.up && gfx.p.taa ? ow : 1, view.up && gfx.p.taa ? oh : 1, { type: THREE.UnsignedByteType }); T.fog = rt(w, h); for (const k of ['ao', 'aob']) T[k] = rt(gfx.p.ao ? w / 2 : 1, gfx.p.ao ? h / 2 : 1, { magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter }); T.dof = rt(w / 2, h / 2); T.rays = rt(w / 4, h / 4); T.bloom = [];
   for (let i = 0; i < LV; i++) T.bloom.push(rt(w >> i + 1, h >> i + 1));
   mirror.rt?.dispose(); mirror.rt = rt(w * Q.reflect, h * Q.reflect, { depthBuffer: true });
   U.uPx.value = h * .9;
@@ -6339,7 +6358,12 @@ function drawFrame(now) {
     if (jit) { const e = camera.projectionMatrix.elements; e[8] += 2 * jit[0] / view.w; e[9] += 2 * jit[1] / view.h; u.taa.uniforms.uJ.value.set(-jit[0] / view.w, -jit[1] / view.h); }
     camera.layers.set(0); if (split) camera.layers.enable(1); renderer.setRenderTarget(m); renderer.clear(); renderer.render(scene, camera); camera.layers.set(0); const shaken = jit && camera.projectionMatrix.clone(); camera.projectionMatrix.copy(taa.keep);
     view.tris = renderer.info.render.triangles; view.calls = renderer.info.render.calls;
-    let f = u.fog.uniforms; f.tC.value = m.texture; f.tD.value = m.depthTexture; f.uCam.value.copy(camera.position); f.uInv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); f.uOn.value = fx.fog; draw(u.fog, T.fog);
+    let f = u.fog.uniforms; f.tC.value = m.texture; f.tD.value = m.depthTexture; f.uCam.value.copy(camera.position); f.uInv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); f.uOn.value = fx.fog; f.uAO.value = gfx.p.ao && split < 2 ? gfx.p.ao : 0;
+    if (f.uAO.value) {
+      const e = camera.projectionMatrix.elements, a = u.ao.uniforms, b = u.aoBlur.uniforms; a.tD.value = m.depthTexture; a.uE.value.set(1 / T.ao.width, 1 / T.ao.height); a.uPr.value.set(1 / e[0], 1 / e[5], e[10], e[14]); draw(u.ao, T.ao);
+      b.tC.value = T.ao.texture; b.uE.value.copy(a.uE.value); draw(u.aoBlur, T.aob); f.tAO.value = T.aob.texture; f.uAOp.value.set(e[10], e[14]);
+    }
+    draw(u.fog, T.fog);
     rainU.tD.value = m.depthTexture;
     if (!split) { // los brillos, por encima de la niebla
       if (shaken) camera.projectionMatrix.copy(shaken); rainU.uRes.value.set(view.w, view.h); glowU.uOver.value = 1; camera.layers.set(1); const auto = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(T.fog); renderer.render(scene, camera);
@@ -7995,7 +8019,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":222,"mejorado":["En el celular, Fluido ahora busca los 60 FPS: si hace falta, baja un poco la nitidez para que todo se mueva más suave. Las demás calidades no cambian."]}], mine: +'222', ingame: false,
+  list: [{"v":223,"mejorado":["En PC, Nítido se ve mejor: sombras suaves donde las cosas se tocan (hierba, piedras, vigas y muebles), hierba más tupida, que ahora también se refleja en el agua, reflejos más definidos y texturas más limpias de lado. Las demás calidades no cambian."]}], mine: +'223', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8018,7 +8042,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'222', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'223', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
