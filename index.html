@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.18 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.19 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.18</p><!--Versión 218<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.19</p><!--Versión 219<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4759,7 +4759,13 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(pointer:coarse)').matches || (Math.min(innerWidth, innerHeight) < 500 && !matchMedia('(pointer:fine)').matches);   // una ventana pequeña en el PC no es un celular
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const LOW = params.get('q') ? params.get('q') === 'low' : MOBILE;
+/** Nombre de la tarjeta gráfica, si el navegador lo dice. */
+const GPU = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return String(s || ''); } catch { return ''; } })();
+/* Tres equipos de referencia: PC con RTX 4070 Ti, celular con Mali-G57 MC2 (realme 12 5G) y mini PC con Intel HD 4200 (SOYO).
+   LITE es el PC flojo: lleva la isla ligera del celular con sus propios perfiles. Si no se sabe la gráfica, lo decide governor midiendo. */
+const STRONG = !MOBILE && /RTX|RX [6-9]\d{3}/.test(GPU);
+const WEAK = !MOBILE && !STRONG && (/(^|[^U])HD Graphics|SwiftShader|llvmpipe|Basic Render/i.test(GPU) || (() => { try { return localStorage.getItem('marea-lite') === '1'; } catch { return false; } })());
+const LOW = params.get('q') ? params.get('q') === 'low' : MOBILE || WEAK, LITE = LOW && !MOBILE;
 
 /** Presupuesto por dispositivo. La resolución, además, se adapta en vivo (ver Governor). */
 const Q = LOW
@@ -4916,7 +4922,7 @@ const SURF = {
     bump=mix(mix(vec3(rip.y-.5,0,(rip.z-.5)*1.5)*.42+g3*.30,g2*.7+g3*.35,G),g1*1.1+g2*1.25+g3*.3,R);
     // Granos de mica que destellan al mover la cámara
     vec2 gp=floor(P.xz*90.);float sp=hash1(gp);vec3 rv=normalize(vec3(hash1(gp+7.)-.5,1.2,hash1(gp+3.)-.5));
-    emi+=uMoonCol*beach*step(.985,sp)*pow(max(dot(reflect(-V,rv),uMoonDir),0.),40.)*1.6*smoothstep(26.,4.,dist);
+    emi+=uMoonCol*beach*step(.985,sp)*pow(max(dot(reflect(-V,rv),uMoonDir),0.),40.)*1.6*smoothstep(26.,4.,dist)*smoothstep(-.05,.1,P.y-uTide);
     diffuseColor.rgb=c;rough=mix(.93,.8,R);porous=mix(.95,.8,R);`,
   bronze: `
     vec4 a=triN(vOP,w,.55,g1),b=triN(vOP,w,2.4,g2);
@@ -5392,6 +5398,17 @@ function buildGrass() {
   };
   const mat = pbr('grass', { side: THREE.DoubleSide }, vertex);
   const plant = (g, cull) => { const m = new THREE.Mesh(g, mat); m.frustumCulled = cull; m.receiveShadow = true; scene.add(m); layers.grass.push(m); layers.noReflect.push(m); };
+  layers.thicken = f => { // más briznas junto a las que ya hay; se crean al pedirlas y sin tocar el azar de la isla
+    if (f > 1 && !g.extra) {
+      g.extra = true; const R = root.slice(), D = dat.slice(), z = () => (Math.random() - .5) * .7;
+      for (let c = 0; c < 2; c++) for (let i = 0; i < blades; i++) {
+        let x = root[i * 4] + z(), w = root[i * 4 + 2] + z(); if (onHome(x, w) || Math.hypot(x - LIGHTHOUSE.x, w - LIGHTHOUSE.z) < 2.7 || terrainAt(x, w) < 2.3) { x = root[i * 4]; w = root[i * 4 + 2]; }
+        R.push(x, terrainAt(x, w) - .14, w, Math.random() * 6.2832); D.push(dat[i * 2] * (.7 + Math.random() * .4), clamp(dat[i * 2 + 1] + (Math.random() - .5) * .3));
+      }
+      g.dispose(); g.setAttribute('aRoot', new THREE.InstancedBufferAttribute(new Float32Array(R), 4)); g.setAttribute('aD', new THREE.InstancedBufferAttribute(new Float32Array(D), 2)); g._maxInstanceCount = undefined;
+    }
+    g.instanceCount = Math.floor(blades * f);
+  };
   if (!LOW) return plant(g, false);
   const plots = new Map(); // en móvil, por parcelas: las de fuera de cuadro no cuestan y las lejanas llevan menos briznas
   for (let i = 0; i < blades; i++) { const k = Math.floor(root[i * 4] / 16) * 999 + Math.floor(root[i * 4 + 2] / 16); plots.has(k) ? plots.get(k).push(i) : plots.set(k, [i]); }
@@ -6239,16 +6256,35 @@ const GFX = {
   high: { ms: 33, up: 21.5, floor: LOW ? .5 : .6, dpr: LOW ? 2.25 : 2, msaa: LOW ? 0 : 4, taa: LOW },
   sharp: { ms: LOW ? 40 : 45, up: 24, floor: LOW ? .5 : .72, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
 };
-const gfx = { name: LOW ? 'balanced' : 'smooth', get p() { return GFX[this.name]; } };
+if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstruida; dpr es la parte de una pantalla de 1080p que se dibuja, sea cual sea la ventana
+  smooth: { ms: 30, up: 20, floor: .6, dpr: .5, msaa: 0, taa: true },
+  smoothplus: { ms: 36, up: 24, floor: .6, dpr: .6, msaa: 0, taa: true },
+  balanced: { ms: 42, up: 28, floor: .6, dpr: .7, msaa: 0, taa: true },
+  high: { ms: 52, up: 34, floor: .6, dpr: .85, msaa: 0, taa: true },
+  sharp: { ms: 70, up: 45, floor: .6, dpr: 1, msaa: 0, taa: true },
+});
+else if (!LOW) { // PC: ss dibuja por encima de la pantalla; grass multiplica las briznas
+  Object.assign(GFX.balanced, { shadow: 3072, reflect: .6, dof: 30, grass: 1.5 });
+  Object.assign(GFX.high, { ss: 1.25, shadow: 4096, reflect: .7, dof: 36, grass: 2 });
+  Object.assign(GFX.sharp, { ss: 1.5, shadow: 4096, reflect: .85, dof: 48, grass: 3 });
+}
+const Q0 = { ...Q };
+/** Lleva a la escena lo que pide el perfil elegido. */
+function applyGfx() {
+  const p = gfx.p; Q.msaa = p.msaa; if (LOW) return; for (const k of ['shadow', 'reflect', 'dof']) Q[k] = p[k] || Q0[k];
+  P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
+  if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+}
+const gfx = { name: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', get p() { return GFX[this.name]; } };
 try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
 const taa = { reset: true, i: 0, vp: new THREE.Matrix4(), prev: new THREE.Matrix4(), keep: new THREE.Matrix4(), j: Array.from({ length: 16 }, (_, i) => [2, 3].map(b => { let f = 1, r = 0; for (let k = i + 1; k; k = k / b | 0) r += (f /= b) * (k % b); return r - .5; })) }; // j: sucesión de Halton
 function resize() { // view.shot: lado largo en píxeles mientras se toma una foto
-  const k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(devicePixelRatio || 1, gfx.p.dpr) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
+  const od = Math.min(devicePixelRatio || 1, gfx.p.dpr * (LITE ? Math.sqrt(1920 * 1080 / (innerWidth * innerHeight || 1)) : 1)), k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(od * (gfx.p.ss || 1), Math.max(od, 2)) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
   camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 74 : 62; camera.updateProjectionMatrix();
   // El lienzo va a la resolución máxima del perfil; la escena puede dibujarse más pequeña y reescalarse
-  const od = Math.min(devicePixelRatio || 1, gfx.p.dpr), ow = view.shot ? w : Math.max(w, Math.round(innerWidth * od)), oh = view.shot ? h : Math.max(h, Math.round(innerHeight * od));
+  const ow = view.shot ? w : Math.max(w, Math.round(innerWidth * od)), oh = view.shot ? h : Math.max(h, Math.round(innerHeight * od));
   if (ow !== view.ow || oh !== view.oh) { view.ow = ow; view.oh = oh; renderer.setSize(ow, oh, false); }
   view.up = ow > w; P.scale.uniforms.uSrc.value.set(w, h);
   if (w === view.w && h === view.h && T.h0?.width === (view.up && gfx.p.taa ? ow : 1) && T.h0.height === (view.up && gfx.p.taa ? oh : 1)) return;
@@ -6333,7 +6369,7 @@ const snd = {
     const comp = c.createDynamicsCompressor(), pre = c.createGain(), soft = c.createWaveShaper(), curve = new Float32Array(2049);
     // Techo suave: hasta .6 no toca nada; por encima redondea en vez de recortar. La curva cubre señales de hasta ±2
     for (let i = 0; i < 2049; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); curve[i] = Math.sign(x) * (a < .6 ? a : .6 + .34 * Math.tanh((a - .6) / .34)); }
-    soft.curve = curve; pre.gain.value = .5; let bus = this.master; if (LOW) { const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 95; hp.Q.value = .5; bus = bus.connect(hp); } // un altavoz pequeño no da esos graves: solo vibra
+    soft.curve = curve; pre.gain.value = .5; let bus = this.master; if (MOBILE) { const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 95; hp.Q.value = .5; bus = bus.connect(hp); } // un altavoz pequeño no da esos graves: solo vibra
     this.water = c.createBiquadFilter(); this.water.type = 'lowpass'; this.water.frequency.value = 18000; bus.connect(this.water).connect(comp).connect(pre).connect(soft).connect(c.destination); this.spots = [];
     // Reverberación: respuesta al impulso generada
     const CH = LOW ? 1 : 2, L = c.sampleRate * (LOW ? 2.6 : 4), ir = c.createBuffer(CH, L, c.sampleRate); for (let ch = 0; ch < CH; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3.2; }
@@ -6404,7 +6440,7 @@ const snd = {
   shatter(x, y, z) { if (!this.ctx) return; const p = this.pan(x, y, z, 7), t = this.ctx.currentTime; this.burst(3200, .5, .9, .09, p, 'highpass'); this.burst(6200, .8, .5, .35, p); for (let i = 0; i < (LOW ? 7 : 14); i++) this.tone('sine', 2400 + Math.random() * 4600, t + Math.random() ** 1.6 * .7, .001, .05 + Math.random() * .06, .06 + Math.random() * .16, p); },
   /** Trueno: chasquido y retumbo largo. k: 1 encima, 0 lejos. */
   thunder(k) {
-    if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.playbackRate.value = .55; f.type = 'lowpass'; f.frequency.setValueAtTime(300 + 1300 * k, t); f.frequency.exponentialRampToValueAtTime(LOW ? 190 : 90, t + 1.6);
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.playbackRate.value = .55; f.type = 'lowpass'; f.frequency.setValueAtTime(300 + 1300 * k, t); f.frequency.exponentialRampToValueAtTime(MOBILE ? 190 : 90, t + 1.6);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.55 * k + .2, t + .05 + (1 - k) * .3); g.gain.linearRampToValueAtTime(.22 * k + .08, t + .7); g.gain.linearRampToValueAtTime(.30 * k + .1, t + 1.1); g.gain.exponentialRampToValueAtTime(.0001, t + 4.5); s.connect(f).connect(g); g.connect(this.master); g.connect(this.rev); s.start(t, Math.random() * 1.5); s.stop(t + 4.6);
   },
   /** Tintineo de un tesoro cercano: más agudo cuanto más cerca. */
@@ -7912,7 +7948,7 @@ const photo = {
   async save() {
     if (this.busy) return; this.busy = true; const b = $('snap'), label = b.textContent; b.textContent = 'Guardando…'; await new Promise(r => setTimeout(r, 60));
     const gl = renderer.getContext(), max = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE); let blob = null;
-    for (const long of MOBILE ? [2560, 1920, 1280] : [3840, 2560]) { // si falta memoria gráfica, prueba un tamaño menor
+    for (const long of LOW ? [2560, 1920, 1280] : [3840, 2560]) { // si falta memoria gráfica, prueba un tamaño menor
       if (long > max) continue; while (gl.getError() !== gl.NO_ERROR && !gl.isContextLost()); this.quality(long); renderFrame(performance.now() / 1000);
       if (gl.isContextLost()) break; if (gl.getError() === gl.NO_ERROR) blob = await new Promise(r => canvas.toBlob(r, 'image/png')); if (blob) break;
     }
@@ -7941,7 +7977,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":218,"nuevo":["«Canto libre», en la portada: la ballena inventa melodías distintas sin parar y tú la sigues en las campanas. Tiene cinco niveles, de Calma a Tormenta, y guarda tu récord en cada uno.","Las cajas y los barriles arden: acércate y pulsa E, o toca el botón en el celular. El fuego se contagia, los consume y al rato la marea trae otros.","La lluvia y el mar apagan el fuego. Lo que está mojado no prende hasta que se seca.","Los cristales de la casa se rompen con las canicas, con las bolas de vidrio y con lo que les lances."],"mejorado":["«Toca tu canción» queda escondida por ahora, y aquí solo se cuenta la última versión."],"corregido":["La cuerda de la barca ya no se atraviesa."]}], mine: +'218', ingame: false,
+  list: [{"v":219,"nuevo":["Versión ligera para computadoras pequeñas: MAREA reconoce tu equipo y va mucho más suave en las que tienen una gráfica sencilla."],"mejorado":["En una PC potente, Equilibrado, Alto y Nítido ahora se notan: más hierba, sombras y reflejos más finos y bordes más limpios.","En la pausa, junto a «Gráficos», ves qué versión te tocó: PC, PC potente, celular o ligera."],"corregido":["El fondo del mar ya no muestra filas de puntitos blancos."]}], mine: +'219', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -7964,7 +8000,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'218', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'219', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8049,11 +8085,12 @@ const full = {
 };
 /** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
 function setGfx(name) {
-  gfx.name = name; Q.msaa = gfx.p.msaa; try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
+  gfx.name = name; applyGfx(); try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
   document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(LOW ? 3 : 0); governor.hold = 2;
 }
 function wireUI() {
   fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init();
+  $('gfxl').textContent = `Gráficos · ${LITE ? 'versión ligera' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'}`;
   $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
@@ -8073,14 +8110,19 @@ function wireUI() {
 
 /** Ajusta la resolución interna para sostener la fluidez en cualquier equipo. */
 const governor = {
-  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60,
+  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60, slow: 0,
   tick(ms) {
-    if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
+    if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
     this.acc += ms; this.n++; if (this.acc < 1000) return; const avg = this.acc / this.n; this.acc = this.n = 0;
     const g = gfx.p, low = this.steps.findLastIndex(s => s >= g.floor);
     if (this.from >= 0) { const a = this.from; this.from = -1; if (avg > this.was * .93) { this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó: el límite no son los píxeles, así que vuelve la nitidez
     if (avg > g.ms && this.i < low) { this.from = this.failed = this.i; this.was = avg; this.set(Math.min(low, this.i + (avg > g.ms * 1.6 ? 2 : 1))); }
     else if (avg < g.up && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
+  },
+  /** Un PC sin gráfica reconocida que pasa 10 s por debajo de 20 FPS abrirá la próxima vez la versión ligera. */
+  weak(ms) {
+    if (LOW || STRONG || params.get('q') || !gfx.name.startsWith('smooth') || this.slow < 0) return; this.slow = this.fps < 20 ? this.slow + ms : 0; if (this.slow < 10000) return; this.slow = -1;
+    try { localStorage.setItem('marea-lite', '1'); toast('A este equipo le cuesta. La próxima vez que abras MAREA cargará la versión ligera.', 7000); } catch { /* sin almacenamiento */ }
   },
   set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
 };
@@ -8140,7 +8182,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
+  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
