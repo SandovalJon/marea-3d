@@ -1,1 +1,1 @@
-{"version":221,"news":[{"v":221,"corregido":["En computadoras pequeñas, Fluido podía quedarse atascado cerca de los 50 FPS. Ahora empieza ya en la nitidez que da 60 y la sube solo donde sobra fuerza."],"mejorado":["Las luces del faro y del templo cuestan menos y se ven igual."]}]}
+{"version":222,"news":[{"v":222,"mejorado":["En el celular, Fluido ahora busca los 60 FPS: si hace falta, baja un poco la nitidez para que todo se mueva más suave. Las demás calidades no cambian."]}]}

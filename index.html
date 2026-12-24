@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.21 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.22 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.21</p><!--Versión 221<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.22</p><!--Versión 222<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6269,6 +6269,7 @@ const GFX = {
   high: { ms: 33, up: 21.5, floor: LOW ? .5 : .6, dpr: LOW ? 2.25 : 2, msaa: LOW ? 0 : 4, taa: LOW },
   sharp: { ms: LOW ? 40 : 45, up: 24, floor: LOW ? .5 : .72, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
 };
+if (MOBILE && LOW) Object.assign(GFX.smooth, { ms: 17.3, up: 17, firm: true, sure: 2 });   // Fluido en el celular: primero los 60 FPS; sure = segundos lentos seguidos antes de bajar nitidez
 if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstruida; dpr es la parte de una pantalla de 1080p que se dibuja, sea cual sea la ventana
   smooth: { ms: 17.3, up: 17, floor: .42, dpr: .5, msaa: 0, taa: true, start: 5, firm: true },   // primero los 60 FPS: empieza abajo, sube solo donde sobra y no vuelve a probar el escalón que falló
   smoothplus: { ms: 24, up: 17.2, floor: .6, dpr: .6, msaa: 0, taa: true },
@@ -7994,7 +7995,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":221,"corregido":["En computadoras pequeñas, Fluido podía quedarse atascado cerca de los 50 FPS. Ahora empieza ya en la nitidez que da 60 y la sube solo donde sobra fuerza."],"mejorado":["Las luces del faro y del templo cuestan menos y se ven igual."]}], mine: +'221', ingame: false,
+  list: [{"v":222,"mejorado":["En el celular, Fluido ahora busca los 60 FPS: si hace falta, baja un poco la nitidez para que todo se mueva más suave. Las demás calidades no cambian."]}], mine: +'222', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8017,7 +8018,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'221', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'222', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8127,12 +8128,13 @@ function wireUI() {
 
 /** Ajusta la resolución interna para sostener la fluidez en cualquier equipo. */
 const governor = {
-  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60, slow: 0,
+  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60, slow: 0, bad: 0,
   tick(ms) {
     if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
     this.acc += ms; this.n++; if (this.acc < 1000) return; const avg = this.acc / this.n; this.acc = this.n = 0;
     const g = gfx.p, low = this.steps.findLastIndex(s => s >= g.floor);
     if (this.from >= 0) { const a = this.from; this.from = -1; if (!g.firm && avg > this.was * .93 && avg > g.ms) { this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó ni bastó: el límite no son los píxeles, así que vuelve la nitidez
+    this.bad = avg > g.ms ? this.bad + 1 : 0; if (this.bad && this.bad < (g.sure || 1)) { this.good = 0; return; }
     if (avg > g.ms && this.i < low) { this.from = this.failed = this.i; this.was = avg; this.set(Math.min(low, this.i + (avg > g.ms * 1.6 ? 2 : 1))); }
     else if (avg < g.up && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
   },
@@ -8141,7 +8143,7 @@ const governor = {
     if (LOW || STRONG || params.get('q') || !gfx.name.startsWith('smooth') || this.slow < 0) return; this.slow = this.fps < 20 ? this.slow + ms : 0; if (this.slow < 10000) return; this.slow = -1;
     try { localStorage.setItem('marea-lite', '1'); toast('A este equipo le cuesta. La próxima vez que abras MAREA cargará la versión ligera.', 7000); } catch { /* sin almacenamiento */ }
   },
-  set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
+  set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = this.bad = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
 };
 /** Visor de FPS: media real de cada medio segundo. Se recuerda para la próxima visita. */
 /** Vibración al tocar las campanas; el interruptor solo aparece donde el aparato puede vibrar. */
