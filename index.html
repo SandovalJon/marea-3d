@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.20 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.21 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.20</p><!--Versión 220<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.21</p><!--Versión 221<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6065,9 +6065,12 @@ const _he = new THREE.Euler(0, 0, 0, 'YXZ');
 const canvas = $('c');
 let renderer;
 { // Sombras suaves con un disco fijo de muestras: el punteado aleatorio de serie «nadaba» sobre lo que se mueve cerca de la cámara
-  const N = LOW ? 8 : 14, k = 'shadowmap_pars_fragment', src = THREE.ShaderChunk[k], tap = Array.from({ length: N }, (_, i) => { const r = Math.sqrt((i + .5) / N), a = i * 2.399963; return `texture(shadowMap,vec3(shadowCoord.xy+vec2(${(Math.cos(a) * r).toFixed(4)},${(Math.sin(a) * r).toFixed(4)})*radius,shadowCoord.z))`; }).join('+');
+  const N = LITE ? 6 : LOW ? 8 : 14, k = 'shadowmap_pars_fragment', src = THREE.ShaderChunk[k], tap = Array.from({ length: N }, (_, i) => { const r = Math.sqrt((i + .5) / N), a = i * 2.399963; return `texture(shadowMap,vec3(shadowCoord.xy+vec2(${(Math.cos(a) * r).toFixed(4)},${(Math.sin(a) * r).toFixed(4)})*radius,shadowCoord.z))`; }).join('+');
   THREE.ShaderChunk[k] = src.replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;\s*shadow = \([\s\S]*?\) \* 0\.2;/, `shadow=(${tap})/${N}.;`);
   if (THREE.ShaderChunk[k] === src) console.warn('sombras: filtro de serie');
+  // Los focos solo se calculan donde alcanza su luz
+  const lf = THREE.ShaderChunk.lights_fragment_begin, call = 'RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );', cut = lf.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) &&');
+  THREE.ShaderChunk.lights_fragment_begin = lf.slice(0, cut).replaceAll(call, 'if ( directLight.visible ) ' + call) + lf.slice(cut);
 }
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
 catch (e) { $('loadmsg').textContent = 'Tu navegador no tiene WebGL 2 activo. Actívalo o abre la página en otro navegador.'; throw e; }
@@ -6267,7 +6270,7 @@ const GFX = {
   sharp: { ms: LOW ? 40 : 45, up: 24, floor: LOW ? .5 : .72, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
 };
 if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstruida; dpr es la parte de una pantalla de 1080p que se dibuja, sea cual sea la ventana
-  smooth: { ms: 18, up: 17, floor: .42, dpr: .5, msaa: 0, taa: true },   // primero los 60 FPS: baja un escalón donde no llegue y no vuelve a probar el que ya falló
+  smooth: { ms: 17.3, up: 17, floor: .42, dpr: .5, msaa: 0, taa: true, start: 5, firm: true },   // primero los 60 FPS: empieza abajo, sube solo donde sobra y no vuelve a probar el escalón que falló
   smoothplus: { ms: 24, up: 17.2, floor: .6, dpr: .6, msaa: 0, taa: true },
   balanced: { ms: 42, up: 28, floor: .6, dpr: .7, msaa: 0, taa: true },
   high: { ms: 52, up: 34, floor: .6, dpr: .85, msaa: 0, taa: true },
@@ -6327,8 +6330,8 @@ function drawFrame(now) {
   if (!aid.is.goal) life.glint.visible = deep; else if (story.glow || story.aim?.isVector3) life.glint.visible = true;   // sin ayuda, nada asoma a la superficie if (whale.u.value < .02) whale.obj.visible = false;
   sun.shadow.intensity = fx.shadows; waterU.uReflOn.value = fx.reflections; waterU.uSimOn.value = fx.waves;
   {
-    // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos (de cada cuatro en el PC flojo)
-    const all = !LOW || view.shot || view.n < 4, turn = view.n++ % (LITE ? 4 : 2), odd = turn === (LITE ? 2 : 1); updateEnv(now); renderer.shadowMap.needsUpdate = all || turn === 0 || !!grab.body;
+    // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos (en el PC flojo, sombras cada ocho y reflejo cada cuatro)
+    const all = !LOW || view.shot || view.n < 4, turn = view.n++ % (LITE ? 8 : 2), odd = LITE ? turn === 2 || turn === 6 : turn === 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || turn === 0 || !!grab.body;
     if (fx.reflections && split < 2 && (all || odd)) mirror.render();
     const m = T.main;
     const steady = view.up && gfx.p.taa, jit = steady ? taa.j[taa.i = (taa.i + 1) % 16] : null; view.taa = steady; taa.keep.copy(camera.projectionMatrix);
@@ -7991,7 +7994,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":220,"mejorado":["En computadoras pequeñas, Fluido ahora busca los 60 FPS: si hace falta, baja un poco la nitidez para que todo se mueva suave.","El juego le pide mucho menos trabajo al procesador en todos los equipos, y se ve igual."]}], mine: +'220', ingame: false,
+  list: [{"v":221,"corregido":["En computadoras pequeñas, Fluido podía quedarse atascado cerca de los 50 FPS. Ahora empieza ya en la nitidez que da 60 y la sube solo donde sobra fuerza."],"mejorado":["Las luces del faro y del templo cuestan menos y se ven igual."]}], mine: +'221', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8014,7 +8017,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'220', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'221', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8100,7 +8103,7 @@ const full = {
 /** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
 function setGfx(name) {
   gfx.name = name; applyGfx(); try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
-  document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(LOW ? 3 : 0); governor.hold = 2;
+  document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.p.start ?? (LOW ? 3 : 0)); governor.hold = 2;
 }
 function wireUI() {
   fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init();
@@ -8129,7 +8132,7 @@ const governor = {
     if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
     this.acc += ms; this.n++; if (this.acc < 1000) return; const avg = this.acc / this.n; this.acc = this.n = 0;
     const g = gfx.p, low = this.steps.findLastIndex(s => s >= g.floor);
-    if (this.from >= 0) { const a = this.from; this.from = -1; if (avg > this.was * .93) { this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó: el límite no son los píxeles, así que vuelve la nitidez
+    if (this.from >= 0) { const a = this.from; this.from = -1; if (!g.firm && avg > this.was * .93 && avg > g.ms) { this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó ni bastó: el límite no son los píxeles, así que vuelve la nitidez
     if (avg > g.ms && this.i < low) { this.from = this.failed = this.i; this.was = avg; this.set(Math.min(low, this.i + (avg > g.ms * 1.6 ? 2 : 1))); }
     else if (avg < g.up && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
   },
@@ -8196,7 +8199,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = 3; view.scale = governor.steps[3]; } resize();
+  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = gfx.p.start ?? 3; view.scale = governor.steps[governor.i]; } resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
