@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.19 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.20 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.19</p><!--Versión 219<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.20</p><!--Versión 220<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4772,6 +4772,8 @@ const Q = LOW
   ? { terrain: 160, grass: 16000, leaves: 230, shadow: 1024, reflect: .42, whale: 9000, msaa: 2, dpr: 1.5, sim: 256, lamps: 6, dof: 12, water: [76, 96] }
   : { terrain: 360, grass: 52000, leaves: 520, shadow: 2048, reflect: .5, whale: 26000, msaa: 4, dpr: 2, sim: 512, lamps: 12, dof: 26, water: [170, 220] };
 
+if (LITE) Object.assign(Q, { reflect: .34, sim: 192 });   // lo que menos se nota y más descansa a la Intel HD
+
 const TER = 220;          // lado del terreno (m)
 const SIM = 96;           // lado del dominio de ondas de la laguna (m)
 const TIDE_LOW = -2.4, TIDE_HIGH = 2.6;
@@ -4870,7 +4872,7 @@ const GLSL_SURF_V = {
 const GLSL_SURF_F = /* glsl */`
 varying vec3 vWP,vOP,vWN;
 vec4 triN(vec3 p,vec3 w,float s,out vec3 g){
-  vec4 a=texture2D(tN,p.zy*s),b=texture2D(tN,p.xz*s),c=texture2D(tN,p.xy*s);
+${LITE ? '  vec4 a=vec4(.5),b=a,c=a;if(w.x>.015)a=texture2D(tN,p.zy*s);if(w.y>.015)b=texture2D(tN,p.xz*s);if(w.z>.015)c=texture2D(tN,p.xy*s);   // un lado que apenas cuenta no se lee' : '  vec4 a=texture2D(tN,p.zy*s),b=texture2D(tN,p.xz*s),c=texture2D(tN,p.xy*s);'}
   vec2 A=a.yz*2.-1.,B=b.yz*2.-1.,C=c.yz*2.-1.;
   g=w.x*vec3(0,A.y,A.x)+w.y*vec3(B.x,0,B.y)+w.z*vec3(C.x,C.y,0);
   return a*w.x+b*w.y+c*w.z;
@@ -4987,7 +4989,13 @@ const SURF_TAIL = /* glsl */`
 
 /** Crea un material PBR con una de las superficies anteriores. `vertex` permite deformar geometría (viento, hierba…). */
 const NEAR = new Set(['tower', 'masonry', 'dressed', 'plank', 'linen']), TAIL_NEAR = SURF_TAIL.replace('lamps(P,Nw)', 'lamps(P,normalize(Nw-(bump-dot(bump,Nw)*Nw)*uDetail))');   // de cerca y a la luz de un farol, el relieve cuenta
+const shared = new Map();
+/** Lo que es igual comparte material: cambiar de material es lo que más le cuesta al procesador. */
 function pbr(kind, opts = {}, vertex = null) {
+  if (vertex) return makePbr(kind, opts, vertex); const k = [kind, opts.side ?? '', opts.vertexColors ?? '', opts.color?.toArray() ?? ''].join('|');
+  if (!shared.has(k)) shared.set(k, makePbr(kind, opts)); return shared.get(k);
+}
+function makePbr(kind, opts = {}, vertex = null) {
   const tim = kind === 'plank' ? 'varying vec4 vW,vB;\n' : ''; if (tim) vertex = { pars: 'attribute vec4 aW,aB;' + tim, begin: '#include <begin_vertex>\nvW=aW;vB=aB;' };
   const m = new THREE.MeshStandardMaterial({ roughness: .8, metalness: 0, ...opts });
   m.onBeforeCompile = s => {
@@ -5157,8 +5165,8 @@ const prep = (g, m) => { if (!g.index) g.setIndex([...Array(g.attributes.positio
 const mat4 = (x, y, z, ry = 0, rx = 0, rz = 0, s = 1) => new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), typeof s === 'number' ? V3(s, s, s) : s);
 const merge = list => THREE.mergeGeometries(list);
 /** En móvil, trocea una malla grande en baldosas que comparten vértices: la gráfica solo procesa las que se ven. */
-function addTiles(geo, mat, cell = 34) {
-  if (!LOW) return add(new THREE.Mesh(geo, mat));
+function addTiles(geo, mat, cell = LITE ? 60 : 34) {
+  if (!LOW) return [add(new THREE.Mesh(geo, mat))]; const from = layers.tiles.length;
   const p = geo.attributes.position, I = geo.index.array, cells = new Map();
   for (let i = 0; i < I.length; i += 3) { const a = I[i], b = I[i + 1], c = I[i + 2], k = Math.floor((p.getX(a) + p.getX(b) + p.getX(c)) / 3 / cell) * 999 + Math.floor((p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3 / cell); let l = cells.get(k); if (!l) cells.set(k, l = []); l.push(a, b, c); }
   for (const l of cells.values()) {
@@ -5166,6 +5174,7 @@ function addTiles(geo, mat, cell = 34) {
     for (const i of l) { v.fromBufferAttribute(p, i); lo.min(v); hi.max(v); } g.boundingSphere = new THREE.Sphere(lo.clone().add(hi).multiplyScalar(.5), lo.distanceTo(hi) / 2);
     const m = add(new THREE.Mesh(g, mat)); m.userData.top = hi.y; layers.tiles.push(m);
   }
+  return layers.tiles.slice(from);
 }
 /** Desgasta una geometría desplazando sus vértices con ruido 3D. */
 function erode(g, amp, freq, seed = 0) {
@@ -5182,6 +5191,7 @@ Object.assign(sun.shadow.camera, { left: -46, right: 46, top: 40, bottom: -40, n
 const ambient = new THREE.AmbientLight(0xffffff, 0);         // solo se usa en la vista básica
 const coreLight = new THREE.PointLight(0xffc98a, 60, 34, 1.7); coreLight.position.set(0, 4.3, 0);
 const beam = new THREE.SpotLight(0xffe2b0, 900, 130, .13, .6, 1.4);
+for (const l of [sun, ambient, coreLight, beam]) l.layers.enable(1);   // también en el pase de los brillos: si allí faltan, three revisa todos los materiales en cada fotograma
 scene.add(sun, sun.target, ambient, coreLight, beam, beam.target);
 
 /* ── Cielo ── */
@@ -5246,7 +5256,7 @@ function buildSky() {
 function buildTerrain() {
   const n = Q.terrain, g = new THREE.PlaneGeometry(TER, TER, n, n).rotateX(-Math.PI / 2), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, terrainAt(p.getX(i), p.getZ(i)));
-  g.computeVertexNormals(); addTiles(g, pbr('terrain'));
+  g.computeVertexNormals(); addTiles(g, pbr('terrain')).forEach(m => m.renderOrder = .5);   // el suelo, lo último de lo sólido: lo que queda tapado no se calcula
 
   // Farallones en mar abierto: dan escala y silueta contra la luna
   const rocks = [], big = [[-31, -66, 7, 15], [-23, -74, 4, 8], [36, -84, 8, 21], [27, -92, 5, 10], [-64, -96, 11, 25], [84, -120, 14, 33], [-6, -118, 5, 9]];
@@ -5410,12 +5420,12 @@ function buildGrass() {
     g.instanceCount = Math.floor(blades * f);
   };
   if (!LOW) return plant(g, false);
-  const plots = new Map(); // en móvil, por parcelas: las de fuera de cuadro no cuestan y las lejanas llevan menos briznas
-  for (let i = 0; i < blades; i++) { const k = Math.floor(root[i * 4] / 16) * 999 + Math.floor(root[i * 4 + 2] / 16); plots.has(k) ? plots.get(k).push(i) : plots.set(k, [i]); }
+  const side = LITE ? 26 : 16, plots = new Map(); // en móvil, por parcelas: las de fuera de cuadro no cuestan y las lejanas llevan menos briznas
+  for (let i = 0; i < blades; i++) { const k = Math.floor(root[i * 4] / side) * 999 + Math.floor(root[i * 4 + 2] / side); plots.has(k) ? plots.get(k).push(i) : plots.set(k, [i]); }
   for (const L of plots.values()) {
     const q = new THREE.InstancedBufferGeometry(), c = V3(); q.index = g.index; for (const k of ['position', 'normal']) q.setAttribute(k, g.attributes[k]);
     q.setAttribute('aRoot', new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap(i => root.slice(i * 4, i * 4 + 4))), 4)); q.setAttribute('aD', new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap(i => dat.slice(i * 2, i * 2 + 2))), 2));
-    q.instanceCount = q.blades = L.length; for (const i of L) c.add(V3(root[i * 4], root[i * 4 + 1], root[i * 4 + 2])); q.boundingSphere = new THREE.Sphere(c.divideScalar(L.length), 14); plant(q, true);
+    q.instanceCount = q.blades = L.length; for (const i of L) c.add(V3(root[i * 4], root[i * 4 + 1], root[i * 4 + 2])); q.boundingSphere = new THREE.Sphere(c.divideScalar(L.length), LITE ? 22 : 14); plant(q, true);
   }
 }
 
@@ -6082,20 +6092,20 @@ const sim = {
   // Dos zonas con el mismo detalle: la laguna, fija, y otra que acude a donde se agita el mar abierto
   a: rt(Q.sim, Q.sim), b: rt(Q.sim, Q.sim), queue: [], acc: 0,
   sea: { a: rt(Q.sim, Q.sim), b: rt(Q.sim, Q.sim), queue: [], c: new THREE.Vector2(), to: new THREE.Vector2(), idle: 99 },
-  mat: pass(GLSL_COMMON + /* glsl */`uniform sampler2D tS,tH;uniform vec2 uE,uC,uShift;uniform vec4 uD[${DROPS}];
+  mat: pass(GLSL_COMMON + /* glsl */`uniform sampler2D tS,tH;uniform vec2 uE,uC,uShift;uniform vec4 uD[${DROPS}];uniform int uK;
   void main(){
     vec2 o=vUv+uShift;vec4 s=texture2D(tS,o);vec2 w=(vUv-.5)*SIM+uC;vec4 H=texture2D(tH,w/TER+.5);
     vec4 l=texture2D(tS,o-vec2(uE.x,0)),r=texture2D(tS,o+vec2(uE.x,0)),d=texture2D(tS,o-vec2(0,uE.y)),u=texture2D(tS,o+vec2(0,uE.y));
     float v=(s.r-s.g)*.9935,h=s.r+v+(l.r+r.r+d.r+u.r-4.*s.r)*.13,add=0.;
-    for(int i=0;i<${DROPS};i++){vec2 q=w-uD[i].xy;float e=exp(-dot(q,q)/(uD[i].z*uD[i].z));h+=uD[i].w*e;add+=abs(uD[i].w)*e;}
+    for(int i=0;i<${DROPS};i++){if(i>=uK)break;vec2 q=w-uD[i].xy;float e=exp(-dot(q,q)/(uD[i].z*uD[i].z));h+=uD[i].w*e;add+=abs(uD[i].w)*e;}
     float edge=smoothstep(.5,.44,max(abs(vUv.x-.5),abs(vUv.y-.5)));
     float solid=max(step(uTide+.02,H.r),step(.5,H.g))*step(max(abs(w.x),abs(w.y)),TER*.5);h*=mix(.98,.999,edge)*(1.-solid);
     float g=mix(s.b,(l.b+r.b+d.b+u.b)*.25,.10)*.982;
     g=max(g,min(1.25,abs(v)*34.*smoothstep(.0035,.020,abs(v))+add*7.))*(1.-solid);
     gl_FragColor=vec4(clamp(h,-.8,.8)*edge,s.r*edge,g*edge,1.);
-  }`, { ...U, tS: { value: null }, uE: { value: new THREE.Vector2(1 / Q.sim, 1 / Q.sim) }, uC: { value: new THREE.Vector2() }, uShift: { value: new THREE.Vector2() }, uD: { value: Array.from({ length: DROPS }, () => new THREE.Vector4()) } }),
+  }`, { ...U, tS: { value: null }, uE: { value: new THREE.Vector2(1 / Q.sim, 1 / Q.sim) }, uC: { value: new THREE.Vector2() }, uShift: { value: new THREE.Vector2() }, uD: { value: Array.from({ length: DROPS }, () => new THREE.Vector4()) }, uK: { value: 0 } }),
   run(z) { // un paso de la ecuación en una zona
-    const u = this.mat.uniforms;
+    const u = this.mat.uniforms; u.uK.value = Math.min(DROPS, z.queue.length);   // solo se calculan las gotas que hay
     for (let i = 0; i < DROPS; i++) { const d = z.queue.shift(); d ? u.uD.value[i].set(d[0], d[1], d[2], d[3]) : u.uD.value[i].set(0, 0, 1, 0); }
     u.tS.value = z.a.texture; draw(this.mat, z.b); [z.a, z.b] = [z.b, z.a];
   },
@@ -6257,8 +6267,8 @@ const GFX = {
   sharp: { ms: LOW ? 40 : 45, up: 24, floor: LOW ? .5 : .72, dpr: LOW ? 2.5 : 2, msaa: LOW ? 0 : 4, taa: LOW },
 };
 if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstruida; dpr es la parte de una pantalla de 1080p que se dibuja, sea cual sea la ventana
-  smooth: { ms: 30, up: 20, floor: .6, dpr: .5, msaa: 0, taa: true },
-  smoothplus: { ms: 36, up: 24, floor: .6, dpr: .6, msaa: 0, taa: true },
+  smooth: { ms: 18, up: 17, floor: .42, dpr: .5, msaa: 0, taa: true },   // primero los 60 FPS: baja un escalón donde no llegue y no vuelve a probar el que ya falló
+  smoothplus: { ms: 24, up: 17.2, floor: .6, dpr: .6, msaa: 0, taa: true },
   balanced: { ms: 42, up: 28, floor: .6, dpr: .7, msaa: 0, taa: true },
   high: { ms: 52, up: 34, floor: .6, dpr: .85, msaa: 0, taa: true },
   sharp: { ms: 70, up: 45, floor: .6, dpr: 1, msaa: 0, taa: true },
@@ -6305,7 +6315,7 @@ function renderFrame(now) {
 }
 function drawRain(target, w, h) { rainU.uRes.value.set(w, h); renderer.setRenderTarget(target); const auto = renderer.autoClear; renderer.autoClear = false; renderer.render(rainScene, camera); renderer.autoClear = auto; }
 function drawFrame(now) {
-  renderer.info.reset(); camera.updateMatrixWorld(); skyGroup.position.copy(camera.position);
+  renderer.info.reset(); camera.updateMatrixWorld(); skyGroup.position.copy(camera.position); scene.matrixWorldAutoUpdate = false; scene.updateMatrixWorld(); blaze.paint();
   const u = P;
   layers.particles.forEach(o => o.visible = !!fx.particles); U.uFxP.value = fx.particles; U.uDetail.value = fx.pbr; scene.environmentIntensity = fx.pbr ? 1.15 : .55;
   if (LOW) for (const o of layers.grass) { const d = o.geometry.boundingSphere.center.distanceTo(camera.position); o.geometry.instanceCount = view.shot ? o.geometry.blades : Math.ceil(o.geometry.blades * (d < 24 ? 1 : d < 44 ? .6 : .35)); }
@@ -6317,8 +6327,8 @@ function drawFrame(now) {
   if (!aid.is.goal) life.glint.visible = deep; else if (story.glow || story.aim?.isVector3) life.glint.visible = true;   // sin ayuda, nada asoma a la superficie if (whale.u.value < .02) whale.obj.visible = false;
   sun.shadow.intensity = fx.shadows; waterU.uReflOn.value = fx.reflections; waterU.uSimOn.value = fx.waves;
   {
-    // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos
-    const all = !LOW || view.shot || view.n < 4, odd = view.n++ & 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || !odd || !!grab.body;
+    // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos (de cada cuatro en el PC flojo)
+    const all = !LOW || view.shot || view.n < 4, turn = view.n++ % (LITE ? 4 : 2), odd = turn === (LITE ? 2 : 1); updateEnv(now); renderer.shadowMap.needsUpdate = all || turn === 0 || !!grab.body;
     if (fx.reflections && split < 2 && (all || odd)) mirror.render();
     const m = T.main;
     const steady = view.up && gfx.p.taa, jit = steady ? taa.j[taa.i = (taa.i + 1) % 16] : null; view.taa = steady; taa.keep.copy(camera.projectionMatrix);
@@ -6328,8 +6338,8 @@ function drawFrame(now) {
     let f = u.fog.uniforms; f.tC.value = m.texture; f.tD.value = m.depthTexture; f.uCam.value.copy(camera.position); f.uInv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); f.uOn.value = fx.fog; draw(u.fog, T.fog);
     rainU.tD.value = m.depthTexture;
     if (!split) { // los brillos, por encima de la niebla
-      if (shaken) camera.projectionMatrix.copy(shaken); rainU.uRes.value.set(view.w, view.h); glowU.uOver.value = 1; camera.layers.set(1); scene.matrixWorldAutoUpdate = false; const auto = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(T.fog); renderer.render(scene, camera);
-      renderer.autoClear = auto; scene.matrixWorldAutoUpdate = true; camera.layers.set(0); glowU.uOver.value = 0; camera.projectionMatrix.copy(taa.keep);
+      if (shaken) camera.projectionMatrix.copy(shaken); rainU.uRes.value.set(view.w, view.h); glowU.uOver.value = 1; camera.layers.set(1); const auto = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(T.fog); renderer.render(scene, camera);
+      renderer.autoClear = auto; camera.layers.set(0); glowU.uOver.value = 0; camera.projectionMatrix.copy(taa.keep);
     }
     if (!LOW && layers.rain.visible) drawRain(T.fog, view.w, view.h);
     const c = T.fog.texture;
@@ -6596,11 +6606,13 @@ function stackHome() {
   const c = Math.cos(HOME.ry), s = Math.sin(HOME.ry), at = (a, b) => [HOME.x + a * c + b * s, HOME.z - a * s + b * c];
   for (const [k, a, b, z] of [['crate', -2.0, 2.75, .4], ['crate', -1.0, 2.8, .34], ['barrel', 2.2, 2.9]]) { const o = spares[k](...at(a, b), z); o.q.setFromAxisAngle(_hy, HOME.ry + a * .2); }
 }
+/** Color en los vértices: así todas las bolas comparten un solo material. */
+const tinted = (g, c) => g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: g.attributes.position.count }, () => c).flat(), 3));
 function buildBodies() {
   const tints = [[1, .50, .12], [.12, .85, .62], [.10, .52, 1], [1, .24, .13], [.55, .95, .30]], rope = pbr('bark');
   const spots = [[-2.7, 27], [3, 22.5], [-3.6, 19], [4.6, 29], [-6, 24], [7.5, 21], [-9, 31], [2.6, 33.5], [-4.5, 35.5], [10, 27], [-12, 14], [13, 11], [5.5, 5], [-5, -4.5]];
   spots.slice(0, LOW ? 10 : 14).forEach(([x, z], i) => {
-    const R = [.42, .32, .52, .36][i % 4], c = tints[i % 5], g = new THREE.Group(), s = new THREE.Mesh(new THREE.SphereGeometry(R, ...(LOW ? [20, 14] : [32, 24])), pbr('glass', { color: new THREE.Color(...c) })), net = [];
+    const R = [.42, .32, .52, .36][i % 4], c = tints[i % 5], g = new THREE.Group(), s = new THREE.Mesh(tinted(new THREE.SphereGeometry(R, ...(LOW ? [20, 14] : [32, 24])), c), pbr('glass', { vertexColors: true })), net = [];
     for (let k = 0; k < 4; k++) net.push(prep(new THREE.TorusGeometry(R * 1.015, R * .035, ...(LOW ? [4, 22] : [5, 40])), new THREE.Matrix4().makeRotationY(k * Math.PI / 4))); for (const y of [-.5, 0, .5]) net.push(prep(new THREE.TorusGeometry(R * 1.015 * Math.sqrt(1 - y * y), R * .032, ...(LOW ? [4, 20] : [5, 36])).rotateX(Math.PI / 2), mat4(0, y * R * 1.01, 0))); net.push(prep(new THREE.TorusGeometry(R * .2, R * .06, 6, 14), mat4(0, R * 1.18, 0)));
     const n = new THREE.Mesh(merge(net), rope); for (const m of [s, n]) { m.castShadow = m.receiveShadow = true; g.add(m); }
     const b = new Body(g, x, z, 18 * R, R, .4 * R * R, .30, SHAPE.ball(R * 1.03), [[0, 0, 0, R * 1.03]], true); b.color = V3(...c); lampSources.push(b);
@@ -7246,12 +7258,12 @@ function crateWood(u) {
     float ch=smoothstep(a.r*.7+b.r*.3-.18,a.r*.7+b.r*.3+.16,uBurn.x*1.25),ck=smoothstep(.09,.0,abs(b.r-.5))*smoothstep(.35,.65,a.r);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.022,.020)*(.5+b.r),ch);bump+=g2*ch*.8;
     emi+=vec3(1.,.27,.05)*(ck*1.25+.07*a.r)*ch*uBurn.y*(.75+.25*sin(uTime*5.+P.x*9.+P.y*7.));`;
-  const m = pbr('crate'), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s); s.uniforms.uBurn = u; s.fragmentShader = 'uniform vec2 uBurn;\n' + s.fragmentShader; }; return m;
+  const m = makePbr('crate'), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s); s.uniforms.uBurn = u; s.fragmentShader = 'uniform vec2 uBurn;\n' + s.fragmentShader; }; return m;
 }
 const blaze = {
   wood: [], flames: null, dust: null, F: 5, n: LOW ? 110 : 260, i: 0, near: [], fuel: 55,
   build() {
-    this.wood = bodies.filter(b => !b.glass); for (const b of this.wood) b.fire = { on: false, k: 0, fuel: this.fuel, char: 0, heat: 0, soak: 0, gone: 0, x: b.p.x, z: b.p.z, u: b.burn, heap: null };
+    this.wood = bodies.filter(b => !b.glass); for (const b of this.wood) b.fire = { on: false, k: 0, fuel: this.fuel, char: 0, heat: 0, soak: 0, gone: 0, x: b.p.x, z: b.p.z, u: b.burn, heap: null, own: b.mesh.material };
     const N = this.wood.length * this.F, g = new THREE.InstancedBufferGeometry(), q = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0); g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv); g.instanceCount = 0;
     for (const k of ['aP', 'aS']) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4).setUsage(THREE.DynamicDrawUsage));
     const f = this.flames = new THREE.Mesh(g, shader(`attribute vec4 aP,aS;varying vec2 vQ;varying float vS,vK;void main(){vQ=uv;vS=aS.x;vK=aS.z;vec2 d=normalize(cameraPosition.xz-aP.xz+1e-4);vec3 p=aP.xyz+vec3(d.x,0.,d.y)*aP.w*.42+vec3(d.y,0.,-d.x)*position.x*aP.w+vec3(0.,position.y*aS.y,0.);
@@ -7271,6 +7283,8 @@ const blaze = {
   },
   puff(kind, x, y, z, s, vy, life) { const d = this.dust, i = this.i = (this.i + 1) % this.n, r = () => (Math.random() - .5) * 2; d.pos.set([x + r() * s, y + r() * s * .5, z + r() * s], i * 3); d.vel.set([r() * .5 + .25, vy * (.7 + Math.random() * .6), r() * .5], i * 3); d.kind[i] = kind; d.life[i] = 1; d.dec[i] = 1 / (life * (.7 + Math.random() * .6)); d.live = 3; },
   dry(p) { const [a, y, b] = inHome(p); return Math.abs(a) < 2.5 && Math.abs(b) < 1.9 && y > -.5 && y < 3; },   // bajo techo no llueve
+  /** Lo que no está quemado comparte material; al prender, cada pieza usa el suyo. */
+  paint() { for (const b of this.wood) { const m = b.burn.value.x || b.burn.value.y ? b.fire.own : this.plain ||= crateWood({ value: new THREE.Vector2() }); if (b.mesh.material !== m) b.mesh.material = m; } },
   sea: b => clamp((seaY(b.p.x, b.p.z) - b.p.y + b.radius * .6) / b.radius),
   rains(b) { return U.uStorm.value > .3 && !this.dry(b.p); },
   can(b) { return !b.fire.on && !b.fire.gone && b.fire.soak <= 0 && !this.rains(b) && this.sea(b) < .1; },
@@ -7977,7 +7991,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":219,"nuevo":["Versión ligera para computadoras pequeñas: MAREA reconoce tu equipo y va mucho más suave en las que tienen una gráfica sencilla."],"mejorado":["En una PC potente, Equilibrado, Alto y Nítido ahora se notan: más hierba, sombras y reflejos más finos y bordes más limpios.","En la pausa, junto a «Gráficos», ves qué versión te tocó: PC, PC potente, celular o ligera."],"corregido":["El fondo del mar ya no muestra filas de puntitos blancos."]}], mine: +'219', ingame: false,
+  list: [{"v":220,"mejorado":["En computadoras pequeñas, Fluido ahora busca los 60 FPS: si hace falta, baja un poco la nitidez para que todo se mueva suave.","El juego le pide mucho menos trabajo al procesador en todos los equipos, y se ve igual."]}], mine: +'220', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8000,7 +8014,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'219', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'220', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
