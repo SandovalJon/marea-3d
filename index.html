@@ -300,7 +300,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
 @media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:58px}.by{margin-top:4px}#intro{padding-top:var(--st);padding-bottom:var(--sb)}#intro .lead{margin-top:8px;font-size:17px;line-height:1.3}#prog{margin-top:8px}
   #menu{flex-flow:row wrap;width:auto;max-width:100%;margin-top:12px;gap:8px}#menu .btn{min-height:46px;padding:0 16px;background:#071920a6;font-size:16px}#menu .btn.go{min-height:46px;margin:0;padding:0 24px;font-size:20px;background:var(--bone)}#menu .btn:not(.go){border-radius:3px}#menu .btn:not(.go)+.btn:not(.go){border-top:0}#bGfx span{display:none}#menu .btn:hover{padding-left:16px}#foot{right:auto;left:max(var(--sl),6vw);justify-content:flex-start}#menu .btn.go:hover{padding-left:24px}}
 @media (max-height:480px) and (max-width:740px){#menu{gap:6px}#menu .btn{padding:0 11px;font-size:15px}#menu .btn.go{padding:0 18px;font-size:19px}#menu .btn:hover{padding-left:11px}#menu .btn.go:hover{padding-left:18px}h1{font-size:50px}}
-@media (max-height:360px) and (min-aspect-ratio:1/1){h1{font-size:40px}.by{margin-top:4px}#intro .lead{margin-top:8px}#prog{margin-top:6px}#menu{margin-top:8px;gap:5px}#menu .btn,#menu .btn.go{min-height:38px}}
+@media (max-height:360px) and (min-aspect-ratio:1/1){h1{font-size:40px}.by{margin-top:4px}#intro .lead{margin-top:8px}#prog{margin-top:6px}#menu{margin-top:8px;gap:5px}#menu .btn,#menu .btn.go{min-height:38px}}@media (max-height:420px) and (min-aspect-ratio:1/1){#foot{left:auto;right:var(--sr)}#intro .lead{max-width:min(560px,100%)}}@media (max-height:360px) and (min-aspect-ratio:1/1) and (max-width:740px){#menu .btn,#menu .btn:hover{padding:0 9px;font-size:14.5px}}
 @media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{display:grid;grid-template-columns:5fr 7fr;width:min(420px,100%);margin-top:20px}#menu .btn{grid-column:span 2}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGive:not([hidden]),#menu #bGive:not([hidden])+#bQuit{grid-column:auto;white-space:nowrap}#menu #bGive:not([hidden])+#bQuit{border-left:1px solid var(--line);padding-left:14px}#menu #bGfx{padding:0 0 0 14px;border-left:1px solid var(--line)}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
 @media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:56px}.by{margin-top:8px}#intro .lead{margin-top:12px;font-size:17px;line-height:1.32}#prog{margin-top:10px}#menu{margin-top:14px}#menu .btn{min-height:44px}#menu .btn.go{min-height:52px;margin-bottom:4px}}
 @media (min-height:481px) and (max-height:860px) and (min-aspect-ratio:1/1){#menu{display:grid;grid-template-columns:1fr 1fr;width:min(400px,100%)}#menu .btn{grid-column:span 2;min-height:40px}#menu .btn.go{min-height:54px;margin-bottom:4px}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGive:not([hidden]),#menu #bGive:not([hidden])+#bQuit{grid-column:auto;white-space:nowrap}#menu #bGive:not([hidden])+#bQuit{border-left:1px solid var(--line);padding-left:14px}#menu #bGfx{border-left:1px solid var(--line)}}
@@ -335,7 +335,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.75<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.76<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -516,7 +516,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.75</p><!--Versión 275<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.76</p><!--Versión 276<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -10049,7 +10049,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=275').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=276').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10183,9 +10183,9 @@ const dev = {
   },
 };
 /* ── Apoyar el juego: aportes voluntarios. Se paga siempre en la página de fuera; aquí no se pide ni se guarda ningún dato. ──
-   Sin enlaces en `links`, el botón no sale. Para activarlo: [['PayPal', 'https://www.paypal.com/paypalme/…'], ['Ko-fi', 'https://ko-fi.com/…']]. */
+   Sin enlaces en `links`, el botón no sale. Solo Ko-fi (lo pidió el usuario). El `?ref=marea` evita la copia vieja de la dirección que Ko-fi enseñaba a los visitantes tras el cambio de nombre. */
 const give = {
-  links: [],
+  links: [['Ko-fi', 'https://ko-fi.com/sandovaljon?ref=marea']],
   url: 'https://sandovaljon.github.io/marea-3d/',
   get seen() { try { return !!localStorage.getItem('marea-give'); } catch { return true; } },
   draw() {
@@ -10280,7 +10280,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":275,"nuevo":["Hay un secreto nuevo en la isla. Pista: el farero lo escondió donde solo cabe una cuenta."],"mejorado":["Desde el balcón del faro ya puedes lanzar cuentas hacia abajo: sacas el brazo por encima de la barandilla."]}], mine: +'275', ingame: false,
+  list: [{"v":276,"nuevo":["Botón «Apoyar el juego» en el menú principal: si MAREA te gusta, puedes invitarle un café al farero en Ko-fi. Es voluntario y no cambia nada del juego."],"corregido":["Con el celular acostado, el título del menú principal ya no se encima con «Buscar actualizaciones»."]}], mine: +'276', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10303,7 +10303,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'275', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'276', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
