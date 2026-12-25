@@ -327,7 +327,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.67<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.68<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -502,7 +502,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.67</p><!--Versión 267<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.68</p><!--Versión 268<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -8627,7 +8627,7 @@ const carvings = {
       fs = `uniform sampler2D uArt;uniform float uLit[8];uniform float uShow;varying vec3 vU,vW;void main(){vec2 t=texture2D(uArt,vU.xy).rg;float h=hash1(floor(gl_FragCoord.xy)+fract(uTime)*13.);int k=int(vU.z+.5);float l=0.;for(int i=0;i<8;i++)if(i==k)l=uLit[i];
         float s=t.g;if(k==7){float r=length(vU.xy-.5)*2.;s=max(t.g*smoothstep(r-.12,r,uShow*1.5),t.r*smoothstep(1.,1.5,uShow*1.5));}
         if(s<(k==7?.32:.2)+.3*h)discard;float w=.8+.2*sin(uTime*1.3+vW.x*1.7+vW.z*1.3);vec3 c=mix(vec3(.16,.85,.70),vec3(1.7,.95,.32),step(t.g,t.r));gl_FragColor=vec4(vec3(.012,.016,.018)*(.4+uMoonCol)+c*l*w*(k==7?1.:1.9),1.);}`;
-    const P = bells.map(b => { const a = Math.atan2(b.pos.x, b.pos.z), y = b.mouth + 1.2 * b.len + .28, x = b.pos.x - Math.sin(a) * .585, z = b.pos.z - Math.cos(a) * .585; this.at[b.idx] = { p: V3(x, y, z), nx: -Math.sin(a), nz: -Math.cos(a) }; return quad(new THREE.PlaneGeometry(3.9, .53), mat4(x, y, z, a + Math.PI), b.idx, (u, v) => [u, (b.idx + 1 - v) / 8]); });
+    const P = bells.flatMap(b => { const a = Math.atan2(b.pos.x, b.pos.z), y = b.mouth + 1.2 * b.len + .28, x = b.pos.x - Math.sin(a) * .585, z = b.pos.z - Math.cos(a) * .585; const X = 2 * b.pos.x - x, Z = 2 * b.pos.z - z, face = m => quad(new THREE.PlaneGeometry(3.9, .53), m, b.idx, (u, v) => [u, (b.idx + 1 - v) / 8]); this.at[b.idx] = { p: V3(x, y, z), o: V3(X, y, Z), nx: -Math.sin(a), nz: -Math.cos(a) }; return [face(mat4(x, y, z, a + Math.PI)), face(mat4(X, y, Z, a))]; });   // tallado por las dos caras: se lee desde dentro y desde fuera
     const mk = t => shader(vs, fs, { uArt: { value: t }, uLit: { value: this.lit }, uShow: this.uShow = this.uShow || { value: 0 } });
     this.mesh = new THREE.Mesh(merge(P), mk(A.tex())); scene.add(this.mesh);
     // Suelo: la ballena da la vuelta al pedestal y ocho figuras la rodean
@@ -8638,20 +8638,26 @@ const carvings = {
     ring(8, 392, i => F.at(0, 0, .8, 0, () => { f.beginPath(); f.arc(0, 0, 9, 0, 7); f.fill(); }), Math.PI / 8);
     this.floor = new THREE.Mesh(quad(new THREE.PlaneGeometry(14.8, 14.8).rotateX(-Math.PI / 2), mat4(0, DAIS_Y + .035, 0), 7, (u, v) => [u, 1 - v]), mk(F.tex())); this.floor.visible = false; scene.add(this.floor);
   },
+  reset() { this.lit.fill(0); this.look = 0; this.show = 0; },
+  /** La cara del dintel que ve quien mira. */
+  spot(i) { const q = this.at[i], c = camera.position; return (c.x - q.p.x) * q.nx + (c.z - q.p.z) * q.nz > -.585 ? q.p : q.o; },
+  /** Quien va deprisa oye lo último que ha visto; lo anterior queda en el diario. */
+  skip() { story.q.length = 0; story.wait = Math.min(story.wait, 1); },
   wake(i) { this.lit[i] = Math.max(this.lit[i], 1.6); if (this.show > .5) this.lit[7] = 1.5; },
   update(dt) {
-    const c = camera.position, n = this.n, calm = !story.busy && !duet.on && !concert.on && (song.done || song.state === 'off') && (mode === 'walk' || mode === 'choir') && !pause.on;
-    let aim = -1; const F = camera.getWorldDirection(_hv);
+    const c = camera.position, n = this.n, ask = ending.home && mode === 'walk', calm = (ask || !story.busy) && !duet.on && !concert.on && (song.done || song.state === 'off') && (mode === 'walk' || mode === 'choir') && !pause.on;
+    let aim = -1, best = ask ? .8 : .9; const F = camera.getWorldDirection(_hv);
     for (let i = 0; i < 7; i++) {
-      const rest = this.got(i) ? .2 : 0; this.lit[i] = rest + (this.lit[i] - rest) * Math.exp(-dt * .13); if (this.lit[i] < .35 || this.got(i)) continue;
-      const q = this.at[i], x = q.p.x - c.x, y = q.p.y - c.y, z = q.p.z - c.z, l = Math.hypot(x, y, z), see = (x * F.x + y * F.y + z * F.z) / l; if (x * q.nx + z * q.nz > -.6 || see < .8) continue;   // solo desde dentro del templo, que es donde están tallados
-      if (l < 7.5 && see > .9) aim = i; else if (calm && l < 20) hint('carve', 'Sobre la campana se ha encendido un grabado. Acércate a mirarlo antes de que se apague.', 6000);
+      const rest = this.got(i) ? .2 : ask && this.lit[i] > .5 ? .8 : 0;   // cuando la historia lo pide, espera encendido a que lo miren
+      this.lit[i] = rest + (this.lit[i] - rest) * Math.exp(-dt * .13); if (this.lit[i] < .35 || this.got(i)) continue;
+      const p = this.spot(i), x = p.x - c.x, y = p.y - c.y, z = p.z - c.z, l = Math.hypot(x, y, z), see = (x * F.x + y * F.y + z * F.z) / l; if (see < .8) continue;
+      if (l < (ask ? 16 : 7.5)) { if (see > best) { best = see; aim = i; } } else if (calm && l < 20) hint('carve', 'Sobre la campana se ha encendido un grabado. Acércate a mirarlo antes de que se apague.', 6000);
     }
     this.look = aim >= 0 && calm ? this.look + dt : 0;
-    if (this.look > .9) { this.look = 0; story.give(CARVED[aim][0]); this.lit[aim] = 2; snd.star(aim); const k = this.n; story.tell([CARVED[aim][2], 8000], ...(k === 1 ? [['Hay un grabado sobre cada campana. El diario los guarda.', 5000]] : k === 7 ? [['Siete grabados. Algo despierta en el suelo del templo.', 5500]] : [])); }
-    const near = Math.hypot(c.x, c.z) < 60; if (n === 7 && (this.show > 0 || (Math.hypot(player.p.x, player.p.z) < 9 && !story.busy) || story.has.includes('Y'))) { if (!this.show && !story.has.includes('Y')) snd.chime(); this.show = Math.min(1, this.show + dt / 7); } else if (n < 7) this.show = 0;
+    if (this.look > .9) { this.look = 0; story.give(CARVED[aim][0]); this.lit[aim] = 2; snd.star(aim); if (ask) this.skip(); const k = this.n; story.tell([CARVED[aim][2], 8000], ...(k === 1 ? [['Hay un grabado sobre cada campana. El diario los guarda.', 5000]] : k === 7 ? [['Siete grabados. Algo despierta en el suelo del templo.', 5500]] : [])); }
+    const near = Math.hypot(c.x, c.z) < 60; if (n === 7 && (this.show > 0 || (Math.hypot(player.p.x, player.p.z) < 9 && (ask || !story.busy)) || story.has.includes('Y'))) { if (!this.show && !story.has.includes('Y')) snd.chime(); this.show = Math.min(1, this.show + dt / 7); } else if (n < 7) this.show = 0;
     const m = story.has.includes('Y') ? .42 : .9; this.lit[7] = this.show ? m + (this.lit[7] - m) * Math.exp(-dt * .25) : 0; this.uShow.value = this.show; this.floor.visible = this.show > 0 && near; this.mesh.visible = near;
-    if (this.show >= 1 && calm && !story.has.includes('Y') && Math.hypot(player.p.x, player.p.z) < 12) { story.give('Y'); story.tell(['Ocho figuras en círculo, alrededor de la ballena. Siete llevan siglos ahí.', 7000], ['La octava acaba de aparecer. Lleva una cuenta de vidrio en la mano. Eres tú.', 8000]); }
+    if (this.show >= 1 && calm && !story.has.includes('Y') && Math.hypot(player.p.x, player.p.z) < 12) { story.give('Y'); if (ask) this.skip(); story.tell(['Ocho figuras en círculo, alrededor de la ballena. Siete llevan siglos ahí.', 7000], ['La octava acaba de aparecer. Lleva una cuenta de vidrio en la mano. Eres tú.', 8000]); }
   },
 };
 /* ══════════════════════════════════════════════════════════════════════
@@ -8887,6 +8893,7 @@ const TALES = [
   'La talló él. En la base pone: «Salgo a buscarla. Si suenan las campanas, sabré volver».',
 ];
 const KEY = 3, COMPASS = 4, FIGURE = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [3, 7], [7, 8], [8, 0]];   // estrellas 0–8: la ballena
+const FAR = V3(0, 1e6, 0), FRONT = V3(0, .4, 37);
 const story = {
   has: '', q: [], wait: 0, said: {}, bub: 0, goal: '', aim: null, icon: '', how: '', step: '', dist: '', idle: 0, stall: 0, moved: 0, seen: false, sx: 0, sy: 0, guide: null,
   get free() { return song.done; },
@@ -8905,7 +8912,7 @@ const story = {
       const all = bells.every(b => b.rung); s = (bells.some(b => b.rung) || hunt.n ? 'a' : '') + (all ? 'w' : '');
       try { if (all && localStorage.getItem('marea-song') === '1') s = 'alfw'; } catch { /* almacenamiento bloqueado */ }
     }
-    this.has = s.replace('-', ''); awakened = this.has.includes('w'); song.done = false; try { song.done = awakened && localStorage.getItem('marea-song') === '1'; } catch { /* almacenamiento bloqueado */ }
+    carvings.reset(); this.has = s.replace('-', ''); awakened = this.has.includes('w'); song.done = false; try { song.done = awakened && localStorage.getItem('marea-song') === '1'; } catch { /* almacenamiento bloqueado */ }
     if (this.has.includes('f') && !this.free) for (const e of FIGURE) if (!sky.links.some(l => l.includes(e[0]) && l.includes(e[1]))) sky.links.push([...e]);
     light.on = this.free || this.has.includes('l'); whale.calling = awakened; whale.target = awakened ? 2.1 : 0;
   },
@@ -8927,7 +8934,7 @@ const story = {
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
     if (ending.on) { ending.stop(); setMode('walk'); }
-    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); boat.reset(); isle.reset(); player.sit = null; ghost.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); boat.reset(); isle.reset(); player.sit = null; ghost.reset(); blaze.reset(); shards.reset(); autumn.reset(); carvings.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     try { localStorage.setItem('marea-run', Date.now()); } catch { /* sin almacenamiento */ }
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { choir.leave(); choir.walked = false; seen.add('hi'); this.begin(); }
@@ -8958,11 +8965,11 @@ const story = {
     }
     if (!ending.home) return U.uStorm.value > .3 ? ['Espera a que pase la tormenta', null, '', 'La tormenta se irá sola en un momento.'] : !light.on ? ['Enciende el faro para que el farero vuelva', light.pos, 'lamp', 'Apunta a la luz del faro y tócala.'] : !H.includes('Z') ? ['Mira al mar: alguien se acerca', null, '', 'Busca un farol lejos de la orilla.'] : ['Espera al farero en la orilla de la barca', ending.spot, 'go', 'Está al pie de la casa del faro.'];
     if (carvings.n < 7) {
-      const L = CARVED.map((_, i) => i).filter(i => !carvings.got(i)), on = L.find(i => carvings.lit[i] > .5); if (on !== undefined) return ['Mira el grabado encendido', carvings.at[on].p, 'go', 'Ponte dentro del templo y mira encima de la campana.'];
+      const L = CARVED.map((_, i) => i).filter(i => !carvings.got(i)), on = near(L.filter(i => carvings.lit[i] > .5).concat(-1), i => i < 0 ? FAR : carvings.spot(i)); if (on >= 0) return ['Mira el grabado encendido', carvings.spot(on), 'go', 'Acércate y mira la piedra de encima de la campana.'];
       const D = L.map(i => bells.find(b => b.idx === i)), dry = D.filter(b => !b.drowned), b = near(dry.length ? dry : D, b => b.pos);
-      return U.uTide.value > b.mouth + .25 ? moon('Baja la luna: quedan grabados bajo el agua') : [`Despierta los grabados del templo: ${carvings.n} de 7`, b.pos, 'tap', 'Toca la campana marcada desde dentro del templo y mira lo que se enciende encima.'];
+      return U.uTide.value > b.mouth + .25 ? moon('Baja la luna: quedan grabados bajo el agua') : [`Despierta los grabados del templo: ${carvings.n} de 7`, b.pos, 'tap', 'Toca la campana marcada y mira la piedra que se enciende encima.'];
     }
-    if (!H.includes('Y')) return ['Ve al centro del templo', astro.group.position, 'go', 'Algo se ha encendido en el suelo.'];
+    if (!H.includes('Y')) return U.uTide.value < -1.2 && !(p.y > DAIS_Y - .5 && (Math.hypot(p.x, p.z) < 13.6 || (Math.abs(p.x) < 1.7 && p.z > 0))) ? ['Entra al templo por la pasarela de la playa', FRONT, 'go', 'La marca dorada señala dónde empieza. Con la marea alta también puedes subir nadando.'] : ['Ve al centro del templo', astro.group.position, 'go', 'Algo se ha encendido en el suelo.'];
     if (!H.includes('G')) return sail('Rema al islote y lee su piedra');
     return [left ? `Tesoros por hallar: ${left}` : 'Historia completa. La isla está en paz', null];
   },
@@ -9100,7 +9107,7 @@ const story = {
     const last = () => { const d = el('div'), b = el('button', 'Ver el final otra vez', 'btn'); b.onclick = () => { $('diary').close(); setTimeout(() => ending.start(), 60); }; d.append(el('p', 'La ha escrito esta mañana: «He vuelto. El faro estaba encendido, la casa caliente y había alguien en la orilla. Ella canta. Ya no hace falta que cuente las noches».'), b); return d; };
     const log = ul(PAGES.map(([a, b, no], i) => li(bottles.got(i), bottles.got(i) ? a : '…', bottles.got(i) ? b : no))); part(`La bitácora del farero: ${bottles.n} de 7`, log);
     if (bottles.n === 7) part('La última página', ending.home ? last() : el('p', this.has.includes('Z') ? 'Está en blanco. No hace falta escribirla: hay un farol en el mar, rodeando la isla. Las campanas sonaron, él las oyó, y ya no tiene prisa. Conoce el camino.' : `Está en blanco. Él dijo que volvería al oír las campanas. ${!this.free ? 'Falta que la ballena vuelva a cantar.' : ghost.known < 4 ? 'Falta conocer a quien siguió aquella noche, en la tormenta.' : 'Falta que el faro lo guíe en una noche en calma.'}`));
-    const cut = carvings.n; part(cut ? `Los grabados del templo: ${cut} de 7` : '¿Quién levantó el templo?', cut ? ul(CARVED.map(([, a, b], i) => li(carvings.got(i), carvings.got(i) ? a : '…', carvings.got(i) ? b : `Sobre la campana ${['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima'][i]}. Hazla sonar y acércate por dentro del templo.`))) : el('p', 'Nadie lo sabe. Pero hay marcas en la piedra, encima de cada campana, y dicen que el sonido las despierta.'));
+    const cut = carvings.n; part(cut ? `Los grabados del templo: ${cut} de 7` : '¿Quién levantó el templo?', cut ? ul(CARVED.map(([, a, b], i) => li(carvings.got(i), carvings.got(i) ? a : '…', carvings.got(i) ? b : `Sobre la campana ${['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima'][i]}. Hazla sonar y mira la piedra que tiene encima.`))) : el('p', 'Nadie lo sabe. Pero hay marcas en la piedra, encima de cada campana, y dicen que el sonido las despierta.'));
     if (cut === 7) part('El círculo', el('p', this.has.includes('Y') ? 'Siete figuras talladas hace siglos y una que acaba de aparecer, con una cuenta de vidrio en la mano. El templo ya sabe quién contesta ahora.' : 'Los siete grabados están despiertos. Falta verlos desde el centro del templo.'));
     const seen = this.has.includes('B'), bk = seen ? ul(BONES.map(([k, a, b, no]) => li(this.has.includes(k), this.has.includes(k) ? a : '…', this.has.includes(k) ? b : no))) : el('p', 'Los pescadores no salen en las noches de lluvia. Dicen que algo blanco ronda el islote que hay detrás del templo, mar adentro. Solo se llega en barca.');
     if (this.has.includes('G')) part('El islote de los huesos', el('p', 'Aquí enterraban a las ballenas que cazaban, cada una con su piedra. Una noche de lluvia volvió una de ellas, solo huesos, con pájaros y peces que nadie conocía. Un hombre le lanzó el arpón, y a su pueblo le llegaron el hambre, la fiebre y el fuego. Los últimos levantaron el arco con sus mandíbulas, colgaron la campana para pedirle perdón y se fueron.'));
@@ -9623,7 +9630,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=267').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=268').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9832,7 +9839,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":267,"mejorado":["La historia ya no te deja sin saber qué hacer: después de cantar con la ballena, el objetivo te guía paso a paso por el islote, la ballena de hueso, las botellas del farero, su vuelta y los grabados del templo.","La lluvia vuelve siempre al islote mientras te quede algo por descubrir allí.","El clima cambia solo: ya no se elige en la pausa."],"corregido":["El objetivo decía «Espera la lluvia» aunque ya lloviera.","Con tormenta se veía una mancha de luz cortada en el horizonte."]}], mine: +'267', ingame: false,
+  list: [{"v":268,"corregido":["Los grabados del templo no avanzaban si mirabas desde fuera, desde el centro o tardabas un poco. Ahora se leen por las dos caras, desde más lejos, y se quedan encendidos hasta que los mires."]}], mine: +'268', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9855,7 +9862,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'267', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'268', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
