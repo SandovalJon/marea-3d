@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.60<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.61<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.60</p><!--Versión 260<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.61</p><!--Versión 261<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -8178,7 +8178,7 @@ const SAID = ['«Siéntate. Desde aquí se la ve pasar.»', '«Dejé la barca pa
 const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.5, 48.3, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [57, 64, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
 const OUCH = ['«¡Eh! Esas son para las campanas.»', '«Buena puntería. Ahora apunta al mar.»', '«Setenta años, y me ganan a las canicas.»'];
 const ending = {
-  on: false, t: 0, gone: 0, n: 0, him: null, you: null, boat: null, solid: null, cask: null, spot: V3(38.5, 0, 3.5), say: '', mark: 0, foot: 0, rang: 0, _p: V3(), _q: V3(), _d: V3(),
+  on: false, t: 0, gone: 0, n: 0, him: null, you: null, boat: null, solid: null, cask: null, pole: null, spot: V3(38.5, 0, 3.5), say: '', mark: 0, foot: 0, rang: 0, _p: V3(), _q: V3(), _d: V3(),
   get home() { return story.has.includes('R'); },
   /** Una figura hecha de piezas que se mueven: cuerpo, cabeza, mandíbula, párpados, faldón, botas y brazos con codo.
       aT: color; aM: 0 hule, 1 piel, 2 pelo, 3 metal, 4 llama, 5 goma, 6 ojo, 7 lana, 8 paño, 9 piel joven. hood: el protagonista. */
@@ -8286,17 +8286,17 @@ const ending = {
     // ── Faldón: cae en pliegues, con solapa, bolsillos y dobladillo
     const skirtR = curve([[.201, .03], [.214, -.08], [.234, -.26], [.257, -.46], [.284, -.67], [.290, -.705]]), drape = (a, y, off, p) => { const q = skirtR((.03 - y) / .735), k = clamp(-q.y / .7), r = q.x * (1 + .070 * k * Math.sin(a * 7 + .6 + .5 * Math.sin(a * 2)) + .026 * k * Math.sin(a * 15 + 1)) + off; return p.set(Math.sin(a) * r, q.y, Math.cos(a) * r * .77 + off * .2); };
     /** Sentado: por delante cubre los muslos y cae tras las rodillas; por detrás queda extendido en el asiento. */
-    const lap = (a, y, off, p) => {
+    const lap = (a, y, off, p, out) => {
       a = Math.atan2(Math.sin(a), Math.cos(a)); const t = clamp((.03 - y) / .735), q = t * .735, S = Math.sign(a) || 1, e = Math.abs(a) / (Math.PI / 2), ring = _v.set(Math.sin(a) * .205, .03 - q * .4, Math.cos(a) * .158);
       const w = smooth(1.30, .62, e), f = q * w, over = Math.max(0, f - .40), c = Math.min(e / .62, 1), low = smooth(.62, 1.15, e), z = .07 + Math.min(f, .40) + .085 * (1 - Math.exp(-over * 14)), fold = (.006 * Math.sin(q * 34 + a * 4) + .005 * Math.sin(a * 13)) * smooth(1.1, .7, e);
-      p.set(S * (lerp(c * .185, .215, low) + .10 * t * (1 - w) + .025 * over * c), .135 - .040 * (1 - c) ** 2 - .16 * low - over * .92 * w - .03 * smooth(.1, .4, f) + fold + off * (over > .03 ? .2 : 1), z + (over > .03 ? off : 0));
+      p.set(S * (lerp(c * .185, .215, low) + .10 * t * (1 - w) + .025 * over * c), .135 - .040 * (1 - c) ** 2 - .16 * low - over * (out ? .46 : .92) * w - .03 * smooth(.1, .4, f) + fold + off * (over > .03 && !out ? .2 : 1), out ? .07 + Math.min(f, .40) + over * .90 : z + (over > .03 ? off : 0));
       p.lerp(_t.set(Math.sin(a) * (.215 + .10 * t), -.030 + fold * .4 + off, Math.cos(a) * (.16 + .13 * t)), smooth(.86, 1.45, e));   // de lado pasa de caer a quedar extendido, sin escalón
       return p.lerpVectors(ring, p, smooth(0, .16, t));
     };
     const tail = (drape, sit) => merge([paint(wrap((u, v, p) => { const a = u * TAU + Math.PI; v < .86 ? drape(a, .03 - v / .86 * .735, 0, p) : drape(a, -.705 + (v - .86) / .14 * .09, -.010, p); }, S * 2 + 8, n_(24)), (v, i) => { const q = Math.floor(i / (S * 2 + 9)) / n_(24); return tint(coat, .94 - .22 * G(q - .82, .012)); }, 0), paint(lay(new THREE.BoxGeometry(.058, .66, .009, 4, n_(18), 1), drape, .12, -.325, .25), tint(coat, .86), 0),
       ...[-1, 1].flatMap(s => [paint(lay(new THREE.BoxGeometry(.115, .125, .008, 6, 5, 1), drape, s * .86, -.235, .24), tint(coat, .88), 0), paint(lay(new THREE.BoxGeometry(.127, .044, .014, 6, 3, 1), drape, s * .86, -.170, .24), tint(coat, .76), 0)]),
       ...[-.09, -.20].map(y => { drape(.22, y, .012, cut); if (hood) return merge(toggle(cut, .22, sit ? -1.4 : 0)); return paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .22, sit ? .1 : Math.PI / 2)); })]);
-    const up_ = tail(drape), sit_ = tail(lap, true), skirt = new THREE.Mesh(up_, mt); skirt.castShadow = skirt.receiveShadow = true; skirt.position.y = .95; o.add(skirt); skirt.forms = [up_, sit_].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]); skirt.at = 0; skirt.extra = Float32Array.from({ length: up_.attributes.position.count }, (_, i) => { const x = skirt.forms[0][0][i * 3], y = skirt.forms[0][0][i * 3 + 1], z = skirt.forms[0][0][i * 3 + 2]; drape(Math.atan2(x, z / .77), y, 0, cut); return clamp(Math.hypot(x, z) - Math.hypot(cut.x, cut.z), -.012, .03); }); up_.boundingSphere = new THREE.Sphere(V3(0, -.2, .1), 1.1);
+    const up_ = tail(drape), sit_ = tail(lap, true), row_ = hood ? null : tail((a, y, off, p) => lap(a, y, off, p, true), true), skirt = new THREE.Mesh(up_, mt); skirt.castShadow = skirt.receiveShadow = true; skirt.position.y = .95; o.add(skirt); skirt.forms = [up_, sit_, ...(row_ ? [row_] : [])].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]); skirt.at = 0; skirt.raw = skirt.forms[0][0].slice(); skirt.extra = Float32Array.from({ length: up_.attributes.position.count }, (_, i) => { const x = skirt.forms[0][0][i * 3], y = skirt.forms[0][0][i * 3 + 1], z = skirt.forms[0][0][i * 3 + 2]; drape(Math.atan2(x, z / .77), y, 0, cut); return clamp(Math.hypot(x, z) - Math.hypot(cut.x, cut.z), -.012, .03); }); up_.boundingSphere = new THREE.Sphere(V3(0, -.2, .1), 1.1);
     // ── Botas de goma: caña con arrugas en el tobillo, puntera, suela y tacón
     const shaft = curve([[.076, .415], [.071, .30], [.066, .18], [.064, .10], [.066, .03]]), wool = [.050, .058, .078], knit = hood ? tint(cream, .75) : [.060, .075, .115], boots = [-1, 1].map(s => part([
       paint(bend(ball(.070), v => { const t = clamp(v.z / .07); v.z *= v.z > 0 ? 2.05 : 1.05; v.x *= 1 + .10 * G(t - .55, .3); v.y *= lerp(1.12, .80, t); if (v.y < -.030) v.y = -.030; }), boot, 5, mat4(0, .052, .012)), paint(ball(.0655), boot, 5, mat4(0, .085, 0)), paint(rod(.073, .073, .017, S), [.10, .085, .065], 5, mat4(0, .0125, .046, 0, 0, 0, V3(1.02, 1, 1.68))), paint(rod(.060, .062, .026, S), [.085, .07, .055], 5, mat4(0, .013, -.018))], [s * .1, 0, 0]));
@@ -8322,10 +8322,12 @@ const ending = {
     }
     o.visible = false; scene.add(o); return { o, top, face, jaw, lids, talk: 0, skirt, boots, legs, arms, lamp, step: 0, sit: 0, lift: 0, swing: 0, look: [0, 0], wob: Math.random() * 9 };
   },
-  /** Brazo de dos huesos: el codo cae hacia donde pide la postura. */
+  /** Brazo de dos huesos: el codo cae hacia donde pide la postura. Con grab, la palma queda encima y los dedos rodean lo que hay en A.to, a lo largo de A.axis. */
   reach(F, A) {
-    const a = this._p.set(A.s * .2, .385, 0).applyQuaternion(F.top.quaternion).add(F.top.position), d = this._q.subVectors(A.to, a), l = Math.min(d.length(), .545), u = .27, w = .285; d.normalize(); const c = (u * u + l * l - w * w) / (2 * u * l), h = Math.sqrt(Math.max(0, 1 - c * c)) * u, e = this._d.copy(A.pole).addScaledVector(d, -A.pole.dot(d)).normalize().multiplyScalar(h).addScaledVector(d, c * u);
-    A.up.position.copy(a); A.up.quaternion.setFromUnitVectors(_dn, _t.copy(e).normalize()); A.low.position.copy(a).add(e); A.low.quaternion.setFromUnitVectors(_dn, _t.copy(d).multiplyScalar(l).sub(e).normalize()).multiply(_hq.setFromAxisAngle(_hy, -A.s * 1.35 * F.sit * (F.grip ? 1 : A.palm ?? 1)));   /* sentado, la palma mira abajo */ A.hand = (A.hand || V3()).copy(a).addScaledVector(d, l);
+    const gr = A.grab || 0, a = this._p.set(A.s * .2, .385, 0).applyQuaternion(F.top.quaternion).add(F.top.position), d = this._q.subVectors(A.to, a), u = .27, w = lerp(.285, .330, gr), l = clamp(d.length(), .09, u + w - .008); d.normalize(); const c = (u * u + l * l - w * w) / (2 * u * l), h = Math.sqrt(Math.max(0, 1 - c * c)) * u, e = this._d.copy(A.pole).addScaledVector(d, -A.pole.dot(d)).normalize().multiplyScalar(h).addScaledVector(d, c * u), q = A.low.quaternion;
+    A.up.position.copy(a); A.up.quaternion.setFromUnitVectors(_dn, _t.copy(e).normalize()); A.low.position.copy(a).add(e); const f = _t.copy(d).multiplyScalar(l).sub(e).normalize(); A.dir = (A.dir || V3()).copy(f); q.setFromUnitVectors(_dn, f).multiply(_hq.setFromAxisAngle(_hy, -A.s * 1.35 * F.sit * (A.palm ?? 1)));   /* sentado, la palma mira abajo */ A.hand = (A.hand || V3()).copy(a).addScaledVector(d, l);
+    if (gr > .001 && A.axis) { const y = _gy.copy(f).negate(), z = _gz.copy(A.axis).addScaledVector(y, -A.axis.dot(y)).normalize(); q.slerp(_hq.setFromRotationMatrix(_gm.makeBasis(_gx.crossVectors(y, z), y, z)), gr); }
+    A.hook = (A.hook || V3()).set(-A.s * .015, -.332, 0).applyQuaternion(q).add(A.low.position);
   },
   /** Pierna de dos huesos, de la cadera al tobillo, con la rodilla hacia delante. */
   leg(F, i) {
@@ -8334,17 +8336,26 @@ const ending = {
   },
   /** El faldón pasa de colgar a cubrir las piernas y, de pie, se aparta de ellas: ninguna lo atraviesa. Sentado y quieto no se recalcula. */
   drape(F) {
-    const m = F.skirt, k = Math.round(F.sit * 200) / 200, w = smooth(.98, .74, k); if (m.at === k && !w) return; const g = m.geometry, P = g.attributes.position, q = P.array, a = m.forms[0][0], b = m.forms[1][0];
-    if (m.at !== k) { const N = g.attributes.normal, c = m.forms[0][1], d = m.forms[1][1]; for (let i = 0; i < c.length; i++) N.array[i] = c[i] + (d[i] - c[i]) * k; N.needsUpdate = true; m.at = k; }
-    for (let i = 0; i < q.length; i++) q[i] = a[i] + (b[i] - a[i]) * k; P.needsUpdate = true; if (!w) return;
+    const m = F.skirt, k = Math.round(F.sit * 200) / 200, low = m.forms[2] ? F.low || 0 : 0, rise = F.legs.map(l => k > .98 || !F.plant ? 0 : smooth(.45, .92, _v.subVectors(l.low.position, l.up.position).z / .42)), any = Math.max(...rise), w = smooth(.98, .74, k), up = low || any || F.plant ? Math.max(smooth(.05, .35, k), any) : 0, key = k + low * 10; if (m.at === key && !w && !up) return;
+    const g = m.geometry, P = g.attributes.position, q = P.array, N = g.attributes.normal, A = m.forms[0], B = m.forms[1], D = m.forms[2] || B;
+    if (m.at !== key || any || m.was) for (let i = 0; i < q.length; i += 3) { const s = smooth(-.07, .07, A[0][i]), f = any * smooth(-.03, .07, A[0][i + 2]), e = any ? Math.max(k, lerp(rise[0], rise[1], s) * f) : k; for (let j = i; j < i + 3; j++) N.array[j] = lerp(A[1][j], lerp(B[1][j], D[1][j], low), e), m.raw[j] = lerp(A[0][j], lerp(B[0][j], D[0][j], low), e); } N.needsUpdate = P.needsUpdate = true; m.at = key; m.was = any;
+    q.set(m.raw); if (!w && !up) return;   // con una pierna en alto, ese lado cae como sentado: por encima del muslo
     // cada pierna, vista desde el faldón: cadera, rodilla, tobillo y puntera
     const L = this._lg ||= Array.from({ length: 6 }, () => ({ a: V3(), b: V3(), r: 0 })), inv = _hq.copy(m.quaternion).invert(), put = (v, x) => v.copy(x).sub(m.position).applyQuaternion(inv).divide(m.scale);
     F.legs.forEach((l, i) => { const B = F.boots[i], [h, s, t] = [L[i * 3], L[i * 3 + 1], L[i * 3 + 2]]; put(h.a, l.up.position); put(h.b, l.low.position); h.r = .098; s.a.copy(h.b); put(s.b, _v.set(0, .06, -.01).applyQuaternion(B.quaternion).add(B.position)); s.r = .088; t.a.copy(s.b); t.a.y += .04; put(t.b, _v.set(0, .05, .13).applyQuaternion(B.quaternion).add(B.position)); t.r = .066; });
-    const E = m.extra; for (let i = 0, n = 0; i < q.length; i += 3, n++) {
-      const x = q[i], y = q[i + 1], z = q[i + 2], r = Math.hypot(x, z); if (y > -.06 || r < 1e-4) continue; const ux = x / r, uz = z / r; let far = r;
-      for (const s of L) {
-        const dy = s.b.y - s.a.y, pad = s.r > .07 ? .06 : .045, lo = Math.min(s.a.y, s.b.y) - pad, hi = Math.max(s.a.y, s.b.y) + pad; if (y < lo || y > hi) continue; const e = Math.abs(dy) < .02 ? 1 : clamp((y - s.a.y) / dy), cx = s.a.x + (s.b.x - s.a.x) * e, cz = s.a.z + (s.b.z - s.a.z) * e, tilt = Math.abs(dy) / (s.a.distanceTo(s.b) || 1), R = s.r / Math.max(.6, tilt), c = Math.hypot(cx, cz), along = cx * ux + cz * uz, off2 = c * c - along * along; if (along <= 0 && c > R) continue;
-        let out = off2 < R * R ? along + Math.sqrt(R * R - off2) : 0; if (c > R) { const side = Math.acos(clamp(along / c, -1, 1)), edge = Math.asin(R / c); if (side > edge * .8) { const top = Math.sqrt(c * c - R * R * .64) , f = smooth(edge * .8 + 1.35, edge * .8, side); out = Math.max(out, r + (Math.max(top, r) - r) * f); } }   // a los lados de la pierna la tela baja tirante, sin escalón
+    // sentado en la barca, la tela descansa sobre muslos, rodillas y espinillas; entre las dos piernas queda tirante
+    const back = F.plant && k < .5 ? Math.max(...[1, 4].map(i => smooth(.04, .16, -L[i].b.z))) : 0;   // la pierna que queda atrás al pasar la borda
+    if (up || back) for (let i = 0; i < q.length; i += 3) { const x = q[i], z = q[i + 2], u_ = z < .04 ? back : up; let y = q[i + 1]; if (!u_ || Math.abs(x) > .26) continue;
+      for (const s of L) { if (s.r < .07 || x * s.a.x < 0) continue; const dz = s.b.z - s.a.z, R = s.r + .022; if (z < Math.min(s.a.z, s.b.z) - R || z > Math.max(s.a.z, s.b.z) + R) continue;
+        const e = Math.abs(dz) < .03 ? (s.b.y > s.a.y ? 1 : 0) : clamp((z - s.a.z) / dz), dx = Math.max(0, Math.abs(x) - Math.abs(s.a.x + (s.b.x - s.a.x) * e)), oz = z - (s.a.z + dz * e), h = R * R - dx * dx - oz * oz; if (h <= 0) continue; const len = s.a.distanceTo(s.b) || 1, lift = Math.sqrt(h) / Math.max(.5, Math.abs(dz) / len), top = s.a.y + (s.b.y - s.a.y) * e + lift + Math.max(-.01, m.extra[i / 3]) * .6; if (top > y) y = top; }
+      q[i + 1] += (y - q[i + 1]) * u_; }
+    if (!w) return; const E = m.extra, O = m.balls ||= [], n0 = [6, 5, 3]; let c_ = 0;   // cada pierna, como una fila de bolas: vale en cualquier postura
+    L.forEach((s, i) => { const N = n0[i % 3]; for (let q = 0; q < N; q++, c_++) { const e = i % 3 ? q / (N - 1) : (q + .8) / (N - .2), o = O[c_] ||= { x: 0, y: 0, z: 0, r: 0, c: 0 }; o.x = lerp(s.a.x, s.b.x, e); o.y = lerp(s.a.y, s.b.y, e); o.z = lerp(s.a.z, s.b.z, e); o.r = i % 3 === 2 ? .086 : s.r + .006; o.c = Math.hypot(o.x, o.z); } });
+    for (let i = 0, n = 0; i < q.length; i += 3, n++) {
+      const x = q[i], y = q[i + 1], z = q[i + 2], r = Math.hypot(x, z); if (y > -.05 || r < 1e-4) continue; const ux = x / r, uz = z / r; let far = r;
+      for (let b = 0; b < c_; b++) {
+        const s = O[b], dy = y - s.y, r2 = s.r * s.r - dy * dy; if (r2 <= 0) continue; const R = Math.sqrt(r2), c = s.c, along = s.x * ux + s.z * uz, off2 = c * c - along * along; if (along <= 0 && c > R) continue;
+        let out = off2 < r2 ? along + Math.sqrt(r2 - off2) : 0; if (c > R) { const side = Math.acos(clamp(along / c, -1, 1)), edge = Math.asin(R / c); if (side > edge * .8) { const top = Math.sqrt(c * c - r2 * .64), f = smooth(edge * .8 + 1.35, edge * .8, side); out = Math.max(out, r + (Math.max(top, r) - r) * f); } }   // a los lados de la pierna la tela baja tirante, sin escalón
         if (out > 0) far = Math.max(far, out + (out > r ? .016 : -1) + E[n]);
       }
       if (far > r) { const f = (r + (far - r) * w) / r; q[i] = x * f; q[i + 2] = z * f; }
@@ -8352,6 +8363,15 @@ const ending = {
   },
   /** Mueve la boca con las letras de lo que dice: vocal abierta, consonante a medias, pausa cerrada. */
   speak(F, text, at) { const i = Math.floor(at * 14.5), c = text && at >= 0 ? text[i] : ''; F.says = !!c; F.talk = !c ? 0 : /[aeiouáéíóú]/i.test(c) ? 1 : /[a-zñ]/i.test(c) ? .4 : 0; },
+  /** Dónde está cada pie al bajar de la barca (STEPS), en el mundo. t < 0: remando, con los pies apoyados delante. */
+  feet(F, B, t) {
+    const N = F.plant ||= [0, 1].map(() => ({ p: V3(), y: 0, a: 0, n: 0 })), at = (q, out) => { if (q[1] > 8) out.set(37.7, 0, 3.6 + (q[0] ? -.095 : .095)); else B.localToWorld(out.set(q[1], q[3] ?? 0, q[2])); if (q[3] === null) out.y = groundAt(out.x, out.z); return out; };
+    N.forEach((f, i) => {
+      const from = at([i, i ? .12 : -.12, -.06, .24], f.p), S = STEPS.filter(q => q[0] === i); f.y = from.y; f.a = -.22; let n = 0;
+      for (const q of S) { if (t <= q[4]) break; const to = at(q, _v), u = clamp((t - q[4]) / (q[5] - q[4])), e = q[6] > .5 ? smooth(.16, .92, u) : smooth(0, 1, u); f.y = lerp(from.y, to.y, e); f.p.lerp(to, e); f.p.y = f.y + q[6] * Math.sin(Math.PI * smooth(0, 1, q[6] > .5 ? u ** .82 : u)) ** .6; f.a = u < 1 ? lerp(n ? .45 : -.22, -.12, u) * Math.sin(Math.PI * Math.max(u, n ? 0 : .5)) : 0; if (u < 1) break; n++; }
+      if (n > f.n && n > 1) snd.step(S[n - 1][3] === null ? 'water' : 'wood'); f.n = n;
+    });
+  },
   /** Avanza andando: el paso sale de los metros recorridos, así el pie apoyado no patina. Devuelve si acaba de pisar. */
   stride(F, d) { const a = Math.floor(F.step / Math.PI); F.step += d * Math.PI * 2 / .92; return Math.floor(F.step / Math.PI) !== a; },
   /** Postura de una figura: andar (step), sentarse (sit), levantar el farol (lift), hablar (says). Nada salta: manos, cabeza y espalda llegan con su inercia. */
@@ -8359,28 +8379,36 @@ const ending = {
     const t = U.uTime.value + F.wob, k = F.sit, snap = F.snap, ease = q => snap ? 1 : 1 - Math.exp(-dt * q), to = (n, v, q) => F[n] = snap || F[n] === undefined ? v : F[n] + (v - F[n]) * ease(q); F.snap = false;
     const g = to('gait', F.walk ? 1 : 0, 7), ges = to('ges', F.says ? 1 : 0, 2.6), ln = F.grip ? F.ln = F.lean || 0 : to('ln', F.lean || 0, 7), ph = F.step, C = Math.cos(ph), breath = Math.sin(t * 1.5), nod = ges * (.035 * Math.sin(t * 3.3) + .02 * Math.sin(t * 5.1)), lx = to('lx', F.look[0], 5), ly = to('ly', F.look[1], 4), shift = k * Math.sin(t * .23) * .02;
     // tronco: sube al pasar sobre la pierna de apoyo, se carga a ese lado y gira al revés que la cadera
-    F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
+    F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); const soft = to('hike', F.hitch ? 1 : 0, 5); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
     const sore = F.ouch = Math.max(0, (F.ouch || 0) - dt * 1.6), flinch = sore * sore * (3 - 2 * sore); F.face.rotation.set(lx - F.top.rotation.x * .75 + nod - flinch * .22, ly * .84 + .06 * g * C, -shift * .8 + ges * .03 * Math.sin(t * 1.7));
     if (F.lids) { // parpadeo: cierra deprisa, abre despacio, a ratos doble y sin compás fijo
       const n = Math.floor(t / 3.7), h = Math.sin(n * 91.7) * .5 + .5, one = q => q < 0 || q > .24 ? 0 : q < .07 ? q / .07 : 1 - (q - .07) / .17, q = t - n * 3.7 - h * 2.6, b = Math.max(one(q), h > .62 ? one(q - .34) : 0, smooth(0, .25, flinch)); F.lids.rotation.x = lerp(.47 + .05 * Math.sin(t * .4) + lx * .25, .86, b * b * (3 - 2 * b)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260;
       if (F.jaw) F.jaw.rotation.x = to('mouth', F.talk, 17) * .115, F.jaw.rotation.z = Math.sin(t * 2.3) * .012 * ges;
     }
-    // faldón: la cadera lo gira, las rodillas lo empujan y el viento lo mueve
-    const o = 1 - k; F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1, 1 + .06 * Math.abs(C) * g);   // de las piernas se aparta en drape
     // pies: apoyo quieto en el suelo, talón primero, y despega de puntera
     F.boots.forEach((b, i) => {
-      const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = (.075 + .10 * (F.high || 0)) * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
-      a *= g; y = y * g + (a > 0 ? .15 : .06) * Math.sin(Math.abs(a)); b.position.set((i ? 1 : -1) * lerp(.095, .115, k), y, lerp(z * g, .44, k) + k * i * .03); b.rotation.set(a, (i ? 1 : -1) * .10, 0);
+      const N = F.plant; if (N) { b.position.copy(F.o.worldToLocal(_v.copy(N[i].p))); b.position.y += .10 * Math.max(0, Math.sin(Math.abs(N[i].a))); b.rotation.set(N[i].a, (i ? 1 : -1) * .10, 0); return; }
+      const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = .075 * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
+      a *= g; y = y * g + (a > 0 ? .15 : .06) * Math.sin(Math.abs(a)); b.position.set((i ? 1 : -1) * lerp(.095, .115, k), y, lerp(z * g, .44, k) + k * i * .03);
+      if (F.floor) { const at = z => { F.o.localToWorld(_v.set(b.position.x, 0, z)); return groundAt(_v.x, _v.z) - F.o.position.y; }, h = at(b.position.z); b.position.y += h; a -= Math.atan(clamp((at(b.position.z + .12) - at(b.position.z - .08)) / .2, -.7, .7)); }   // en la cuesta, cada pie pisa a su altura
+      b.rotation.set(a, (i ? 1 : -1) * .10, 0);
     });
+    // la cadera baja lo justo para que las dos piernas lleguen a su pie
+    let sink = 0; F.boots.forEach((b, i) => { const a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), x = a.x - F.top.position.x - (i ? .092 : -.092), z = a.z + .012 * (1 - k); sink = Math.max(sink, F.top.position.y - .036 + .051 * k - a.y - Math.sqrt(Math.max(.05, .833 ** 2 - x * x - z * z))); }); F.top.position.y -= sink * (1 - smooth(.6, 1, k)); F.sink = sink;
+    // faldón: la cadera lo gira, las piernas lo apartan (drape), el viento lo mueve y, para pasar la borda, se lo recoge
+    const o = 1 - k; F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1 - .52 * soft, 1 + .06 * Math.abs(C) * g);
     this.leg(F, 0); this.leg(F, 1); this.drape(F);
     // manos; al soltar algo empiezan despacio
     F.free = F.grip ? 0 : Math.min(1, (F.free ?? 1) + dt * .9); const near = to('nr', F.near || 0, F.near ? 14 : 3.2);
     const muse = to('muse', F.idle && !F.says && t % 27 < 5.5 ? 1 : 0, 2.2);   // sentado y a solas, de vez en cuando se acaricia la barba
+    for (const A of F.arms) { const has = F.grip || A.s > 0 && F.lamp && !F.set, v = F.grip ? 1 : has ? 1 : A.s > 0 && F.lamp ? near : 0; A.grab = F.grip || snap ? v : (A.grab || 0) + (v - (A.grab || 0)) * ease(has ? 14 : 5); if (!F.grip && A.s > 0 && A.dir) { const X = A.axis ||= V3(-1, 0, 0); _v.set(-A.dir.z - .35, 0, A.dir.x).normalize(); X.lerp(_v, ease(8)).normalize(); } }   // el asa cruza los dedos, de lado a lado
     if (!F.grip) for (const A of F.arms) {
       const s = A.s, right = F.lamp && s > 0 && !F.set, G = A.goal ||= V3(), P = A.pg ||= V3(), q = right ? .3 : 1; G.set(s * lerp(.285 + .012 * g, .15, k), lerp(.505 + .035 * g * Math.abs(C), .685, k) + breath * .004, lerp(.05 + s * C * .16 * g * q, .33, k)); P.set(s * .55, -.5, -.6);
+      if (right) G.set(lerp(.37, .30, k), lerp(.575, .72, k), lerp(.10 + C * .05 * g, .33, k)); G.y -= Math.max(0, F.sink || 0) * .8;   // el farol, separado del abrigo
       if (right) G.lerp(_v.set(.33, 1.5 + breath * .006, .36), F.lift);
       if (F.reach && s > 0 && near > .002) { G.lerp(F.reach, near); P.set(.7, -.4, -.4); }
       if (s < 0) { const e = ges * (.62 + .38 * Math.sin(t * 1.35)); G.lerp(k > .5 ? _v.set(-.23 + .04 * Math.sin(t * 2.1), .76 + .03 * Math.sin(t * 2.7), .36) : _v.set(-.27 + .05 * Math.sin(t * 2.1), 1.02 + .05 * Math.sin(t * 2.7), .34), e); if (muse > .001) { G.lerp(_v.set(-.045, 1.0 + .035 * Math.sin(t * 2.4), .215), muse); P.lerp(_v.set(-.5, -.8, .1), muse); } A.palm = 1 - Math.max(ges * .8, muse); }
+      if (s < 0 && soft > .01) G.lerp(_v.set(-.27, .66, .20), soft);   // se recoge el abrigo
       const v = F.free < 1 ? lerp(2.5, 13, F.free * F.free) : right && F.lift > .02 ? 8 : 13; A.to.lerp(G, ease(v)); A.pole.lerp(P, ease(Math.min(v, 10)));
     }
     for (const A of F.arms) this.reach(F, A);
@@ -8388,20 +8416,21 @@ const ending = {
   },
   /** El farol cuelga de la mano como un péndulo: se retrasa al arrancar y se mece al parar. */
   swing(F, dt) {
-    const L = F.lamp, w = F.pend ||= { x: 0, z: 0, vx: 0, vz: 0, p: V3(), v: V3() }, t = U.uTime.value; if (!F.grip && !F.set) { _v.copy(F.arms[1].hand); _v.y -= .03; const e = F.hold = Math.min(1, (F.hold ?? 1) + dt * 2.2); if (e < 1) L.position.lerp(_v, e * e * (3 - 2 * e)); else L.position.copy(_v); }
+    const L = F.lamp, w = F.pend ||= { x: 0, z: 0, vx: 0, vz: 0, p: V3(), v: V3() }, t = U.uTime.value; if (!F.grip && !F.set) { const A = F.arms[1]; _v.copy(A.hook); _v.y -= .006; const e = F.hold = Math.min(1, (F.hold ?? 1) + dt * 2.2); if (e < 1) L.position.lerp(_v, e * e * (3 - 2 * e)); else L.position.copy(_v); }
     F.o.updateMatrixWorld(true); const p = L.getWorldPosition(_t); if (dt > .0005) {
       const h = Math.min(dt, .04), vx = (p.x - w.p.x) / dt, vz = (p.z - w.p.z) / dt; let ax = (vx - w.v.x) / dt, az = (vz - w.v.z) / dt; if (Math.hypot(vx, vz) > 6 || Math.hypot(w.v.x, w.v.z) > 6) ax = az = 0; w.p.copy(p); w.v.set(vx, 0, vz);
       const y = F.o.rotation.y, c = Math.cos(y), n = Math.sin(y), lx = clamp(ax * c - az * n, -5, 5), lz = clamp(ax * n + az * c, -5, 5), m = F.set ? 0 : 1; for (let i = 0; i < 3; i++) { const q = h / 3; w.vx += (lz * 1.1 * m - 32 * w.x - 1.7 * w.vx) * q; w.vz += (-lx * 1.1 * m - 32 * w.z - 1.7 * w.vz) * q; w.x = clamp(w.x + w.vx * q, -.45, .45); w.z = clamp(w.z + w.vz * q, -.45, .45); }
     }
-    const b = F.set ? .15 : 1; L.rotation.set(w.x + Math.sin(t * 1.9) * .022 * b, 0, w.z + Math.sin(t * 1.4) * .026 * b);
+    const b = F.set ? .15 : 1; let turn = 0; if (!F.set && F.arms[1].axis) { const X = F.arms[1].axis; turn = Math.atan2(-X.z, X.x); turn -= Math.PI * Math.round(turn / Math.PI); turn *= F.hold ?? 1; } L.rotation.set(w.x + Math.sin(t * 1.9) * .022 * b, turn, w.z + Math.sin(t * 1.4) * .026 * b);
   },
   build() {
     if (this.him) return; const c = home.boat;
     this.him = this.figure([.43, .275, .050], [.085, .05, .03]); this.you = this.figure([.050, .092, .150], [.13, .12, .10], true);
     const b = this.boat = new THREE.Mesh(c.geometry, c.material); b.castShadow = b.receiveShadow = true; b.visible = false; scene.add(b); b.oars = boat.oars.map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.rotation.order = 'YZX'; b.add(q); return q; });
+    const mast = new THREE.Mesh(merge([timber(new THREE.CylinderGeometry(.017, .024, 1.16, 10), mat4(-.17, .70, 1.62)), timber(new THREE.CylinderGeometry(.011, .013, .30, 8), mat4(-.085, 1.255, 1.52, -.704, Math.PI / 2)), timber(new THREE.SphereGeometry(.018, 8, 6), mat4(0, 1.262, 1.40))]), c.material); mast.castShadow = true; b.add(mast);   // palo con brazo, a proa, para colgar el farol
     // El viaje: rodea el templo por el norte y entra en la orilla de la barca
     this.path = new THREE.CatmullRomCurve3([[6, -47], [14, -36], [20, -23], [24, -10], [28.5, -1.5], [32.6, 2.6], [35.4, 3.5]].map(q => V3(q[0], 0, q[1])), false, 'centripetal'); this.len = this.path.getLength();
-    const at = home.seats[0]; this.seat = at.p.clone(); this.seat.z += .36; this.solid = wall(SHAPE.cyl(.62, () => .25), mat4(0, -90, 0), { firm: true }); this.cask = wall(SHAPE.hull(2.07, .72), mat4(0, -90, 0), { mat: 'wood', firm: true });
+    const at = home.seats[0]; this.seat = at.p.clone(); this.seat.z += .36; this.solid = wall(SHAPE.cyl(.62, () => .25), mat4(0, -90, 0), { firm: true }); this.cask = wall(SHAPE.hull(2.07, .72), mat4(0, -90, 0), { mat: 'wood', firm: true }); this.pole = wall(SHAPE.cyl(.62, () => .03), mat4(0, -90, 0), { mat: 'wood', firm: true });
     // Su bote queda varado en la arena donde desembarca, con la proa hacia tierra, justo por encima de la marea más alta: ni en la hierba ni en el agua
     let best = 1e9; const n = V3(), q = V3(); for (let x = 39.5; x < 44.5; x += .25) for (let z = 4.5; z < 13; z += .5) {
       const g = terrainAt(x, z), need = TIDE_HIGH + .30; if (g < need || walls.some(w => Math.hypot(w.p.x - x, w.p.z - z) < w.shape.R + 2.4 && w.p.y > 0)) continue; slopeAt(x, z, n); const up = Math.atan2(-n.x, -n.z);
@@ -8422,11 +8451,11 @@ const ending = {
     const in_ = this.home || this.on; if (in_) this.build(); if (!this.him) return; const live = this.home && !this.on, s = home.seats[0]; if (this.live === live) return; this.live = live;
     const z = HOME.bench.z - (live ? .36 : 0); s.p.z = s.out.z = s.look.z = z; this.him.o.visible = this.boat.visible = live; this.you.o.visible = false;
     const put = (w, p, y) => { w.p.set(p.x, live ? p.y + y : -90, p.z); rewall(w, live ? p.x : 900, live ? p.z : 900); }; put(this.solid, this.seat, .62);
-    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; this.flesh.p.copy(this.him.o.position).y += .7; this.flesh.q = this.him.o.quaternion; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion);
+    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; this.flesh.p.copy(this.him.o.position).y += .7; this.flesh.q = this.him.o.quaternion; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion); { const P = _v.set(-.17, .66, 1.62).applyQuaternion(this.boat.quaternion).add(this.berth); put(this.pole, P, 0); this.pole.q.copy(this.boat.quaternion); }
   },
   /** Varado donde no llega la marea alta, con los remos recogidos. */
   moor() { const b = this.boat; b.position.copy(this.berth); b.position.y -= .03; b.quaternion.setFromUnitVectors(_hy, slopeAt(this.berth.x, this.berth.z, V3())).multiply(_hq.setFromAxisAngle(_hy, this.lie)); b.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); },
-  bench(F, z) { const b = HOME.bench; F.snap = true; F.says = false; F.talk = 0; F.reach = null; F.high = 0; F.sit = 1; F.walk = F.grip = false; F.lift = F.lean = 0; F.o.position.set(b.x - .02, home.seats[0].p.y, b.z + z); F.o.rotation.y = -Math.PI / 2; if (F.lamp) { F.set = true; F.lamp.position.set(.40, .325, .30); } },
+  bench(F, z) { const b = HOME.bench; F.snap = true; F.says = false; F.talk = 0; F.reach = null; F.high = 0; F.sit = 1; F.walk = F.grip = false; F.plant = null; F.floor = F.hitch = false; F.low = 0; F.skirt.at = 9; F.lift = F.lean = 0; F.o.position.set(b.x - .02, home.seats[0].p.y, b.z + z); F.o.rotation.y = -Math.PI / 2; if (F.lamp) { F.set = true; F.lamp.position.set(.40, .325, .30); } },
   ready() { return story.has.includes('Z') && !this.home && bottles.back > .9 && !this.on; },
   start() {
     if (this.on) return; this.build(); dial.toggle(false); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (grab.body) grab.body = null; if (boat.on) boat.leave(); if (Math.hypot(home.rest.x - 36, home.rest.z - 3.5) < 6 || isle.far(home.rest.x, home.rest.z) > 60) boat.reset();
@@ -8456,27 +8485,33 @@ const ending = {
       const sn = Math.sin(yaw), cs = Math.cos(yaw), y = Math.max(seaY(p.x, p.z) - .17, terrainAt(p.x + sn * 1.3, p.z + cs * 1.3) - .12), px = (seaY(p.x + sn * 1.5, p.z + cs * 1.5) - seaY(p.x - sn * 1.5, p.z - cs * 1.5)) / 3, T = U.uTime.value, bow = smooth(1.2, 0, left) * .055;
       B.position.set(p.x, y, p.z); B.quaternion.setFromEuler(_he.set(Math.sin(T * .8) * .018 - Math.atan(px) * .7 - bow, yaw, Math.sin(T * 1.1 + 1) * .03 * (.3 + .7 * clamp(left)))); this.sea = V3(p.x, p.z, yaw);
       this.ph = (this.ph || 0) + dt * 2.5 * (left > 1.6 ? 1 : 0); const rest = smooth(2, .8, left), P = this.ph, dip = Math.sin(P);
-      B.oars.forEach((m, i) => { const q = i ? 1 : -1, sweep = -.5 * Math.cos(P) * (1 - rest), down = lerp(-.27 * Math.max(dip, -.25) + (dip < 0 ? .03 : 0), .13, rest); m.position.set(q * .68, .64, -.30); m.rotation.set(0, i ? sweep : -Math.PI - sweep, down); });
+      B.oars.forEach((m, i) => { const q = i ? 1 : -1, trail_ = smooth(C.touch - .3, C.touch + 1.2, t), sweep = lerp(-.36 * Math.cos(P) * (1 - rest), 1.42, trail_), down = lerp(-.055 - .24 * Math.max(dip, 0), -.055, rest); m.position.set(q * .68, .68, -.46); m.rotation.set(0, i ? sweep : -Math.PI - sweep, down); });
       if (dip > .15 && !this.wet && left > 1.6) { this.wet = 1; for (const q of [-1, 1]) { const x = p.x + cs * q * 2 - sn * .3, z = p.z - sn * q * 2 - cs * .3; ripple(x, z, .3, -.05, true); splash(x, seaY(x, z), z, LOW ? 3 : 7, 1.1); } snd.splash(p.x, 0, p.z, .16); } else if (dip < 0) this.wet = 0;
       if ((this.trk = (this.trk || 0) + v * dt) > .36 && v > .5) { this.trk = 0; const cell = SIM / Q.sim; ripple(p.x - sn * 1.75, p.z - cs * 1.75, Math.max(.34, cell * 1.1), .004, true, .7); for (const e of [-1, 1]) ripple(p.x + sn * .9 + cs * .62 * e, p.z + cs * .9 - sn * .62 * e, Math.max(.2, cell), 0, true, .55); }
       for (const b of bodies) { const x = b.p.x - p.x, z = b.p.z - p.z, l = Math.hypot(x, z); if (l < 3.4 && l > .01) { b.v.x += x / l * dt * 9; b.v.z += z / l * dt * 9; } }   // lo que flota se aparta de la proa
       if (t > C.touch && this.mark < 1) { this.mark = 1; snd.knock(p.x, 0, p.z, .5, 'wood', 'sand'); }
     }
     // ── él ──
-    const up = clamp((t - C.touch - .7) / 1.3), off = clamp((t - C.touch - 2) / 3.6), bowX = 37.7, seat = this._st ||= V3(), glide = (u, a = .16) => u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) ** 2 / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
+    const up = clamp((t - C.touch - .7 - .4) / 1.0), tp = t - C.touch - .7, off = clamp((t - C.touch - 2) / 3.6), bowX = 37.7, seat = this._st ||= V3(), glide = (u, a = .16) => u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) ** 2 / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
     if (t < C.bench) {
-      seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw), lamp = this._lp ||= V3(); B.updateMatrixWorld(true); B.localToWorld(lamp.set(0, 1.03, 1.72)); F.grip = t < C.touch - .6; F.set = !F.taken;
-      if (up <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .16 + .13 * Math.cos(this.ph) : .1; F.look = t < C.face ? [-.04 + .03 * Math.sin(this.ph), .10 * Math.sin(t * .6)] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
-        F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.50, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.pole.set(A.s * .7, -.6, -.3); }); }
-      else { // se levanta echando el cuerpo adelante, recorre la barca, coge el farol de la proa, pasa la borda y sube por la arena
-        const e = glide(off), go = clamp((t - C.meet - .2) / 4.3), ge = glide(go); let x = lerp(lerp(seat.x + sx * .16 * up, bowX, e), 41.1, ge), z = lerp(lerp(seat.z + sz * .16 * up, 3.6, e), 3.7, ge); const in_ = (x - B.position.x) * sx + (z - B.position.z) * sz, over = smooth(1.5, 1.95, in_) * smooth(2.65, 2.2, in_);
-        const away = clamp((t - C.walk) / 5.4), w = glide(away, .22), turn = smooth(0, .24, away); let head_ = Math.PI / 2; if (away > 0) { const u = 1 - w, ax = 41.1, az = 3.7, bx = 42.1, bz = 3.0, cx = 42.2, cz = -1.6; x = u * u * ax + 2 * u * w * bx + w * w * cx; z = u * u * az + 2 * u * w * bz + w * w * cz; head_ = lerp(Math.PI / 2, Math.atan2(u * (bx - ax) + w * (cx - bx), u * (bz - az) + w * (cz - bz)), turn); }   // echa a andar hacia la casa
-        const d = F.last ? Math.hypot(x - F.last[0], z - F.last[1]) : 0; F.last = [x, z]; const foot = this.stride(F, Math.min(d, .2)), v = d / Math.max(dt, .001); F.walk = v > .12; F.high = over; F.sit = 1 - smooth(.18, 1, up);
-        const y1 = Math.max(groundAt(x, z), -3); F.o.position.set(x, lerp(seat.y + .22 * smooth(.18, 1, up), y1, smooth(1.95, 2.6, in_)) + .26 * over, z); F.o.rotation.set(0, away > 0 ? head_ : lerp(yaw, Math.PI / 2, e), 0); if (up < 1) F.o.quaternion.slerp(B.quaternion, 1 - smooth(0, 1, up)); F.o.updateMatrixWorld(true);
-        const far = Math.hypot(lamp.x - x, lamp.z - z); if (!F.taken && (far < .30 || in_ > 1.62)) { F.taken = true; F.set = false; F.hold = 0; F.lamp.position.copy(F.o.worldToLocal(_v.copy(lamp))); } F.near = F.taken ? 0 : smooth(1.45, .80, far) * (off > 0 ? 1 : 0); if (F.near) F.reach = F.o.worldToLocal((this._rc ||= V3()).copy(lamp)).add(_v.set(0, .03, 0));   /* después de cogerlo, el brazo baja desde ahí */
-        F.lean = .42 * Math.sin(Math.PI * clamp(up * 1.05)) + .46 * F.near + .10 * over; F.lift = smooth(.45, 1, go) * (1 - .55 * smooth(42, 44, t)); const quiet = smooth(C.home + .3, C.home + 1.3, t) * smooth(C.walk + .3, C.walk - .5, t), you = smooth(C.near - .4, C.near + .6, t) * (1 - quiet) * smooth(C.walk, C.walk - .4, t);
-        F.look = [.34 * F.near + .24 * over * (1 - go) - .10 * smooth(.5, 1, go) * (1 - away) + .05 * quiet, off < 1 ? .12 * Math.sin(t * .5) : .06 * Math.sin(t * .55) * (1 - quiet) - .20 * you + .62 * quiet];   // a ti, a la casa y al camino
-        if (foot && F.walk) snd.step(in_ < 2.1 ? 'wood' : y1 < U.uTide.value + .05 ? 'water' : 'sand'); if (in_ > 2.35 && this.mark < 2) { this.mark = 2; splash(x, U.uTide.value, z, LOW ? 6 : 14, 1.4); ripple(x, z, .5, -.08); } }
+      seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw), lamp = this._lp ||= V3(); B.updateMatrixWorld(true); B.localToWorld(lamp.set(0, 1.268, 1.45)); F.grip = t < C.touch + .1; F.set = !F.taken; F.low = smooth(.8, .3, tp);
+      if (tp <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .17 - .13 * Math.cos(this.ph) * (1 - smooth(2, .8, left)) : .1; F.floor = F.hitch = false; this.feet(F, B, -1); F.look = t < C.face ? [-.04 + .03 * Math.sin(this.ph), .10 * Math.sin(t * .6)] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
+        F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.53, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.to.y += .012; F.o.worldToLocal(m.localToWorld(g.set(-1.53, 0, 0))); (A.axis ||= V3()).copy(g).sub(A.to).normalize(); A.pole.set(A.s * .7, -.6, -.3); }); }
+      else if (tp < 5.5) { // recoge los pies, se levanta, pisa las tablas y el banco, coge el farol y pasa la borda recogiéndose el abrigo
+        const e = smooth(0, 1, up); this.feet(F, B, tp); F.walk = false; F.sit = 1 - e; F.hitch = tp > 3.25 && tp < 4.75; const [l, m] = F.plant, turn = smooth(4.55, 5.45, tp), side = 1.4 * smooth(3.05, 3.65, tp) * (1 - turn), up_ = smooth(3.3, 3.6, tp) * smooth(5, 4.6, tp), wt = .5 + (.17 * smooth(3.65, 4.05, tp) + .23 * smooth(4.1, 4.4, tp)) * smooth(4.85, 4.5, tp); F.o.position.set(lerp(l.p.x, m.p.x, wt), lerp((l.y + m.y) / 2, Math.max(l.y, m.y), up_), lerp(l.p.z, m.p.z, wt)).lerp(seat, 1 - e);   // el peso pasa al pie que ya pisa fuera
+       
+        F.o.rotation.set(0, lerp(yaw, Math.PI / 2, turn) + side, 0);   // se gira hacia la borda para pasarla de frente
+         if (e < 1) F.o.quaternion.slerp(B.quaternion, 1 - e); F.o.updateMatrixWorld(true);
+        F.near = F.taken ? 0 : smooth(2.55, 3.15, tp); if (F.near) F.reach = F.o.worldToLocal((this._rc ||= V3()).copy(lamp)).add(_v.set(0, .012, 0)); if (!F.taken && tp > 3.22) { F.taken = true; F.set = false; F.hold = 0; F.lamp.position.copy(F.o.worldToLocal(_v.copy(lamp))); }
+        F.lift = 0; F.lean = .46 * Math.sin(Math.PI * clamp(up * 1.05)) * (up < .96 ? 1 : 0) + .20 * F.near + .14 * smooth(3.3, 3.7, tp) * smooth(4.9, 4.4, tp); F.look = [.10 * F.near + .30 * smooth(1.2, 1.6, tp) * smooth(2.7, 2.3, tp) + .34 * smooth(3.3, 3.7, tp) * smooth(5, 4.5, tp), .25 * smooth(3.3, 3.7, tp) * smooth(4.9, 4.4, tp)]; F.last = null;
+        if (tp > 4.05 && this.mark < 2) { this.mark = 2; const q = m.p; splash(q.x, U.uTide.value, q.z, LOW ? 6 : 14, 1.4); ripple(q.x, q.z, .5, -.08); } }
+      else { // sube por la arena y, al final, echa a andar hacia la casa
+        const go = clamp((t - C.meet - .2) / 4.3), ge = glide(go); let x = lerp(bowX, 41.1, ge), z = lerp(3.6, 3.7, ge); F.plant = null; F.floor = true; F.hitch = false; F.near = 0;
+        const away = clamp((t - C.walk) / 5.4), w = glide(away, .22), turn = smooth(0, .24, away); let head_ = Math.PI / 2; if (away > 0) { const u = 1 - w, ax = 41.1, az = 3.7, bx = 42.1, bz = 3.0, cx = 42.2, cz = -1.6; x = u * u * ax + 2 * u * w * bx + w * w * cx; z = u * u * az + 2 * u * w * bz + w * w * cz; head_ = lerp(Math.PI / 2, Math.atan2(u * (bx - ax) + w * (cx - bx), u * (bz - az) + w * (cz - bz)), turn); }
+        const d = F.last ? Math.hypot(x - F.last[0], z - F.last[1]) : 0; F.last = [x, z]; const foot = this.stride(F, Math.min(d, .2)), v = d / Math.max(dt, .001); F.walk = v > .12; F.sit = 0; const y1 = groundAt(x, z); F.o.position.set(x, y1, z); F.o.rotation.set(0, head_, 0); F.o.updateMatrixWorld(true);
+        F.lean = 0; F.lift = smooth(.45, 1, go) * (1 - .55 * smooth(42, 44, t)); const quiet = smooth(C.home + .3, C.home + 1.3, t) * smooth(C.walk + .3, C.walk - .5, t), you = smooth(C.near - .4, C.near + .6, t) * (1 - quiet) * smooth(C.walk, C.walk - .4, t);
+        F.look = [-.10 * smooth(.5, 1, go) * (1 - away) + .05 * quiet, .06 * Math.sin(t * .55) * (1 - quiet) - .20 * you + .62 * quiet];   // a ti, a la casa y al camino
+        if (foot && F.walk) snd.step(y1 < U.uTide.value + .05 ? 'water' : 'sand'); }
       Y.o.visible = false;
     } else { // ── el banco ──
       if (this.mark < 3) { this.mark = 3; this.moor(); this.bench(F, .36); this.bench(Y, -.36); Y.o.visible = true; whale.phi = tall ? 2.05 : 2.36; }
@@ -8523,7 +8558,9 @@ const ending = {
   /** Saltar lleva a los créditos, con el fundido de por medio. */
   skip() { this.dark = true; setTimeout(() => { if (this.on) { this.t = SCENE.end; this.dark = false; } }, 700); },
 };
-const _dn = V3(0, -1, 0);
+const _dn = V3(0, -1, 0), _gx = V3(), _gy = V3(), _gz = V3(), _gm = new THREE.Matrix4();
+/** Pisadas al bajar de la barca: pie (1, derecho), sitio en la barca, altura (null: el suelo de fuera), cuándo despega y pisa, y cuánto sube. */
+const STEPS = [[1, .11, -.42, .24, 0, .32, .05], [0, -.11, -.42, .24, .2, .52, .05], [1, .10, .08, .24, 1.25, 1.7, .09], [0, -.10, .56, .445, 1.65, 2.15, .13], [1, .10, 1.08, .24, 2.1, 2.65, .27], [0, .08, 1.33, .24, 2.6, 3.05, .27], [1, .74, 1.50, null, 3.5, 4.1, .66], [0, .82, 1.62, null, 4.0, 4.7, .60], [1, 9, 0, null, 4.75, 5.12, .12], [0, 9, 0, null, 5.08, 5.42, .10]];
 /* ══════════════════════════════════════════════════════════════════════
    8b8. Los grabados del templo: quién lo levantó y para qué
    ══════════════════════════════════════════════════════════════════════
@@ -9521,7 +9558,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=260').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=261').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9730,7 +9767,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":260,"corregido":["Las piernas del farero ya no atraviesan su abrigo al andar ni al bajar de la barca: la tela se aparta con ellas.","Las canicas chocan con el farero donde lo ves (cara, sombrero, pecho o regazo). Antes rebotaban en el aire y volvían hacia ti, y parecía que crecían."],"nuevo":["Si le das en la cara, el farero lo nota."]}], mine: +'260', ingame: false,
+  list: [{"v":261,"corregido":["En el final, el farero agarra los remos con las dos manos y rema con ellas.","Ya no atraviesa la barca: pisa las tablas y el banco, se recoge el abrigo y pasa las piernas por encima de la borda.","El farol va colgado de un palo a proa; lo descuelga y lo lleva con los dedos cerrados en el asa.","Al subir por la arena, cada pie pisa a la altura del suelo."]}], mine: +'261', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9753,7 +9790,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'260', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'261', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
