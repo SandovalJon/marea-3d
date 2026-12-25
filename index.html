@@ -277,7 +277,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @keyframes sheet{from{opacity:0;transform:translateY(28px)}}
 @media (max-aspect-ratio:1/1){
   :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd){margin:auto auto 0;width:100%;max-width:none;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd)[open],#pmenu,#help{animation:sheet .28s cubic-bezier(.2,.7,.2,1)}
-  :is(#gfxo,#benchb,#newslist,#diaryl,#uplist){padding-right:0}
+  :is(#gfxo,#benchb,#newslist,#diaryl,#uplist){padding-right:12px;margin-right:-12px}
   #pause{place-items:end stretch}#pmenu{width:100%;max-height:92dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#pmenu h2{font-size:30px;margin-bottom:14px}#pmenu .cta{display:grid;grid-template-columns:1fr 1fr}#pmenu .cta .btn,#pCheck,#pQuit{padding:4px 8px;line-height:1.25}
   #help{inset:auto 0 0;margin:0;width:100%;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#help .cta .btn{flex:1 1 100%}
   :is(dialog,#pmenu,#help){box-shadow:inset 0 1px var(--line)}
@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.44<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.45<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.44</p><!--Versión 244<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.45</p><!--Versión 245<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6602,6 +6602,12 @@ const snd = {
   },
   step(kind) { if (this.ctx) kind === 'water' ? this.burst(900, .6, .35, .22, this.master) : kind === 'stone' ? this.burst(1300, 1.2, .16, .06, this.master) : kind === 'wood' ? (this.tone('triangle', 140 + Math.random() * 30, this.ctx.currentTime, .002, .16, .08, this.master), this.burst(520, 1.4, .16, .05, this.master)) : this.burst(2400, .5, .15, .13, this.master); },
   star(i) { if (!this.ctx) return; const f = [587.33, 698.46, 783.99, 880, 1046.5, 1174.66, 1396.91][i % 7] * (i % 3 ? 1 : 2), t = this.ctx.currentTime; this.tone('sine', f, t, .005, .12, 1.8, this.rev); this.tone('sine', f * 2.01, t, .005, .04, .9, this.rev); this.tone('sine', f, t, .005, .05, .6, this.master); },
+  /** La ballena de hueso: un lamento grave que se quiebra y huesos que entrechocan. soft: solo un eco, al atravesarla. */
+  bones(pos, soft) {
+    if (!this.ctx || concert.on) return; const p = this.pan(pos.x, pos.y, pos.z, 34), t = this.ctx.currentTime + .03;
+    if (!soft) [[110, 0, 2.6], [98, 1.5, 2.4], [73.4, 3.1, 3.4]].forEach(([f, d, l]) => [[1, .20], [2.02, .13], [3.05, .07], [4.1, .03]].forEach(([m, g]) => { const o = this.tone('sine', f * m, t + d, .5, g, l, p); o?.frequency?.exponentialRampToValueAtTime(f * m * .86, t + d + l); }));
+    for (let i = 0; i < (soft ? 5 : 7); i++) { const f = 480 + Math.random() * 620, d = (soft ? 0 : 2.4) + Math.random() * .8; this.tone('triangle', f, t + d, .001, soft ? .07 : .05, .07, p); this.tone('sine', f * 2.7, t + d, .001, .025, .04, p); }
+  },
   whale(pos) { // canto: glissandos largos con vibrato
     if (!this.ctx) return; const c = this.ctx, p = this.pan(pos.x, pos.y, pos.z, 40); let t = c.currentTime + .05;
     for (const [a, b, d] of [[210, 340, 1.8], [330, 150, 2.6], [160, 420, 1.5], [400, 120, 3.2]]) { for (const [m, g] of [[1, .22], [2.01, .07], [.5, .12]]) { const o = c.createOscillator(), e = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.frequency.setValueAtTime(a * m, t); o.frequency.exponentialRampToValueAtTime(b * m, t + d); l.frequency.value = 5.2; lg.gain.value = 5 * m; l.connect(lg).connect(o.frequency); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(g, t + d * .3); e.gain.linearRampToValueAtTime(0, t + d); o.connect(e).connect(p); o.start(t); l.start(t); o.stop(t + d); l.stop(t + d); } t += d * .92; }
@@ -7655,11 +7661,118 @@ const autumn = {
     this.fall.length = keep; if (this.dirty.size) this.send(this.dirty);
   },
 };
+/* ══════════════════════════════════════════════════════════════════════
+   8b6. Bake-kujira: la ballena de hueso que ronda la costa en las tormentas
+   ══════════════════════════════════════════════════════════════════════
+   Como en la leyenda: viene con la lluvia, trae pájaros y peces extraños, nada la toca y se va con la marea.
+   Páginas del diario (story.has): B verla · C atravesarla con una cuenta · D acercarse · E tocar una campana ante ella. */
+const BONES = [
+  ['B', 'La ballena de hueso', 'En las costas de Japón la llaman bake-kujira, la ballena fantasma: solo huesos, sin carne ni ojos. Llega con la lluvia y trae pájaros y peces que nadie conoce.', 'Ronda la costa cuando hay tormenta. Búscala mar adentro.'],
+  ['C', 'El arpón', 'Un pescador le lanzó su arpón y no tocó nada: pasó entre los huesos como si fueran niebla. Tu cuenta tampoco la toca.', 'Dicen que nada puede tocarla. Lánzale una cuenta.'],
+  ['D', 'Lo que siguió el farero', 'De cerca se la oye cantar. Es la canción de la ballena, pero rota. El farero la oyó aquella noche, creyó que era ella y salió a buscarla con la tormenta encima.', 'Algo suena entre los huesos. Hay que acercarse más.'],
+  ['E', 'El camino de vuelta', 'Al oír la campana se detuvo. No viene a hacer daño: se perdió, y busca el camino a casa. Las campanas también suenan para ella.', 'Perdió su camino en el mar. ¿Qué guía a quien se pierde en la isla?'],
+];
+const ghost = {
+  obj: new THREE.Group(), u: { uShow: { value: 0 }, uCalm: { value: 0 }, uC: { value: new THREE.Vector4() } }, up: 0, on: false, wait: 5, d: 0, path: null, look: 0, hush: 0, song: 6, dir: V3(0, 0, 1), warm: false,
+  get known() { return BONES.filter(b => story.has.includes(b[0])).length; },
+  build() {
+    const P = [], X = [], ix = [];
+    /** Hueso: tubo por una lista de puntos [x, y, z, radio]; flat lo aplana y glow y flap van al sombreador. */
+    const bone = (L, sides = 5, flat = 1, glow = 0, flap = 0) => {
+      const c = new THREE.CatmullRomCurve3(L.map(p => V3(p[0], p[1], p[2]))), n = L.length > 2 ? (L.length - 1) * 2 : 1, base = P.length / 3, up = V3(), side = V3();
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, p = c.getPoint(t), T = c.getTangent(t), f = t * (L.length - 1), k = Math.min(f | 0, L.length - 2), r = lerp(L[k][3], L[k + 1][3], f - k); side.set(0, 1, 0); if (Math.abs(T.y) > .9) side.set(0, 0, 1); side.cross(T).normalize(); up.crossVectors(T, side);
+        for (let j = 0; j < sides; j++) { const a = j / sides * 6.2832, s = Math.cos(a) * r, h = Math.sin(a) * r * flat; P.push(p.x + side.x * s + up.x * h, p.y + side.y * s + up.y * h, p.z + side.z * s + up.z * h); X.push(glow, flap * t); }
+        if (i) for (let j = 0; j < sides; j++) { const a = base + (i - 1) * sides + j, b = base + (i - 1) * sides + (j + 1) % sides; ix.push(a, a + sides, b, b, a + sides, b + sides); }
+      }
+      for (const [o, w] of [[base, 1], [base + n * sides, 0]]) for (let j = 1; j < sides - 1; j++) w ? ix.push(o, o + j, o + j + 1) : ix.push(o, o + j + 1, o + j);
+    };
+    const spine = t => 1.1 + .4 * Math.sin(t * 2.8) - t * t * 1.1, N = LEAN ? 26 : 32;
+    for (let i = 0; i < N; i++) { // vértebras con sus apófisis
+      const t = i / (N - 1), z = 5.3 - 16.6 * t, y = spine(t), r = .36 * (1 - .74 * t), w = 16.6 / N * .36, h = (.95 - .7 * t) * (t > .9 ? .3 : 1);
+      bone([[0, y, z + w, r], [0, y, z - w, r]], 6); bone([[0, y + r * .5, z, .13 * (1 - .5 * t)], [0, y + r + h, z - .28 - h * .25, .05]], 4);
+      if (t < .8) for (const s of [-1, 1]) bone([[s * r * .6, y, z, .10], [s * (r + .55 * (1 - t)), y - .06, z - .1, .05]], 4);
+    }
+    for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { // costillas
+      const t = .035 + i * .037, z = 5.3 - 16.6 * t, y = spine(t), f = .62 + .38 * Math.sin(Math.PI * clamp((i + 1.5) / 12.5)), L = [];
+      for (let k = 0; k <= 5; k++) { const a = k / 5 * 2.55; L.push([s * 2.05 * f * Math.sin(a) ** .85, y - 1.55 * f * (1 - Math.cos(a)), z - .16 * k - .02 * i * k, .135 - .017 * k]); } bone(L, 5);
+    }
+    // cráneo de yubarta: rostro largo y arqueado, mandíbulas abiertas en arco
+    bone([[0, 1.35, 5.2, .55], [0, 1.6, 6.1, 1.02], [0, 1.72, 7.2, .74], [0, 1.5, 8.9, .40], [0, 1.02, 10.5, .22], [0, .72, 11.3, .07]], 8, .62);
+    for (const s of [-1, 1]) {
+      bone([[s * .8, 1.45, 6.1, .30], [s * .92, 1.4, 7.6, .22], [s * .68, 1.18, 9.4, .15], [s * .16, .76, 11.1, .07]], 5);
+      bone([[s * .5, 1.62, 6, .34], [s * 1.25, 1.35, 6.05, .28], [s * 1.5, .8, 5.7, .20]], 5);
+      bone([[s * 1.35, .55, 5.5, .27], [s * 1.95, .0, 7.2, .25], [s * 1.65, -.28, 9.3, .20], [s * .22, -.12, 11.2, .11]], 6);
+      bone([[s * 1.12, 1.02, 6.55, .13], [s * 1.2, 1.02, 6.75, .13]], 6, 1, 1);   // un resplandor donde estaba el ojo
+      // aleta: omóplato, brazo y cuatro dedos largos
+      bone([[s * 1.2, 1.1, 3.7, .12], [s * 1.75, .5, 4.1, .38], [s * 1.95, .05, 4.2, .2]], 5, .4); bone([[s * 1.95, .05, 4.2, .24], [s * 2.8, -.3, 3.7, .2]], 5, 1, 0, .25);
+      for (const q of [-1, 1]) bone([[s * 2.8, -.3, 3.7 + q * .14, .15], [s * 4, -.6, 3.05 + q * .24, .12]], 4, 1, 0, .45);
+      for (let k = 0; k < 4; k++) bone([[s * 4, -.6, 3.4 - k * .24, .09], [s * (5.2 - k * .1), -.85, 2.75 - k * .42, .10], [s * (6.6 - k * .45), -1.1, 1.75 - k * .5, .07], [s * (7.7 - k * .8), -1.35, .7 - k * .4, .025]], 4, 1, 0, 1);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(X, 2)); g.setIndex(ix); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, shader(`attribute vec2 aB;varying vec3 vW,vN2,vO;varying float vG;void main(){vec3 p=position;float s=clamp((6.-p.z)/17.,0.,1.),ph=uTime*.95+p.z*.2;
+        p.y+=sin(ph)*(.06+s*s*1.5)+sin(uTime*.95+.6)*aB.y*1.3;p.x+=sin(ph*.5)*s*s*.7;p.z-=cos(uTime*.95)*aB.y*.6;vO=position;vG=aB.x;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN2=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+      `uniform float uShow,uCalm,uFlash;varying vec3 vW,vN2,vO;varying float vG;void main(){float l=distance(vW,cameraPosition),a=uShow*smoothstep(3.,9.,l);if(a<.99&&a<=hash1(floor(gl_FragCoord.xy)+fract(uTime)*17.))discard;
+        vec3 N=normalize(vN2),V=(cameraPosition-vW)/l;if(dot(N,V)<0.)N=-N;float n=texture2D(tN,vO.zy*.31+vO.x*.17).r,m=max(dot(N,uMoonDir),0.),r=pow(1.-max(dot(N,V),0.),2.);
+        vec3 c=vec3(.74,.73,.62)*(.35+.95*n)*(uMoonCol*(m*.62+.13+.10*N.y)+vec3(.62,.78,1.)*uFlash*(.35+max(dot(N,V),0.)));
+        vec3 g=mix(vec3(.22,.72,.68),vec3(1.,.62,.26),uCalm);c+=g*(r*.42+.045)*(.75+.25*sin(uTime*1.3+vO.z*.8));c=mix(c*(1.+1.1*smoothstep(12.,45.,l)),g*2.6,vG);gl_FragColor=vec4(c,1.);}`, { ...this.u, uFlash: U.uFlash }, { side: THREE.DoubleSide }));
+    m.frustumCulled = false; this.obj.add(m); this.obj.scale.setScalar(1.25); this.obj.visible = false; scene.add(this.obj);
+    // Su cortejo: pájaros pálidos en lo alto y peces que saltan a los lados. Todo se mueve en la gráfica
+    const Q2 = [], A = [], tri = (k, ...v) => { for (const q of v) { Q2.push(...q); A.push(...k); } }, nb = LEAN ? 9 : 14, nf = LEAN ? 12 : 20;
+    for (let i = 0; i < nb; i++) { const k = [0, i / nb, Math.random()]; for (const s of [-1, 1]) { tri(k, [0, 0, .34], [s * .62, 0, .12], [0, 0, -.2]); tri(k, [s * .62, 0, .12], [s * 1.35, 0, -.34], [s * .5, 0, -.12]); } tri(k, [0, 0, -.1], [.12, 0, -.62], [-.12, 0, -.62]); }
+    for (let i = 0; i < nf; i++) { const k = [1, i / nf, Math.random()]; tri(k, [0, 0, .5], [0, .17, .05], [0, -.17, .05]); tri(k, [0, .17, .05], [0, 0, -.42], [0, -.17, .05]); tri(k, [0, 0, -.34], [0, .2, -.66], [0, -.2, -.66]); tri(k, [0, .12, .1], [0, .42, -.12], [0, .1, -.16]); }
+    const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(Q2, 3)); h.setAttribute('aK', new THREE.Float32BufferAttribute(A, 3));
+    const t = this.court = new THREE.Mesh(h, shader(`attribute vec3 aK;uniform vec4 uC;varying float vK,vL,vS;void main(){vec3 p=position,c,f;float a;vS=.55+.45*smoothstep(-.7,.4,p.z)-abs(p.x)*.18;
+        if(aK.x<.5){a=aK.y*6.283+uTime*(.34+.12*aK.z);float R=5.+8.*aK.z;c=uC.xyz+vec3(cos(a)*R,6.5+4.*aK.z+sin(uTime*.7+aK.y*40.)*.8,sin(a)*R);f=vec3(-sin(a),0.,cos(a));p.y+=abs(p.x)*sin(uTime*(5.+aK.z*2.)+aK.y*30.)*.75;}
+        else{p*=.62;float T=uTime*(.42+.2*aK.z)+aK.y*7.,k=floor(T),q=fract(T)*2.6;vec2 o=vec2(hash1(vec2(k,aK.y*31.))-.5,hash1(vec2(k+5.,aK.y*17.))-.5);vec2 d=vec2(sin(uC.w),cos(uC.w)),e=vec2(d.y,-d.x);
+          vec2 xz=uC.xz+e*(sign(o.x)*(3.6+abs(o.x)*7.))+d*(o.y*20.+q*2.2);c=vec3(xz.x,uTide-1.1+(q<1.?4.*q*(1.-q)*(2.2+aK.z*1.2):-1.),xz.y);f=normalize(vec3(d.x,(1.-2.*q)*1.7,d.y));p.x+=sin(uTime*14.+p.z*4.)*.1*step(p.z,0.);}
+        vec3 s=normalize(cross(vec3(0.,1.,0.),f)),u=cross(f,s);vec3 w=c+s*p.x+u*p.y+f*p.z;vK=aK.x;vL=distance(w,cameraPosition);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+      `uniform float uShow,uCalm,uFlash;varying float vK,vL,vS;void main(){if(uShow<.99&&uShow<=hash1(floor(gl_FragCoord.xy)))discard;vec3 c=mix(vec3(.42,.47,.46),vec3(.30,.86,.80),vK);c=mix(c,vec3(1.,.70,.36),uCalm*.7);gl_FragColor=vec4(c*vS*(.34-.10*vK+uFlash*.8),1.);}`, { ...this.u, uFlash: U.uFlash }, { side: THREE.DoubleSide }));
+    t.frustumCulled = false; t.visible = false; scene.add(t);
+  },
+  /** Deja listo el dibujo al empezar la tormenta, para que no dé un tirón al salir. */
+  warmUp() { if (this.warm) return; this.warm = true; try { renderer.setRenderTarget(T.main); for (const o of [this.obj, this.court]) renderer.compile(o, camera, scene); } catch { /* se preparará al salir */ } renderer.setRenderTarget(null); },
+  /** Busca un paso recto por agua honda, a la vista de quien mira y sin tocar tierra. */
+  route() {
+    const c = camera.position, F = camera.getWorldDirection(_t), face = Math.atan2(F.x, F.z); const L = [];
+    for (let i = 0; i < 150; i++) {
+      const a = face + (Math.random() - .5) * (i < 60 ? 1.6 : 6.28), R = 18 + Math.random() * 48, s = Math.random() < .5 ? 1 : -1, mx = c.x + Math.sin(a) * R, mz = c.z + Math.cos(a) * R, h = a + s * (1.57 + (Math.random() - .5) * .7), dx = Math.sin(h), dz = Math.cos(h); let bad = 0;
+      for (let k = -30; k <= 30; k += 5) { const x = mx + dx * k, z = mz + dz * k; if (Math.max(Math.abs(x), Math.abs(z)) > 108) { bad += .6; continue; } for (const w of [-3, 3]) { const y = terrainAt(x + dz * w, z - dx * w); if (y > U.uTide.value - .3) bad += Math.abs(k) < 22 ? 3 : 1; } if (Math.hypot(x, z) < 17) bad += 3; }
+      let hid = 0; if (bad < 6) for (const k of [-14, 0, 14]) for (let q = 1; q < 14; q++) if (terrainAt(lerp(c.x, mx + dx * k, q / 14), lerp(c.z, mz + dz * k, q / 14)) > lerp(c.y, U.uTide.value + 1.5, q / 14)) { hid++; break; }
+      const v = -bad * 6 - hid * 22 - (R > 28 ? R - 28 : (28 - R) * .5) * .9 - Math.abs(Math.atan2(Math.sin(a - face), Math.cos(a - face))) * 5; L.push({ x: mx, z: mz, dx, dz, bad, hid, v });
+    }
+    // los mejores se miran con cuidado: que no los tapen rocas, columnas ni casas
+    L.sort((a, b) => b.v - a.v); L.length = 24; for (const r of L) for (const k of [-12, 0, 12]) { _t.set(r.x + r.dx * k, U.uTide.value + 1.6, r.z + r.dz * k).sub(c); const D = _t.length(); if (rayWalls(_t.divideScalar(D), D) < D - 3) { r.v -= 14; r.hid++; } }
+    return L.sort((a, b) => b.v - a.v)[0];
+  },
+  reset() { this.on = false; this.up = 0; this.wait = 5; this.hush = 0; this.u.uCalm.value = 0; },
+  tell(...L) { if (mode === 'walk' && !story.busy) story.tell(...L); },
+  learn(k, text) { if (!story.give(k)) return; const n = this.known; snd.chime(); story.tell([text, 6500], [n === 4 ? 'Ya conoces toda su historia. Ahora sus huesos guardan la luz.' : `Nueva página en el diario: ${BONES.find(b => b[0] === k)[1]}.`, 5000]); },
+  update(dt) {
+    const s = U.uStorm.value; if (s > .05 && weather.on) this.warmUp();
+    const may = s > .8 && weather.on && U.uTide.value > -1.5 && mode !== 'intro' && !concert.on && !duet.on;
+    if (!this.on) { if (!may) { this.wait = Math.max(this.wait, 2); return; } if ((this.wait -= dt) > 0) return; this.path = this.route(); if (!this.path) { this.wait = 4; return; } this.on = true; this.d = -27; this.song = 2; this.look = 0; if (!story.has.includes('B') && aid.is.goal) this.tell(['Algo blanco se mueve entre la lluvia, mar adentro.', 5500]); }
+    const r = this.path, o = this.obj, p = o.position; this.hush = Math.max(0, this.hush - dt); const go = this.hush > 0 ? .25 : 1.6; this.pace = (this.pace ?? go) + (go - (this.pace ?? go)) * (1 - Math.exp(-dt * 1.2)); this.d += this.pace * dt;
+    const stay = may && this.d < 27; this.up = clamp(this.up + dt / (stay ? 6 : 5) * (stay ? 1 : -1)); if (!stay && this.up <= 0) { this.on = o.visible = this.court.visible = false; this.wait = 9 + Math.random() * 8; return; }
+    const e = smooth(0, 1, this.up), sway = Math.sin(this.d * .09) * 3, x = r.x + r.dx * this.d + r.dz * sway, z = r.z + r.dz * this.d - r.dx * sway, y = seaY(x, z), yaw = Math.atan2(r.dx, r.dz) + Math.cos(this.d * .09) * .26;
+    this.sea = (this.sea ?? y) + (y - (this.sea ?? y)) * (1 - Math.exp(-dt * 1.5)); p.set(x, this.sea + lerp(-6.5, .75 + Math.sin(U.uTime.value * .45) * .45, e), z); o.rotation.set(-.05 - .16 * (1 - e) - .10 * Math.min(1, this.hush) + Math.sin(U.uTime.value * .45 + 1) * .035, yaw, Math.sin(U.uTime.value * .3) * .06, 'YXZ');
+    o.visible = this.court.visible = true; this.u.uShow.value = smooth(0, .45, this.up); this.u.uC.value.set(x, this.sea, z, yaw); this.u.uCalm.value += ((this.hush > 0 ? 1 : this.known === 4 ? .75 : 0) - this.u.uCalm.value) * (1 - Math.exp(-dt * .9));
+    if (Math.random() < dt * 2.5 * e) { const k = (Math.random() - .5) * 16, w = (Math.random() < .5 ? -1 : 1) * 2.2, a = x + Math.sin(yaw) * k + Math.cos(yaw) * w, b = z + Math.cos(yaw) * k - Math.sin(yaw) * w; splash(a, seaY(a, b), b, LOW ? 4 : 8, 1.6); }
+    if ((this.song -= dt) < 0) { this.song = 11 + Math.random() * 6; if (!pause.on) snd.bones(p); }
+    if (e < .6 || mode !== 'walk') return;
+    // lo que se aprende de ella
+    const D = p.distanceTo(camera.position), H = story.has;
+    if (!H.includes('B')) { const v = _t.subVectors(p, camera.position).normalize(), front = v.dot(camera.getWorldDirection(_hv)); this.look = D < 80 && front > .82 && U.uUnder.value < .5 && rayGround(v, D) > D - 4 && rayWalls(v, D) > D - 4 ? this.look + dt : 0; if (this.look > 1.6) this.learn('B', 'Es una ballena, pero solo quedan los huesos.'); return; }
+    if (!H.includes('D') && D < 14) this.learn('D', 'Entre los huesos suena una canción rota. Se parece a la de la ballena.');
+    for (const q of stones) if (q.on) { _t.subVectors(q.p, p); const k = _t.x * Math.sin(yaw) + _t.z * Math.cos(yaw), w = _t.x * Math.cos(yaw) - _t.z * Math.sin(yaw); if (Math.abs(k) < 11 && Math.abs(w) < 2.4 && _t.y > -2.5 && _t.y < 3.2) { if (!q.ghost) { q.ghost = true; snd.bones(p, true); this.learn('C', 'La cuenta la atraviesa como si fuera niebla.'); } } } else q.ghost = false;
+    if (this.hush <= 0 && bells.some(b => b.ring > 2.4)) { this.hush = 12; snd.whale(p); this.learn('E', 'La campana suena y los huesos se detienen a escuchar.'); }
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    8c. La historia: cada poder tiene un porqué, un momento y un uso
    ══════════════════════════════════════════════════════════════════════
-   Flags guardados: a = astrolabio tocado (luna), l = faro encendido, f = figura de la ballena trazada, w = la ballena ha vuelto.
+   Flags guardados: B, C, D, E = páginas del bake-kujira (5b6-ghost.js), a = astrolabio tocado (luna), l = faro encendido, f = figura de la ballena trazada, w = la ballena ha vuelto.
    La llave (cofre) y la brújula son tesoros, así que ya se guardan con ellos. Acabada la melodía, todo queda libre. */
 const TALES = [
   'Los barcos seguían a la ballena. Donde ella cantaba, había paso.',
@@ -7708,7 +7821,7 @@ const story = {
   },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
-    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); ghost.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { choir.leave(); choir.walked = false; seen.add('hi'); this.begin(); }
   },
@@ -7841,6 +7954,8 @@ const story = {
       li(this.stars, 'Dibujar constelaciones', this.stars ? 'La brújula apunta a las estrellas y te deja unirlas.' : 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'),
       li(awakened, 'Llamar a la ballena', awakened ? 'Oyó las campanas y vio su figura. Llámala cuando la veas y te contestará.' : `Vuelve cuando suenen las siete campanas (${n} de 7) y vea su figura en el cielo.`),
       li(this.free, 'Modo libre', this.free ? 'Has cantado con ella. Todo te obedece, desde cualquier sitio.' : 'Se abre al terminar la melodía de la ballena.')]));
+    const seen = this.has.includes('B'), bk = seen ? ul(BONES.map(([k, a, b, no]) => li(this.has.includes(k), this.has.includes(k) ? a : '…', this.has.includes(k) ? b : no))) : el('p', 'Los pescadores no salen en las noches de tormenta. Dicen que algo blanco ronda la costa.');
+    part(seen ? `Bake-kujira: ${ghost.known} de 4` : 'Lo que se cuenta en el puerto', bk);
     part(`Lo que cuentan los tesoros: ${hunt.n} de 8`, hunt.n ? ul(relics.filter(r => r.got).map(r => li(true, r.name, TALES[r.i]))) : el('p', 'Todavía ninguno. Están en el fondo del mar.'));
     const d = $('diary'); if (d.open) return; pause.toggle(true); lock.free(); d.showModal(); box.scrollTop = 0; $('diaryx').focus({ preventScroll: true });
   },
@@ -8371,7 +8486,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":244,"nuevo":["Arco de luna: cuando se va una tormenta sale un arcoíris de noche, enfrente de la luna. También se refleja en el mar y se apaga al cabo de un minuto y medio."]}], mine: +'244', ingame: false,
+  list: [{"v":245,"nuevo":["Bake-kujira, la ballena de hueso: en las tormentas, un esqueleto de ballena ronda la costa con pájaros y peces extraños. Se va cuando amaina o cuando baja la marea.","Su historia son cuatro páginas nuevas en el diario del farero. Cada una se gana de una forma distinta, y cuentan a quién siguió el farero la noche en que desapareció."],"corregido":["En el celular en vertical, la barra de deslizar ya no pisa el texto del diario ni de otras ventanas."]}], mine: +'245', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8394,7 +8509,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'244', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'245', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8586,7 +8701,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); breeze.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateHome(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -8604,7 +8719,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); buildBow(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
+  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -8614,7 +8729,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge };   // para curiosos en la consola
+window.MAREA = { ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge };   // para curiosos en la consola
 
 </script>
 </body>
