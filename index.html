@@ -306,7 +306,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.52<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.53<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -449,7 +449,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.52</p><!--Versión 252<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.53</p><!--Versión 253<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5017,7 +5017,7 @@ const SURF = {
     vec3 sand=mix(vec3(.36,.285,.19),vec3(.56,.47,.34),b.r)*(.86+.28*d.r);
     vec3 grass=mix(vec3(.030,.052,.020),vec3(.075,.095,.032),b.r);
     vec3 rock=mix(vec3(.085,.09,.095),vec3(.27,.25,.22),smoothstep(.3,.75,b.r))*mix(.45,1.,smoothstep(.02,.16,b.a));
-    float G=smoothstep(2.0,3.3,hgt)*smoothstep(16.,21.,distance(P.xz,vec2(-2.,-92.))),R=smoothstep(.20,.36,slope+(b.r-.5)*.14);
+    float G=smoothstep(2.0,3.3,hgt)*smoothstep(16.,21.,distance(P.xz,vec2(12.,-186.))),R=smoothstep(.20,.36,slope+(b.r-.5)*.14);
     vec3 c=mix(sand,grass,G);c=mix(c,rock,R);
     c=mix(c,vec3(.06,.10,.085),smoothstep(-1.5,-5.,P.y)*.6);
     float beach=(1.-G)*(1.-R);
@@ -5140,12 +5140,13 @@ function fbm(x, y, z = 0, oct = 5, per = 0) { let s = 0, a = .5; for (let i = 0;
 
 const LIGHTHOUSE = { x: 49, z: -13, y: 5.4 };
 
-/** Islote de los huesos (5b9-isle.js): loma con playas hacia el templo. No toca nada a menos de 74 m del centro, así no cambia el sorteo de las rocas. */
-const ISLE = { x: -2, z: -92 };
-function isleAt(x, z, h) {
-  const dx = (x - ISLE.x) * .74, dz = z - ISLE.z, d0 = Math.hypot(dx, dz); if (d0 > 17.4) return h;
-  const d = d0 + fbm(x * .10 + 9, z * .10 - 4, 2, 3) * 2.6 * smooth(2, 7, d0), top = 4.1 + fbm(x * .22, z * .22, 7, 3) * .7, y = d < 4 ? top : d < 13 ? lerp(top, -2.7, (d - 4) / 9) : lerp(-2.7, -6.5, smooth(13, 17.4, d));
-  return lerp(h, Math.max(h, y), smooth(17.4, 15.2, d0));
+/** Islote de los huesos (5b9-isle.js): loma con playas hacia el templo, lejos y fuera del terreno grande. Tiene su propia rejilla de alturas de IW metros de lado. */
+const ISLE = { x: 12, z: -186 }, IW = 72, IN = 208, isleH = new Float32Array(IN * IN);
+function isleAt(x, z) {
+  const h = -14.5;
+  const dx = (x - ISLE.x) * .74, dz = z - ISLE.z, d0 = Math.hypot(dx, dz); if (d0 > 26) return h;
+  const d = d0 + fbm(x * .10 + 9, z * .10 - 4, 2, 3) * 2.6 * smooth(2, 7, d0), top = 4.1 + fbm(x * .22, z * .22, 7, 3) * .7, y = d < 4 ? top : d < 13 ? lerp(top, -2.7, (d - 4) / 9) : lerp(-2.7, h, smooth(11.5, 25.5, d));
+  return lerp(h, y, smooth(26, 21, d0));
 }
 
 /** Relieve: una media luna que abraza la laguna y se abre hacia mar abierto (−Z). */
@@ -5164,13 +5165,16 @@ function reliefAt(x, z) {
   // Promontorio del faro
   h = lerp(h, LIGHTHOUSE.y, smooth(9.5, 4.5, Math.hypot(x - LIGHTHOUSE.x, z - LIGHTHOUSE.z)));
   // Bajo el templo el fondo queda por debajo de las losas
-  return isleAt(x, z, lerp(h, -5.6, smooth(16, 12.5, r)));
+  return lerp(h, -5.6, smooth(16, 12.5, r));
 }
 const HN = 512, heights = new Float32Array(HN * HN);
 function bakeHeights() {
   for (let j = 0; j < HN; j++) for (let i = 0; i < HN; i++) heights[j * HN + i] = reliefAt(((i + .5) / HN - .5) * TER, ((j + .5) / HN - .5) * TER);
+  for (let j = 0; j < IN; j++) for (let i = 0; i < IN; i++) isleH[j * IN + i] = isleAt(ISLE.x + ((i + .5) / IN - .5) * IW, ISLE.z + ((j + .5) / IN - .5) * IW);
 }
+function gridAt(H, N, u, v) { u = clamp(u * N - .5, 0, N - 1.001); v = clamp(v * N - .5, 0, N - 1.001); const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * N + i; return lerp(lerp(H[k], H[k + 1], a), lerp(H[k + N], H[k + N + 1], a), b); }
 function terrainAt(x, z) {
+  if (z < -TER / 2) return z < ISLE.z + IW / 2 && Math.abs(x - ISLE.x) < IW / 2 ? gridAt(isleH, IN, (x - ISLE.x) / IW + .5, (z - ISLE.z) / IW + .5) : -14.5;
   const u = clamp((x / TER + .5) * HN - .5, 0, HN - 1.001), v = clamp((z / TER + .5) * HN - .5, 0, HN - 1.001);
   const i = u | 0, j = v | 0, a = u - i, b = v - j, k = j * HN + i;
   return lerp(lerp(heights[k], heights[k + 1], a), lerp(heights[k + HN], heights[k + HN + 1], a), b);
@@ -5214,7 +5218,8 @@ function makeHeightTexture() {
     d[k] = F((BR.at(x, z, .45) ? terrainAt : groundAt)(x, z)); /* bajo el puente hay agua */ d[k + 1] = F(solids.some(s => (s.x - x) ** 2 + (s.z - z) ** 2 < (s.r + .12) ** 2) ? 1 : 0);
   }
   const t = new THREE.DataTexture(d, HN, HN, THREE.RGBAFormat, THREE.HalfFloatType);
-  t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+  t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  const e = new Uint16Array(IN * IN * 4); for (let i = 0; i < IN * IN; i++) e[i * 4] = F(isleH[i]); const q = waterU.tIsle.value = new THREE.DataTexture(e, IN, IN, THREE.RGBAFormat, THREE.HalfFloatType); q.magFilter = q.minFilter = THREE.LinearFilter; q.needsUpdate = true; return t;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -5231,7 +5236,7 @@ const SHAPE = {
   ball: r => ({ R: r, d: (x, y, z) => Math.hypot(x, y, z) - r }),
   box: (a, b, c, e = .04) => ({ R: Math.hypot(a, b, c), d(x, y, z) { x = Math.abs(x) - a + e; y = Math.abs(y) - b + e; z = Math.abs(z) - c + e; return Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0) - e; } }),
   /** Casco de barca: planta en huso de media eslora l y media manga b, con la borda más alta en las puntas. */
-  hull(l, b) { const k = (l * l - b * b) / (2 * b), r = k + b; return { R: l + .35, d(x, y, z) { const q = Math.hypot(Math.abs(x) + k, z) - r, u = z / l, v = Math.max(y - .2 - .24 * Math.min(1, u * u), -y - .28); return Math.hypot(Math.max(q, 0), Math.max(v, 0)) + Math.min(Math.max(q, v), 0); } }; },
+  hull(l, b) { const k = (l * l - b * b) / (2 * b), r = k + b; return { R: l + .35, d(x, y, z) { const q = Math.hypot(Math.abs(x) + k, z) - r, u = z / l, v = Math.max(y - .2 - .24 * Math.min(1, u * u), -y - .28); return Math.hypot(Math.max(q, 0), Math.max(v, 0)) + Math.min(Math.max(q, v), 0); }, cave: (x, y, z) => Math.max(Math.hypot(Math.abs(x) + k, z) - r + .07, -.03 - y) }; },   // cave: el hueco de dentro
   /** Sólido de revolución: media altura h y radio rad(t), con t de −1 (base) a 1 (tapa). */
   cyl: (h, rad) => ({ R: Math.hypot(h, Math.max(rad(-1), rad(0), rad(1))), d(x, y, z) { const q = Math.hypot(x, z) - rad(clamp(y / h, -1, 1)), v = Math.abs(y) - h; return Math.hypot(Math.max(q, 0), Math.max(v, 0)) + Math.min(Math.max(q, v), 0); } }),
   /** Aro de sección rectangular: radio medio r, medio grosor t y media anchura w. Trae puntos propios para chocar con caras planas. */
@@ -5375,6 +5380,7 @@ function buildSky() {
 function buildTerrain() {
   const n = Q.terrain, g = new THREE.PlaneGeometry(TER, TER, n, n).rotateX(-Math.PI / 2), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, terrainAt(p.getX(i), p.getZ(i)));
+  { const k = LITE ? 52 : LEAN ? 64 : TOP ? 100 : 150, q = new THREE.PlaneGeometry(IW, IW, k, k).rotateX(-Math.PI / 2).translate(ISLE.x, 0, ISLE.z), a = q.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, terrainAt(a.getX(i), a.getZ(i))); q.computeVertexNormals(); add(new THREE.Mesh(q, pbr('terrain'))).renderOrder = .5; }
   g.computeVertexNormals(); addTiles(g, pbr('terrain')).forEach(m => m.renderOrder = .5);   // el suelo, lo último de lo sólido: lo que queda tapado no se calcula
 
   // Farallones en mar abierto: dan escala y silueta contra la luna
@@ -5680,7 +5686,7 @@ function footprint(x, z, yaw, side) {
 }
 
 /* ── Agua ── */
-const waterU = { tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uReflOn: { value: 1 }, uSimOn: { value: 1 } };
+const waterU = { tIsle: { value: null }, tRefl: { value: null }, uReflM: { value: new THREE.Matrix4() }, uReflOn: { value: 1 }, uSimOn: { value: 1 } };
 function buildWater() {
   const [NR, NA] = Q.water, pos = [0, 0, 0], idx = [];                  // malla polar centrada en la cámara: densa cerca, hasta el horizonte
   for (let i = 0; i < NR; i++) { const r = .35 * Math.pow(2200 / .35, i / (NR - 1)); for (let j = 0; j < NA; j++) { const a = j / NA * 6.28318; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } }
@@ -5694,7 +5700,7 @@ function buildWater() {
       vec2 s=q/SIM+.5;if(all(lessThan(abs(q),vec2(SIM*.49)))){float n=max(abs(q.x),abs(q.y))/SIM,k=uSea.z*smoothstep(.44,.40,max(abs(q.x-uSea.x),abs(q.y-uSea.y))/SIM)*smoothstep(.37,.43,n);y+=mix(texture2D(tSim,s).r,texture2D(tSea,(q-uSea.xy)/SIM+.5).r,k)*uSimOn;}
       else if(uSea.z>.5&&all(lessThan(abs(q-uSea.xy),vec2(SIM*.49))))y+=texture2D(tSea,(q-uSea.xy)/SIM+.5).r*uSimOn;
       vP=vec3(q.x,y,q.y);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    GLSL_SKY + /* glsl */`uniform vec4 uHull;uniform sampler2D tSim,tSea,tH,tRefl;uniform vec3 uSea;uniform mat4 uReflM;uniform float uReflOn,uSimOn;varying vec3 vP;
+    GLSL_SKY + /* glsl */`uniform vec4 uHull;uniform sampler2D tIsle,tSim,tSea,tH,tRefl;uniform vec3 uSea;uniform mat4 uReflM;uniform float uReflOn,uSimOn;varying vec3 vP;
     vec3 waves(vec2 q){vec3 r=vec3(0);${terms}return r*(.4+.9*smoothstep(26.,80.,length(q)))*uSwell;}
     void main(){
       vec2 q=vP.xz;{vec2 d=q-uHull.xy;float u=abs(dot(d,uHull.zw))*.5,v=abs(dot(d,vec2(uHull.w,-uHull.z)));if(u<.985&&v<.60*pow(1.-pow(u,2.7),.75)){gl_FragColor=vec4(0.);return;}}   // dentro de la barca no hay agua
@@ -5713,7 +5719,7 @@ function buildWater() {
         float w=uStorm*smoothstep(26.,4.,dist);if(w>.01)for(int i=0;i<2;i++){vec2 u=q*(1.7+float(i)*1.1)+float(i)*3.7,c0=floor(u);float h=hash1(c0),tt=uTime*1.5+h*7.,ag=fract(tt);vec2 o=u-c0-.3-.4*vec2(hash1(c0+floor(tt)),hash1(c0+floor(tt)+5.));float l=length(o),b=l-ag*.42;g+=o/(l+.02)*sin(b*42.)*exp(-b*b*160.)*(1.-ag)*.55*w;}
         g+=(texture2D(tN,q*.4+uTime*.05).yz-.5)*.30*uStorm*(1.-far);}
       vec3 N=normalize(vec3(-g.x,1.,-g.y));
-      vec4 H=texture2D(tH,q/TER+.5);float inside=step(max(abs(q.x),abs(q.y)),TER*.5);float depth=mix(14.,max(vP.y-H.r,0.),inside);
+      vec4 H=texture2D(tH,q/TER+.5);float inside=step(max(abs(q.x),abs(q.y)),TER*.5);if(q.y<-TER*.5){vec2 qi=(q-vec2(${ISLE.x.toFixed(1)},${ISLE.z.toFixed(1)}))/${IW.toFixed(1)};inside=step(max(abs(qi.x),abs(qi.y)),.499);H.r=texture2D(tIsle,qi+.5).r;}float depth=mix(14.,max(vP.y-H.r,0.),inside);
       float nv=max(dot(N,V),.02),F=.02+.98*pow(1.-nv,5.);F=min(F,.94);
       // Reflejo plano con distorsión por la normal; cielo analítico como respaldo
       vec3 R=reflect(-V,N);R.y=abs(R.y);vec3 refl=skyGrad(R);
@@ -5761,7 +5767,6 @@ function buildLife() {
       if (y > -3.4 || y < -8 || n < .06 || BR.at(x, z, .8) || !freeSea(x, z, .1, -3.4)) continue;
       root.push(x, y - .08, z, rnd(6.2832)); dat.push(Math.min(-2.7 - y, rnd(.5, 1.5) + n * 5), rnd());
     }
-    { let k = 0; const n = dat.length / 2; for (let i = 0; i < n; i++) if (Math.hypot(root[i * 4] - ISLE.x, root[i * 4 + 2] - ISLE.z) > 24) { for (let j = 0; j < 4; j++) root[k * 4 + j] = root[i * 4 + j]; for (let j = 0; j < 2; j++) dat[k * 2 + j] = dat[i * 2 + j]; k++; } root.length = k * 4; dat.length = k * 2; }   // ninguna en la ladera del islote: con la marea baja asomarían; se quitan al final para no mover las demás
     for (let i = 0; i <= L; i++) { const t = i / L, w = .055 * (.55 + 1.3 * Math.sin(Math.PI * Math.min(1, t * .8 + .12))) * (1 - t ** 5); pos.push(-w, t, 0, w, t, 0); nor.push(0, .3, 1, 0, .3, 1); if (i < L) { const b = i * 2; idx.push(b, b + 1, b + 2, b + 2, b + 1, b + 3); } }
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
     g.setAttribute('aRoot', new THREE.InstancedBufferAttribute(new Float32Array(root), 4)); g.setAttribute('aD', new THREE.InstancedBufferAttribute(new Float32Array(dat), 2)); g.instanceCount = dat.length / 2; life.kelp = g.instanceCount;
@@ -6818,8 +6823,8 @@ function buildBodies() {
 /* ── Piedras luminosas: rebotan en el agua si llegan rasantes ── */
 const stones = [];
 function buildStones() {
-  const g = new THREE.SphereGeometry(.09, 12, 8).scale(1, .55, 1), m = shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `void main(){gl_FragColor=vec4(vec3(.45,1.,.85)*3.2,1.);}`);
-  for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, rest: false, bell: null, hops: 0, t: 0 }); }
+  const g = new THREE.SphereGeometry(.08, 18, 12), m = shader(`varying vec3 vO;void main(){vO=position/.08;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `varying vec3 vO;void main(){float a=sin(vO.x*3.+vO.y*5.+sin(vO.z*4.)*1.6);gl_FragColor=vec4(mix(vec3(.02,.34,.36),vec3(.42,1.,.84),smoothstep(-.15,.35,a))*1.9,1.);}`);   // la veta deja ver cómo gira
+  for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), w: V3(), pp: V3(), nm: V3(), up: 0, age: 0, calm: 0, look: 0, wet: false, float: false, ride: null, lean: null, on: false, rest: false, bell: null, hops: 0, t: 0 }); }
 }
 /** ¿Llega la curva de o hasta el objetivo sin rozar un muro? El último tramo no cuenta: ahí está lo apuntado. */
 function openWay({ o, v, T }, target) {
@@ -6834,38 +6839,94 @@ function throwStone(target, bell = null, speed = 0) {
   if (bell) target = bell.now;
   const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); v.y += speed ? speed * .2 * smooth(8, 34, d) * (1 - clamp(v.y / speed / .5)) : 4.9 * T; return { o, v, T }; },
     way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0]; // de cerca vuela más despacio, para que se vea
-  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.copy(v); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
+  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = s.wet = o.y < U.uTide.value && !aboard(o); s.bell = bell; s.p.copy(o); s.pp.copy(o); s.v.copy(v); s.w.set(0, 0, 0); s.age = s.calm = 0; s.tick = -1; s.ride = s.lean = null; s.m.scale.setScalar(1); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
 }
-/** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
+/* ── Canicas: bolas de vidrio que rebotan, ruedan, flotan y chocan entre ellas ── */
+const BEAD = { r: .08, m: .5 };
+const GRIP = { stone: [.60, .35, .035], wood: [.46, .45, .05], metal: [.56, .25, .025], glass: [.60, .20, .02], sand: [.16, .70, .33] };   // cada material: rebote, roce y freno al rodar
+const _bn = V3(), _bt = V3(), _bs = V3(), _bb = V3(), _ba = V3(), _bq2 = new THREE.Quaternion();
+/** La barca por dentro está hueca: las canicas caen a bordo y se quedan en el fondo. */
+const tub = { mat: 'wood', shape: { R: 3, d: (x, y, z) => Math.max(home.solid.shape.d(x, y, z), -home.solid.shape.cave(x, y, z)) }, get p() { return home.solid.p; }, get q() { return home.solid.q; } };
+const aboard = p => p.distanceToSquared(home.solid.p) < 6.5 && (distTo(home.solid, p.x, p.y, p.z), home.solid.shape.cave(_pl.x, _pl.y, _pl.z) < .05 && _pl.y < .5);
+/** Altura del agua donde está la canica; en la casa y dentro de la barca no hay. */
+const beadSea = p => blaze.dry(p) || aboard(p) ? -99 : seaY(p.x, p.z);
+/** Un contacto: rebote según el material, roce que la hace girar y, si es un objeto suelto, empujón. Devuelve la velocidad del golpe. */
+function beadHit(s, n, pen, base, mat, b) {
+  s.p.addScaledVector(n, pen); const G = GRIP[mat] || GRIP.stone, vn = _bt.subVectors(s.v, base).dot(n); if (n.y > .35 && n.y > s.up) { s.up = n.y; s.bed = G; s.nm.copy(n); }
+  if (vn >= 0) return 0; let j = -(1 + (vn < -.55 ? G[0] : 0)) * vn;
+  if (b) { _ba.copy(s.p).addScaledVector(n, -BEAD.r).sub(b.p); const k = b.im + b.ii * _bb.crossVectors(_ba, n).lengthSq(); j /= 1 + BEAD.m * k; b.impulse(_bb.copy(n).multiplyScalar(-j * BEAD.m), _ba); }
+  s.v.addScaledVector(n, j); _bt.subVectors(s.v, base).addScaledVector(_bb.crossVectors(s.w, n), -BEAD.r); _bt.addScaledVector(n, -_bt.dot(n)); const l = _bt.length();
+  if (l > 1e-4) { const d = Math.min(G[1] * j, l * 2 / 7); _bt.divideScalar(l); s.v.addScaledVector(_bt, -d); s.w.addScaledVector(_bb.crossVectors(n, _bt), d * 2.5 / BEAD.r); }
+  if (vn < -1.1 && s.t - (s.tick || -1) > .05) { s.tick = s.t; snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), 'glass', mat); }
+  return -vn;
+}
+/** Mueve la canica en tramos más cortos que ella, para que no atraviese nada por fina que sea la pieza. */
 function stoneHits(s, dt) {
-  const ring = byRings(s.p, 1), k = Math.ceil(ring ? (s.v.length() + 11) * dt / .05 : s.v.length() * dt / .12) || 1, h = dt / k;
+  const ring = byRings(s.p, 1), k = Math.min(24, Math.ceil(ring ? (s.v.length() + 11) * dt / .05 : s.v.length() * dt / .075) || 1), h = dt / k;
   for (let i = 0; i < k; i++) {
-    s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k); autumn.hit(s);
-    for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
+    s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k); autumn.hit(s); const p = s.p, r = BEAD.r;
+    const g = terrainAt(p.x, p.z); if (p.y - r < g + .3) { slopeAt(p.x, p.z, _bn); const pen = (g - p.y) * _bn.y + r; if (pen > 0) { s.deep = false; const f = _bs.copy(s.v), hit = beadHit(s, _bn, pen, _zero, 'sand'); if (hit > 2 && g > U.uTide.value) autumn.kick(p, f); } }
+    if (blaze.dry(p) && p.y < HOME.y + .075 + r && p.y > HOME.y - .3) beadHit(s, _bn.set(0, 1, 0), HOME.y + .075 + r - p.y, _zero, 'wood');   // el suelo de tablas
+    for (const L of [wallsNear(p.x, p.z), bodies]) for (let o of L) {
       if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
-      const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0 || o.pane && paneOpen(o, s.p.x, s.p.y, s.p.z, .03)) continue;
-      if (o.pane && s.v.dot(_n) < -2.5 && shards.hit(o.pane, s.p, s.v)) { s.v.multiplyScalar(.72); continue; }   // atraviesa el cristal y pierde algo de fuerza
-      s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
-      if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.copy(surface(o, s.p)); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
-      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.bell = null; } else struck(o, clamp(-vn / 14, .35, 1), s.v);   // cuanto más fuerte el golpe, más suena
-      if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), 'stone', b ? b.mat : o.mat || 'stone'); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
+      if (o === home.solid) o = tub; const pen = probe(o, p.x, p.y, p.z, r, _bn); if (pen <= 0 || o.pane && paneOpen(o, p.x, p.y, p.z, .03)) continue;
+      if (o.pane && s.v.dot(_bn) < -2.5 && shards.hit(o.pane, p, s.v)) { s.v.multiplyScalar(.72); continue; }   // atraviesa el cristal y pierde algo de fuerza
+      const b = L === bodies ? o : null, dir = _bs.copy(s.v), base = b ? b.velAt(_ra.subVectors(p, b.p), _vb) : o === tub ? _vb.set(Math.sin(boat.yaw) * boat.v, 0, Math.cos(boat.yaw) * boat.v) : _vb.copy(surface(o, p));
+      s.deep = false; const hit = beadHit(s, _bn, pen, base, b ? b.mat : o.mat || 'stone', b); if (b) s.lean = b; if (!b && o !== tub && hit > 1) { if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, dir); song.hit(s.bell); s.bell = null; } else struck(o, clamp(hit / 14, .35, 1), dir); }   // cuanto más fuerte el golpe, más suena
     }
+    for (const q of relics) if (!q.got && p.distanceToSquared(q.sea) < .19) { _bn.subVectors(p, q.sea); const l = _bn.length() || 1; beadHit(s, _bn.divideScalar(l), .43 - l, _zero, 'metal'); }
+    if (life.manta && p.distanceToSquared(ray3.p) < 9) { const pen = probe(ray3, p.x, p.y, p.z, r, _bn); if (pen > 0) beadHit(s, _bn, Math.min(pen, .2), _zero, 'sand'); }
   }
+}
+/** Dos canicas que se tocan se reparten el golpe; la que estaba quieta despierta. */
+function beadPairs() {
+  for (let i = 0; i < stones.length; i++) { const a = stones[i]; if (!a.on && !a.rest) continue; for (let j = i + 1; j < stones.length; j++) {
+    const b = stones[j]; if (!b.on && (!b.rest || !a.on)) continue; const l2 = a.p.distanceToSquared(b.p); if (l2 > 4 * BEAD.r ** 2 || l2 < 1e-9) continue;
+    const l = Math.sqrt(l2), n = _bn.subVectors(a.p, b.p).divideScalar(l), gap = BEAD.r - l / 2; if (a.rest) wakeBead(a); if (b.rest) wakeBead(b); a.p.addScaledVector(n, gap); b.p.addScaledVector(n, -gap); const vn = _bt.subVectors(a.v, b.v).dot(n); if (vn >= 0) continue;
+    const k = -(1 + (vn < -.3 ? .82 : 0)) * vn / 2; a.v.addScaledVector(n, k); b.v.addScaledVector(n, -k); if (vn < -.5) snd.knock(a.p.x, a.p.y, a.p.z, Math.min(.6, -vn / 9), 'glass', 'glass');
+  } }
+}
+function wakeBead(s) { s.rest = false; s.on = true; s.t = s.calm = 0; s.ride = s.lean = null; s.v.set(0, 0, 0); s.w.set(0, 0, 0); s.pp.copy(s.p); }
+/** Los pies del farero apartan la canica que pisan. */
+function kickBead(s) {
+  const p = player.p, dx = s.p.x - p.x, dz = s.p.z - p.z, l = Math.hypot(dx, dz), R = .27 + BEAD.r; if (mode !== 'walk' || player.sit || s.bell || s.age < .4 || l > R || s.p.y < p.y - .1 || s.p.y > p.y + 1.7) return;
+  if (s.rest) wakeBead(s); _bn.set(l > .01 ? dx / l : 1, 0, l > .01 ? dz / l : 0); const vn = _bt.set(player.v.x, 0, player.v.z).sub(s.v).dot(_bn); s.p.addScaledVector(_bn, R - l); if (vn > 0) { s.v.addScaledVector(_bn, vn * 1.25); if (vn > 1.5) s.v.y += .35; }
+}
+/** Ya quieta: flota, viaja en la barca o descansa donde cayó. Si le quitan el apoyo o sube el agua, vuelve a moverse. */
+function restBead(s, dt) {
+  if (s.ride) { s.p.copy(s.ride).applyQuaternion(home.solid.q).add(home.solid.p); return; }
+  const p = s.p, y = beadSea(p); if (s.float) p.y += clamp(y - .016 - p.y, -3 * dt, 3 * dt); if ((s.look -= dt) > 0) return; s.look = .12 + Math.random() * .06;
+  const near = r => [wallsNear(p.x, p.z), bodies].some(L => L.some(o => probe(o === home.solid ? tub : o, p.x, p.y, p.z, r, _bn) > 0)), g = terrainAt(p.x, p.z) + BEAD.r;
+  if (s.float ? y < -90 || p.y < g - .01 || near(BEAD.r - .01) : y > p.y || s.lean && s.lean.v.lengthSq() > .02 || !(p.y < g + .05 || blaze.dry(p) && p.y < HOME.y + .2 || near(BEAD.r + .04))) wakeBead(s);
 }
 function stepStones(dt) {
   for (const s of stones) {
-    s.m.visible = s.on || s.rest; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; if (s.bell) { _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); } stoneHits(s, dt);   // si la campana se balancea, la piedra va a donde estará
-    s.m.position.copy(s.p); s.m.rotation.y += dt * 22; const far = s.p.distanceTo(camera.position); s.m.scale.setScalar(clamp(far / 14, 1, 7));   // de lejos se dibuja mayor, para poder seguirla
-    const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
-    if (s.bell && s.p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
-    if (s.deep) { if (s.p.y > y) { s.deep = false; splash(s.p.x, y, s.p.z, 10, 2); } else if (s.p.y < g + .05) { if (s.t < 5) snd.knock(s.p.x, s.p.y, s.p.z, .3, 'stone', 'sand'); s.on = false; } }   // lanzada bajo el agua
-    else if (g > y && s.p.y < g + .05) { if (s.v.y < -2) autumn.kick(s.p, s.v); s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
-    else if (s.p.y < y && s.v.y < 0) {
-      ripple(s.p.x, s.p.z, .38, -.24, true); { const f = clamp(far / 22, 1, 3); splash(s.p.x, y, s.p.z, 16 * f, 2.6 * Math.sqrt(f) * clamp(s.v.length() / 16, .8, 1.5)); } snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
-      if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = Math.min(-s.v.y * .72 + .5, 3); s.v.x *= .8; s.v.z *= .8; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
+    s.m.visible = s.on || s.rest; if (s.on || s.rest) { s.age += dt; kickBead(s); } if (s.rest) { restBead(s, dt); continue; } if (!s.on) continue; s.pp.copy(s.p); s.t += dt; s.up = 0; s.lean = null;
+    if (s.bell) { s.v.y -= 9.81 * dt; _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); if (s.t > s.T + 1) s.bell = null; }   // si la campana se balancea, la canica va a donde estará
+    else { // peso, empuje del agua y freno
+      const y = beadSea(s.p), sub = clamp((y - s.p.y + BEAD.r) / (2 * BEAD.r)); s.v.y += (sub / .6 - 1) * 9.81 * dt; if (sub) { const l = s.v.length(), k = s.deep ? .3 + .10 * l : 1.6 + 1.3 * l; s.v.multiplyScalar(1 / (1 + k * sub * dt)); s.w.multiplyScalar(1 - 2 * sub * dt); }
+      if (sub > .9 && !s.deep && isUnder(s.p)) s.v.x += (Math.sign(s.p.x) || 1) * 2.5 * dt;   // bajo el puente, la corriente la saca
     }
-    if (s.t > 10) s.on = false; if (!s.on) { s.m.scale.setScalar(1); beads.drop(s); }
+    stoneHits(s, dt);
+    const p = s.p, y = beadSea(p); if (s.bell && p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
+    if (s.wet) { if (p.y > y + BEAD.r) { if (s.deep || s.v.y > 1.5) splash(p.x, y, p.z, 10, 2); s.wet = s.deep = false; } }
+    else if (p.y < y && s.v.y < 0) {
+      const far = p.distanceTo(camera.position), hs = Math.hypot(s.v.x, s.v.z), v = s.v.length(); if (v > .8) { ripple(p.x, p.z, .38, -.24 * clamp(v / 6), true); const f = clamp(far / 22, 1, 3); splash(p.x, y, p.z, 16 * f * clamp(v / 6, .2, 1), 2.6 * Math.sqrt(f) * clamp(v / 16, .5, 1.5)); snd.plink(p.x, p.z, y, 1 + s.hops * .13); }
+      if (!s.bell && -s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = Math.min(-s.v.y * .72 + .5, 3); s.v.x *= .8; s.v.z *= .8; p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else { s.wet = true; s.bell = null; }
+    }
+    if (s.up && !s.wet) { // al rodar, el suelo la va frenando; en una cuesta fuerte de arena sigue bajando
+      const n = s.nm, carry = aboard(p) ? _bs.set(Math.sin(boat.yaw) * boat.v, 0, Math.cos(boat.yaw) * boat.v) : s.lean ? _bs.copy(s.lean.v) : _bs.set(0, 0, 0), t = _bt.subVectors(s.v, carry); t.addScaledVector(n, -t.dot(n)); const l = t.length(), cut = s.bed[2] * 9.81 * n.y * dt; if (l > 1e-5) { const k = Math.min(1, cut / l); s.v.addScaledVector(t, -k); s.w.multiplyScalar(1 - k); }
+    }
+    const l = s.w.length(); if (l > .01) s.m.quaternion.premultiply(_bq2.setFromAxisAngle(_bt.copy(s.w).divideScalar(l), Math.min(l, 60) * dt));
+    const boatv = aboard(p) ? Math.abs(boat.v) : 0, slow = Math.max(0, s.v.length() - boatv) < (s.wet ? .3 : .07); s.calm = slow && (s.up || s.wet) ? s.calm + dt : 0;
+    if (s.calm > .35 || s.t > 25) { s.float = s.wet; s.on = false; s.rest = true; s.t = 0; s.look = .2; s.bell = null; s.v.set(0, 0, 0); s.ride = !s.wet && aboard(p) ? p.clone().sub(home.solid.p).applyQuaternion(_bq2.copy(home.solid.q).conjugate()) : null; }
+    if (p.y < -30 || !isFinite(p.x + p.y + p.z)) { s.on = s.rest = false; }
   }
+  beadPairs();
+}
+/** Dibuja cada canica entre su paso anterior y el actual; de lejos, y solo mientras vuela, algo mayor para poder seguirla. */
+function syncStones(k) {
+  for (const s of stones) if (s.on || s.rest) { s.on ? s.m.position.lerpVectors(s.pp, s.p, clamp(k)) : s.m.position.copy(s.p); const f = clamp(s.p.distanceTo(camera.position) / 14, 1, 7), v = s.on ? smooth(1.5, 8, s.v.length()) : 0, q = 1 + (f - 1) * v; s.m.scale.setScalar(s.m.scale.x + (q - s.m.scale.x) * .2); s.m.visible = true; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -7118,7 +7179,7 @@ function updatePlayer(dt) {
     const dx = p.x - x0, dz = p.z - z0, a = 1 - Math.exp(-dt * 9), e = Math.exp(-dt * 12); player.mx = lerp(player.mx, dx / dt, a); player.mz = lerp(player.mz, dz / dt, a);
     if (player.wall && !player.shove) { player.ox -= dx - player.mx * dt; player.oz -= dz - player.mz * dt; } const l = Math.hypot(player.ox, player.oz), q = e * (l > .12 ? .12 / l : 1); player.ox *= q; player.oz *= q;
   }
-  const R = Math.hypot(p.x, p.z); if (R > 88 && isle.far(p.x, p.z) > 20) { p.x *= 88 / R; p.z *= 88 / R; }
+  const R = Math.hypot(p.x, p.z); if (R > 88 && isle.far(p.x, p.z) > 20) { if (swim && p.z < -40) hint('current', 'La corriente es demasiado fuerte para nadar más lejos. Hace falta la barca.', 5000); p.x *= 88 / R; p.z *= 88 / R; }
   const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
     const top = U.uTide.value - 1.25, want = (lungs.out ? 3.4 : active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0))) + .14 + (BR.at(p.x, p.z, 1.6) && p.y + 1.68 > BR.low && p.y + 1.68 < BR.over && Math.hypot(v.x, v.z) > .4 ? (p.y + 1.68 < DAIS_Y - .3 ? -2.2 : 2.2) : !isUnder(p) && Math.hypot(p.x, p.z) < 13.6 && p.y + 1.68 > DAIS_Y - 1.2 && p.y + 1.68 < DAIS_Y + .6 && Math.hypot(v.x, v.z) > .4 ? 2.2 : 0); v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
@@ -7490,17 +7551,15 @@ const beads = {
   get n() { return this.max - stones.filter(s => s.on || s.rest).length; },
   /** ¿Queda alguna para lanzar? */
   take() { if (this.free || this.n > 0) return true; story.nope('beads', 'No te quedan cuentas. Recoge las que flotan o espera: la marea te traerá una.'); return false; },
-  drop(s) { if (this.free) return; s.rest = true; s.t = 0; s.v.set(0, 0, 0); },
-  back(s) { s.rest = false; s.m.visible = false; snd.plink(player.p.x, player.p.z, player.p.y + 1, 1.7); },
-  reset() { for (const s of stones) { s.on = s.rest = false; s.m.visible = false; } },
+  back(s) { s.rest = s.on = false; s.m.visible = false; if (!this.free) snd.plink(player.p.x, player.p.z, player.p.y + 1, 1.7); },
+  reset() { for (const s of stones) { s.on = s.rest = false; s.ride = s.lean = null; s.m.visible = false; } },
   update(dt) {
-    const p = player.p, a = this.halo.geometry.attributes, R = 86; let old = null;
+    const p = player.p, a = this.halo.geometry.attributes, R = 86; let old = null; if (this.free) { const L = stones.filter(s => s.rest).sort((a, b) => b.age - a.age); for (const s of L.splice(0, L.length - 6)) s.rest = s.m.visible = false; }   // sin límite de cuentas, solo quedan a la vista las seis últimas
     stones.forEach((s, i) => {
-      if (s.rest) {
-        s.t += dt; const r = Math.hypot(s.p.x, s.p.z); if (r > R) { s.p.x *= R / r; s.p.z *= R / r; }
-        const y = Math.max(seaY(s.p.x, s.p.z) + .03, (isUnder(s.p) ? terrainAt : groundAt)(s.p.x, s.p.z) + .08, blaze.dry(s.p) ? HOME.y + .12 : -99); s.p.y += clamp(y - s.p.y, -3 * dt, 1.6 * dt); s.m.position.copy(s.p); s.m.visible = true;
-        const near = mode === 'walk' && s.t > .7 && Math.hypot(s.p.x - p.x, s.p.z - p.z) < 2.4 && Math.abs(s.p.y - p.y - .8) < 2.6;
-        if (this.free || near || s.t > aid.is.stay) this.back(s); else if (!old || s.t > old.t) old = s;
+      if (s.rest || s.on) {
+        if (s.rest) s.t += dt; if (s.rest && s.float) { const r = Math.hypot(s.p.x, s.p.z); if (r > R && isle.far(s.p.x, s.p.z) > 24) { const k = Math.min(1, dt * .6 / r); s.p.x -= s.p.x * k; s.p.z -= s.p.z * k; } }   // la corriente trae despacio lo que quedó mar adentro
+        const near = mode === 'walk' && !this.free && !(s.ride && player.sit?.row) && s.age > 1.1 && (s.rest ? s.t > .3 : s.v.length() < 1.3) && Math.hypot(s.p.x - p.x, s.p.z - p.z) < (player.sit?.row ? 3.2 : 2.4) && Math.abs(s.p.y - p.y - .8) < 2.6;
+        if (near || s.rest && (s.age > aid.is.stay || s.age > 14 && this.free)) this.back(s); else if (s.rest && (!old || s.age > old.age)) old = s;
       }
       a.position.setXYZ(i, s.p.x, s.p.y, s.p.z); a.aOn.setX(i, s.rest ? 1 : 0);
     });
@@ -7763,7 +7822,7 @@ const ghost = {
     const c = camera.position, F = camera.getWorldDirection(_t), face = Math.atan2(F.x, F.z); const L = [];
     for (let i = 0; i < 150; i++) {
       const a = face + (Math.random() - .5) * (i < 60 ? 1.6 : 6.28), R = 18 + Math.random() * 48, s = Math.random() < .5 ? 1 : -1, mx = c.x + Math.sin(a) * R, mz = c.z + Math.cos(a) * R, h = a + s * (1.57 + (Math.random() - .5) * .7), dx = Math.sin(h), dz = Math.cos(h); let bad = 0;
-      for (let k = -30; k <= 30; k += 5) { const x = mx + dx * k, z = mz + dz * k; if (Math.max(Math.abs(x), Math.abs(z)) > 116) { bad += .6; continue; } for (const w of [-3, 3]) { const y = terrainAt(x + dz * w, z - dx * w); if (y > U.uTide.value - .3) bad += Math.abs(k) < 22 ? 3 : 1; } if (Math.hypot(x, z) < 17) bad += 3; }
+      for (let k = -30; k <= 30; k += 5) { const x = mx + dx * k, z = mz + dz * k; if (isle.far(x, z) > 80) { bad += .6; continue; } for (const w of [-3, 3]) { const y = terrainAt(x + dz * w, z - dx * w); if (y > U.uTide.value - .3) bad += Math.abs(k) < 22 ? 3 : 1; } if (Math.hypot(x, z) < 17) bad += 3; }
       let hid = 0; if (bad < 6) for (const k of [-14, 0, 14]) for (let q = 1; q < 14; q++) if (terrainAt(lerp(c.x, mx + dx * k, q / 14), lerp(c.z, mz + dz * k, q / 14)) > lerp(c.y, U.uTide.value + 1.5, q / 14)) { hid++; break; }
       const v = -bad * 6 - hid * 22 - (R > 28 ? R - 28 : (28 - R) * .5) * .9 - Math.abs(Math.atan2(Math.sin(a - face), Math.cos(a - face))) * 5; L.push({ x: mx, z: mz, dx, dz, bad, hid, v });
     }
@@ -8078,6 +8137,8 @@ const boat = {
     hint('row', MOBILE ? 'Mando arriba y abajo para remar, y a los lados para girar. Sal hacia atrás.' : 'W y S para remar, A y D para girar. Sal hacia atrás con S.', 6000);
   },
   stow(k) { this.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); this.stowed = k; },
+  /** Metros fuera de las aguas que se pueden remar: alrededor de la isla, alrededor del islote y el paso entre los dos. */
+  beyond: (x, z) => Math.min(Math.hypot(x, z) - 128, isle.far(x, z) - 62, Math.max(Math.abs(x - 6) - 70, z, ISLE.z - z)),
   /** Altura de lo que hay debajo, para no meterse en tierra ni en el templo. */
   floor(x, z) { return Math.hypot(x, z) < 13.6 ? 9 : groundAt(x, z); },
   /** Cuánto se clava en el fondo (positivo = toca) con la barca en ese sitio. */
@@ -8096,7 +8157,7 @@ const boat = {
   step(dx, dz, da) {
     const r = home.rest, was = this.keel(r.x, r.z, this.yaw), o = this._p, go = (x, z, a) => {
       let hit = this.hits(x, z, a, o); if (hit > .002) { this.hit = Math.max(this.hit, 1); x += o.x; z += o.z; if (this.hits(x, z, a, o) > .03) return false; }
-      const k = this.keel(x, z, a); if (k > 0 && k >= was - 1e-4) return false; const R = Math.hypot(x, z); if (R > 106 && R > Math.hypot(r.x, r.z)) { hint('edge', 'Más allá solo hay niebla. La corriente no deja pasar.', 5000); return false; }
+      const k = this.keel(x, z, a); if (k > 0 && k >= was - 1e-4) return false; const out = this.beyond(x, z); if (out > 0 && out > this.beyond(r.x, r.z)) { hint('edge', 'Más allá solo hay niebla. La corriente no deja pasar.', 5000); return false; }
       r.x = x; r.z = z; this.yaw = a; return true;
     };
     return go(r.x + dx, r.z + dz, this.yaw + da) || (dx || dz) && (go(r.x + dx, r.z, this.yaw) || go(r.x, r.z + dz, this.yaw)) && false;
@@ -8158,7 +8219,7 @@ const boat = {
     if (!this.on) { if (this.out > 0) { this.out = Math.max(0, this.out - dt); if (!this.out) this.stow(1); } this.pose(); }
     if (this.on && !player.sit?.row) this.leave(); if (this.on || mode !== 'walk') return; const p = player.p, r = home.rest, a = isle.far(p.x, p.z), b = isle.far(r.x, r.z);
     if (a < 21 && b > 32) { this.put(...isle.dock); this.tie(); } else if (a > 40 && b < 34) { this.reset(); if (aid.is.goal) toast('La marea ha traído la barca a su orilla.', 4000); }
-    if (!story.busy && Math.hypot(p.x - r.x, p.z - r.z) < 7 && a > 40) hint('boat', story.has.includes('B') ? 'La barca del farero. Sube y rema a donde quieras.' : 'La barca del farero. Con ella se llega al islote que hay mar adentro, detrás del templo.', 6500);
+    if (!story.busy && Math.hypot(p.x - r.x, p.z - r.z) < 7 && a > 40) hint('boat', story.has.includes('B') ? 'La barca del farero. Sube y rema a donde quieras.' : 'La barca del farero. Mar adentro, detrás del templo, brilla una luz verde: con ella se llega.', 6500);
   },
 };
 
@@ -8203,6 +8264,11 @@ const isle = {
     // Faroles de piedra a los lados del camino, con un fuego que nadie enciende
     const F = []; for (const [x, z] of [[-2.1, 4.3], [2.1, 4.5]]) { const m = at(x, z), f = (...a) => m.clone().multiply(mat4(...a)); block(.62, .3, .62, f(0, .05, 0), .03, 41); S.push(prep(new THREE.CylinderGeometry(.12, .15, .75, 12), f(0, .55, 0))); block(.5, .12, .5, f(0, .96, 0), .02, 43, false); for (const s of [-1, 1]) for (const t of [-1, 1]) S.push(prep(new THREE.BoxGeometry(.08, .3, .08), f(s * .16, 1.16, t * .16))); S.push(prep(erode(new THREE.CylinderGeometry(.09, .42, .26, LEAN ? 8 : 16, 2), .02, 2, 47), f(0, 1.43, 0, Math.PI / 4)), prep(new THREE.SphereGeometry(.08, 10, 8), f(0, 1.6, 0))); wall(SHAPE.cyl(.85, t => t < -.6 ? .34 : .25), f(0, .8, 0), { mat: 'stone', firm: true }); F.push(prep(new THREE.SphereGeometry(.085, 12, 10).scale(1, 1.5, 1), f(0, 1.15, 0))); if (x > 0) this.lamp.setFromMatrixPosition(f(0, 1.25, .1)); }
     const fire = this.fire = new THREE.Mesh(merge(F), shader(`void main(){vec3 p=position;p.x+=sin(uTime*6.+p.y*20.)*.012;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`, `uniform float uWarm;void main(){float f=.85+.15*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(.30,1.25,1.10),vec3(1.6,.82,.34),uWarm)*f*1.25,1.);}`, { uWarm: this.u.uWarm })); scene.add(fire);
+    { // el farol se ve desde lejos: es la luz que hay que seguir remando
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([this.lamp.x, this.lamp.y - .1, this.lamp.z], 3));
+      const w = this.glint = new THREE.Points(g, shader(`uniform float uPx;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);float l=-m.z;vA=smoothstep(14.,50.,l)*(.88+.12*sin(uTime*7.3)*sin(uTime*3.1));m.xyz*=1.-min(1.5/max(l,3.),.5);gl_Position=projectionMatrix*m;gl_PointSize=vA>0.?clamp(uPx*3.6/max(l,.1),uPx*.026,uPx*.12):0.;}`,
+        `uniform float uWarm;varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(mix(vec3(.16,1.,.80),vec3(1.,.60,.24),uWarm)*vA*(exp(-r*r*80.)*2.6+exp(-r*r*9.)*.30)*max(1.-r,0.),1.);}`, { uWarm: this.u.uWarm }, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); w.frustumCulled = false; w.renderOrder = 5; scene.add(w); layers.particles.push(w);
+    }
     // Rocas que cierran el lado norte y algunas sueltas en la orilla
     [[-6.8, -7.4, 2.3], [-2.6, -9.2, 2.9], [2.6, -9.0, 2.2], [7.0, -7.0, 2.7], [11.4, -4.2, 1.5], [-11.6, -3.4, 1.9], [-10.4, 5.2, 1.0], [6.6, 8.6, .8], [-5.6, 9.2, .7], [14.6, 3.6, .9]].forEach(([x, z, s], i) => { const g = erode(new THREE.IcosahedronGeometry(1, LEAN ? 4 : 8).scale(s, s * (.8 + .5 * h3(i, 2, 7)), s * (.75 + .4 * h3(i, 4, 1))), s * .5, 1.15 / s, i * 5 + 60), m = at(x, z, s * .1, h3(i, 9, 9) * 6); wall(SHAPE.rock(g), m); S.push(prep(g, m)); });
     // Poste de amarre, en la playa que mira al templo
@@ -8226,7 +8292,7 @@ const isle = {
   reset() { this.heard = false; this.here = this.calm = 0; },
   update(dt) {
     const c = camera.position, d = this.far(c.x, c.z), t = U.uTime.value, warm = story.has.includes('E'); this.ring = Math.max(0, this.ring - dt); this.calm = Math.max(0, this.calm - dt);
-    for (const m of this.small) m.visible = d < 70; this.fire.visible = d < 130;
+    for (const m of this.small) m.visible = d < 70; this.fire.visible = d < 260;
     this.sv += (-22 * this.swing - .55 * this.sv) * dt; this.swing += this.sv * dt; if (d < 70) this.piv.quaternion.copy(this.q0).multiply(_hq.setFromAxisAngle(this.ax ||= V3(1, 0, 0), this.swing * .6 + breeze.x * .02 * U.uStorm.value * Math.sin(t * 2.3)));
     this.u.uWarm.value += ((warm ? 1 : 0) - this.u.uWarm.value) * (1 - Math.exp(-dt * .5)); const lit = story.has.includes('G') ? .5 : .28; this.u.uLit.value = lit + (this.u.uLit.value - lit) * Math.exp(-dt * .25);
     if (d < 46) { const i = Q.lamps - 1, w = this.u.uWarm.value, k = smooth(46, 34, d) * (.93 + .07 * Math.sin(t * 7.3 + Math.sin(t * 3.1) * 2)); U.uLamp.value[i].set(this.lamp.x, this.lamp.y, this.lamp.z, 2.8 * k); U.uLampC.value[i].set(lerp(.22, 1, w), lerp(.95, .62, w), lerp(.85, .28, w)); }
@@ -8235,7 +8301,7 @@ const isle = {
     const s = U.uStorm.value, on = d < 20 && !player.sit?.row; this.here = on ? this.here + dt : 0;
     if (on && this.here > 5 && !weather.on && !this.calm) { if (weather.mode === 'auto') { weather.on = true; weather.t = 130; this.calm = 200; if (!story.busy) story.tell(['El cielo se cierra. La lluvia viene hacia el islote.', 5000]); } else hint('clear', 'Lo que ronda este islote solo viene con la lluvia. En la pausa puedes traer la tormenta.', 7000); }
     if (d < 45 && weather.on && weather.mode === 'auto' && ghost.known < 4) weather.t = Math.max(weather.t, 20);
-    if (s < .3) this.heard = false; else if (s > .85 && !this.heard && d > 60 && !story.has.includes('B') && !story.busy && U.uUnder.value < .5 && aid.is.goal) { this.heard = true; snd.bones(this.gate); story.tell(['Entre la lluvia llega un canto roto, de más allá del templo. Viene del islote.', 6000]); }
+    if (s < .3) this.heard = false; else if (s > .85 && !this.heard && d > 60 && !story.has.includes('B') && !story.busy && U.uUnder.value < .5 && aid.is.goal) { this.heard = true; snd.bones(_t.subVectors(this.gate, c).setLength(50).add(c)); story.tell(['Entre la lluvia llega un canto roto, de más allá del templo. Viene del islote.', 6000]); }
   },
 };
 
@@ -8955,7 +9021,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=252').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=253').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -8977,7 +9043,6 @@ const cloud = {
     $('cloudgo').hidden = !!u; $('cloudgo').disabled = !!wait; $('cloudgo').lastChild.textContent = wait ? 'Preparando…' : 'Continuar con Google'; for (const i of ['cloudout', 'cloudwipe']) { $(i).hidden = !u; $(i).disabled = this.busy; }
   },
   init() {
-    if (!/^(localhost|127\.)/.test(location.hostname) && !/[?&]nube\b/.test(location.search)) { $('bCloud').hidden = true; return; }   // escondida hasta probar la entrada de verdad: se ve con ?nube
     const d = $('cloud'); $('bCloud').onclick = () => { this.note = ''; this.draw(); d.showModal(); (this.user ? $('cloudx') : $('cloudgo')).focus({ preventScroll: true }); this.load(); this.draw(); };   // se carga ya: si no, el navegador bloquea la ventana de Google por tardar
     $('cloudgo').onclick = () => this.enter(); $('cloudout').onclick = () => this.leave(); $('cloudx').onclick = () => d.close(); $('cloudwipe').onclick = () => { if (!this.sure) { $('cloudwipe').textContent = 'No se puede deshacer. Toca otra vez'; this.sure = setTimeout(() => this.calm(), 5000); return; } this.calm(); this.wipe(); };
     d.addEventListener('click', e => e.target === d && d.close()); d.addEventListener('close', () => { this.calm(); $('bCloud').focus({ preventScroll: true }); }); for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => e.stopPropagation());
@@ -9061,7 +9126,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":252,"nuevo":["La barca del farero ya se puede remar: súbete con E o con el botón. Si está en la arena, sube la marea.","Una isla nueva detrás del templo: el islote de los huesos, donde los pescadores enterraban a las ballenas. Solo se llega en barca, porque la corriente devuelve a quien nada.","El islote tiene una piedra que cuenta su historia y una campana que puedes tocar."],"mejorado":["El bake-kujira ahora ronda ese islote. La lluvia llega cuando lo pisas, y con ella, la ballena de hueso."]}], mine: +'252', ingame: false,
+  list: [{"v":253,"nuevo":["Entrar con Google, si quieres, desde el menú principal: tu partida se guarda en la nube y la sigues en otro equipo."],"mejorado":["El islote de los huesos está mucho más lejos, mar adentro. Rema hacia la luz verde que brilla detrás del templo.","Las canicas, con física nueva: ruedan cuesta abajo, giran, rebotan distinto en piedra, madera, metal, cristal y arena, y chocan entre ellas.","En el agua se hunden con el golpe y vuelven a flote. Si caen en la barca, se quedan dentro y viajan contigo."]}], mine: +'253', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9084,7 +9149,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'252', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'253', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -9279,7 +9344,7 @@ function autofocus(dt) {
 }
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); breeze.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
-  phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
+  phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H); syncStones(phys / H);
   updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); isle.update(dt); bottles.update(dt); carvings.update(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
