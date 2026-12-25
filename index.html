@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.50<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.51<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.50</p><!--Versión 250<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.51</p><!--Versión 251<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6423,11 +6423,11 @@ function applyGfx() {
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
 /** ¿Las cinco calidades dan 30 FPS clavados y al procesador le sobra tiempo? Entonces el tope lo pone el sistema (ahorro de batería), no el juego. */
-const capped = R => R?.length === 5 && R.every(r => r.fps >= 28 && r.fps <= 31 && r.low >= 27 && r.cpu < 16);
-const gfx = { best: LITE ? 'smooth' : TOP ? 'high' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, get p() { return GFX[this.name]; },
+const capped = b => b?.R?.length === 5 && (b.base ? b.base.idle <= 33 : b.R.every(r => r.fps >= 28 && r.fps <= 31 && r.low >= 27 && r.cpu < 16));   // base: lo que da la pantalla sin dibujar nada; las pruebas viejas no lo traen
+const gfx = { best: LITE ? 'smooth' : TOP ? 'high' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, free: false, get p() { return GFX[this.name]; },
   /** Escalón de nitidez con el que empieza: el que midió la prueba de rendimiento o el del perfil. */
   get first() { return this.fit[this.name] ?? this.p.start ?? (LOW ? 3 : 0); } };
-try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === TIER && GFX[b.best] && !capped(b.R)) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
+try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === TIER && GFX[b.best] && !capped(b)) { gfx.free = b.base?.idle > 50; gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
 gfx.name = gfx.best; try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
@@ -8621,32 +8621,40 @@ const bench = {
   },
   /** La mejor calidad que se mantiene fluida; si ninguna llega, la más bonita entre las que van igual de rápido que la mejor. */
   choose(R) { const ok = R.filter(r => r.fps >= 55 && r.low >= 40), top = Math.max(...R.map(r => r.fps)); return (ok.at(-1) || R.filter(r => r.fps >= top * .95).at(-1)).g; },
-  get cap() { return !this.on && capped(this.last?.R); },
+  get cap() { return !this.on && capped(this.last); },
+  /** Antes de las calidades: la pantalla sin dibujar nada (tope del sistema) y el juego en miniatura (lo que cuesta aunque no haya píxeles). */
+  get idle() { return this.on && this.i < 0 && this.step === 0; },
+  probe(ms) {
+    this.t += ms / 1000; const warm = this.step ? 1.2 : .5; if (this.t < warm) return; this.ms.push(ms); if (this.t < warm + 1.6) return;
+    const f = Math.round(this.ms.length * 1000 / this.ms.reduce((a, b) => a + b, 0)); this.t = 0; this.ms = []; if (this.step) { this.base.mini = f; return this.next(); }
+    this.base = { idle: f }; this.step = 1; setGfx('smooth', false); governor.hold = 1e9; view.scale = .2; resize();
+  },
   start() {
-    this.on = true; this.was = gfx.name; this.L = Object.keys(gfxMenu.names); this.cur = []; this.i = -1; this.fast = 1e9; navigator.wakeLock?.request('screen').then(l => { if (this.on) this.lock = l; else l.release(); }, () => { /* la pantalla puede apagarse */ }); this.next(); $('benchx').focus({ preventScroll: true });
+    this.on = true; this.was = gfx.name; this.L = Object.keys(gfxMenu.names); this.cur = []; this.i = -1; this.step = 0; this.t = 0; this.ms = []; this.fast = 1e9; navigator.wakeLock?.request('screen').then(l => { if (this.on) this.lock = l; else l.release(); }, () => { /* la pantalla puede apagarse */ }); this.draw(); $('benchx').focus({ preventScroll: true });
   },
   next() { this.i++; this.t = 0; this.ms = []; this.cpu = []; if (this.i >= this.L.length) return this.end(); setGfx(this.L[this.i], false); governor.hold = .6; this.draw(); },
   stop() { if (!this.on) return; this.on = false; this.lock?.release(); this.lock = null; taa.reset = true; setGfx(this.was, false); },
   end() {
-    const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), cap = capped(R), best = cap ? this.was : this.choose(R);
-    this.last = { low: TIER, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; if (!cap) { gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; } this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
+    const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), base = this.base, cap = capped({ R, base }), best = cap ? this.was : this.choose(R);
+    this.last = { low: TIER, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R, base }; gfx.free = base.idle > 50; if (!cap) { gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; } this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
     this.draw(); $('benchgo').focus({ preventScroll: true });
   },
   /** ms: tiempo entre imágenes · cpu: lo que tardó el procesador en prepararla. */
   tick(ms, cpu) {
     if (!this.on) return; if (ms > 1000) { this.t = 0; this.ms = []; this.cpu = []; governor.hold = .6; return; }   // la pestaña estuvo oculta: esta calidad se repite
+    if (this.i < 0) return this.probe(ms);
     this.t += ms / 1000; const k = clamp(this.t / (this.WARM + this.MEAS)), li = $('benchl').children[this.i]; li.style.setProperty('--k', k.toFixed(3)); if (this.t < this.WARM) return;
     governor.hold = 1e9; this.ms.push(ms); this.cpu.push(cpu); if (this.t < this.WARM + this.MEAS) return;
     const S = [...this.ms].sort((a, b) => a - b), sum = a => a.reduce((x, y) => x + y, 0), W = S.slice(-Math.max(1, Math.round(S.length * .05))), mid = S[S.length >> 1];
     this.fast = this.i ? Math.max(this.fast, 1000 / mid) : 1000 / mid; this.cur.push({ g: this.L[this.i], fps: Math.round(S.length * 1000 / sum(S)), low: Math.round(W.length * 1000 / sum(W)), cpu: +(sum(this.cpu) / S.length).toFixed(1), i: governor.i, w: view.w, h: view.h }); this.next();
   },
   report() {
-    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : TOP ? 'celular potente' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
-      ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', this.cap ? 'Limitado a 30 FPS por el sistema: hay que repetirla sin ahorro de batería' : `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
+    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : TOP ? 'celular potente' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, ...(this.last.base ? [`Pantalla vacía: ${this.last.base.idle} FPS · juego en miniatura: ${this.last.base.mini} FPS`] : []), '',
+      ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', this.cap ? 'Limitado a 30 FPS por el sistema, no por el juego' : `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
   },
   draw() {
     const R = this.on ? this.cur : this.last?.R, done = !this.on && !!R, N = gfxMenu.names, b = this.last?.best; $('benchd').classList.toggle('done', done); $('benchd').classList.toggle('run', this.on);
-    $('benchm').textContent = this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : this.cap ? 'Algo limita este equipo a 30 FPS y no es el juego. Suele ser el ahorro de batería: quítalo y repite la prueba.' : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 40 segundos.';
+    $('benchm').textContent = this.on && this.i < 0 ? 'Midiendo tu pantalla. No toques nada.' : this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : this.cap ? 'El sistema limita este equipo a 30 FPS: hasta la pantalla vacía va así. Suele ser el ahorro de batería, o que está muy caliente.' : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 45 segundos.';
     $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && !this.cap && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
     this.rows(); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b || this.cap ? `Seguir con ${N[this.cap ? gfx.name : b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
   },
@@ -8741,7 +8749,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":250,"mejorado":["Los iPad y iPhone recientes se reconocen solos y cargan la versión para equipos potentes, sin escribir nada."]}], mine: +'250', ingame: false,
+  list: [{"v":251,"mejorado":["Optimizar rendimiento mide primero la pantalla vacía. Así se sabe si el límite lo pone tu equipo o el juego."]}], mine: +'251', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8764,7 +8772,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'250', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'251', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8906,7 +8914,7 @@ const governor = {
   get locked() { return this.cap >= 2; },
   tick(ms) {
     if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; this.a = 1e9; this.b = 0; return; }
-    this.acc += ms; this.n++; this.a = Math.min(this.a, ms); this.b = Math.max(this.b, ms); if (this.acc < 1000) return; const avg = this.acc / this.n, even = Math.abs(avg - 33.4) < 1.2 && this.b - this.a < 9 && this.cpu < 16; this.acc = this.n = 0; this.a = 1e9; this.b = 0;
+    this.acc += ms; this.n++; this.a = Math.min(this.a, ms); this.b = Math.max(this.b, ms); if (this.acc < 1000) return; const avg = this.acc / this.n, even = !gfx.free && Math.abs(avg - 33.4) < 1.2 && this.b - this.a < 9 && this.cpu < 16; this.acc = this.n = 0; this.a = 1e9; this.b = 0;
     const G = gfx.p, g = this.locked ? { ...G, ms: Math.max(G.ms, 35.5), up: 34.6 } : G, low = this.steps.findLastIndex(s => s >= g.floor);
     if (this.locked) { if (avg < 28) { this.cap = 0; return; } }
     else if (!LITE && even && (this.i >= low || avg <= G.ms)) { if (++this.cap >= 2) { this.from = this.failed = -1; this.set(0); } return; } else this.cap = 0;
@@ -8964,7 +8972,7 @@ function simulate(dt) {
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
+  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (bench.idle) return bench.tick(raw, 0); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   const c = performance.now(); simulate(dt); sim.step(dt); renderFrame(ms / 1000); { const k = performance.now() - c; governor.cpu = lerp(governor.cpu, k, .1); bench.tick(raw, k); }
   tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt);
 }
