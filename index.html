@@ -76,7 +76,8 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 /* Optimizar rendimiento */
 #benchd #benchm{flex:none;margin-top:10px;line-height:1.4;min-height:2.8em}#benchl{list-style:none;margin:0;padding:0;display:grid;gap:2px}#benchl li{position:relative;display:flex;align-items:baseline;gap:12px;padding:9px 0 11px;transition:color .2s}#benchl li::before,#benchl li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}#benchl li::after{background:var(--glow);transform:scaleX(var(--k,0));transform-origin:0}
 #benchl b{flex:1;font:400 18px/1.25 var(--serif)}#benchl span{min-width:76px;text-align:right;font-variant-numeric:tabular-nums}#benchl small{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}#benchl li.now :is(b,span){color:var(--glow)}#benchl li.best :is(b,span){color:var(--brass)}#benchl li.best::after{background:var(--brass)}
-#benchd h3{margin:18px 0 4px}#benchhw{display:grid;margin:0}#benchhw div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}#benchhw dt{color:var(--dim)}#benchhw dd{margin:0;text-align:right}#benchn{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.4}
+#benchd h3{margin:18px 0 4px}#benchhw{display:grid;margin:0}#benchhw div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}#benchhw dt{color:var(--dim)}#benchhw dd{margin:0;text-align:right}#benchhw input{width:min(190px,46vw);padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:#efe6d212;color:var(--bone);font:inherit;text-align:right}#benchhw input::placeholder{color:var(--dim);opacity:.7}#benchhw div:has(input){align-items:center;padding:3px 0}@media (pointer:coarse){#benchhw input{font-size:16px;min-height:40px}}
+#benchn{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.4}
 #benchd .cta{flex:none;margin:0;display:flex;flex-wrap:wrap;gap:8px}#benchd .cta .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}#benchd.done #benchgo{flex-basis:100%}
 @media (max-height:480px){#benchd #benchm{margin-top:4px;min-height:0;font-size:14px}#benchl{grid-template-columns:1fr 1fr;column-gap:24px}#benchl li{padding:4px 0 6px}#benchd.done #benchgo{flex-basis:auto}#benchd .cta .btn{min-height:42px}}
 /* Ayuda (y Canto libre, con el mismo formato): cuánto guía el juego y con qué se maneja. Las dos hojas ocupan el mismo hueco para que el panel no salte */
@@ -284,7 +285,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.38<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.39<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -422,7 +423,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.38</p><!--Versión 238<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.39</p><!--Versión 239<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4816,11 +4817,14 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(pointer:coarse)').matches || (Math.min(innerWidth, innerHeight) < 500 && !matchMedia('(pointer:fine)').matches);   // una ventana pequeña en el PC no es un celular
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-/** Nombre de la tarjeta gráfica, si el navegador lo dice. */
-const GPU = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return String(s || ''); } catch { return ''; } })();
+/** Lo que el usuario escribió de su equipo (gpu, cpu, mem, model) cuando el navegador lo oculta. */
+const MINE = (() => { try { return JSON.parse(localStorage.getItem('marea-hw')) || {}; } catch { return {}; } })();
+/** Nombre de la tarjeta gráfica, si el navegador lo dice. Brave contesta solo «Brave»: entonces vale lo que haya escrito el usuario. */
+const GPU_SEEN = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /^(brave|webkit webgl|mozilla)?$/i.test(String(s || '').trim()) ? '' : String(s); } catch { return ''; } })();
+const GPU = GPU_SEEN || String(MINE.gpu || '');
 /* Tres equipos de referencia: PC con RTX 4070 Ti, celular con Mali-G57 MC2 (realme 12 5G) y mini PC con Intel HD 4200 (SOYO).
    LITE es el PC flojo: lleva la isla ligera del celular con sus propios perfiles. Si no se sabe la gráfica, lo decide governor midiendo. */
-const STRONG = !MOBILE && /RTX|RX [6-9]\d{3}/.test(GPU);
+const STRONG = !MOBILE && /RTX|RX ?[6-9]\d{3}/i.test(GPU);
 const WEAK = !MOBILE && !STRONG && (/(^|[^U])HD Graphics|SwiftShader|llvmpipe|Basic Render/i.test(GPU) || (() => { try { return localStorage.getItem('marea-lite') === '1'; } catch { return false; } })());
 const LOW = params.get('q') ? params.get('q') === 'low' : MOBILE || WEAK, LITE = LOW && !MOBILE;
 
@@ -8176,13 +8180,18 @@ const bench = {
   get open() { return $('benchd').open; },
   /** Paseo de cámara a la altura de los ojos, desde la orilla: hierba, agua, templo y cielo, igual en cada calidad. */
   view(q) { const x = 0, z = 36.5; q.position.set(x, Math.max(groundAt(x, z), U.uTide.value) + 1.68, z); q.quaternion.setFromEuler(_e.set(-.02, Math.sin(this.t / this.MEAS * 6.283) * (CALM ? .25 : .8), 0)); },
-  gpu() { const p = GPU.replace(/^ANGLE \(/, '').split(', '); return ((GPU.startsWith('ANGLE') ? p[1] : GPU) || 'el navegador no la dice').replace(/ \(0x.*| Direct3D.*|\)$/g, '').trim(); },
-  /** Lo que el navegador cuenta del equipo; algunos, como Brave, cambian hilos y memoria por privacidad. */
+  gpu() { const p = GPU.replace(/^ANGLE \(/, '').split(', '); return (GPU.startsWith('ANGLE') ? p[1] || GPU : GPU).replace(/ \(0x.*| Direct3D.*|\)$/g, '').trim(); },
+  /** Tamaño real de la pantalla: el zoom de la página infla la cuenta, así que se busca el zoom que da un ancho de monitor conocido. */
+  size() {
+    const r = devicePixelRatio || 1, w = screen.width * r, z = MOBILE ? 1 : [1, 1.1, .9, 1.25, .8, .75, 1.5, .67, 1.75, .5, 2, 2.5, 3].find(z => [1280, 1366, 1440, 1600, 1680, 1920, 2560, 2880, 3440, 3840, 5120].some(m => Math.abs(w / z - m) < m * .002)) || 1;
+    return `${Math.round(w / z)} × ${Math.round(screen.height * r / z)}`;
+  },
+  /** Lo que el navegador cuenta del equipo, [nombre, valor, dato que escribe el usuario si el navegador lo oculta]; algunos, como Brave, cambian hilos y memoria por privacidad. */
   hw() {
     const n = navigator, u = n.userAgent, b = n.brave ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Otro', v = (u.match(/(?:Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/) || [])[1];
-    const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', r = devicePixelRatio || 1, m = this.more.model;
-    return [['Equipo', [m, os + (os === 'Android' && this.more.platformVersion ? ` ${parseInt(this.more.platformVersion)}` : '')].filter(Boolean).join(' · ')], ['Gráfica', this.gpu()], ['Procesador', n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], ['Memoria', n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
-      ['Pantalla', `${Math.round(screen.width * r)} × ${Math.round(screen.height * r)}${this.last?.hz ? ` a ${this.last.hz} Hz` : ''}`], ['Navegador', `${b}${v ? ` ${v}` : ''}`]].filter(x => x[1]);
+    const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', m = this.more.model, hid = !GPU_SEEN, my = k => String(MINE[k] || '');
+    return [['Sistema', os + (os === 'Android' && parseInt(this.more.platformVersion) ? ` ${parseInt(this.more.platformVersion)}` : '')], MOBILE && (m || hid) ? ['Modelo', m || my('model'), !m && 'model'] : ['', ''], hid ? ['Gráfica', my('gpu'), 'gpu'] : ['Gráfica', this.gpu()], hid ? ['Procesador', my('cpu'), 'cpu'] : ['Procesador', n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], hid ? ['Memoria', my('mem'), 'mem'] : ['Memoria', n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
+      ['Pantalla', `${this.size()}${this.last?.hz ? ` a ${this.last.hz} Hz` : ''}`], ['Navegador', `${b}${v ? ` ${v}` : ''}`]].filter(x => x[1] || x[2]);
   },
   /** La mejor calidad que se mantiene fluida; si ninguna llega, la más bonita entre las que van igual de rápido que la mejor. */
   choose(R) { const ok = R.filter(r => r.fps >= 55 && r.low >= 40), top = Math.max(...R.map(r => r.fps)); return (ok.at(-1) || R.filter(r => r.fps >= top * .95).at(-1)).g; },
@@ -8205,14 +8214,20 @@ const bench = {
     this.fast = this.i ? Math.max(this.fast, 1000 / mid) : 1000 / mid; this.cur.push({ g: this.L[this.i], fps: Math.round(S.length * 1000 / sum(S)), low: Math.round(W.length * 1000 / sum(W)), cpu: +(sum(this.cpu) / S.length).toFixed(1), i: governor.i, w: view.w, h: view.h }); this.next();
   },
   report() {
-    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b]) => `${a}: ${b}`), `Isla: ${LITE ? 'ligera de PC' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
+    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
       ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
   },
   draw() {
     const R = this.on ? this.cur : this.last?.R, done = !this.on && !!R, N = gfxMenu.names, b = this.last?.best; $('benchd').classList.toggle('done', done); $('benchd').classList.toggle('run', this.on);
     $('benchm').textContent = this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 40 segundos.';
     $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
-    aid.list($('benchhw'), this.hw()); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b ? `Seguir con ${N[b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
+    this.rows(); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b ? `Seguir con ${N[b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
+  },
+  /** Datos del equipo; los que el navegador oculta son casillas para escribirlos. */
+  rows() {
+    const H = this.hw(), eg = { gpu: MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti', cpu: MOBILE ? 'Ej.: Dimensity 6100+' : 'Ej.: i5-13500', mem: 'Ej.: 16 GB', model: 'Ej.: realme 12 5G' }; aid.list($('benchhw'), H);
+    H.forEach(([a, b, k], i) => { if (!k) return; const e = document.createElement('input'), dd = $('benchhw').children[i].lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = eg[k]; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a); e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } }; dd.className = ''; dd.replaceChildren(e); });
+    $('benchn').textContent = H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
   },
   init() {
     const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === LOW && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
@@ -8299,7 +8314,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":238,"nuevo":["Optimizar rendimiento, en el menú principal: prueba las cinco calidades en tu equipo, mide los FPS y te propone la mejor. El informe se puede copiar.","En el celular también se elige la fuerza: mantén el dedo, apunta y suelta. El aro rodea el dedo y el número sale aparte, para que no los tapes. Otro dedo cancela el tiro."],"mejorado":["La fuerza se nota también al apuntar lejos: floja cae cerca y fuerte cruza la laguna.","Las canicas y sus salpicaduras se ven de lejos.","Mientras cargas el tiro puedes seguir apuntando."]}], mine: +'238', ingame: false,
+  list: [{"v":239,"mejorado":["En Optimizar rendimiento, si tu navegador oculta la gráfica, el procesador o la memoria, puedes escribirlos tú y salen en el informe. El juego también los usa para elegir la calidad."],"corregido":["El tamaño de la pantalla salía mal al tener zoom en la página."]}], mine: +'239', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8322,7 +8337,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'238', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'239', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
