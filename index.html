@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.64<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.65<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.64</p><!--Versión 264<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.65</p><!--Versión 265<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -9352,13 +9352,13 @@ const concert = {
 const duet = {
   on: false, lv: 0, state: 'off', seq: [], k: 0, i: 0, t: 0, idle: 0, miss: 0, round: 0, lives: 0, best: [0, 0, 0, 0, 0], was: null,
   /* from/to: notas al empezar y como máximo · grow: melodías hasta alargarse · beat: segundos por nota · leap: salto mayor · swing: cuánto juega con el ritmo
-     lives: fallos (0: sin límite) · help: segundos hasta señalar la campana · limit: segundos por nota · blind: solo se ilumina la primera · again: se puede volver a escuchar */
+     lives: fallos (0: sin límite) · help: segundos hasta señalar la campana · limit: segundos por nota · blind: solo se ilumina la primera, salvo tras un fallo · again: se puede volver a escuchar */
   levels: [
     { name: 'Calma', about: 'Para escuchar sin prisa.', from: 3, to: 6, grow: 3, beat: .95, leap: 1, swing: 0, lives: 0, help: 5, again: true },
     { name: 'Brisa', about: 'Un poco más largas.', from: 3, to: 8, grow: 3, beat: .8, leap: 2, swing: .15, lives: 5, help: 10, again: true },
     { name: 'Marea', about: 'Con más ritmo y sin pistas.', from: 4, to: 10, grow: 2, beat: .66, leap: 3, swing: .35, lives: 4, again: true },
     { name: 'Oleaje', about: 'Rápidas, con saltos y a contrarreloj.', from: 5, to: 12, grow: 2, beat: .54, leap: 4, swing: .5, lives: 3, limit: 6 },
-    { name: 'Tormenta', about: 'Casi todo de oído.', from: 5, to: 14, grow: 2, beat: .5, leap: 5, swing: .6, lives: 2, limit: 5, blind: true },
+    { name: 'Tormenta', about: 'De oído. Si fallas, te enseña las campanas.', from: 3, to: 9, grow: 3, beat: .7, leap: 2, swing: .3, lives: 4, limit: 10, blind: true, again: true },
   ],
   get is() { return this.levels[this.lv]; },
   get size() { const L = this.is; return Math.min(L.to, L.from + Math.floor(this.round / L.grow)); },
@@ -9383,7 +9383,7 @@ const duet = {
   rows(L = this.is) {
     return [
       ['Notas por melodía', `De ${L.from} a ${L.to}`], ['Ritmo', L.beat > .9 ? 'Lento' : L.beat > .7 ? 'Tranquilo' : L.beat > .6 ? 'Animado' : L.beat > .52 ? 'Rápido' : 'Muy rápido'], ['Vidas', L.lives ? `${L.lives}` : 'Sin límite'],
-      ['Tiempo por nota', L.limit ? `${L.limit} segundos` : 'Sin límite'], ['Campanas que se iluminan', L.blind ? 'Solo la primera' : 'Todas'], ['Pista si dudas', L.help ? `A los ${L.help} segundos` : ''], ['Volver a escucharla', L.again ? 'Sí' : ''],
+      ['Tiempo por nota', L.limit ? `${L.limit} segundos` : 'Sin límite'], ['Campanas que se iluminan', L.blind ? 'La primera; todas si fallas' : 'Todas'], ['Pista si dudas', L.help ? `A los ${L.help} segundos` : ''], ['Volver a escucharla', L.again ? 'Sí' : ''],
     ];
   },
   paint() {
@@ -9428,7 +9428,7 @@ const duet = {
     if (this.state === 'listen' && !this.k && song.sunk(bells)) this.t = Math.max(this.t, .4);   // la marea aún se retira
     this.t -= dt; if (this.t > 0) return; if (this.state === 'rest') return this.listen(.3);
     if (this.state === 'over') { const n = this.round, top = this.keep(); this.state = 'done'; return this.open(`Seguiste ${n} ${n === 1 ? 'melodía' : 'melodías'} en ${this.is.name}. ` + (top ? '¡Es tu nuevo récord!' : `Tu récord es ${this.best[this.lv]}.`)); }
-    if (this.state !== 'listen') return; const L = this.is; if (this.k < this.seq.length) { const { b, d } = this.seq[this.k], s = d * L.beat * Math.max(.78, .985 ** this.round); if (this.k && L.blind) snd.sing(whale.obj.position, b.freq, s * .92); else song.show(b, s * .92); this.k++; this.t = s; return; }
+    if (this.state !== 'listen') return; const L = this.is; if (this.k < this.seq.length) { const { b, d } = this.seq[this.k], s = d * L.beat * Math.max(.78, .985 ** this.round); if (this.k && L.blind && !this.miss) snd.sing(whale.obj.position, b.freq, s * .92); else song.show(b, s * .92); this.k++; this.t = s; return; }
     this.state = 'repeat'; this.idle = 0; this.i = 0; this.draw();
   },
   init() {
@@ -9567,7 +9567,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=264').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=265').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9776,7 +9776,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":264,"mejorado":["El botón «Volver a la portada» ahora se llama «Menú principal», en la pausa, en Canto libre y en la Ayuda."]}], mine: +'264', ingame: false,
+  list: [{"v":265,"mejorado":["Canto libre, Tormenta: ya no es tan difícil. Empieza con melodías de 3 notas, más lentas y con saltos cortos, y tienes 4 vidas y 10 segundos por nota.","En Tormenta puedes volver a escuchar la melodía y, si fallas, la ballena te la repite iluminando todas las campanas."]}], mine: +'265', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9799,7 +9799,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'264', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'265', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
