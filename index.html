@@ -332,7 +332,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.71<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.72<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -512,7 +512,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.71</p><!--Versión 271<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.72</p><!--Versión 272<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5547,46 +5547,6 @@ function buildTemple() {
   astro.group.add(astro.core);
 }
 
-/* ── Faro con haz volumétrico ── */
-const light = { on: true, power: 1, angle: 2.2, head: new THREE.Group(), cones: null };
-function buildLighthouse() {
-  // Sillares curvos bajo la pintura: se desconcha en juntas y cerca del suelo, y el agua deja churretes
-  SURF.tower = `
-    vec2 ax=P.xz-vec2(${LIGHTHOUSE.x.toFixed(4)},${LIGHTHOUSE.z.toFixed(4)});float R=length(ax),an=atan(ax.x,ax.y),up=P.y-(${LIGHTHOUSE.y.toFixed(4)}),wal=1.-smoothstep(.55,.8,abs(Nw.y));
-    vec3 T=vec3(ax.y,0.,-ax.x)/max(R,.01),g3;float fw=max(length(dFdx(P)),length(dFdy(P)));
-    vec4 a=triN(P,w,.23,g1),b=triN(P,w,1.5,g2),d=triN(P,w,6.5,g3);
-    float row=floor(up/.44),x=(an/6.28318+.5)*16.+.5*mod(row,2.)+hash1(vec2(row,2.))*.3,id=mod(floor(x),16.),fx=fract(x),fy=fract(up/.44);
-    vec2 ds=vec2(min(fx,1.-fx)*6.28318*R/16.,min(fy,1.-fy)*.44);float e=min(ds.x,ds.y)+(d.r-.5)*.008,joint=mix(1.,smoothstep(.003,.014+fw,e),wal/(1.+fw*14.)),bev=(1.-smoothstep(.004,.035,e))*wal;
-    float h1=hash1(vec2(id,row));
-    float edge=(P.y-1.2)/5.6+(b.r-.5)*.006,band=smoothstep(.5-fw*.1-.001,.5+fw*.1+.001,fract(edge))*(1.-smoothstep(1.-fw*.2-.002,1.,fract(edge)));
-    float str=textureLod(tN,vec2((an/6.28318+.5)*9.,up*.045),clamp(log2(max(fw*370.,1.)),0.,9.)).r,low=smoothstep(2.6,.1,up),rust=smoothstep(8.2,11.2,up)*smoothstep(.52,.70,str);
-    vec3 c=mix(vec3(.62,.595,.53),vec3(.375,.070,.045),band)*(.90+.16*h1)*(.84+.32*a.r)*(.90+.20*d.r);
-    c*=mix(1.,.70,smoothstep(.50,.72,str)*.75);c=mix(c,vec3(.27,.13,.06),rust*.45);
-    float v=b.r*.62+d.r*.38,cut=.685-.13*smoothstep(.50,.72,a.r)-.075*low-.055*(1.-smoothstep(.0,.05,e))*wal;
-    float chip=smoothstep(cut-.004-fw*.12,cut+.010+fw*.12,v),lip=smoothstep(cut-.035,cut,v)*(1.-chip);
-    vec3 st=mix(vec3(.215,.205,.185),vec3(.36,.33,.275),h1)*(.62+.72*d.r);c=mix(c*(1.+.10*lip),st,chip);
-    c*=mix(.56,1.,joint);c=mix(c,vec3(.055,.075,.035)*(.6+.8*d.r),low*smoothstep(.50,.68,a.r*.6+b.r*.5)*.65);
-    diffuseColor.rgb=c;rough=mix(.62,.90,max(chip,1.-joint));porous=.6;
-    vec2 gr=vec2(fx<.5?-1.:1.,fy<.5?-1.:1.)*-bev*.55*(ds.x<ds.y?vec2(1.,0.):vec2(0.,1.));
-    bump=(T*gr.x+vec3(0.,gr.y,0.)+g2*mix(.10,.42,chip)+g3*mix(.12,.46,chip)+g2*lip*.5)/(1.+fw*22.);`;
-  const { x, y, z } = LIGHTHOUSE, P = [[0, 0], [2.3, 0], [2.2, .5], [1.95, .7], [1.32, 11], [1.75, 11.3], [1.75, 11.55], [0, 11.55]].map(q => new THREE.Vector2(...q));
-  add(new THREE.Mesh(prep(new THREE.LatheGeometry(P, 96), mat4(x, y - .2, z)), pbr('tower')));
-  const M = [prep(new THREE.LatheGeometry([[1.25, 0], [1.3, .12], [.9, .7], [.12, 1.15], [.05, 1.9], [0, 1.9]].map(q => new THREE.Vector2(...q)), 32), mat4(x, y + 13, z))];
-  for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; M.push(prep(new THREE.CylinderGeometry(.03, .03, 1.7, 10), mat4(x + Math.sin(a) * 1.08, y + 12.2, z + Math.cos(a) * 1.08)), prep(new THREE.CylinderGeometry(.025, .025, .8, 10), mat4(x + Math.sin(a) * 1.68, y + 11.75, z + Math.cos(a) * 1.68))); }
-  M.push(prep(new THREE.TorusGeometry(1.68, .035, 12, 80).rotateX(Math.PI / 2), mat4(x, y + 12.15, z)));
-  add(new THREE.Mesh(merge(M), pbr('bronze')));
-  wall(SHAPE.cyl(5.75, t => t < -.88 ? 2.25 : lerp(1.95, 1.32, (t + .88) / 1.8)), mat4(x, y + 5.55, z)); solids.push({ x, z, r: 2.4, top: y + 12 }); light.pos = V3(x, y + 12.3, z);
-  light.head.position.copy(light.pos); scene.add(light.head);
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.42, 20, 14), shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `uniform float uOn;void main(){gl_FragColor=vec4(vec3(1.,.80,.50)*(.05+uOn*9.),1.);}`, { uOn: light.uOn = { value: 1 } }));
-  light.head.add(lamp);
-  const L = 105, cg = [0, Math.PI].map(r => new THREE.CylinderGeometry(.35, 9, L, 40, 1, true).translate(0, -L / 2, 0).rotateX(-Math.PI / 2 - .035).rotateY(r));
-  light.cones = new THREE.Mesh(THREE.mergeGeometries(cg), shader(`varying vec3 vN,vP;varying float vL;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vL=length(position)/${L}.;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
-    `varying vec3 vN,vP;varying float vL;uniform float uOn;void main(){vec3 v=normalize(cameraPosition-vP);float e=pow(abs(dot(normalize(vN),v)),2.6);
-      float n=texture2D(tN,vP.xz*.018+vec2(uTime*.006,vP.y*.03)).r;
-      gl_FragColor=vec4(vec3(1.,.82,.55)*e*pow(max(1.-vL,0.),2.2)*(.35+n)*.17*uOn*uFxP*smoothstep(1.,6.,distance(cameraPosition,vP)),1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-  light.cones.renderOrder = 6; light.head.add(light.cones); layers.particles.push(light.cones);
-}
-
 /* ── Hierba: una geometría instanciada, viento y pisadas en el vertex shader ── */
 function buildGrass() {
   const root = [], dat = [];
@@ -6155,7 +6115,7 @@ const home = { k: 0, lamp: V3(), boat: null, rope: null, post: V3(), rest: V3(),
 /** ¿Cae el punto sobre la casa, sus escalones o el banco? Ahí no crece hierba. */
 function onHome(x, z) {
   const dx = x - HOME.x, dz = z - HOME.z, c = Math.cos(HOME.ry), s = Math.sin(HOME.ry), a = dx * c - dz * s, b = dx * s + dz * c;
-  return Math.abs(a) < 2.8 && Math.abs(b) < 2.25 || Math.abs(a - .55) < .8 && b > 0 && b < 3.4 || Math.hypot(x - HOME.bench.x, z - HOME.bench.z) < .75;
+  return Math.abs(a) < 2.8 && Math.abs(b) < 2.25 || Math.abs(a - .55) < .8 && b > 0 && b < 3.4 || Math.hypot(x - HOME.bench.x, z - HOME.bench.z) < .75 || Math.hypot(x - 46.45, z + 14.67) < .85;   // lo último, el umbral del faro
 }
 /** Materiales para ver de cerca: mampostería por hiladas, sillar, tabla con su veta y tela con trama. */
 function homeSurfaces() {
@@ -6411,6 +6371,96 @@ function updateHome(dt) {
   if (mode === 'walk' && d < 9) hint('home', 'La casa del farero. La luz sigue encendida: ahora es la tuya.', 6000);
 }
 const _he = new THREE.Euler(0, 0, 0, 'YXZ');
+/* ── El faro: torre de sillares, puerta, ventanas, balcón sobre ménsulas, linterna de cristal con su lente y veleta ──
+   Se construye después de la casa porque comparte sus materiales (sillar y tabla). Nada aquí usa rnd(). */
+const light = { on: true, power: 1, angle: 2.2, head: new THREE.Group(), cones: null, vane: null };
+function buildLighthouse() {
+  // Sillares curvos bajo la pintura: se desconcha en juntas y cerca del suelo, y el agua deja churretes
+  SURF.tower = `
+    vec2 ax=P.xz-vec2(${LIGHTHOUSE.x.toFixed(4)},${LIGHTHOUSE.z.toFixed(4)});float R=length(ax),an=atan(ax.x,ax.y),up=P.y-(${LIGHTHOUSE.y.toFixed(4)}),wal=1.-smoothstep(.55,.8,abs(Nw.y));
+    vec3 T=vec3(ax.y,0.,-ax.x)/max(R,.01),g3;float fw=max(length(dFdx(P)),length(dFdy(P)));
+    vec4 a=triN(P,w,.23,g1),b=triN(P,w,1.5,g2),d=triN(P,w,6.5,g3);
+    float row=floor(up/.44),x=(an/6.28318+.5)*16.+.5*mod(row,2.)+hash1(vec2(row,2.))*.3,id=mod(floor(x),16.),fx=fract(x),fy=fract(up/.44);
+    vec2 ds=vec2(min(fx,1.-fx)*6.28318*R/16.,min(fy,1.-fy)*.44);float e=min(ds.x,ds.y)+(d.r-.5)*.008,joint=mix(1.,smoothstep(.003,.014+fw,e),wal/(1.+fw*14.)),bev=(1.-smoothstep(.004,.035,e))*wal;
+    float h1=hash1(vec2(id,row));
+    float edge=(P.y-1.2)/5.6+(b.r-.5)*.006,band=smoothstep(.5-fw*.1-.001,.5+fw*.1+.001,fract(edge))*(1.-smoothstep(1.-fw*.2-.002,1.,fract(edge)));
+    float str=textureLod(tN,vec2((an/6.28318+.5)*9.,up*.045),clamp(log2(max(fw*370.,1.)),0.,9.)).r,low=smoothstep(2.6,.1,up),rust=smoothstep(8.2,11.2,up)*smoothstep(.52,.70,str);
+    vec3 c=mix(vec3(.62,.595,.53),vec3(.375,.070,.045),band)*(.90+.16*h1)*(.84+.32*a.r)*(.90+.20*d.r);
+    c*=mix(1.,.70,smoothstep(.50,.72,str)*.75);c=mix(c,vec3(.27,.13,.06),rust*.45);
+    float v=b.r*.62+d.r*.38,cut=.685-.13*smoothstep(.50,.72,a.r)-.075*low-.055*(1.-smoothstep(.0,.05,e))*wal;
+    float chip=smoothstep(cut-.004-fw*.12,cut+.010+fw*.12,v),lip=smoothstep(cut-.035,cut,v)*(1.-chip);
+    vec3 st=mix(vec3(.215,.205,.185),vec3(.36,.33,.275),h1)*(.62+.72*d.r);c=mix(c*(1.+.10*lip),st,chip);
+    c*=mix(.56,1.,joint);c=mix(c,vec3(.055,.075,.035)*(.6+.8*d.r),low*smoothstep(.50,.68,a.r*.6+b.r*.5)*.65);
+    diffuseColor.rgb=c;rough=mix(.62,.90,max(chip,1.-joint));porous=.6;
+    vec2 gr=vec2(fx<.5?-1.:1.,fy<.5?-1.:1.)*-bev*.55*(ds.x<ds.y?vec2(1.,0.):vec2(0.,1.));
+    bump=(T*gr.x+vec3(0.,gr.y,0.)+g2*mix(.10,.42,chip)+g3*mix(.12,.46,chip)+g2*lip*.5)/(1.+fw*22.);`;
+  const { x, y, z } = LIGHTHOUSE, Y = y - .2, DOOR = -2.15, V2 = q => new THREE.Vector2(...q), fine = LEAN ? 0 : TOP ? 1 : 2, turn = [36, 56, 96][fine];   // DOOR: rumbo de la puerta, hacia el banco y la luna, lejos de la pared de la casa
+  const rad = h => 1.32 + .63 * Math.max(0, 1 - (h - .7) / 10.3) ** 1.35, lathe = (P, n = turn) => new THREE.LatheGeometry(P.map(V2), n), on = (h, a, d, ...r) => mat4(x + Math.sin(a) * d, Y + h, z + Math.cos(a) * d, a, ...r);
+  const T = [], S = [], M = [], W = [], G = [];
+  const block = (w, h, d, m, e = .018, R = 0) => { const k = n => fine ? Math.max(1, Math.ceil(n * (fine > 1 ? 7 : 4))) : 1; const g = new THREE.BoxGeometry(w, h, d, k(w), k(h), k(d)), p = g.attributes.position; if (R) for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (R + p.getY(i)) / R); S.push(prep(erode(g, e, 1.6, w * 7 + h * 3), m)); };   // R: dovela, en cuña hacia el centro del arco
+  const bar = (r, l, m, n = [6, 8, 12][fine]) => M.push(prep(new THREE.CylinderGeometry(r, r, l, n), m)), hoop = (R, r, h) => M.push(prep(new THREE.TorusGeometry(R, r, [5, 8, 10][fine], [40, 56, 80][fine]).rotateX(Math.PI / 2), mat4(x, Y + h, z)));
+  // Torre: arranca ancha y se afina en curva; arriba, un cordón y el antepecho de la linterna
+  { const P = [[2.04, -.2], [2.02, .5]]; for (let i = 0; i <= 14; i++) { const h = .7 + 10.1 * i / 14; P.push([rad(h), h]); } P.push([1.33, 10.82], [1.44, 10.86], [1.44, 10.96], [1.34, 11], [1.34, 11.4]); T.push(prep(lathe(P), mat4(x, Y, z)), prep(lathe([[1.13, 11.5], [1.13, 11.98], [1.2, 12], [1.2, 12.07], [0, 12.07]]), mat4(x, Y, z))); }
+  // Zócalo: dos hiladas de sillares, abiertas en la puerta
+  { const n = LEAN ? 18 : 22; for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) { const a = (i + r * .5) / n * 6.28319, o = Math.abs(Math.atan2(Math.sin(a - DOOR), Math.cos(a - DOOR))); if (o < .42) continue; const R = r ? 2.13 : 2.23; block(6.28319 * R / n * 1.03, r ? .3 : .55, .34, on(r ? .62 : .2, a, R - .03, 0, (i * .618 % 1 - .5) * .012), .022); } }
+  // Balcón: losa con moldura sobre ménsulas de dos piezas
+  S.push(prep(lathe([[1.3, 11.3], [1.72, 11.3], [1.84, 11.36], [2, 11.38], [2.03, 11.42], [2.03, 11.51], [1.98, 11.55], [1.05, 11.55]]), mat4(x, Y, z)));
+  { const n = LEAN ? 10 : 16; for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.28319; block(.17, .16, .62, on(11.22, a, 1.56), .008); block(.17, .17, .36, on(11.06, a, 1.45), .008); } }
+  { const n = LEAN ? 12 : 20, R = 1.9; for (let i = 0; i < n; i++) { const a = i / n * 6.28319; bar(i % 2 ? .017 : .027, .92, on(12.0, a, R)); if (i % 2 === 0) M.push(prep(new THREE.SphereGeometry(.05, [8, 10, 14][fine], [6, 8, 10][fine]), on(12.5, a, R))); } hoop(R, .03, 12.45); hoop(R, .016, 12.12); if (!LEAN) hoop(R, .016, 11.8); }
+  // Linterna: montantes, aros y cúpula con nervios, respiradero y pararrayos
+  for (let i = 0; i < 10; i++) bar(.028, 1.16, on(12.64, i / 10 * 6.28319, 1.08)); hoop(1.08, .03, 12.1); hoop(1.08, .018, 12.62); hoop(1.08, .035, 13.18);
+  const D = [[1.2, 0], [1.33, -.05], [1.36, .05], [1.24, .12], [1.14, .26], [.95, .47], [.7, .69], [.45, .87], [.27, .97], [.21, 1.03], [.21, 1.17], [.31, 1.2], [.31, 1.26], [.2, 1.31], [.06, 1.4], [.03, 1.5]]; M.push(prep(lathe([[0, .02], ...D, [.022, 2.9], [0, 2.95]], [30, 40, 64][fine]), mat4(x, Y + 13.2, z)), prep(new THREE.SphereGeometry(.13, 16, 12), mat4(x, Y + 14.78, z)));
+  if (!LEAN) for (let i = 0; i < 10; i++) { const a = (i + .5) / 10 * 6.28319, c = new THREE.CatmullRomCurve3(D.slice(3, 9).map(([r, h]) => V3(Math.sin(a) * (r + .008), h, Math.cos(a) * (r + .008)))); M.push(prep(new THREE.TubeGeometry(c, 12, .024, 6), mat4(x, Y + 13.2, z))); }
+  // Puerta en arco: jambas, dovelas, hoja de tablas con herrajes, umbral y farolito
+  { const q = (...a) => on(.2, DOOR, 0).multiply(mat4(...a)), w = .5, sp = 1.5, k = LEAN ? 5 : 7;
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) block(i % 2 ? .24 : .32, sp / 4 - .008, .52, q(s * (w + (i % 2 ? .12 : .16)), sp / 4 * (i + .5), 2.12));
+    for (let i = 0; i < k; i++) { const a = ((i + .5) / k - .5) * Math.PI, o = i === (k - 1) / 2, R = w + (o ? .17 : .14); block(R * 2 * Math.tan(Math.PI / k / 2) * .985, o ? .36 : .29, o ? .6 : .52, q(Math.sin(a) * R, sp + Math.cos(a) * R, 2.12, 0, 0, -a), .01, R); }
+    for (let i = 0; i < 6; i++) { const c = (i + .5) / 6 * 2 * w - w, h = sp + Math.sqrt(Math.max(0, w * w - c * c)) + .05; W.push(timber(new THREE.BoxGeometry(2 * w / 6 - .006, h, .07), q(c, h / 2, 2.13))); }
+    for (const h of [.38, 1.32]) M.push(prep(new THREE.BoxGeometry(.8, .06, .02), q(-.08, h, 2.175))); for (const h of [.38, 1.32]) for (let i = 0; i < 4; i++) M.push(prep(new THREE.SphereGeometry(.018, 8, 6), q(-.4 + i * .2, h, 2.187)));
+    M.push(prep(new THREE.TorusGeometry(.06, .012, 8, 20), q(.34, .92, 2.19)), prep(new THREE.SphereGeometry(.026, 10, 8), q(.34, .98, 2.18)));
+    block(1.5, .3, .62, q(0, -.07, 2.62), .02); wall(SHAPE.box(.75, .15, .31), q(0, -.07, 2.62)); wall(SHAPE.box(.84, 1.2, .3), q(0, 1.1, 2.09));
+    const l = q(.98, 1.62, 2.02); for (const [g, ...m] of [[new THREE.BoxGeometry(.026, .026, .34), 0, .2, .1], [new THREE.CylinderGeometry(.025, .12, .1, 16), 0, .13, .24], [new THREE.CylinderGeometry(.1, .1, .03, 16), 0, -.16, .24]]) M.push(prep(g, l.clone().multiply(mat4(...m)))); for (let i = 0; i < 4; i++) M.push(prep(new THREE.BoxGeometry(.012, .25, .012), l.clone().multiply(mat4(Math.sin(i * 1.5708) * .082, -.03, .24 + Math.cos(i * 1.5708) * .082)))); G.push([new THREE.CylinderGeometry(.062, .062, .24, 14), l.clone().multiply(mat4(0, -.03, .24)), 1]); wall(SHAPE.box(.12, .2, .2), l.clone().multiply(mat4(0, 0, .16)), { mat: 'metal' }); }
+  // Ventanas: suben en espiral con la escalera; desde cualquier lado se ve alguna
+  for (const [h, a] of [[3.95, 0], [5.6, 1.9], [7.4, 3.7], [9.1, 5.45]]) { const q = (...m) => on(h, DOOR + a, rad(h), 0, -.07).multiply(mat4(...m)), w = .44, t = .78;
+    block(w + .34, .15, .24, q(0, t / 2 + .075, .02), .01); block(w + .3, .11, .3, q(0, -t / 2 - .055, .05), .01); for (const s of [-1, 1]) block(.13, t, .2, q(s * (w / 2 + .065), 0, .01), .01);
+    for (const s of [-1, 1]) W.push(timber(new THREE.BoxGeometry(.035, t, .05), q(s * (w / 2 - .017), 0, .05)), timber(new THREE.BoxGeometry(w, .035, .05), q(0, s * (t / 2 - .017), .05))); W.push(timber(new THREE.BoxGeometry(.026, t, .04), q(0, 0, .05)), timber(new THREE.BoxGeometry(w, .026, .04), q(0, .08, .05)));
+    G.push([new THREE.PlaneGeometry(w, t), q(0, 0, .035), 0]); wall(SHAPE.box(w / 2 + .15, t / 2 + .13, .12), q(0, 0, .02)); }
+  add(new THREE.Mesh(merge(T), pbr('tower'))); add(new THREE.Mesh(merge(S), pbr('dressed'))); add(new THREE.Mesh(merge(M), pbr('bronze'))); add(new THREE.Mesh(merge(W), pbr('plank', { color: new THREE.Color(.34, .72, 1.45) })));
+  // Lo que se ve lo es también para las cuentas: fuste, balcón, antepecho, cristal y cúpula
+  wall(SHAPE.cyl(.42, t => 2.4 - .1 * Math.max(0, t)), mat4(x, Y + .4, z), { firm: true }); wall(SHAPE.cyl(5.35, t => rad(6.05 + t * 5.35)), mat4(x, Y + 6.05, z)); wall(SHAPE.cyl(.13, t => 1.94 + .07 * t), mat4(x, Y + 11.42, z)); wall(SHAPE.cyl(.85, () => 1.12), mat4(x, Y + 12.35, z), { mat: 'glass' }); wall(SHAPE.cyl(.52, t => lerp(1.34, .22, (t + 1) / 2)), mat4(x, Y + 13.7, z), { mat: 'metal' });
+  solids.push({ x, z, r: 2.42, top: y + 12 }); light.pos = V3(x, y + 12.38, z); light.head.position.copy(light.pos); scene.add(light.head); light.uOn = { value: 1 };
+  // Veleta: una ballena que mira de dónde viene el viento
+  { const n = [10, 14, 22][fine], ball = (X, Y, Z, ...m) => prep(new THREE.SphereGeometry(1, n, n >> 1), mat4(...m).multiply(new THREE.Matrix4().makeScale(X, Y, Z)));   // cuerpo torneado y aplastado, con la cabeza hacia +z
+    const body = prep(new THREE.LatheGeometry([[0, -.72], [.05, -.66], [.06, -.46], [.10, -.26], [.17, -.02], [.215, .2], [.21, .38], [.15, .52], [0, .6]].map(V2), n), new THREE.Matrix4().makeRotationX(Math.PI / 2)); body.applyMatrix4(new THREE.Matrix4().makeScale(.42, 1, 1)); { const q = body.attributes.position; for (let i = 0; i < q.count; i++) { const k = q.getZ(i); if (k < 0) q.setY(i, q.getY(i) + k * k * .42); } }
+    light.vane = new THREE.Mesh(merge([body, ball(.17, .02, .1, .12, .19, -.67, -.5, .35), ball(.17, .02, .1, -.12, .19, -.67, .5, .35), ball(.13, .016, .055, .15, -.15, .16, .5, -.3, -.5), ball(.13, .016, .055, -.15, -.15, .16, -.5, -.3, .5), prep(new THREE.CylinderGeometry(.03, .03, .3, 10), mat4(0, -.28, 0))].map(g => g.translate(0, .36, 0))), pbr('bronze')); light.vane.position.set(x, Y + 15.95, z); add(light.vane); }
+  // Lente de Fresnel: prismas en anillos, dos ojos de buey que lanzan los haces, y su armazón de latón. aK: 0 cristal · 1 latón
+  const lens = [], glass = (g, k, m) => { prep(g, m); g.setAttribute('aK', new THREE.Float32BufferAttribute(Array(g.attributes.position.count).fill(k), 1)); lens.push(g); };
+  { const P = [], n = [7, 9, 13][fine]; for (let i = 0; i < n; i++) { const a = -.56 + 1.12 * i / n, b = -.56 + 1.12 * (i + 1) / n, r = h => .30 + .27 * Math.sqrt(1 - (h / .66) ** 2); P.push([r(a) - .035, a], [r((a + b) / 2) + .02, a + (b - a) * (a < 0 ? .75 : .25)], [r(b) - .035, b]); } glass(lathe(P, [20, 28, 48][fine]).toNonIndexed(), 0);
+    for (const s of [0, Math.PI]) { const E = [[0, .13]]; for (const r of [.1, .16, .22, .28, .34]) E.push([r - .012, .075], [r, .12]); E.push([.37, .02]); const g = lathe(E, [18, 24, 40][fine]).toNonIndexed(); g.rotateX(Math.PI / 2); glass(g, 0, mat4(0, 0, 0, s).multiply(mat4(0, 0, .5))); glass(new THREE.TorusGeometry(.375, .022, 6, [20, 28, 40][fine]), 1, mat4(0, 0, 0, s).multiply(mat4(0, 0, .53))); }
+    for (const h of [-.58, .58]) glass(new THREE.TorusGeometry(.4, .028, 6, [20, 28, 40][fine]).rotateX(Math.PI / 2), 1, mat4(0, h, 0)); for (const a of [.9, 2.24, 4.04, 5.38]) glass(new THREE.TorusGeometry(.585, .014, 5, 14, Math.PI * .86).rotateZ(-Math.PI * .43), 1, mat4(0, 0, 0, a)); }
+  for (const g of lens) g.computeVertexNormals();
+  light.head.add(new THREE.Mesh(merge(lens), shader(`attribute float aK;varying vec3 vN,vP,vO;varying float vK;void main(){vK=aK;vO=position;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `varying vec3 vN,vP,vO;varying float vK;uniform float uOn;uniform vec3 uAx;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP),r=reflect(-v,n);float f=pow(1.-abs(dot(n,v)),3.),sky=smoothstep(-.2,.9,r.y),mo=pow(max(dot(r,uMoonDir),0.),60.);
+      vec3 env=mix(vec3(.012,.030,.036),vec3(.075,.135,.165),sky)+vec3(.95,.93,.85)*mo*1.6;
+      float hit=pow(abs(dot(normalize(v.xz),uAx.xz)),220.),core=exp(-dot(vO.yy,vO.yy)*7.);   // hit: el haz pasa por encima de quien mira
+      vec3 g=env*(.55+1.6*f)+vec3(1.,.70,.36)*uOn*(.10+(.22+1.5*core)*pow(abs(dot(n,v)),2.5)+.5*f+14.*hit);
+      vec3 b=vec3(.60,.38,.14)*(.10+env*4.)+vec3(1.,.62,.25)*uOn*.35;
+      gl_FragColor=vec4(mix(g,b,vK),1.);}`, { uOn: light.uOn, uAx: light.axis = { value: V3(0, 0, 1) } })));
+  // Cristales con luz: ventanas y farolito, apagados hasta que el faro despierta
+  add(new THREE.Mesh(merge(G.map(([g, m, k]) => { const n = g.attributes.position.count, q = new Float32Array(n * 3); for (let i = 0; i < n; i++) q.set([g.attributes.uv.getX(i), g.attributes.uv.getY(i), k], i * 3); prep(g, m); g.setAttribute('aQ', new THREE.BufferAttribute(q, 3)); return g; })), shader(`attribute vec3 aQ;varying vec3 vQ,vN,vP;void main(){vQ=aQ;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `varying vec3 vQ,vN,vP;uniform float uOn;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP),r=reflect(-v,n);float f=.05+.95*pow(1.-max(dot(n,v),0.),4.);vec3 env=mix(vec3(.010,.028,.034),vec3(.06,.11,.14),smoothstep(-.1,.8,r.y))+vec3(.9)*pow(max(dot(r,uMoonDir),0.),90.);
+      float gl=mix(1.-.65*length((vQ.xy-vec2(.5,.35))*vec2(1.,1.1)),1.5,vQ.z),st=texture2D(tN,vQ.xy*.35).r;gl_FragColor=vec4(vec3(.012,.014,.014)+env*(.35+2.*f)+vec3(1.,.56,.20)*gl*(.8+.4*st)*(1.5+vQ.z*1.6)*uOn,1.);}`, { uOn: light.uOn })), false);
+  // Vidrios de la linterna: solo su reflejo, por encima de la lente
+  { const g = new THREE.CylinderGeometry(1.06, 1.06, 1.08, 10, 1, true).toNonIndexed(); g.computeVertexNormals(); const m = new THREE.Mesh(prep(g, mat4(x, Y + 12.64, z)), shader(`varying vec3 vN,vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `varying vec3 vN,vP;uniform float uOn;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP);if(dot(n,v)<0.)n=-n;vec3 r=reflect(-v,n);float f=.04+.96*pow(1.-max(dot(n,v),0.),4.),s=smoothstep(.47,.5,abs(fract(vP.y*.6+dot(vP.xz,vec2(.5,.3)))-.5));gl_FragColor=vec4((vec3(.05,.11,.13)*smoothstep(-.1,.8,r.y)*(.7+.5*s)+vec3(.9)*pow(max(dot(r,uMoonDir),0.),120.)+vec3(1.,.7,.4)*uOn*.10)*(.25+f)*uFxP,1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 6; scene.add(m); layers.particles.push(m); }
+  const L = 105, cg = [0, Math.PI].map(r => new THREE.CylinderGeometry(.35, 9, L, 40, 1, true).translate(0, -L / 2, 0).rotateX(-Math.PI / 2 - .035).rotateY(r));
+  light.cones = new THREE.Mesh(THREE.mergeGeometries(cg), shader(`varying vec3 vN,vP;varying float vL;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vL=length(position)/${L}.;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `varying vec3 vN,vP;varying float vL;uniform float uOn;void main(){vec3 v=normalize(cameraPosition-vP);float e=pow(abs(dot(normalize(vN),v)),2.6);
+      float n=texture2D(tN,vP.xz*.018+vec2(uTime*.006,vP.y*.03)).r;
+      gl_FragColor=vec4(vec3(1.,.82,.55)*e*pow(max(1.-vL,0.),2.2)*(.35+n)*.17*uOn*uFxP*smoothstep(1.,6.,distance(cameraPosition,vP)),1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  light.cones.renderOrder = 6; light.head.add(light.cones); layers.particles.push(light.cones);
+}
+
 
 /* ══════════════════════════════════════════════════════════════════════
    4. Renderizado: ondas en GPU, reflejo plano y posprocesado propio
@@ -7295,7 +7345,7 @@ function updateAstrolabe(dt) {
   coreLight.intensity = 46 * (1 + .06 * Math.sin(U.uTime.value * 7)) * (1 + U.uAwake.value * .8);
 }
 function updateLight(dt) {
-  light.power += ((light.on || mode === 'intro' ? 1 : 0) - light.power) * (1 - Math.exp(-dt * 4)); light.uOn.value = light.power; light.angle += dt * .22; light.head.rotation.y = light.angle; beam.intensity = 700 * light.power;
+  light.power += ((light.on || mode === 'intro' ? 1 : 0) - light.power) * (1 - Math.exp(-dt * 4)); light.uOn.value = light.power; light.angle += dt * .22; light.head.rotation.y = light.angle; light.axis.value.set(Math.sin(light.angle), 0, Math.cos(light.angle)); light.vane.rotation.y = Math.atan2(-breeze.x, -breeze.z); beam.intensity = 700 * light.power;
   beam.position.copy(light.pos); beam.target.position.set(light.pos.x - Math.sin(light.angle) * 60, light.pos.y - 7, light.pos.z - Math.cos(light.angle) * 60);
 }
 const whalePath = (f, out) => out.set(Math.cos(f) * 58, 11 + 17 * Math.sin(f * 1 + .5 + Math.PI) + (awakened ? 7 : 0), -28 + Math.sin(f) * 44);
@@ -9744,7 +9794,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=271').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=272').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9975,7 +10025,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":271,"mejorado":["El botón «Apoyar el juego» se retira por ahora; volverá más adelante."]}], mine: +'271', ingame: false,
+  list: [{"v":272,"nuevo":["Faro nuevo de arriba abajo: puerta azul con su farolito, ventanas que se encienden con él, balcón de piedra con barandilla y una veleta en forma de ballena que mira de dónde viene el viento."],"mejorado":["La lámpara es ahora una lente de cristal como las de los faros de verdad: gira, y destella cuando el haz pasa por encima de ti."],"corregido":["Las cuentas de vidrio ya no atraviesan el balcón ni la cúpula del faro."]}], mine: +'272', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9998,7 +10048,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'271', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'272', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -10223,7 +10273,7 @@ const steps = [
   ['Moliendo arena y piedra', () => { U.tN.value = makeNoiseTexture(); }],
   ['Encendiendo las estrellas', () => { buildSky(); buildConstellation(); }],
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
-  ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
+  ['Dando cuerda al faro', () => { buildDrift(); buildHome(); buildLighthouse(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
   ['Soltando la luna', () => { dev.recover(); stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); isle.build(); boat.build(); hunt.build(); buildRim(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); ending.init(); dev.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
