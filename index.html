@@ -332,7 +332,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.73<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.74<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -512,7 +512,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.73</p><!--Versión 273<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.74</p><!--Versión 274<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6486,7 +6486,7 @@ function buildLighthouse() {
     wall({ R: 6.6, d(X, y, Z) { y += 6; const r = Math.hypot(X, Z); if (r > 2.9) return r - 2.35; let d = Math.max(r - 2.35, y - GF); if (y > FL - 1.5) d = Math.min(d, boxD(1.1 - r, r - 2.2, Math.abs(y - FL + .125) - .125)); if (r > 2.16) return Math.min(d, r - 1.8);   // lejos de los peldaños basta una cota
       const a = Math.atan2(X, Z), al = ((a - A0) % 6.283185 + 6.283185) % 6.283185, k = Math.floor((y - GF) / (turnN * UP) - al / 6.283185); d = Math.min(d, Math.max(r - .09, y - FL - .95));
       for (let n = k; n < k + 2; n++) { const j = Math.floor(al / DA + n * turnN); for (let i = Math.max(0, j - 1); i <= Math.min(ST - 1, j + 1); i++) d = Math.min(d, seg(r, a, y, A0 + (i + .5) * DA, DA / 2, GF + (i + 1) * UP, .22, inr(GF + (i + 1) * UP) + .05)); }
-      if (y > FL - 1.5) { d = Math.min(d, seg(r, a, y, A0 + TH + LAND / 2, LAND / 2, FL, .06, 1.12)); const c = A0 + TH + LAND, u = X * Math.cos(c) - Z * Math.sin(c), w = X * Math.sin(c) + Z * Math.cos(c); d = Math.min(d, boxD(Math.abs(u) - .03, Math.abs(y - FL - .45) - .47, Math.abs(w - .6) - .5)); } return d; } }, C);
+      if (y > FL - 1.5) { d = Math.min(d, seg(r, a, y, A0 + TH + LAND / 2, LAND / 2, FL, .06, 1.12)); const c = A0 + TH + LAND, u = X * Math.cos(c) - Z * Math.sin(c), w = X * Math.sin(c) + Z * Math.cos(c); d = Math.min(d, boxD(Math.abs(u) - .03, Math.abs(y - FL - .45) - .47, Math.abs(w - .6) - .5)); } return d; } }, C, { foot: (x, z, top) => light.foot(x, z, top) });
     // Barandilla: barrotes y aros de verdad; una cuenta cabe entre ellos y el jugador no
     const n = LEAN ? 12 : 20, q = 6.283185 / n; wall({ R: 2.3, d(X, y, Z) { const r = Math.hypot(X, Z), a = Math.atan2(X, Z), k = a - Math.round(a / q) * q, e = r - 2.05; let d = Math.hypot(r * Math.sin(k), r * Math.cos(k) - 2.05); d = Math.hypot(d, Math.max(Math.abs(y) - .47, 0)) - .027; for (const h of [.42, .1, -.22]) d = Math.min(d, Math.hypot(e, y - h) - (h > .4 ? .03 : .016)); return d; } }, mat4(x, Y + FL + .48, z), { mat: 'metal', thin: true }); }
   wall(SHAPE.cyl(.58, () => 1.12), mat4(x, Y + 12.64, z), { mat: 'glass' }); wall(SHAPE.cyl(.52, t => lerp(1.34, .22, (t + 1) / 2)), mat4(x, Y + 13.7, z), { mat: 'metal' });
@@ -6528,6 +6528,18 @@ function buildLighthouse() {
       gl_FragColor=vec4(vec3(1.,.82,.55)*e*pow(max(1.-vL,0.),2.2)*(.35+n)*.17*uOn*uFxP*smoothstep(1.,6.,distance(cameraPosition,vP)),1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   light.cones.renderOrder = 6; light.head.add(light.cones); layers.particles.push(light.cones);
 }
+/** Suelo del faro bajo un punto, sin buscar más arriba de top: la escalera es una rampa continua, para que entre peldaño y peldaño no quede ningún hueco. */
+light.foot = function (x, z, top) {
+  const T = TOWER, X = x - LIGHTHOUSE.x, Z = z - LIGHTHOUSE.z, Y = LIGHTHOUSE.y - .2, r = Math.hypot(X, Z), P2 = 6.283185; if (r > 2.35) return -Infinity; let h = -Infinity; const put = v => { if (Y + v <= top && Y + v > h) h = Y + v; };
+  put(T.G); if (r > 1.08 && r < 2.25) put(T.FL); if (r < 1.8) { const al = ((Math.atan2(X, Z) - T.A0) % P2 + P2) % P2; for (let q = al; q < T.TH + T.LAND; q += P2) { const v = q < T.TH ? Math.min(T.FL, stairH(q) + T.UP / 2) : T.FL; if (r < inr(v) + .05) put(v); } } return h;
+};
+/** Los barandales del balcón y del rellano no se saltan: a quien está arriba, el cuerpo no le pasa de ahí ni en el aire. */
+light.keep = function (p, v) {
+  const T = TOWER, h = p.y - LIGHTHOUSE.y + .2; if (h < T.FL - .2 || h > T.FL + 3) return; const X = p.x - LIGHTHOUSE.x, Z = p.z - LIGHTHOUSE.z, r = Math.hypot(X, Z); if (r > 2.6) return;
+  const push = (nx, nz, k) => { p.x += nx * k; p.z += nz * k; const w = v.x * nx + v.z * nz; if (w < 0) { v.x -= w * nx; v.z -= w * nz; } };
+  if (r > 1.69) push(-X / r, -Z / r, r - 1.69); if (r > 1.12) return; if (r < .41 && r > .01) push(X / r, Z / r, .41 - r);
+  const c = T.A0 + T.TH + T.LAND, u = X * Math.cos(c) - Z * Math.sin(c), w = X * Math.sin(c) + Z * Math.cos(c); if (w > 0 && u > -.35) push(-Math.cos(c), Math.sin(c), u + .35);
+};
 /** Alguien en el umbral o donde barre la hoja: así no se cierra encima. */
 light.blocked = function () { const p = player.p, X = p.x - LIGHTHOUSE.x, Z = p.z - LIGHTHOUSE.z, s = Math.sin(TOWER.DOOR), c = Math.cos(TOWER.DOOR), a = X * c - Z * s, b = X * s + Z * c; return p.y < LIGHTHOUSE.y + 1.6 && a > -.85 && a < .85 && b > .5 && b < 2.35; };
 light.use = function () { const d = light.door; if (!story.key && !story.free) { snd.knock(d.at.x, d.at.y, d.at.z, .3, 'wood'); story.nope('key', 'El faro está cerrado. El farero guardó la llave en su cofre.'); return; } if (d.open && light.blocked()) { toast('Aléjate un poco para cerrar la puerta.'); return; } d.open = !d.open; snd.knock(d.at.x, d.at.y, d.at.z, .5, 'wood'); };
@@ -7490,6 +7502,7 @@ function support(p) {
   _s.y = -Infinity; _s.body = null; const near = wallsNear(p.x, p.z);
   for (const L of [near, bodies]) for (const o of L) {
     if (o.base || o.thin || o.glass || o.held || o.spin || Math.hypot(p.x - o.p.x, p.z - o.p.z) > o.shape.R + .2) continue;
+    if (o.foot) { const y = o.foot(p.x, p.z, p.y + .7); if (y > _s.y && y > p.y - .6) { _s.y = y; _s.body = null; } continue; }
     let y = p.y + .7; for (let i = 0; i < 40 && y > p.y - .6; i++) { const d = distTo(o, p.x, y, p.z) - .2; if (d < .006) { if (i && y - .2 > _s.y && !(o.firm && y - .2 > p.y + .15) && probe(o, p.x, y, p.z, .22, _n) > 0 && _n.y > .62) { _s.y = y - .2; _s.body = L === bodies ? o : null; } break; } y -= Math.max(d * (o.shape.soft || 1), .006); }
   }
   return _s;
@@ -7516,6 +7529,7 @@ function stepFeet(dt, swim) {
       }
     if (mode === 'walk') for (const b of bodies) if (!b.held || grab.stuck) for (const h of [.34, .84, 1.42]) bump(b, b, h);
   }
+  light.keep(p, v);
 }
 /** Separa al jugador (una cápsula de tres esferas) de un obstáculo; si es un objeto suelto, lo empuja. */
 function bump(o, b, h, R = .32) {
@@ -9888,7 +9902,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=273').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=274').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10119,7 +10133,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":273,"nuevo":["Ya puedes entrar al faro: abre la puerta, sube la escalera de caracol y sal al balcón, desde donde se ve toda la laguna. Hace falta la llave del farero.","Las ventanas del faro se rompen con las cuentas, desde fuera y desde dentro."],"mejorado":["El faro se enciende con una palanca que está arriba, no desde lejos.","La fuerza al lanzar cuentas es más lógica: media carga llega a la mitad de lejos, y si la fuerza alcanza, la cuenta da donde apuntas; cuanto más fuerte, más recta va y más golpea.","El aire frena las cuentas, salen con efecto, llevan tu impulso si corres o saltas, y se oye el brazo al lanzar."],"corregido":["Al hacer clic en la torre ya no se apaga ni se enciende el faro por error: lanzas una cuenta."]}], mine: +'273', ingame: false,
+  list: [{"v":274,"corregido":["En el faro ya no te caes a través de la escalera al quedarte quieto en un peldaño, por ejemplo rompiendo las ventanas.","Los barandales de arriba del faro ya no se pueden saltar."]}], mine: +'274', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10142,7 +10156,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'273', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'274', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
