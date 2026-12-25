@@ -296,6 +296,8 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
 @media (max-height:480px) and (max-width:740px){#menu{gap:6px}#menu .btn{padding:0 11px;font-size:15px}#menu .btn.go{padding:0 18px;font-size:19px}#menu .btn:hover{padding-left:11px}#menu .btn.go:hover{padding-left:18px}h1{font-size:50px}}
 @media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{display:grid;grid-template-columns:5fr 7fr;width:min(420px,100%);margin-top:20px}#menu .btn{grid-column:span 2}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGfx{padding:0 0 0 14px;border-left:1px solid var(--line)}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
 @media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:56px}.by{margin-top:8px}#intro .lead{margin-top:12px;font-size:17px;line-height:1.32}#prog{margin-top:10px}#menu{margin-top:14px}#menu .btn{min-height:44px}#menu .btn.go{min-height:52px;margin-bottom:4px}}
+@media (min-height:481px) and (max-height:860px) and (min-aspect-ratio:1/1){#menu{display:grid;grid-template-columns:1fr 1fr;width:min(400px,100%)}#menu .btn{grid-column:span 2;min-height:40px}#menu .btn.go{min-height:54px;margin-bottom:4px}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGfx{border-left:1px solid var(--line)}}
+#bye{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:#041016;color:var(--bone);text-align:center}#bye[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:bye .6s}#bye h2{font:400 clamp(32px,5vw,52px)/1.1 var(--serif);margin:0}#bye p{margin:0 0 12px;max-width:34ch;color:var(--dim);line-height:1.45}@keyframes bye{from{opacity:0}}
 /* En vertical, todas las ventanas suben desde abajo, a todo el ancho y al alcance del pulgar */
 @keyframes sheet{from{opacity:0;transform:translateY(28px)}}
 @media (max-aspect-ratio:1/1){
@@ -325,9 +327,14 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
-  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.65<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bQuit">Salir del juego</button></nav>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.66<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
+<dialog id="bye" aria-labelledby="byet">
+  <h2 id="byet">Hasta la próxima marea</h2>
+  <p id="byem"></p>
+  <button class="btn go" id="byeb">Volver al juego</button>
+</dialog>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
   <p id="upmsg"></p>
@@ -478,7 +485,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
     <h2>Cómo se juega con el mar</h2>
     <dl>
       <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<span class="pc"><kbd>J</kbd> o en la pausa</span><span class="tc">está en la pausa</span>) ves qué puedes hacer, por qué y qué te falta.</dd>
-      <dt>Moverse</dt><dd><span class="pc"><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar.</span><span class="tc">El mando de la izquierda para caminar y el botón de la flecha para saltar.</span> En la barca, lo mismo sirve para remar y girar. Si estás cantando con la ballena, camina para volver.</dd>
+      <dt>Moverse</dt><dd><span class="pc"><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar.</span><span class="tc">El mando de la izquierda para caminar y el botón de la flecha para saltar.</span> En la barca, lo mismo sirve para remar y girar; puedes bajarte donde quieras, también en mar abierto. Si estás cantando con la ballena, camina para volver.</dd>
       <dt>Usar</dt><dd><span class="pc"><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina.</span><span class="tc">Delante de una puerta, un asiento o un libro sale un botón: abrir, sentarte o leer. Para levantarte, tócalo otra vez o camina.</span> Tu casa está al pie del faro.</dd>
       <dt>Bucear</dt><dd><span class="pc">Nadando, mantén <kbd>C</kbd> para bajar y <kbd>Espacio</kbd> para subir;</span><span class="tc">Nadando, mantén el botón de la ola para bajar y el de la flecha para subir;</span> avanzas hacia donde miras.</dd>
       <dt>Mirar</dt><dd><span class="pc">Mueve el ratón.</span><span class="tc">Desliza el dedo por la pantalla.</span></dd>
@@ -496,7 +503,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.65</p><!--Versión 265<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.66</p><!--Versión 266<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7304,7 +7311,8 @@ function updatePlayer(dt) {
     const dx = p.x - x0, dz = p.z - z0, a = 1 - Math.exp(-dt * 9), e = Math.exp(-dt * 12); player.mx = lerp(player.mx, dx / dt, a); player.mz = lerp(player.mz, dz / dt, a);
     if (player.wall && !player.shove) { player.ox -= dx - player.mx * dt; player.oz -= dz - player.mz * dt; } const l = Math.hypot(player.ox, player.oz), q = e * (l > .12 ? .12 / l : 1); player.ox *= q; player.oz *= q;
   }
-  const R = Math.hypot(p.x, p.z); if (R > 88 && isle.far(p.x, p.z) > 20) { if (swim && p.z < -40) hint('current', 'La corriente es demasiado fuerte para nadar más lejos. Hace falta la barca.', 5000); p.x *= 88 / R; p.z *= 88 / R; }
+  const R = Math.hypot(p.x, p.z), D = boat.from(p.x, p.z), far_ = R > 88 && isle.far(p.x, p.z) > 20; if (far_ && D < boat.leash + 1.5) { if (D > boat.leash) { const r = home.rest, k = Math.max(boat.leash, D - dt * 8) / D; p.x = r.x + (p.x - r.x) * k; p.z = r.z + (p.z - r.z) * k; hint('leash', 'La corriente te devuelve a la barca. No la pierdas de vista.', 4500); } }   // en mar abierto se nada alrededor de la barca
+  else if (far_) { if (swim && p.z < -40) hint('current', 'La corriente es demasiado fuerte para nadar más lejos. Hace falta la barca.', 5000); p.x *= 88 / R; p.z *= 88 / R; }
   const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
     const top = U.uTide.value - 1.25, want = (lungs.out ? 3.4 : active * (f / L * Math.sin(player.pitch) * sp + (up ? 2.4 : 0) - (down ? 2.4 : 0))) + .14 + (BR.at(p.x, p.z, 1.6) && p.y + 1.68 > BR.low && p.y + 1.68 < BR.over && Math.hypot(v.x, v.z) > .4 ? (p.y + 1.68 < DAIS_Y - .3 ? -2.2 : 2.2) : !isUnder(p) && Math.hypot(p.x, p.z) < 13.6 && p.y + 1.68 > DAIS_Y - 1.2 && p.y + 1.68 < DAIS_Y + .6 && Math.hypot(v.x, v.z) > .4 ? 2.2 : 0); v.y += (want - v.y) * (1 - Math.exp(-dt * 4)); p.y += v.y * dt;
@@ -8672,7 +8680,7 @@ const boat = {
   leave() { this.on = false; this.v = this.w = 0; this.out = 0; if (player.sit?.row) player.sit = null; this.tie(); },
   board() {
     this.on = true; this.tied = null; this.v = this.w = 0; this.out = 0; this.look = 0; this.spot = null; player.sit = { row: true, q: { low: .5 }, t: 0, up: false, x: player.p.x, y: player.p.y, z: player.p.z }; player.v.set(0, 0, 0); player.dive = false; player.climb = null; snd.knock(home.rest.x, home.rest.y + .5, home.rest.z, .5, 'wood');
-    hint('row', MOBILE ? 'Mando arriba y abajo para remar, y a los lados para girar. Sal hacia atrás.' : 'W y S para remar, A y D para girar. Sal hacia atrás con S.', 6000);
+    hint('row', MOBILE ? 'Mando arriba y abajo para remar, y a los lados para girar. Sal hacia atrás y baja cuando quieras con el botón.' : 'W y S para remar, A y D para girar. Sal hacia atrás con S. Baja cuando quieras con E.', 7000);
   },
   stow(k) { this.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); this.stowed = k; },
   /** Metros fuera de las aguas que se pueden remar: alrededor de la isla, alrededor del islote y el paso entre los dos. */
@@ -8721,14 +8729,25 @@ const boat = {
     }
     return best;
   },
+  /** Un sitio en el agua, junto a la barca y mejor hacia donde se mira, sin nada en medio. */
+  plunge() {
+    const b = home.boat.position, n = this._n, look = player.yaw + Math.PI, tide = U.uTide.value; let best = null, bv = 99;
+    for (let i = 0; i < 24; i++) for (const d of [1.35, 1.7, 2.1, 2.6, 3.2, 4]) {
+      const a = this.yaw + i / 24 * 6.2832, x = b.x + Math.sin(a) * d, z = b.z + Math.cos(a) * d, y = groundAt(x, z), v = d * 1.2 - Math.cos(a - look) * .8 - Math.abs(Math.sin(a - this.yaw)) * .3; if (v >= bv || y > tide + .9 || distTo(home.solid, x, home.solid.p.y, z) < .45) continue; if (y > tide - .95 && slopeAt(x, z, n).y < .7) continue;
+      const foot = Math.max(y, tide - 1.25); if (wallsNear(x, z).some(o => o !== home.solid && o !== home.line && [.45, 1, 1.5].some(h => probe(o, x, foot + h, z, .36, n) > 0))) continue; bv = v; best = V3(x, y, z);
+    }
+    return best;
+  },
+  /** Frena la barca y baja: a la orilla si la hay; si no, al agua. */
+  off() { const s = player.sit; s.halt = false; const to = this.shore() || this.plunge(); if (!to) return toast('Aquí no hay sitio para bajar. Aparta un poco la barca.', 3500); s.up = true; s.t = 0; s.x = player.p.x; s.y = player.p.y; s.z = player.p.z; s.to = to; this.v = this.w = 0; },
   /** Lo que ofrece la tecla de usar estando a bordo. */
   use() {
-    const s = player.sit; if (s.up || s.t < .8) return { quiet: true, go() {} }; const b = bottles.list?.find(b => b.boat); if (b && !bottles.got(b.i)) return { say: 'Abrir la botella', go: () => bottles.take(b) };
-    return this.spot ? { say: 'Bajar de la barca', go: () => { s.up = true; s.t = 0; s.x = player.p.x; s.y = player.p.y; s.z = player.p.z; s.to = this.spot; } } : { quiet: true, go: () => toast('Acerca la barca a una orilla para bajar.', 3500) };
+    const s = player.sit; if (s.up || s.halt || s.t < .8) return { quiet: true, go() {} }; const b = bottles.list?.find(b => b.boat); if (b && !bottles.got(b.i)) return { say: 'Abrir la botella', go: () => bottles.take(b) };
+    return { say: this.spot ? 'Bajar de la barca' : 'Saltar al agua', go: () => { s.halt = true; } };
   },
   /** A bordo: remar, girar y llevar a quien va sentado. */
   ride(dt) {
-    const s = player.sit, p = player.p, r = home.rest, B = home.boat, act = mode === 'walk' && !s.up && s.t > .6 && !duet.on; s.t += dt; player.v.set(0, 0, 0); player.ground = true; player.want = 0; player.afloat = false; player.eye = player.dip = player.dipv = player.ox = player.oz = 0; if (player.swim) { player.swim = false; document.body.classList.remove('swim'); }
+    const s = player.sit, p = player.p, r = home.rest, B = home.boat, act = mode === 'walk' && !s.up && !s.halt && s.t > .6 && !duet.on; s.t += dt; player.v.set(0, 0, 0); player.ground = true; player.want = 0; player.afloat = false; player.eye = player.dip = player.dipv = player.ox = player.oz = 0; if (player.swim) { player.swim = false; document.body.classList.remove('swim'); }
     const F = act ? clamp((keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, -1, 1) : 0, T0 = act ? clamp((keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) - (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - joy.x, -1, 1) : 0, fast = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95;
     const f = Math.abs(F) < .15 ? 0 : F, tn = Math.abs(T0) < .2 ? 0 : T0, dry = this.aground(r.x, r.z, this.yaw);
     if (dry && (f || tn)) hint('beach', story.moon ? 'La barca está en la arena. Sube la luna para que el agua la levante.' : 'La barca está en la arena. Hace falta más agua para que flote.', 5000);
@@ -8740,7 +8759,7 @@ const boat = {
       const k = clamp(this.out += on ? dt * .9 : -dt), y = smooth(0, 1, k), sweep = -.55 * Math.cos(P[i]) * a, down = lerp(.10, -.27 * Math.max(dip, -.25) + (dip < 0 ? .03 : 0), a); this.out = k;
       m.position.set(q * lerp(.2, .68, y), lerp(.48, .64, y), lerp(-.5, .02, y)); m.rotation.set(0, i ? lerp(-Math.PI / 2, sweep, y) : lerp(-Math.PI / 2, -Math.PI - sweep, y), lerp(q * .02, down, y));
     });
-    const top = f > 0 ? (fast ? 5.4 : 3.9) : (fast ? 2.4 : 1.8), go = dry ? 0 : f * top * (.82 + .36 * pull); this.v += (go - this.v) * (1 - Math.exp(-dt * (f ? .95 : .45))); this.w += ((dry ? 0 : tn * .72) - this.w) * (1 - Math.exp(-dt * 2.4));
+    const top = f > 0 ? (fast ? 5.4 : 3.9) : (fast ? 2.4 : 1.8), go = dry ? 0 : f * top * (.82 + .36 * pull); this.v += (go - this.v) * (1 - Math.exp(-dt * (s.halt ? 3.6 : f ? .95 : .45))); this.w += ((dry ? 0 : tn * .72) - this.w) * (1 - Math.exp(-dt * 2.4));
     const y0 = this.yaw, n = Math.max(1, Math.ceil(Math.max(Math.abs(this.v) * dt / .12, Math.abs(this.w) * dt / .05))); this.hit = 0; let ok = true;
     if (!s.up && (Math.abs(this.v) > .005 || Math.abs(this.w) > .002)) for (let i = 0; i < n; i++) { const d = this.v * dt / n; if (Math.abs(this.w) > .002 && !this.step(0, 0, this.w * dt / n)) this.w *= -.2; if (!this.step(Math.sin(this.yaw) * d, Math.cos(this.yaw) * d, 0)) ok = false; }
     if ((!ok || this.hit) && (this.bump -= dt) < 0) { const k = Math.abs(this.v); if (k > .8) { this.bump = .8; snd.knock(r.x + Math.sin(this.yaw) * 2, r.y, r.z + Math.cos(this.yaw) * 2, Math.min(.9, k / 5), 'wood', this.hit ? 'stone' : 'sand'); } } if (!ok) this.v *= Math.exp(-dt * 9); else if (this.hit) this.v *= Math.exp(-dt * 2);
@@ -8751,17 +8770,20 @@ const boat = {
       if (f > .02 && this.trk > .34) { this.trk = 0; ripple(r.x - sn * 1.75 * g, r.z - cs * 1.75 * g, Math.max(.34, cell * 1.1), 0, true, .35 + .6 * f); for (const e of [-1, 1]) ripple(r.x + sn * .9 * g + cs * .62 * e, r.z + cs * .9 * g - sn * .62 * e, Math.max(.2, cell), 0, true, .3 + .6 * f); }
       if (k > 2.3 && (this.spr = (this.spr || 0) - dt) < 0) { this.spr = .24 - .1 * f; const e = Math.random() < .5 ? -1 : 1, x = r.x + sn * 1.35 * g + cs * .78 * e, z = r.z + cs * 1.35 * g - sn * .78 * e; splash(x, seaY(x, z) + .03, z, LOW ? 2 : 4, .9 + .6 * f + U.uStorm.value * .7); }
     }
-    if ((this.look -= dt) < 0) { this.look = .25; if (!s.up) this.spot = Math.abs(this.v) < 1.6 ? this.shore() : null; }
+    if ((this.look -= dt) < 0) { this.look = .25; if (!s.up) this.spot = this.shore(); }
+    if (s.halt && Math.abs(this.v) < .7) this.off();
     const seat = _t.set(0, .02, -.98).applyQuaternion(B.quaternion).add(B.position);
-    if (s.up) { const k = clamp(s.t / .85), e = smooth(0, 1, k); p.set(lerp(s.x, s.to.x, e), lerp(s.y, Math.max(s.to.y, U.uTide.value - 1.25), e) + Math.sin(k * Math.PI) * .35, lerp(s.z, s.to.z, e)); if (k >= 1) { this.leave(); snd.step(U.uTide.value > s.to.y + .06 ? 'water' : 'sand'); } }
+    if (s.up) { const k = clamp(s.t / .85), e = smooth(0, 1, k); p.set(lerp(s.x, s.to.x, e), lerp(s.y, Math.max(s.to.y, U.uTide.value - 1.25), e) + Math.sin(k * Math.PI) * .35, lerp(s.z, s.to.z, e)); if (k >= 1) { const deep = U.uTide.value - s.to.y; this.leave(); if (deep > .95) { splash(p.x, U.uTide.value, p.z, LOW ? 14 : 26, 2.6); ripple(p.x, p.z, .6, -.18, true); snd.splash(p.x, U.uTide.value, p.z, .7); hint('off', MOBILE ? 'La barca te espera aquí. Acércate y toca «Subir a la barca» para volver.' : 'La barca te espera aquí. Acércate y pulsa E para volver a subir.', 6000); } else snd.step(deep > .06 ? 'water' : 'sand'); } }
     else { const e = smooth(0, .8, s.t); p.set(lerp(s.x, seat.x, e), lerp(s.y, seat.y, e) + Math.sin(clamp(s.t / .8) * Math.PI) * .25, lerp(s.z, seat.z, e)); if (s.t < .9) { const y = this.yaw + Math.PI; player.yaw += Math.atan2(Math.sin(y - player.yaw), Math.cos(y - player.yaw)) * (1 - Math.exp(-dt * 6)); player.pitch += (-.05 - player.pitch) * (1 - Math.exp(-dt * 6)); } }
     U.uPlayer.value.set(0, -99, 0); return true;
   },
   /** La barca nunca se pierde: si queda donde su dueño no puede llegar, la marea la trae. */
+  /** Hasta dónde se puede nadar alrededor de la barca en mar abierto. */
+  leash: 12, from: (x, z) => Math.hypot(x - home.rest.x, z - home.rest.z),
   update(dt) {
     if (!this.on) { if (this.out > 0) { this.out = Math.max(0, this.out - dt); if (!this.out) this.stow(1); } this.pose(); }
-    if (this.on && !player.sit?.row) this.leave(); if (this.on || mode !== 'walk') return; const p = player.p, r = home.rest, a = isle.far(p.x, p.z), b = isle.far(r.x, r.z);
-    if (a < 21 && b > 32) { this.put(...isle.dock); this.tie(); } else if (a > 40 && b < 34) { this.reset(); if (aid.is.goal) toast('La marea ha traído la barca a su orilla.', 4000); }
+    if (this.on && !player.sit?.row) this.leave(); if (this.on || mode !== 'walk') return; const p = player.p, r = home.rest, a = isle.far(p.x, p.z), b = isle.far(r.x, r.z), apart = this.from(p.x, p.z) > this.leash + 2;
+    if (!apart) { /* a la vista: se queda donde la dejaron */ } else if (a < 21 && b > 32) { this.put(...isle.dock); this.tie(); } else if (a > 40 && (b < 34 || Math.hypot(r.x, r.z) > 99)) { this.reset(); if (aid.is.goal) toast('La marea ha traído la barca a su orilla.', 4000); }
     if (!story.busy && Math.hypot(p.x - r.x, p.z - r.z) < 7 && a > 40) hint('boat', story.has.includes('B') ? 'La barca del farero. Sube y rema a donde quieras.' : 'La barca del farero. Mar adentro, detrás del templo, brilla una luz verde: con ella se llega.', 6500);
   },
 };
@@ -8820,9 +8842,9 @@ const isle = {
     this.parts = [add(new THREE.Mesh(merge(S), pbr('stone'))), add(new THREE.Mesh(merge(B), pbr('bone', { side: THREE.DoubleSide }))), add(new THREE.Mesh(merge(W.map(strip)), pbr('plank', { color: new THREE.Color(.62, .60, .58) })))];
     this.small = [add(new THREE.Mesh(merge(M), pbr('bronze'))), add(new THREE.Mesh(merge(G.map(q => prep(q))), pbr('linen', { color: new THREE.Color(.62, .56, .45), side: THREE.DoubleSide }))), this.piv, this.art];
   },
-  /** La corriente alrededor del islote: sin barca no se llega, y desde él no se sale. Devuelve x, z y fuerza. */
+  /** La corriente alrededor del islote: sin barca no se llega, y desde él no se sale; junto a la barca afloja. Devuelve x, z y fuerza. */
   current(p, out) {
-    const dx = p.x - ISLE.x, dz = p.z - ISLE.z, d = Math.hypot(dx, dz) || 1, k = d < 19 ? smooth(13, 17, d) : smooth(33, 25, d), s = d < 19 ? -1 : 1; return out.set(dx / d * s * 5.4 * k, k, dz / d * s * 5.4 * k);
+    const dx = p.x - ISLE.x, dz = p.z - ISLE.z, d = Math.hypot(dx, dz) || 1, k = (d < 19 ? smooth(13, 17, d) : smooth(33, 25, d)) * smooth(5, 11, boat.from(p.x, p.z)), s = d < 19 ? -1 : 1; return out.set(dx / d * s * 5.4 * k, k, dz / d * s * 5.4 * k);
   },
   toll(power = .9) { if (this.ring > 2.2) return; this.ring = 2.6; this.sv += 2.6 * power; snd.bell(this.bell, power, false); pulse(this.bell.pos, 1); if (!story.has.includes('B') && weather.k < .5) hint('toll', 'La campana del islote. Suena para alguien que no está aquí todavía.', 5500); },
   read() {
@@ -9567,7 +9589,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=265').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=266').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9776,7 +9798,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":265,"mejorado":["Canto libre, Tormenta: ya no es tan difícil. Empieza con melodías de 3 notas, más lentas y con saltos cortos, y tienes 4 vidas y 10 segundos por nota.","En Tormenta puedes volver a escuchar la melodía y, si fallas, la ballena te la repite iluminando todas las campanas."]}], mine: +'265', ingame: false,
+  list: [{"v":266,"nuevo":["Puedes bajarte de la balsa en cualquier momento: si hay orilla, bajas a tierra; si no, saltas al agua. La balsa frena, se queda esperándote y puedes volver a subir nadando.","Botón «Salir del juego» en el menú principal."],"mejorado":["En mar abierto puedes nadar y bucear alrededor de tu balsa. Si te alejas mucho, la corriente te devuelve a ella."]}], mine: +'266', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9799,7 +9821,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'265', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'266', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -9816,7 +9838,7 @@ const update = {
   later(v, set) { try { if (set) sessionStorage.setItem('marea-later', v); return +sessionStorage.getItem('marea-later') === v; } catch { return false; } },
   /** Aviso previo: nada se actualiza sin que la persona lo acepte. */
   ask() {
-    const d = $('upd'), n = $('news'); if (d.open) return; if (n.open) return n.addEventListener('close', () => mode === 'intro' && this.ask(), { once: true });
+    const d = $('upd'), n = $('news'); if (d.open || bye.on) return; if (n.open) return n.addEventListener('close', () => mode === 'intro' && this.ask(), { once: true });
     const list = this.news.filter(e => e.v > this.mine && e.v <= this.next); $('upmsg').textContent = `Tienes la ${verName(this.mine)} y ya está lista la ${verName(this.next)}. Tarda unos segundos y ${mode === 'intro' ? 'no pierdes tus campanas ni tus tesoros' : 'vuelves a este mismo sitio'}.`;
     $('upnews').replaceChildren(...list.map(e => news.block(e))); $('upmore').hidden = !list.length; $('upmore').open = false; this.paint(); lock.free(); d.showModal(); $('upok').focus({ preventScroll: true });
   },
@@ -9859,6 +9881,19 @@ const update = {
   },
 };
 app.init();
+/** Salir desde el menú principal: cierra la ventana si el navegador deja; si no, apaga el juego y se despide. */
+const bye = {
+  on: false,
+  go() {
+    cloud.tick(); this.on = true; snd.ctx?.suspend(); if (full.on) (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {});
+    $('byem').textContent = `Tu partida está guardada en este ${MOBILE ? 'dispositivo' : 'equipo'}. Ya puedes cerrar ${matchMedia('(display-mode:browser)').matches ? 'esta pestaña' : MOBILE ? 'la app con el gesto o botón de inicio' : 'esta ventana'}.`;
+    $('bye').showModal(); window.close();
+  },
+  init() {
+    const d = $('bye'); $('bQuit').onclick = () => this.go(); $('byeb').onclick = () => d.close(); for (const n of ['keydown', 'keyup']) d.addEventListener(n, e => e.stopPropagation());
+    d.addEventListener('close', () => { this.on = false; governor.hold = Math.max(governor.hold, 1); snd.ctx?.resume(); $('bQuit').focus({ preventScroll: true }); });
+  },
+};
 const full = {
   t: -1e4,
   root: document.documentElement, get on() { return !!(document.fullscreenElement || document.webkitFullscreenElement); },
@@ -9925,13 +9960,13 @@ function wireUI() {
   $('cross').style.display = 'none';
   $('bShare').onclick = async () => { if (!sky.links.length) { toggleHelp(false); toast(story.stars ? 'Primero une dos estrellas arrastrando de una a otra.' : 'Las estrellas no responden todavía. Hace falta algo que apunte hacia ellas.'); return; } try { await navigator.clipboard.writeText(location.href); toggleHelp(false); toast('Enlace copiado. Quien lo abra verá tu constelación.'); } catch { prompt('Copia tu enlace:', location.href); } };
   const enter = () => { if (mode !== 'intro') return; story.wait = 1.7; snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700); $('hud').classList.remove('off'); canvas.focus(); lock.take(); setTimeout(() => { if (!seen.has('hi')) { seen.add('hi'); story.begin(); } }, 1600); };
-  concert.init(); duet.init(); cloud.init(); $('enter').onclick = enter; addEventListener('resize', resize);
+  concert.init(); duet.init(); cloud.init(); bye.init(); $('enter').onclick = enter; addEventListener('resize', resize);
   addEventListener('keydown', e => { // la portada también se recorre con las flechas
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (!d || mode !== 'intro' || concert.on || document.querySelector('dialog[open]')) return; e.preventDefault();
     const L = [...document.querySelectorAll('#menu button,#foot button')].filter(b => !b.hidden), i = L.indexOf(document.activeElement); L[i < 0 ? 0 : (i + d + L.length) % L.length].focus({ preventScroll: true });
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden) pause.toggle(true); if (snd.ctx) document.hidden || pause.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
-  addEventListener('pointerdown', () => { if (!pause.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden) pause.toggle(true); if (snd.ctx) document.hidden || pause.on || bye.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
+  addEventListener('pointerdown', () => { if (!pause.on && !bye.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
 }
 
 /** Ajusta la resolución interna para sostener la fluidez en cualquier equipo. */
@@ -9999,7 +10034,7 @@ function simulate(dt) {
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
-  requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (bench.idle) return bench.tick(raw, 0); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
+  requestAnimationFrame(frame); if (photo.busy || bye.on) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (bench.idle) return bench.tick(raw, 0); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
   const c = performance.now(); for (let i = 0; i < Math.max(1, dev.rate); i++) { const h = dt * Math.min(1, dev.rate); simulate(h); sim.step(h); } renderFrame(ms / 1000); { const k = performance.now() - c; governor.cpu = lerp(governor.cpu, k, .1); bench.tick(raw, k); }
   tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt); dev.tick(dt);
 }
