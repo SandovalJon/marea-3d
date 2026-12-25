@@ -236,6 +236,15 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 #help{scrollbar-width:thin;scrollbar-color:#efe6d255 transparent}
 
 /* Ayuda y foto */
+/* El final: franjas de cine, letreros y despedida */
+#cine{position:fixed;inset:0;z-index:8;overflow:hidden;transition:opacity .9s;touch-action:none}#cine.out{opacity:0;pointer-events:none}body.cine #hud{visibility:hidden}
+#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#02080b;z-index:1}#cine::before{top:0}#cine::after{bottom:0}
+#cinedark{position:absolute;inset:0;background:#02080b;opacity:0;transition:opacity .55s}#cine.black #cinedark{opacity:1}
+#cinet{position:absolute;z-index:2;left:50%;bottom:calc(9vh + 22px);transform:translateX(-50%);width:max-content;max-width:min(640px,calc(100vw - 40px));text-align:center;text-wrap:balance;font:400 clamp(20px,2vw,28px)/1.35 var(--serif);text-shadow:0 1px 12px #000,0 0 4px #000;opacity:0;transition:opacity .6s}#cinet.on{opacity:1}
+#cineskip{position:absolute;z-index:3;right:var(--sr);bottom:max(calc(4.5vh - 22px),env(safe-area-inset-bottom));min-height:44px;padding:0 16px;color:var(--dim)}#cineskip:hover{color:var(--bone)}
+#cineend{position:absolute;inset:9vh 0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px var(--sr) 12px var(--sl);text-align:center;background:radial-gradient(ellipse at center,#041016c4,#04101666 60%,transparent);animation:cinein 2.4s backwards}@keyframes cinein{from{opacity:0}}
+#cineend h2{font:400 clamp(44px,8vh,92px)/1 var(--serif);letter-spacing:.04em}#cineend>p{font:400 clamp(18px,2.4vh,24px)/1.4 var(--serif);text-wrap:balance;max-width:26em}#cinel{margin:min(3vh,24px) 0;display:grid;gap:6px}#cinel p{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}#cinel i{font-style:normal;color:var(--dim);text-align:right}
+@media (max-height:480px){#cineend{gap:3px}#cineend h2{font-size:34px}#cineend>p{font-size:15px}#cinel{margin:4px 0;gap:0;font-size:14px}#cinego{min-height:44px}#cinet{bottom:calc(9vh + 8px)}}
 #help{inset:0;margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;background:#071920f5;border-radius:4px;padding:26px 28px;z-index:5}
 #help h2{font:400 28px/1.1 var(--serif);margin-bottom:14px}
 /* Pausa: el mundo queda congelado detrás */
@@ -306,7 +315,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.55<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.56<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -370,6 +379,12 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <button class="btn go" id="diaryx">Seguir jugando</button>
 </dialog>
 
+<div id="cine" hidden>
+  <div id="cinedark"></div>
+  <p id="cinet" role="status"></p>
+  <button id="cineskip">Saltar</button>
+  <section id="cineend" aria-labelledby="cineh" hidden><h2 id="cineh">MAREA</h2><p>El farero ha vuelto a casa.</p><div id="cinel"></div><p>Gracias por jugar.</p><button class="btn go" id="cinego" style="margin-top:14px">Seguir en la isla</button></section>
+</div>
 <div id="pause" hidden>
   <div id="pmenu" role="dialog" aria-labelledby="ptitle">
     <h2 id="ptitle">Pausa</h2>
@@ -449,7 +464,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.55</p><!--Versión 255<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.56</p><!--Versión 256<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5069,6 +5084,14 @@ ${LEAN && !LITE ? `    if(P.y<uTide&&cameraPosition.y>uTide)P.xz+=(texture2D(tN,
     vec3 c=mix(vec3(.40,.36,.27),vec3(.70,.67,.57),smoothstep(.28,.72,a.r))*(.5+.5*crack)*(.8+.3*b.r);
     c=mix(c,vec3(.12,.15,.08),smoothstep(1.6,-.4,P.y+a.r)*.7);
     diffuseColor.rgb=c;rough=.74-.12*b.r;bump=g1*.5+g2*.7;porous=.7;`,
+  keeper: `
+    float k=floor(vM+.5),cl=step(k,.5),me=step(2.5,k)*step(k,3.5),hr=step(1.5,k)*step(k,2.5),bt=step(4.5,k);vec3 g3;w=pow(abs(normalize(vNl)),vec3(4.));w/=w.x+w.y+w.z;
+    vec4 a=triN(vO,w,1.1,g1),b=triN(vO,w,4.3,g2),d=triN(vO,w,13.,g3);
+    vec3 c=vT*(.72+.5*a.r)*(.86+.28*b.r);c=mix(c,vT*vec3(1.35,1.3,1.2)*(.8+.3*b.r),cl*smoothstep(.60,.85,b.r*.6+a.b*.5)*.45);   // hule gastado
+    float st=.5+.5*sin(atan(vO.x,vO.z)*46.+vO.y*30.+b.r*9.);c*=mix(1.,.55+.75*st,hr);
+    if(k>3.5&&k<4.5){c=vec3(.2);emi+=vec3(1.,.56,.20)*5.;}
+    diffuseColor.rgb=c;metal=me*.75;rough=cl>.5?.50+.25*b.r:me>.5?.42:bt>.5?.34:hr>.5?.86:.58;porous=0.;
+    bump=(g1*.30+g2*.42)*cl+g3*(.22*cl+.10+.35*hr)+g2*.12*(1.-cl);bump=vR*bump;emi+=c*uMoonCol*pow(1.-max(dot(Nw,V),0.),3.)*.35;`,
   grass: `
     vec3 c=mix(vec3(.018,.034,.014),mix(vec3(.10,.17,.055),vec3(.26,.235,.095),vLeaf.y),vLeaf.x);
     diffuseColor.rgb=c;rough=.66;porous=0.;Nw=normalize(vec3(Nw.x*.6,1.,Nw.z*.6));
@@ -5096,7 +5119,7 @@ const SURF_TAIL = /* glsl */`
 }`;
 
 /** Crea un material PBR con una de las superficies anteriores. `vertex` permite deformar geometría (viento, hierba…). */
-const NEAR = new Set(['tower', 'masonry', 'dressed', 'plank', 'hull', 'linen']), TAIL_NEAR = SURF_TAIL.replace('lamps(P,Nw)', 'lamps(P,normalize(Nw-(bump-dot(bump,Nw)*Nw)*uDetail))');   // de cerca y a la luz de un farol, el relieve cuenta
+const NEAR = new Set(['keeper', 'tower', 'masonry', 'dressed', 'plank', 'hull', 'linen']), TAIL_NEAR = SURF_TAIL.replace('lamps(P,Nw)', 'lamps(P,normalize(Nw-(bump-dot(bump,Nw)*Nw)*uDetail))');   // de cerca y a la luz de un farol, el relieve cuenta
 const shared = new Map();
 /** Lo que es igual comparte material: cambiar de material es lo que más le cuesta al procesador. */
 function pbr(kind, opts = {}, vertex = null) {
@@ -5104,7 +5127,7 @@ function pbr(kind, opts = {}, vertex = null) {
   if (!shared.has(k)) shared.set(k, makePbr(kind, opts)); return shared.get(k);
 }
 function makePbr(kind, opts = {}, vertex = null) {
-  const tim = kind === 'plank' || kind === 'hull' ? 'varying vec4 vW,vB;\n' : ''; if (tim) vertex = { pars: 'attribute vec4 aW,aB;' + tim, begin: '#include <begin_vertex>\nvW=aW;vB=aB;' };
+  let tim = kind === 'plank' || kind === 'hull' ? 'varying vec4 vW,vB;\n' : ''; if (kind === 'keeper') { tim = 'varying vec3 vO,vT,vNl;varying float vM;varying mat3 vR;\n'; vertex = { pars: 'attribute vec3 aT;attribute float aM;' + tim, begin: '#include <begin_vertex>\nvO=position;vT=aT;vM=aM;vNl=normal;vR=mat3(modelMatrix);' }; } else if (tim) vertex = { pars: 'attribute vec4 aW,aB;' + tim, begin: '#include <begin_vertex>\nvW=aW;vB=aB;' };
   const m = new THREE.MeshStandardMaterial({ roughness: .8, metalness: 0, ...opts });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
@@ -6182,6 +6205,8 @@ home.find = function () {
   for (const b of bodies) if (b.fire && !b.fire.on) { const r = b.held ? 3.2 : 2.3; if (c.distanceTo(b.p) > r) continue; const ok = blaze.can(b), n = bd; test(b.p, r, ok ? `Encender ${b.name}` : b.name === 'el barril' ? 'Está mojado: no prende' : 'Está mojada: no prende', () => blaze.light(b)); if (bd < n && !ok) best.warn = true; }
   if (!best) { const t = autumn.near(); if (t) test(_ah.set(t.p.x, c.y, t.p.z), 2.6, 'Sacudir el árbol', () => autumn.shake(t), true); }
   if (this.inside) test(this.book, 1.9, 'Leer el diario', () => story.open());
+  const facing = p => { const x = p.x - c.x, z = p.z - c.z; return (x * dir.x + z * dir.z) / (Math.hypot(x, z) || 1); };   // entre él y su sitio libre, el que quede más de frente
+  if (ending.live && facing(_v.copy(ending.him.o.position).setY(ending.him.o.position.y + .95)) > facing(home.seats[0].look)) test(_v.copy(ending.him.o.position).setY(ending.him.o.position.y + 1.1), 2.6, 'Hablar con el farero', () => ending.talk());
   if (d.open && this.blocked() && (!best || best.go === door)) return { say: 'Aléjate un poco para cerrar la puerta', go: door, warn: true }; return best;   // avisa aunque no la estés mirando
 };
 home.blocked = function () { const [a, , b] = inHome(player.p); return a > -.15 && a < 1.45 && b > .3 && b < 2.3; };   // alguien en el umbral o donde barre la hoja
@@ -7286,7 +7311,7 @@ function updatePlayer(dt) {
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
 function updateCamera(dt, time) {
-  if (bench.on) bench.view(_look); else if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
+  if (bench.on) bench.view(_look); else if (mode === 'end') ending.view(_look, dt); else if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
     let yaw, pitch, dist, ty = 2.7, aim = 0, side = 0;
     if (mode === 'intro' && !concert.on) { const s = CALM ? 0 : time * .07; const tall = camera.aspect < 1, h = Math.tan(camera.fov * Math.PI / 360); pitch = .085; yaw = (tall ? -.02 : .02) + Math.sin(s) * (tall ? .10 : .14); dist = tall ? 33 : 26; ty = tall ? 1.8 : 3.3; aim = dist * h * (tall ? -.19 - .15 * smooth(.46, .56, camera.aspect) : .17); if (!tall) side = Math.atan(.36 * h * camera.aspect); }   // el templo queda a la derecha del título o, en vertical, encima
@@ -7332,7 +7357,7 @@ const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), off: V3(), i
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
 const lock = {
   on: false, broken: MOBILE || !canvas.requestPointerLock, loose: false, bad: 0, real: false, at: 0,
-  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || duet.on || mode === 'intro') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
+  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || duet.on || mode === 'intro' || mode === 'end') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
   /* Sin un gesto reciente (al volver de una actualización) o justo tras Esc, el navegador dice que no: eso no es un fallo.
      Mientras tanto la vista sigue al cursor, y el siguiente clic o tecla lo vuelve a pedir. */
   fail() { if (this.on) return; this.loose = true; if (this.real && ++this.bad > 3) this.broken = true; this.real = false; },
@@ -7340,7 +7365,7 @@ const lock = {
 };
 document.addEventListener('pointerlockerror', () => lock.fail());
 document.addEventListener('pointerlockchange', () => {
-  lock.on = document.pointerLockElement === canvas; if (lock.on) { lock.broken = lock.loose = false; lock.bad = 0; for (const [id, q] of [...ptrs]) if (q.role === 'look') ptrs.delete(id); } $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
+  lock.on = document.pointerLockElement === canvas; if (mode === 'end') { if (lock.on) lock.free(); return; } if (lock.on) { lock.broken = lock.loose = false; lock.bad = 0; for (const [id, q] of [...ptrs]) if (q.role === 'look') ptrs.delete(id); } $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
   if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && $('help').hidden && !photo.on && performance.now() - full.t > 900) pause.toggle(true); } // Esc suelta el ratón: es la pausa
 });
 document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021 * sens.k); });
@@ -7394,7 +7419,7 @@ function updateAim() {
   charge.tick(); if (!lock.on) { ptrs.forEach(p => { if (p.role === 'grab') dragTo(p, ray(p.x, p.y)); }); return; } // con el dedo o el cursor quieto, lo agarrado también sigue a la cámara
   const C = choir.on, x = C ? choir.x : innerWidth / 2, y = C ? choir.y : innerHeight / 2; if (ptrs.size) { const d = ray(x, y); ptrs.forEach(p => dragTo(p, d)); } else hover(x, y); }
 canvas.addEventListener('pointerdown', e => {
-  if (mode === 'intro') return; if (e.pointerType === 'mouse' && e.button) { if (!lock.on && !lock.broken && !photo.on && !duet.on) lock.take(); return; }   // solo el botón izquierdo toca, lanza y agarra
+  if (mode === 'intro' || mode === 'end') return; if (e.pointerType === 'mouse' && e.button) { if (!lock.on && !lock.broken && !photo.on && !duet.on) lock.take(); return; }   // solo el botón izquierdo toca, lanza y agarra
   if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on && !duet.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
   const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0, mouse: e.pointerType === 'mouse' };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
@@ -7462,7 +7487,7 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.knock(); stepStones(dt); poseRings(1);
 }
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyP', 'KeyM'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
+  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || ((pause.on || mode === 'end') && !['Escape', 'KeyP', 'KeyM'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'F1', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyN', 'F1', 'KeyE', 'KeyJ'].includes(e.code)) return;
   ({ KeyM: () => $('bMute').click(), KeyN: () => photo.toggle(), F1: () => toggleHelp(), KeyP: () => pause.toggle(), KeyE: () => home.use(), KeyF: () => choir.on || song.start(), KeyC: () => choir.on && choir.leave(true), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
@@ -8090,13 +8115,197 @@ const bottles = {
     const left = this.n < 7; this.mesh.visible = this.glint.visible = left; if (left) this.place(dt);
     if (mode === 'walk' && !pause.on && !player.sit && !story.busy && !choir.on && !duet.on) for (const b of this.list) if (!this.got(b.i) && !b.boat && Math.hypot(b.p.x - player.p.x, b.p.z - player.p.z) < .5 && Math.abs(b.p.y - player.p.y) < 1) { this.take(b); break; }   // no se pisan: al llegar a ella, se abre
     // el final: con toda la historia conocida y el faro encendido, un farol en el mar
-    const on = this.whole && light.on && U.uStorm.value < .3 && mode !== 'intro' && !concert.on && !duet.on; this.back = clamp(this.back + (on ? dt / 6 : -dt / 4)); this.obj.visible = this.back > .01; if (!this.obj.visible) { this.live = false; this.u.uShow.value = 0; if (!left && this.warm < .5) { this.warm += dt; this.obj.visible = true; } return; }   // tras la última página se dibuja medio segundo del todo transparente: así no da un tirón al aparecer
+    const on = this.whole && light.on && U.uStorm.value < .3 && mode !== 'intro' && !concert.on && !duet.on && !ending.home && !ending.on; this.back = clamp(this.back + (on ? dt / 6 : -dt / 4)); this.obj.visible = this.back > .01; if (!this.obj.visible) { this.live = false; this.u.uShow.value = 0; if (!left && this.warm < .5) { this.warm += dt; this.obj.visible = true; } return; }   // tras la última página se dibuja medio segundo del todo transparente: así no da un tirón al aparecer
     if (!this.live) { this.live = true; const F = camera.getWorldDirection(_t), a0 = Math.atan2(camera.position.x + F.x * 60, camera.position.z + F.z * 60); this.a = a0 - .25; }
     this.a += dt * .013; const p = this.obj.position, q = this.way(this.a + .03, _hv); this.way(this.a, p); const t = U.uTime.value; p.y = seaY(p.x, p.z) - .16; this.obj.rotation.set(Math.sin(t * .8) * .03, Math.atan2(q.x - p.x, q.z - p.z), Math.sin(t * 1.1) * .05, 'YXZ'); this.u.uShow.value = this.back;
-    if (on && this.back > .9 && mode === 'walk' && !story.has.includes('Z')) { story.give('Z'); snd.whale(p); story.tell(['Mar adentro, alguien ha encendido un farol.', 6000], ['Rema sin prisa, siguiendo las campanas. El farero ha sabido volver.', 7500]); }
+    if (on && this.back > .9 && mode === 'walk' && !story.has.includes('Z')) { story.give('Z'); snd.whale(p); story.tell(['Mar adentro, alguien ha encendido un farol.', 6000], ['Es el farero: ha sabido volver. Espéralo en la orilla de la barca, al pie de la casa.', 8000]); }
   },
 };
 const _bq = new THREE.Quaternion();
+/* ══════════════════════════════════════════════════════════════════════
+   8b7b. El final: el farero vuelve a casa
+   ══════════════════════════════════════════════════════════════════════
+   Con su farol en el mar (Z de story.has), esperarlo en la orilla de la barca abre la escena. R = ya ha vuelto: se queda en el banco,
+   con sitio al lado, y se puede hablar con él. La escena va en un solo reloj (this.t) y cada toma sale de él, así que saltarla no deja nada a medias. */
+const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 31, bench: 49, end: 65, stay: 88 };
+const SAID = ['«Siéntate. Desde aquí se la ve pasar.»', '«Dejé la barca para quien viniera después. Me alegro de que fueras tú.»', '«La luna está mejor suelta. Pero el mar te hace caso, y eso no se olvida.»', '«Creía que un faro guiaba a los barcos. También me guio a mí.»', '«Siete notas, siete campanas. Ella nunca las ha olvidado.»', '«La blanca del islote no busca pelea. Solo quiere que alguien la recuerde.»'];
+const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.4, 48.4, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [53, 60, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
+const ending = {
+  on: false, t: 0, gone: 0, n: 0, him: null, you: null, boat: null, solid: null, cask: null, spot: V3(38.5, 0, 3.5), say: '', mark: 0, foot: 0, rang: 0, _p: V3(), _q: V3(), _d: V3(),
+  get home() { return story.has.includes('R'); },
+  /** Una figura hecha de piezas que se mueven: cuerpo, cabeza, faldón, botas y brazos con codo. aT: color; aM: 0 tela, 1 piel, 2 barba, 3 metal, 4 llama. */
+  figure(coat, trim, hood) {
+    const S = LEAN ? 12 : 26, o = new THREE.Group(), mt = this.mat ||= makePbr('keeper', { side: THREE.DoubleSide });
+    const paint = (g, c, k, m) => { prep(g, m); const n = g.attributes.position.count, T = new Float32Array(n * 3), K = new Float32Array(n).fill(k); for (let i = 0; i < n; i++) T.set(c, i * 3); g.setAttribute('aT', new THREE.BufferAttribute(T, 3)); g.setAttribute('aM', new THREE.BufferAttribute(K, 1)); return g; };
+    const lathe = (L, s = S) => new THREE.LatheGeometry(L.map(q => new THREE.Vector2(...q)), s), ball = (r, a = S, b = S * .7 | 0) => new THREE.SphereGeometry(r, a, b), rod = (a, b, h, n = S * .6 | 0) => new THREE.CylinderGeometry(a, b, h, n);
+    const bend = (g, f) => { const p = g.attributes.position, v = V3(); for (let i = 0; i < p.count; i++) { f(v.fromBufferAttribute(p, i)); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
+    const part = (L, at, up = o) => { const m = new THREE.Mesh(merge(L), mt); m.castShadow = m.receiveShadow = true; m.position.set(...at); up.add(m); return m; };
+    const skin = [.56, .36, .25], hair = [.62, .60, .56], boot = [.045, .04, .038];
+    // Tronco: el abrigo cae de los hombros, con esclavina, cuello subido, cinturón y botones
+    const top = new THREE.Group(); top.position.y = .95; o.add(top);
+    part([
+      paint(bend(lathe([[.2, -.05], [.195, .02], [.215, .14], [.232, .28], [.228, .39], [.17, .485], [.085, .53], [.07, .54]]), v => { v.z *= .74; v.z += .012 * Math.sin(Math.atan2(v.x, v.z) * 9) * (v.y < .1 ? 1 : 0); }), coat, 0),
+      paint(bend(lathe([[.262, .235], [.258, .26], [.248, .36], [.18, .48], [.09, .54]]), v => { const a = Math.atan2(v.x, v.z); v.multiplyScalar(1); v.x *= 1 + .02 * Math.sin(a * 8) * (v.y < .4 ? 1 : 0); v.z *= .82; }), coat.map(c => c * .86), 0),
+      paint(bend(lathe([[.105, .47], [.122, .525], [.118, .575], [.108, .575], [.1, .52]]), v => { if (v.z > 0) v.y -= v.z * .5; }), coat.map(c => c * .7), 0),
+      paint(new THREE.TorusGeometry(.203, .017, 6, S), trim, 0, mat4(0, .015, 0, 0, Math.PI / 2, 0, V3(1, .76, 1.5))), paint(new THREE.BoxGeometry(.055, .05, .012), [.62, .47, .22], 3, mat4(0, .015, .166)),
+      ...[.1, .19].map(y => paint(rod(.011, .011, .012, 8), [.62, .47, .22], 3, mat4(.035, y, .166 + y * .04, 0, Math.PI / 2))),
+    ], [0, 0, 0], top);
+    const face = new THREE.Group(); face.position.set(0, .6, .012); top.add(face);
+    const H = hood ? [
+      paint(bend(ball(.142, S, S), v => { v.y *= 1.12; v.y += .07; v.z -= .02; if (v.y > .13) v.z -= (v.y - .13) * .7; }), coat.map(c => c * .92), 0),
+    ] : [
+      paint(bend(ball(.102), v => { v.x *= .87; v.y *= 1.2; if (v.y < -.03) v.x *= 1 + (v.y + .03) * 1.6; v.y += .08; }), skin, 1), paint(bend(rod(.052, .06, .12), v => v), skin, 1, mat4(0, -.03, -.01)),
+      paint(bend(ball(.021, 10, 8), v => { v.y *= 1.6; if (v.y < 0) v.z *= 1.35; }), skin.map(c => c * 1.04), 1, mat4(0, .077, .102)),   // nariz
+      ...[-1, 1].flatMap(s => [paint(ball(.0105, 10, 8), [.03, .028, .025], 5, mat4(s * .034, .102, .0865)), paint(bend(rod(.0085, .0065, .046, 6), v => v), hair, 2, mat4(s * .037, .127, .092, 0, 0, Math.PI / 2 + s * .16)), paint(ball(.022, 8, 8), skin.map(c => c * .94), 1, mat4(s * .089, .08, .0, 0, 0, 0, V3(.45, 1.3, .8))), paint(bend(rod(.017, .008, .062, 8), v => v), hair, 2, mat4(s * .026, .046, .1, 0, 0, Math.PI / 2 + s * .32))]),   // ojos, cejas, orejas y bigote
+      paint(bend(ball(.088, S, S), v => { const a = Math.atan2(v.x, v.z); v.y *= 1.3; v.z *= .9; if (v.y < 0) { v.y *= 1.35; v.x *= 1 + v.y * 2; } const f = 1 + .05 * Math.sin(a * 13 + v.y * 30); v.x *= f; v.z *= f; if (v.y > .045 && v.z > -.02) { v.z *= .55; } }), hair, 2, mat4(0, .0, .034)),
+      paint(bend(ball(.1), v => { v.x *= .93; v.z = Math.min(v.z, .015); }), hair.map(c => c * .85), 2, mat4(0, .072, -.014)),
+      // Sueste: copa de gajos y ala que cae por detrás
+      paint(bend(lathe([[.004, .125], [.05, .117], [.09, .088], [.108, .045], [.113, .0]]), v => { const a = Math.atan2(v.x, v.z), k = 1 + .02 * Math.abs(Math.sin(a * 3)); v.x *= k * .95; v.z *= k * 1.08; }), coat.map(c => c * 1.02), 0, mat4(0, .148, -.006, 0, -.1)),
+      paint(bend(lathe([[.108, .012], [.135, .004], [.168, -.012], [.17, -.018], [.134, -.004], [.106, .004]]), v => { const b = clamp(-v.z / .17), l = Math.hypot(v.x, v.z); v.x *= .96; v.z *= 1.06 + .42 * b; v.y -= b * (l - .1) * 1.15; if (v.z > 0) v.y += (l - .1) * .12; }), coat.map(c => c * .95), 0, mat4(0, .148, -.006, 0, -.1)),
+    ];
+    part(H, [0, 0, 0], face);
+    const skirt = part([paint(bend(lathe([[.2, .03], [.214, -.08], [.232, -.25], [.255, -.45], [.282, -.66], [.288, -.7], [.27, -.69], [.21, -.3]]), v => { const a = Math.atan2(v.x, v.z), k = clamp(-v.y / .7), f = 1 + .055 * k * Math.sin(a * 7 + .6) + .02 * k * Math.sin(a * 15); v.x *= f; v.z *= .76 * f; }), coat.map(c => c * .94), 0)], [0, .95, 0]);
+    const boots = [-1, 1].map(s => part([paint(rod(.07, .062, .34), boot, 5, mat4(0, .23, 0)), paint(bend(ball(.072), v => { v.y *= .75; v.z *= 1.85; if (v.y < -.035) v.y = -.035; }), boot, 5, mat4(0, .045, .05)), paint(new THREE.TorusGeometry(.07, .009, 5, S * .7 | 0), boot.map(c => c * 1.9), 5, mat4(0, .4, 0, 0, Math.PI / 2))], [s * .1, 0, 0]));
+    const arms = [-1, 1].map(s => {
+      const up = part([paint(rod(.056, .074, .27), coat, 0, mat4(0, -.135, 0)), paint(ball(.074, S * .7 | 0, 8), coat, 0), paint(ball(.056, S * .7 | 0, 8), coat, 0, mat4(0, -.27, 0))], [0, 0, 0], o);
+      const low = part([paint(rod(.053, .056, .2), coat, 0, mat4(0, -.1, 0)), paint(lathe([[.05, -.19], [.064, -.2], [.066, -.25], [.05, -.25]]), coat.map(c => c * .72), 0), paint(bend(ball(.043), v => { v.y *= 1.35; v.x *= .8; }), hood ? boot : skin, hood ? 0 : 1, mat4(0, -.29, .004)), paint(ball(.017, 8, 6), hood ? boot : skin, hood ? 0 : 1, mat4(-s * .028, -.275, .02, 0, 0, 0, V3(.8, 1.8, .9)))], [0, 0, 0], o);
+      return { s, up, low, to: V3(s * .28, .62, .1), pole: V3(s * .5, -.6, -.6) };
+    });
+    let lamp = null; if (!hood) {
+      const iron = [.32, .25, .15], L = [paint(rod(.052, .062, .03), iron, 3, mat4(0, -.3, 0)), paint(rod(.018, .06, .05), iron, 3, mat4(0, -.105, 0)), paint(rod(.05, .055, .012), iron, 3, mat4(0, -.135, 0)), paint(ball(.026, 10, 8), [1, .62, .26], 4, mat4(0, -.225, 0, 0, 0, 0, V3(.8, 1.6, .8))), paint(new THREE.TorusGeometry(.05, .0045, 5, 18), iron, 3, mat4(0, -.045, 0))];
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .78; L.push(paint(rod(.004, .004, .16, 5), iron, 3, mat4(Math.sin(a) * .052, -.215, Math.cos(a) * .052))); } lamp = part(L, [0, 0, 0]);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, -.22, 0], 3));
+      const w = lamp.glow = new THREE.Points(g, shader(`uniform float uPx;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);float l=-m.z;vA=smoothstep(.4,1.6,l)*(.9+.1*sin(uTime*7.3)*sin(uTime*3.1));gl_Position=projectionMatrix*m;gl_PointSize=clamp(uPx*(1.5+l*.05)/max(l,.1),10.,420.);}`,
+        `varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(1.,.60,.24)*vA*(exp(-r*r*60.)*1.1+exp(-r*r*7.)*.26)*max(1.-r,0.),1.);}`, {}, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); w.renderOrder = 5; lamp.add(w); layers.particles.push(w);
+    }
+    o.visible = false; scene.add(o); return { o, top, face, skirt, boots, arms, lamp, step: 0, sit: 0, lift: 0, swing: 0, look: [0, 0], wob: Math.random() * 9 };
+  },
+  /** Brazo de dos huesos: el codo cae hacia donde pide la postura. */
+  reach(F, A) {
+    const a = this._p.set(A.s * .2, .385, 0).applyQuaternion(F.top.quaternion).add(F.top.position), d = this._q.subVectors(A.to, a), l = Math.min(d.length(), .545), u = .27, w = .285; d.normalize(); const c = (u * u + l * l - w * w) / (2 * u * l), h = Math.sqrt(Math.max(0, 1 - c * c)) * u, e = this._d.copy(A.pole).addScaledVector(d, -A.pole.dot(d)).normalize().multiplyScalar(h).addScaledVector(d, c * u);
+    A.up.position.copy(a); A.up.quaternion.setFromUnitVectors(_dn, _t.copy(e).normalize()); A.low.position.copy(a).add(e); A.low.quaternion.setFromUnitVectors(_dn, _t.copy(d).multiplyScalar(l).sub(e).normalize()); A.hand = (A.hand || V3()).copy(a).addScaledVector(d, l);
+  },
+  /** Postura de una figura: andar (step), sentarse (sit), levantar el farol (lift). */
+  pose(F, dt) {
+    const t = U.uTime.value + F.wob, w = F.walk ? 1 : 0, k = F.sit, s = Math.sin(F.step), breath = Math.sin(t * 1.5) * .004; F.gait = (F.gait || 0) + (w - (F.gait || 0)) * (1 - Math.exp(-dt * 6)); const g = F.gait;
+    F.top.position.set(0, .95 - .45 * k + Math.abs(Math.cos(F.step)) * .022 * g + breath, .0); F.top.rotation.set((F.lean || 0) + .05 * g, s * .06 * g, Math.sin(t * .7) * .008);
+    F.face.rotation.set(F.look[0] - F.top.rotation.x * .6, F.look[1], 0); F.skirt.position.y = F.top.position.y; F.skirt.rotation.set(-1.32 * k + Math.sin(t * .9) * .012, 0, 0); F.skirt.scale.set(1 + .02 * k, lerp(1, .74, k), lerp(1 + .10 * Math.abs(s) * g, .78, k));
+    F.boots.forEach((b, i) => { const p = F.step + i * Math.PI, z = Math.sin(p) * .19 * g; b.position.set((i ? 1 : -1) * lerp(.095, .115, k), Math.max(0, Math.cos(p)) * .07 * g, lerp(z, .44, k)); b.rotation.x = -Math.min(0, Math.sin(p)) * .35 * g; });
+    if (!F.grip) for (const A of F.arms) { const q = A.s * (F.lamp && A.s > 0 ? .4 : 1); A.to.set(A.s * lerp(.29, .15, k), lerp(.5, .60, k) + breath, lerp(.05 - q * s * .17 * g, .33, k)); if (F.lamp && A.s > 0) A.to.lerp(_v.set(.33, 1.5, .36), F.lift); A.pole.set(A.s * .55, -.5, -.6); }
+    for (const A of F.arms) this.reach(F, A);
+    if (F.lamp) { const h = F.arms[1].hand, on = !F.grip && !F.set; if (on) { F.lamp.position.copy(h); F.lamp.position.y -= .03; } F.lamp.rotation.set(Math.sin(t * 1.9) * .05 + s * .10 * g, 0, Math.sin(t * 1.4) * .06); }
+  },
+  build() {
+    if (this.him) return; const c = home.boat;
+    this.him = this.figure([.30, .18, .042], [.085, .05, .03]); this.you = this.figure([.045, .085, .125], [.13, .12, .10], true);
+    const b = this.boat = new THREE.Mesh(c.geometry, c.material); b.castShadow = b.receiveShadow = true; b.visible = false; scene.add(b); b.oars = boat.oars.map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.rotation.order = 'YZX'; b.add(q); return q; });
+    // El viaje: rodea el templo por el norte y entra en la orilla de la barca
+    this.path = new THREE.CatmullRomCurve3([[6, -47], [14, -36], [20, -23], [24, -10], [28.5, -1.5], [32.6, 2.6], [35.4, 3.5]].map(q => V3(q[0], 0, q[1])), false, 'centripetal'); this.len = this.path.getLength();
+    const at = home.seats[0]; this.seat = at.p.clone(); this.seat.z += .36; this.solid = wall(SHAPE.cyl(.62, () => .25), mat4(0, -90, 0), { firm: true }); this.cask = wall(SHAPE.hull(2.07, .72), mat4(0, -90, 0), { mat: 'wood', firm: true });
+    // Su bote queda en lo más llano de la arena alta, sin piedras cerca
+    let best = 9; const n = V3(), q = V3(); for (let x = 43.4; x < 48; x += .4) for (let z = 1; z < 11; z += .5) {
+      const g = terrainAt(x, z); if (g < 2.95 || walls.some(w => Math.hypot(w.p.x - x, w.p.z - z) < w.shape.R + 2.4 && w.p.y > 0)) continue; slopeAt(x, z, n);
+      for (let a = 0; a < 3.1; a += .26) { let gap = 0; for (const k of [-1.9, -1.3, -.7, .7, 1.3, 1.9]) { q.set(Math.sin(a) * k, 0, Math.cos(a) * k); gap = Math.max(gap, Math.abs(terrainAt(x + q.x, z + q.z) - g + (n.x * q.x + n.z * q.z) / n.y)); } const v = gap + (1 - n.y) * 1.5; if (v < best) { best = v; this.berth = V3(x, g, z); this.lie = a; } }
+    }
+  },
+  /** Lo que queda en la isla cuando ya ha vuelto: él en el banco, sitio para ti y su bote en lo alto de la arena. */
+  settle() {
+    const in_ = this.home || this.on; if (in_) this.build(); if (!this.him) return; const live = this.home && !this.on, s = home.seats[0]; if (this.live === live) return; this.live = live;
+    const z = HOME.bench.z - (live ? .36 : 0); s.p.z = s.out.z = s.look.z = z; this.him.o.visible = this.boat.visible = live; this.you.o.visible = false;
+    const put = (w, p, y) => { w.p.set(p.x, live ? p.y + y : -90, p.z); rewall(w, live ? p.x : 900, live ? p.z : 900); }; put(this.solid, this.seat, .62);
+    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion);
+  },
+  /** Varado donde no llega la marea alta, con los remos recogidos. */
+  moor() { const b = this.boat; b.position.copy(this.berth); b.position.y -= .03; b.quaternion.setFromUnitVectors(_hy, slopeAt(this.berth.x, this.berth.z, V3())).multiply(_hq.setFromAxisAngle(_hy, this.lie)); b.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); },
+  bench(F, z) { const b = HOME.bench; F.sit = 1; F.walk = F.grip = false; F.lift = F.lean = 0; F.o.position.set(b.x - .02, home.seats[0].p.y, b.z + z); F.o.rotation.y = -Math.PI / 2; if (F.lamp) { F.set = true; F.lamp.position.set(.40, .325, .30); } },
+  ready() { return story.has.includes('Z') && !this.home && bottles.back > .9 && !this.on; },
+  start() {
+    if (this.on) return; this.build(); dial.toggle(false); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (grab.body) grab.body = null; if (boat.on) boat.leave(); if (Math.hypot(home.rest.x - 36, home.rest.z - 3.5) < 6 || isle.far(home.rest.x, home.rest.z) > 60) boat.reset();
+    this.on = true; this.live = null; this.t = -1.6; this.rang = this.mark = 0; this.say = ''; this.gone = 0; this.set = this.dark = false; weather.k = 0; keys.clear(); setMode('end'); lock.free(); trans.t = 1; story.q = []; $('toast').classList.remove('on'); player.sit = null; player.dive = false; player.climb = null; player.v.set(0, 0, 0);
+    document.body.classList.add('cine'); const c = $('cine'); c.className = 'black'; c.hidden = false; $('cineend').hidden = true; $('cinet').textContent = ''; $('cineskip').hidden = false; $('cineskip').focus({ preventScroll: true });
+    this.him.sit = 1; this.him.step = 0; this.him.set = false; this.sky = [weather.on, weather.t];
+  },
+  /** Cierra la escena, la hayan visto entera o no: el farero queda en casa y tú a su lado. */
+  finish() {
+    if (!this.on || this.gone) return; this.gone = 1; $('cine').classList.add('black');
+    setTimeout(() => {
+      if (!this.on) return; story.give('R'); this.stop(); const b = HOME.bench, x = b.x - 1.9, z = b.z - .3; player.p.set(x, groundAt(x, z), z); player.v.set(0, 0, 0); player.ground = true; player.yaw = -Math.PI / 2 - .32; player.pitch = -.16; setMode('walk'); trans.t = 1; lock.take(); canvas.focus({ preventScroll: true });
+      story.wait = 1.5; story.tell([aid.is.goal ? `El farero está en casa. ${MOBILE ? 'Acércate para hablar con él' : 'Acércate y pulsa E para hablar con él'}, o siéntate a su lado.` : 'El farero está en casa.', 6500]); story.refresh();
+    }, 900);
+  },
+  /** Sale de la escena sin darla por vista (al volver a la portada). */
+  stop() { if (!this.on) return; this.on = false; this.live = null; this.him.set = this.him.grip = false; this.you.o.visible = this.him.o.visible = this.boat.visible = false; view.focusLock = 0; [weather.on, weather.t] = this.sky; if (weather.mode === 'auto') { weather.on = false; weather.t = 200; } document.body.classList.remove('cine'); const c = $('cine'); c.classList.add('out'); setTimeout(() => { if (!this.on) c.hidden = true; }, 1000); this.settle(); },
+  /** Avanza el reloj y coloca todo; devuelve la cámara de la toma. */
+  view(out, dt) {
+    const C = SCENE, F = this.him, Y = this.you, B = this.boat, tall = camera.aspect < 1, t = this.t += dt, L = V3(); let f = 0; weather.on = false; weather.t = 200;
+    if (!this.set) { this.set = true; const az = -1.62; setMoon(21, az); moon.el = 21; moon.az = moon.taz; updateMoon(0, true); player.p.set(42.9, groundAt(42.9, -13.5), -13.5); }
+    $('cine').classList.toggle('black', this.dark || t < 0 || this.gone > 0 || Math.abs(t - C.bench) < .5);
+    // ── el bote ──
+    const left = Math.max(0, C.touch - t), far = left > 4 ? 2.35 * (left - 4) + 4.7 : .29375 * left * left, k = clamp(1 - far / this.len), p = this.path.getPointAt(k, this._bp ||= V3()), h = this.path.getTangentAt(Math.min(.995, k), this._bt ||= V3()), yaw = Math.atan2(h.x, h.z), v = left > 4 ? 2.35 : .5875 * left;
+    B.visible = F.o.visible = true;
+    if (t < C.bench) {
+      const sn = Math.sin(yaw), cs = Math.cos(yaw), y = Math.max(seaY(p.x, p.z) - .17, terrainAt(p.x + sn * 1.3, p.z + cs * 1.3) - .12), px = (seaY(p.x + sn * 1.5, p.z + cs * 1.5) - seaY(p.x - sn * 1.5, p.z - cs * 1.5)) / 3, T = U.uTime.value, bow = smooth(1.2, 0, left) * .055;
+      B.position.set(p.x, y, p.z); B.quaternion.setFromEuler(_he.set(Math.sin(T * .8) * .018 - Math.atan(px) * .7 - bow, yaw, Math.sin(T * 1.1 + 1) * .03 * (.3 + .7 * clamp(left)))); this.sea = V3(p.x, p.z, yaw);
+      this.ph = (this.ph || 0) + dt * 2.5 * (left > 1.6 ? 1 : 0); const rest = smooth(2, .8, left), P = this.ph, dip = Math.sin(P);
+      B.oars.forEach((m, i) => { const q = i ? 1 : -1, sweep = -.5 * Math.cos(P) * (1 - rest), down = lerp(-.27 * Math.max(dip, -.25) + (dip < 0 ? .03 : 0), .13, rest); m.position.set(q * .68, .64, -.30); m.rotation.set(0, i ? sweep : -Math.PI - sweep, down); });
+      if (dip > .15 && !this.wet && left > 1.6) { this.wet = 1; for (const q of [-1, 1]) { const x = p.x + cs * q * 2 - sn * .3, z = p.z - sn * q * 2 - cs * .3; ripple(x, z, .3, -.05, true); splash(x, seaY(x, z), z, LOW ? 3 : 7, 1.1); } snd.splash(p.x, 0, p.z, .16); } else if (dip < 0) this.wet = 0;
+      if ((this.trk = (this.trk || 0) + v * dt) > .36 && v > .5) { this.trk = 0; const cell = SIM / Q.sim; ripple(p.x - sn * 1.75, p.z - cs * 1.75, Math.max(.34, cell * 1.1), .004, true, .7); for (const e of [-1, 1]) ripple(p.x + sn * .9 + cs * .62 * e, p.z + cs * .9 - sn * .62 * e, Math.max(.2, cell), 0, true, .55); }
+      for (const b of bodies) { const x = b.p.x - p.x, z = b.p.z - p.z, l = Math.hypot(x, z); if (l < 3.4 && l > .01) { b.v.x += x / l * dt * 9; b.v.z += z / l * dt * 9; } }   // lo que flota se aparta de la proa
+      if (t > C.touch && this.mark < 1) { this.mark = 1; snd.knock(p.x, 0, p.z, .5, 'wood', 'sand'); }
+    }
+    // ── él ──
+    const up = clamp((t - C.touch - .7) / 1.1), off = clamp((t - C.touch - 1.9) / 1.3), bowX = 37.7, seat = this._st ||= V3(), end = this._en ||= V3();
+    if (t < C.bench) {
+      seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw); F.grip = t < C.touch - .6; F.set = up <= 0;
+      if (up <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .16 + .13 * Math.cos(this.ph) : .1; F.look = t < C.face ? [-.04, 0] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
+        B.updateMatrixWorld(true); F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.50, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.pole.set(A.s * .7, -.6, -.3); });
+        F.lamp.position.copy(F.o.worldToLocal(B.localToWorld(_v.set(0, 1.03, 1.72)))); }
+      else { const e = smooth(0, 1, off), go = clamp((t - C.meet - .3) / 3.4), ge = go < 1 ? go * (1.15 - .15 * go) : 1, x = lerp(lerp(seat.x + sx * .55 * up, bowX, e), 41.1, ge), z = lerp(lerp(seat.z + sz * .55 * up, 3.6, e), 3.7, ge);
+        F.sit = 1 - smooth(0, 1, up); F.walk = (off > 0 && off < 1) || (go > 0 && go < 1); F.step += F.walk ? dt * 5.6 : 0; F.lean = .12 * (1 - up) * 1; const y0 = seat.y + .22 * up, y1 = Math.max(groundAt(x, z), -3); F.o.position.set(x, lerp(y0, y1, smooth(.45, .95, e)) + Math.sin(e * Math.PI) * .22, z); F.o.rotation.set(0, lerp(yaw, Math.PI / 2, e), 0); F.lift = smooth(.2, .9, go) * (1 - .55 * smooth(42, 44, t)); F.look = [-.10 * smooth(.5, 1, go) + .16 * smooth(43.2, 44.2, t) * smooth(47, 46, t), .10 * Math.sin(t * .5) * smooth(1, .9, off)];
+        if (F.walk && Math.sin(F.step * 1) * this.foot < 0) snd.step(y1 < U.uTide.value + .05 ? 'water' : 'sand'); this.foot = Math.sin(F.step) || 1; if (off > .8 && this.mark < 2) { this.mark = 2; splash(x, U.uTide.value, z, LOW ? 6 : 14, 1.4); ripple(x, z, .5, -.08); } }
+      Y.o.visible = false;
+    } else { // ── el banco ──
+      if (this.mark < 3) { this.mark = 3; this.moor(); this.bench(F, .36); this.bench(Y, -.36); Y.o.visible = true; whale.phi = tall ? 2.05 : 2.36; }
+      const s = smooth(C.bench + 3, C.bench + 5, t); F.look = [-.10 * s, .10 + .22 * Math.sin((t - C.bench) * .35)]; Y.look = [-.14 * s, -.12 + .16 * Math.sin((t - C.bench) * .3 + 1)]; this.pose(Y, dt);
+      const n = bells.filter(b => U.uTide.value < b.mouth + .3), i = Math.floor((t - C.bench - 2) / 1.15); if (i >= this.rang && this.rang < n.length) ringBell(n[this.rang++], .7); if (t > C.bench + 8.5 && this.mark < 4) { this.mark = 4; snd.whale(whale.obj.position); }
+    }
+    this.pose(F, dt); F.o.updateMatrixWorld(true); if (up > 0 && up < 1) F.lamp.position.lerp(F.o.worldToLocal(B.localToWorld(_v.set(0, 1.03, 1.72))), 1 - smooth(0, 1, up));   // toma el farol de la proa
+    // ── la cámara ──
+    const head = _v.copy(F.o.position); head.y += 1.5 - .45 * F.sit;
+    if (t < C.row) { const e = clamp((t + 1.6) / 13); out.position.set(lerp(27.5, 29, e), lerp(2.6, 2.1, e), lerp(-20, -15, e)); L.copy(p); L.y = lerp(3.4, 2.4, e); f = out.position.distanceTo(p); }
+    else if (t < C.face) { const e = (t - C.row) / 5.5, a = yaw + Math.PI + lerp(.62, .42, e), d = tall ? 7 : 5.6; out.position.set(p.x + Math.sin(a) * d, B.position.y + lerp(2.1, 2.3, e), p.z + Math.cos(a) * d); L.set(p.x + Math.sin(yaw) * 6, 1.5, p.z + Math.cos(yaw) * 6); L.lerp(_t.set(49, 9, -13), .16); f = d; }
+    else if (t < C.land) { const e = (t - C.face) / 5, a = yaw - lerp(.62, .42, e), d = tall ? 3.6 : 2.9; out.position.set(p.x + Math.sin(a) * d, B.position.y + 1.05, p.z + Math.cos(a) * d); L.copy(head); L.y -= .22; f = d - .6; }
+    else if (t < C.meet) { const e = smooth(C.land, C.meet, t); out.position.set(lerp(39.2, 39.7, e), 0, lerp(7.4, 6.5, e)); out.position.y = groundAt(out.position.x, out.position.z) + lerp(.9, 1.15, e); L.copy(head); L.y -= .25; f = out.position.distanceTo(head); }
+    else if (t < C.bench) { const e = smooth(C.meet, C.meet + 5, t), x = tall ? 43 : 42.65; out.position.set(x, groundAt(x, 3.7) + 1.22 + (CALM ? 0 : Math.sin(t * 1.1) * .008), 3.75); L.copy(head); L.y -= lerp(.2, .02, e); f = out.position.distanceTo(head); }
+    else { const e = smooth(C.end - 2, C.stay, t), q = (t - C.bench) * .012; out.position.set(lerp(46.75, 45.2, e), lerp(7.05 + q, 13.5, e), lerp(-16.1, -20.5, e)); L.set(lerp(38, 10, e), lerp(7.3, 5, e), lerp(-11.4, -6, e)); if (tall) { out.position.set(lerp(46.45, 45.4, e), lerp(7.2 + q, 13.5, e), lerp(-14.0, -19, e)); L.set(lerp(38, 10, e), lerp(6.2, 5, e), lerp(-11.7, -4, e)); } f = lerp(3, 40, e); }
+    out.up.set(0, 1, 0); out.lookAt(L); out.quaternion.multiply(_dq.set(0, 1, 0, 0)); view.focusLock = Math.max(1.2, f);
+    // ── los letreros ──
+    const l = LINES.find(q => t > q[0] && t < q[1]), s = l ? l[2] : ''; if (s !== this.say) { this.say = s; const e = $('cinet'); e.classList.toggle('on', !!s); if (s) e.textContent = s; }
+    if (t > C.end && $('cineend').hidden) this.credits();
+  },
+  credits() {
+    const n = $('cineend'), row = (a, b) => { const p = document.createElement('p'), i = document.createElement('i'); i.textContent = a; p.append(i, b); return p; }, by = document.querySelector('#intro .by').textContent.replace(/^by /, ''); $('cineskip').hidden = true; n.hidden = false;
+    $('cinel').replaceChildren(...[['Creado por', by], ['Campanas despiertas', '7 de 7'], ['Bitácora', '7 de 7'], ['Tesoros', `${hunt.n} de 8`], ['Grabados', `${carvings.n} de 7`]].map(q => row(...q))); $('cinego').focus({ preventScroll: true });
+  },
+  /** Tras mover las luces de la isla: el farol del farero ocupa el hueco de la que está más lejos. */
+  update(dt) {
+    this.settle(); if (this.ready() && mode === 'walk' && !duet.on && !photo.on && !bench.on && !player.sit && !player.dive && !story.busy && Math.hypot(player.p.x - this.spot.x, player.p.z - this.spot.z) < 6) return this.start(); if (!this.him) return; const F = this.him, c = camera.position;
+    if (!this.on) {
+      if (!this.live) { if (this.boat.visible) this.boat.visible = F.o.visible = false; return; } const d = c.distanceTo(F.o.position); F.o.visible = d < 70; this.boat.visible = c.distanceTo(this.berth) < 90; if (d > 40) return;
+      const y = Math.atan2(c.x - F.o.position.x, c.z - F.o.position.z) - F.o.rotation.y, a = Math.atan2(Math.sin(y), Math.cos(y)), see = d < 6 && Math.abs(a) < 1.75 && mode === 'walk', k = 1 - Math.exp(-dt * 3); F.look[1] += ((see ? clamp(a, -1.05, 1.05) : .25 * Math.sin(U.uTime.value * .21)) - F.look[1]) * k; F.look[0] += ((see ? clamp(-(c.y - F.o.position.y - 1.12) / Math.max(1, d), -.35, .3) : 0) - F.look[0]) * k; this.pose(F, dt);
+    } else if (this.t < SCENE.bench) boat.hull.value.set(this.boat.position.x, this.boat.position.z, Math.sin(this.sea.z), Math.cos(this.sea.z));
+    if (!F.o.visible) return; let i = -1, m = 0; lampSources.forEach((b, j) => { if (j < Q.lamps - 3 && b.p.distanceToSquared(c) > m) { m = b.p.distanceToSquared(c); i = j; } }); if (i < 0) return;
+    F.lamp.getWorldPosition(_t); U.uLamp.value[i].set(_t.x, _t.y - .2, _t.z, 2.1 * (.95 + .05 * Math.sin(U.uTime.value * 7.3)) * (this.on ? 1 : smooth(40, 30, c.distanceTo(F.o.position)))); U.uLampC.value[i].set(1, .60, .27);
+  },
+  /** Lo que ofrece la tecla de usar cerca de él. */
+  talk() { toast(SAID[this.n++ % SAID.length], 5500); snd.step('wood'); },
+  init() {
+    $('cineskip').onclick = () => { if (this.t > SCENE.end - 1) return; $('cineskip').hidden = true; this.skip(); }; $('cinego').onclick = () => this.finish();
+  },
+  /** Saltar lleva a los créditos, con el fundido de por medio. */
+  skip() { this.dark = true; setTimeout(() => { if (this.on) { this.t = SCENE.end; this.dark = false; } }, 700); },
+};
+const _dn = V3(0, -1, 0);
 /* ══════════════════════════════════════════════════════════════════════
    8b8. Los grabados del templo: quién lo levantó y para qué
    ══════════════════════════════════════════════════════════════════════
@@ -8426,10 +8635,11 @@ const story = {
   cover() {
     const on = this.begun, n = bells.filter(b => b.rung).length, t = hunt.n; $('enter').textContent = on ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = $('prog').hidden = !on; this.first ??= $('lead').textContent; drawBells();
     $('progt').textContent = t ? `Tesoros: ${t} de 8` : '';
-    $('lead').textContent = !on ? this.first : song.done ? t < 8 ? 'La ballena ha vuelto y la isla es tuya. Aún quedan tesoros bajo el agua.' : 'La ballena ha vuelto, la isla es tuya y no queda ningún tesoro por encontrar.' : awakened ? 'Las siete campanas están despiertas. La ballena te espera para cantar.' : n ? `Has despertado ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'][n]} de las siete campanas. ${n < 6 ? 'Las demás siguen dormidas.' : 'Solo falta una.'}` : 'La isla sigue en silencio. Las siete campanas esperan que alguien las despierte.';
+    $('lead').textContent = !on ? this.first : ending.home ? `El farero ha vuelto a casa y la ballena canta otra vez.${t < 8 ? ' Aún quedan tesoros bajo el agua.' : ''}` : song.done ? t < 8 ? 'La ballena ha vuelto y la isla es tuya. Aún quedan tesoros bajo el agua.' : 'La ballena ha vuelto, la isla es tuya y no queda ningún tesoro por encontrar.' : awakened ? 'Las siete campanas están despiertas. La ballena te espera para cantar.' : n ? `Has despertado ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'][n]} de las siete campanas. ${n < 6 ? 'Las demás siguen dormidas.' : 'Solo falta una.'}` : 'La isla sigue en silencio. Las siete campanas esperan que alguien las despierte.';
   },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
+    if (ending.on) { ending.stop(); setMode('walk'); }
     sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); boat.reset(); isle.reset(); player.sit = null; ghost.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     try { localStorage.setItem('marea-run', Date.now()); } catch { /* sin almacenamiento */ }
@@ -8448,6 +8658,7 @@ const story = {
   plan() {
     const n = bells.filter(b => b.rung).length, left = 8 - hunt.n, M = MOBILE, swim = M ? 'Nada hasta la luz y mantén el botón de la ola para bajar.' : 'Nada hasta la luz y mantén C para bajar.';
     if (this.free && left && aid.n === 4) return [`Tesoros por hallar: ${left}`, relics.filter(r => !r.got).reduce((a, b) => a.sea.distanceTo(camera.position) < b.sea.distanceTo(camera.position) ? a : b).sea, 'dive', swim];
+    if (this.free && this.has.includes('Z') && !ending.home) return U.uStorm.value > .3 ? ['Espera a que pase la tormenta', null] : !light.on ? ['Enciende el faro para que el farero vuelva', light.pos, 'lamp', ''] : ['Espera al farero en la orilla de la barca', ending.spot, 'go', 'Está al pie de la casa del faro.'];
     if (this.free && !left && !ghost.known) return player.sit?.row ? ['Rema hasta el islote de los huesos', isle.gate, 'go', M ? 'Mando arriba para remar y a los lados para girar.' : 'W para remar, A y D para girar.'] : isle.far(player.p.x, player.p.z) < 24 ? ['Espera la lluvia en el islote', null] : ['Sube a la barca y busca el islote', home.boat.position, 'go', 'Está en la orilla, al pie de la casa del faro.'];
     if (this.free) return [left ? `Modo libre. Tesoros por hallar: ${left}` : 'La isla está en paz', null];
     if (!this.moon && !aid.is.auto) return ['Toca el astrolabio del templo', astro.group.position, camera.position.distanceTo(astro.group.position) < 7.5 ? 'tap' : 'go', 'Entra al templo, acércate al astrolabio y tócalo.'];
@@ -8534,7 +8745,7 @@ const story = {
     if (duet.on) return;
     if (mode === 'intro') { this.halo.visible = false; return; }
     if ((this.wait -= dt) <= 0) { this.wait = 0; const n = this.q.shift(); if (n) { toast(n[0], n[1]); n[2]?.(); this.wait = n[1] / 1000 + .5; } }
-    this.halo.visible = U.uUnder.value < .5 && !!aid.is.goal && (this.glow || !!this.aim?.isVector3);
+    this.halo.visible = !ending.on && U.uUnder.value < .5 && !!aid.is.goal && (this.glow || !!this.aim?.isVector3);
     if (this.guide) this.guide.visible = !this.free && this.stars && !this.has.includes('f');
     if ((this.bub -= dt) < 0) { // burbujas sobre lo que se busca; con el faro encendido, sobre todos los tesoros cercanos
       this.bub = .45; this.refresh(); if (U.uUnder.value < .5) for (const r of relics) if (!r.got && (this.marked(r) || (this.glow && aid.is.goal && r.sea.distanceTo(camera.position) < 45))) { const a = Math.random() * 6.3, x = r.sea.x + Math.sin(a) * .5, z = r.sea.z + Math.cos(a) * .5; splash(x, seaY(x, z), z, LOW ? 5 : 9, 1.8); ripple(x, z, .4, .05); }
@@ -8566,8 +8777,9 @@ const story = {
       li(this.stars, 'Dibujar constelaciones', this.stars ? 'La brújula apunta a las estrellas y te deja unirlas.' : 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'),
       li(awakened, 'Llamar a la ballena', awakened ? 'Oyó las campanas y vio su figura. Llámala cuando la veas y te contestará.' : `Vuelve cuando suenen las siete campanas (${n} de 7) y vea su figura en el cielo.`),
       li(this.free, 'Modo libre', this.free ? 'Has cantado con ella. Todo te obedece, desde cualquier sitio.' : 'Se abre al terminar la melodía de la ballena.')]));
+    const last = () => { const d = el('div'), b = el('button', 'Ver el final otra vez', 'btn'); b.onclick = () => { $('diary').close(); setTimeout(() => ending.start(), 60); }; d.append(el('p', 'La ha escrito esta mañana: «He vuelto. El faro estaba encendido, la casa caliente y había alguien en la orilla. Ella canta. Ya no hace falta que cuente las noches».'), b); return d; };
     const log = ul(PAGES.map(([a, b, no], i) => li(bottles.got(i), bottles.got(i) ? a : '…', bottles.got(i) ? b : no))); part(`La bitácora del farero: ${bottles.n} de 7`, log);
-    if (bottles.n === 7) part('La última página', el('p', this.has.includes('Z') ? 'Está en blanco. No hace falta escribirla: hay un farol en el mar, rodeando la isla. Las campanas sonaron, él las oyó, y ya no tiene prisa. Conoce el camino.' : `Está en blanco. Él dijo que volvería al oír las campanas. ${!this.free ? 'Falta que la ballena vuelva a cantar.' : ghost.known < 4 ? 'Falta conocer a quien siguió aquella noche, en la tormenta.' : 'Falta que el faro lo guíe en una noche en calma.'}`));
+    if (bottles.n === 7) part('La última página', ending.home ? last() : el('p', this.has.includes('Z') ? 'Está en blanco. No hace falta escribirla: hay un farol en el mar, rodeando la isla. Las campanas sonaron, él las oyó, y ya no tiene prisa. Conoce el camino.' : `Está en blanco. Él dijo que volvería al oír las campanas. ${!this.free ? 'Falta que la ballena vuelva a cantar.' : ghost.known < 4 ? 'Falta conocer a quien siguió aquella noche, en la tormenta.' : 'Falta que el faro lo guíe en una noche en calma.'}`));
     const cut = carvings.n; part(cut ? `Los grabados del templo: ${cut} de 7` : '¿Quién levantó el templo?', cut ? ul(CARVED.map(([, a, b], i) => li(carvings.got(i), carvings.got(i) ? a : '…', carvings.got(i) ? b : `Sobre la campana ${['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima'][i]}. Hazla sonar y acércate por dentro del templo.`))) : el('p', 'Nadie lo sabe. Pero hay marcas en la piedra, encima de cada campana, y dicen que el sonido las despierta.'));
     if (cut === 7) part('El círculo', el('p', this.has.includes('Y') ? 'Siete figuras talladas hace siglos y una que acaba de aparecer, con una cuenta de vidrio en la mano. El templo ya sabe quién contesta ahora.' : 'Los siete grabados están despiertos. Falta verlos desde el centro del templo.'));
     const seen = this.has.includes('B'), bk = seen ? ul(BONES.map(([k, a, b, no]) => li(this.has.includes(k), this.has.includes(k) ? a : '…', this.has.includes(k) ? b : no))) : el('p', 'Los pescadores no salen en las noches de lluvia. Dicen que algo blanco ronda el islote que hay detrás del templo, mar adentro. Solo se llega en barca.');
@@ -9091,7 +9303,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=255').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=256').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9143,7 +9355,7 @@ const pause = {
     const idle = () => !duet.on && !lock.on && !lock.broken && !this.on && !photo.on && $('help').hidden && mode !== 'intro';
     setTimeout(() => idle() && lock.take(), 1400); setTimeout(() => idle() && toast('Haz clic en la escena para mirar con el ratón.'), 2000);
   },
-  exit() { this.toggle(false, false); duet.end(); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
+  exit() { this.toggle(false, false); duet.end(); ending.stop(); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
   init() {
     $('bPause').onclick = () => this.toggle(); $('songb').onclick = () => { song.start(); canvas.focus({ preventScroll: true }); }; $('use').onclick = () => { home.use(); canvas.focus({ preventScroll: true }); }; $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
     $('pQuit').hidden = !MOBILE; $('pQuit').onclick = () => { // cierra la app; si el sistema no lo permite, dice cómo
@@ -9196,7 +9408,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":255,"mejorado":["El fondo del mar tiembla y se deforma con las olas cuando lo miras desde fuera (en los equipos con fuerza de sobra).","La barca deja un rastro de espuma al remar y salpica por la proa.","Mar adentro, las olas tienen la cresta más marcada y rompen en espuma cuando hay tormenta.","El agua rompe contra las rocas, las columnas y los postes, y la espuma sube y baja con las olas."]}], mine: +'255', ingame: false,
+  list: [{"v":256,"nuevo":["La historia tiene un final: cuando el farero vuelva con su farol, espéralo en la orilla de la barca.","Después se queda a vivir en la isla. Puedes hablar con él y sentarte a su lado en el banco.","En el diario puedes volver a ver el final cuando quieras."]}], mine: +'256', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9219,7 +9431,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'255', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'256', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -9415,7 +9627,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); breeze.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H); syncStones(phys / H);
-  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); isle.update(dt); bottles.update(dt); carvings.update(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); isle.update(dt); bottles.update(dt); ending.update(dt); carvings.update(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -9433,7 +9645,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); isle.build(); boat.build(); buildRim(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
+  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); isle.build(); boat.build(); buildRim(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); ending.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -9443,7 +9655,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { boat, isle, player, story, carvings, bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge, cloud };   // para curiosos en la consola
+window.MAREA = { ending, boat, isle, player, story, carvings, bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge, cloud };   // para curiosos en la consola
 
 </script>
 </body>
