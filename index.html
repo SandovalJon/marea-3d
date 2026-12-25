@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.48<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.49<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.48</p><!--Versión 248<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.49</p><!--Versión 249<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4837,15 +4837,16 @@ const MOBILE = matchMedia('(pointer:coarse)').matches || (Math.min(innerWidth, i
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** Lo que el usuario escribió de su equipo (gpu, cpu, mem, model) cuando el navegador lo oculta. */
 const MINE = (() => { try { return JSON.parse(localStorage.getItem('marea-hw')) || {}; } catch { return {}; } })();
-/** Nombre de la tarjeta gráfica, si el navegador lo dice. Brave contesta solo «Brave»: entonces vale lo que haya escrito el usuario. */
-const GPU_SEEN = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /^(brave|webkit webgl|mozilla)?$/i.test(String(s || '').trim()) ? '' : String(s); } catch { return ''; } })();
+/** Nombre de la tarjeta gráfica, si el navegador lo dice. Brave contesta solo «Brave» y los iPhone y iPad solo «Apple GPU»: entonces vale lo que haya escrito el usuario. */
+const GPU_SEEN = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /^(brave|webkit webgl|mozilla|apple gpu)?$/i.test(String(s || '').trim()) ? '' : String(s); } catch { return ''; } })();
 const GPU = GPU_SEEN || String(MINE.gpu || '');
 /* Tres equipos de referencia: PC con RTX 4070 Ti, celular con Mali-G57 MC2 (realme 12 5G) y mini PC con Intel HD 4200 (SOYO).
    LITE es el PC flojo: lleva la isla ligera del celular con sus propios perfiles. Si no se sabe la gráfica, lo decide governor midiendo. */
 const STRONG = !MOBILE && /RTX|RX ?[6-9]\d{3}/i.test(GPU);
 const WEAK = !MOBILE && !STRONG && (/(^|[^U])HD Graphics|SwiftShader|llvmpipe|Basic Render/i.test(GPU) || (() => { try { return localStorage.getItem('marea-lite') === '1'; } catch { return false; } })());
 /* TOP es el celular potente (referencia: vivo X200 Pro, Dimensity 9400): sigue por el camino ahorrador de LOW, con más detalle y perfiles propios. ?q=top lo fuerza. */
-const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test(String(MINE.cpu || ''))));
+const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test(String(MINE.cpu || '')))
+  || (!GPU_SEEN && /iPhone|iPad|Macintosh/.test(navigator.userAgent) && /\bM[1-9]\b|\bA1[5-9]\b|iPhone ?1[4-9]/i.test([MINE.gpu, MINE.cpu, MINE.model].join(' '))));   // iPad con M1 o más y iPhone recientes: solo se sabe si el usuario lo escribe
 const LOW = params.get('q') ? /^(low|top)$/.test(params.get('q')) : MOBILE || WEAK, LITE = LOW && !MOBILE && !TOP;
 const LEAN = LOW && !TOP, TIER = TOP ? 'top' : LOW;   // LEAN: piezas con menos detalle · TIER: a qué versión pertenece la prueba de rendimiento guardada
 
@@ -6415,10 +6416,12 @@ function applyGfx() {
   P.dof.uniforms.uCount.value = Q.dof; if (!LOW) layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
+/** ¿Las cinco calidades dan 30 FPS clavados y al procesador le sobra tiempo? Entonces el tope lo pone el sistema (ahorro de batería), no el juego. */
+const capped = R => R?.length === 5 && R.every(r => r.fps >= 28 && r.fps <= 31 && r.low >= 27 && r.cpu < 16);
 const gfx = { best: LITE ? 'smooth' : TOP ? 'high' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, get p() { return GFX[this.name]; },
   /** Escalón de nitidez con el que empieza: el que midió la prueba de rendimiento o el del perfil. */
   get first() { return this.fit[this.name] ?? this.p.start ?? (LOW ? 3 : 0); } };
-try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === TIER && GFX[b.best]) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
+try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === TIER && GFX[b.best] && !capped(b.R)) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
 gfx.name = gfx.best; try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
@@ -8606,20 +8609,21 @@ const bench = {
   /** Lo que el navegador cuenta del equipo, [nombre, valor, dato que escribe el usuario si el navegador lo oculta]; algunos, como Brave, cambian hilos y memoria por privacidad. */
   hw() {
     const n = navigator, u = n.userAgent, b = n.brave ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Otro', v = (u.match(/(?:Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/) || [])[1];
-    const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', m = this.more.model, hid = !GPU_SEEN, my = k => String(MINE[k] || '');
+    const os = /Android/.test(u) ? 'Android' : /iPad/.test(u) || /Mac/.test(u) && MOBILE ? 'iPadOS' : /iPhone/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', m = this.more.model, hid = !GPU_SEEN, my = k => String(MINE[k] || '');
     return [['Sistema', os + (os === 'Android' && parseInt(this.more.platformVersion) ? ` ${parseInt(this.more.platformVersion)}` : '')], MOBILE && (m || hid) ? ['Modelo', m || my('model'), !m && 'model'] : ['', ''], hid ? ['Gráfica', my('gpu'), 'gpu'] : ['Gráfica', this.gpu()], hid ? ['Procesador', my('cpu'), 'cpu'] : ['Procesador', n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], hid ? ['Memoria', my('mem'), 'mem'] : ['Memoria', n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
       ['Pantalla', `${this.size()}${this.last?.hz ? ` a ${this.last.hz} Hz` : ''}`], ['Navegador', `${b}${v ? ` ${v}` : ''}`]].filter(x => x[1] || x[2]);
   },
   /** La mejor calidad que se mantiene fluida; si ninguna llega, la más bonita entre las que van igual de rápido que la mejor. */
   choose(R) { const ok = R.filter(r => r.fps >= 55 && r.low >= 40), top = Math.max(...R.map(r => r.fps)); return (ok.at(-1) || R.filter(r => r.fps >= top * .95).at(-1)).g; },
+  get cap() { return !this.on && capped(this.last?.R); },
   start() {
     this.on = true; this.was = gfx.name; this.L = Object.keys(gfxMenu.names); this.cur = []; this.i = -1; this.fast = 1e9; navigator.wakeLock?.request('screen').then(l => { if (this.on) this.lock = l; else l.release(); }, () => { /* la pantalla puede apagarse */ }); this.next(); $('benchx').focus({ preventScroll: true });
   },
   next() { this.i++; this.t = 0; this.ms = []; this.cpu = []; if (this.i >= this.L.length) return this.end(); setGfx(this.L[this.i], false); governor.hold = .6; this.draw(); },
   stop() { if (!this.on) return; this.on = false; this.lock?.release(); this.lock = null; taa.reset = true; setGfx(this.was, false); },
   end() {
-    const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), best = this.choose(R);
-    this.last = { low: TIER, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
+    const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), cap = capped(R), best = cap ? this.was : this.choose(R);
+    this.last = { low: TIER, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; if (!cap) { gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; } this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
     this.draw(); $('benchgo').focus({ preventScroll: true });
   },
   /** ms: tiempo entre imágenes · cpu: lo que tardó el procesador en prepararla. */
@@ -8632,25 +8636,25 @@ const bench = {
   },
   report() {
     return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : TOP ? 'celular potente' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
-      ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
+      ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', this.cap ? 'Limitado a 30 FPS por el sistema: hay que repetirla sin ahorro de batería' : `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
   },
   draw() {
     const R = this.on ? this.cur : this.last?.R, done = !this.on && !!R, N = gfxMenu.names, b = this.last?.best; $('benchd').classList.toggle('done', done); $('benchd').classList.toggle('run', this.on);
-    $('benchm').textContent = this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 40 segundos.';
-    $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
-    this.rows(); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b ? `Seguir con ${N[b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
+    $('benchm').textContent = this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : this.cap ? 'Algo limita este equipo a 30 FPS y no es el juego. Suele ser el ahorro de batería: quítalo y repite la prueba.' : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 40 segundos.';
+    $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && !this.cap && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
+    this.rows(); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b || this.cap ? `Seguir con ${N[this.cap ? gfx.name : b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
   },
   /** Datos del equipo; los que el navegador oculta son casillas para escribirlos. */
   rows() {
-    const H = this.hw(), eg = { gpu: MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti', cpu: MOBILE ? 'Ej.: Dimensity 6100+' : 'Ej.: i5-13500', mem: 'Ej.: 16 GB', model: 'Ej.: realme 12 5G' }; aid.list($('benchhw'), H);
-    H.forEach(([a, b, k], i) => { if (!k) return; const e = document.createElement('input'), dd = $('benchhw').children[i].lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = eg[k]; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a); e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } }; dd.className = ''; dd.replaceChildren(e); });
+    const H = this.hw(), eg = { gpu: MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti', cpu: MOBILE ? 'Ej.: Dimensity 6100+' : 'Ej.: i5-13500', mem: 'Ej.: 16 GB', model: 'Ej.: realme 12 5G' }; if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) Object.assign(eg, { gpu: 'Ej.: Apple M1', cpu: 'Ej.: Apple M1', mem: 'Ej.: 8 GB', model: 'Ej.: iPad Air M1' }); aid.list($('benchhw'), H);
+    H.forEach(([a, b, k], i) => { if (!k) return; const e = document.createElement('input'), dd = $('benchhw').children[i].lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = eg[k]; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a); e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } $('benchn').textContent = 'Guardado. Recarga la página para que el juego lo tenga en cuenta.'; }; dd.className = ''; dd.replaceChildren(e); });
     $('benchn').textContent = H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
   },
   init() {
     const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === TIER && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
     navigator.userAgentData?.getHighEntropyValues?.(['model', 'platformVersion']).then(v => { this.more = v; if (this.open && !this.on) this.draw(); }, () => { /* el navegador no lo cuenta */ });
     $('bBench').onclick = () => { this.draw(); $('benchb').scrollTop = 0; d.showModal(); $('benchgo').focus({ preventScroll: true }); };
-    $('benchgo').onclick = () => { if (!d.classList.contains('done')) return this.start(); if (gfx.name !== this.last.best) setGfx(this.last.best); d.close(); }; $('benchr').onclick = () => this.start(); $('benchx').onclick = () => { if (this.on) { this.stop(); this.draw(); } else d.close(); };
+    $('benchgo').onclick = () => { if (!d.classList.contains('done')) return this.start(); if (!this.cap && gfx.name !== this.last.best) setGfx(this.last.best); d.close(); }; $('benchr').onclick = () => this.start(); $('benchx').onclick = () => { if (this.on) { this.stop(); this.draw(); } else d.close(); };
     $('benchc').onclick = async () => { const t = this.report(); try { await navigator.clipboard.writeText(t); $('benchc').textContent = 'Copiado'; } catch { prompt('Copia el informe:', t); } };
     d.addEventListener('close', () => { this.stop(); $('bBench').focus({ preventScroll: true }); }); d.addEventListener('click', e => e.target === d && !this.on && d.close()); for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => e.stopPropagation());
   },
@@ -8731,7 +8735,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":248,"mejorado":["El bake-kujira, hecho de nuevo hueso a hueso: cráneo de yubarta, barbas en jirones, costillas curvas, columna completa y aletas con dedos. Lleva percebes y algas, y el agua lo moja.","Tiene luces dentro del pecho que alumbran las costillas, y una cola de luz donde ya no queda hueso.","Abre la boca y se enciende cuando canta o cuando escucha una campana."]}], mine: +'248', ingame: false,
+  list: [{"v":249,"mejorado":["En iPad y iPhone puedes escribir tu modelo en Optimizar rendimiento. Con un iPad M1 o más nuevo, el juego carga la versión para equipos potentes.","Si el sistema limita el juego a 30 FPS, por ejemplo por el ahorro de batería, la prueba te avisa."],"corregido":["Con ese límite de 30 FPS, el juego bajaba la nitidez sin motivo. Ahora la mantiene."]}], mine: +'249', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8754,7 +8758,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'248', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'249', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8891,12 +8895,16 @@ function wireUI() {
 
 /** Ajusta la resolución interna para sostener la fluidez en cualquier equipo. */
 const governor = {
-  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60, slow: 0, bad: 0,
+  steps: [1, .85, .72, .6, .5, .42], i: 0, acc: 0, n: 0, hold: 3, good: 0, failed: -1, from: -1, was: 0, wait: 10, fps: 60, slow: 0, bad: 0, cpu: 0, cap: 0, a: 1e9, b: 0,
+  /** cap ≥ 2: el sistema limita a 30 FPS (ahorro de batería). Bajar la nitidez no serviría de nada, así que se devuelve. */
+  get locked() { return this.cap >= 2; },
   tick(ms) {
-    if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; return; }
-    this.acc += ms; this.n++; if (this.acc < 1000) return; const avg = this.acc / this.n; this.acc = this.n = 0;
-    const g = gfx.p, low = this.steps.findLastIndex(s => s >= g.floor);
-    if (this.from >= 0) { const a = this.from; this.from = -1; if (!g.firm && avg > this.was * .93 && avg > g.ms) { this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó ni bastó: el límite no son los píxeles, así que vuelve la nitidez
+    if (ms > 250 || ms < 1) return; this.fps = lerp(this.fps, 1000 / ms, .05); this.weak(ms); if (this.hold > 0) { this.hold -= ms / 1000; this.acc = this.n = 0; this.a = 1e9; this.b = 0; return; }
+    this.acc += ms; this.n++; this.a = Math.min(this.a, ms); this.b = Math.max(this.b, ms); if (this.acc < 1000) return; const avg = this.acc / this.n, even = Math.abs(avg - 33.4) < 1.2 && this.b - this.a < 9 && this.cpu < 16; this.acc = this.n = 0; this.a = 1e9; this.b = 0;
+    const G = gfx.p, g = this.locked ? { ...G, ms: Math.max(G.ms, 35.5), up: 34.6 } : G, low = this.steps.findLastIndex(s => s >= g.floor);
+    if (this.locked) { if (avg < 28) { this.cap = 0; return; } }
+    else if (!LITE && even && (this.i >= low || avg <= G.ms)) { if (++this.cap >= 2) { this.from = this.failed = -1; this.set(0); } return; } else this.cap = 0;
+    if (this.from >= 0) { const a = this.from; this.from = -1; if (!g.firm && avg > this.was * .93 && avg > g.ms) { if (even && !LITE) { this.cap = 2; this.failed = -1; return this.set(0); } this.set(a); this.hold = this.wait *= 2; return; } } // bajar no ayudó ni bastó: el límite no son los píxeles, así que vuelve la nitidez
     this.bad = avg > g.ms ? this.bad + 1 : 0; if (this.bad && this.bad < (g.sure || 1)) { this.good = 0; return; }
     if (avg > g.ms && this.i < low) { this.from = this.failed = this.i; this.was = avg; this.set(Math.min(low, this.i + (avg > g.ms * 1.6 ? 2 : 1))); }
     else if (avg < g.up && this.i > 0 && this.i - 1 !== this.failed) { if (++this.good > 6) this.set(this.i - 1); } else this.good = 0;
@@ -8951,7 +8959,7 @@ function simulate(dt) {
 }
 function frame(ms) {
   requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
-  const c = performance.now(); simulate(dt); sim.step(dt); renderFrame(ms / 1000); bench.tick(raw, performance.now() - c);
+  const c = performance.now(); simulate(dt); sim.step(dt); renderFrame(ms / 1000); { const k = performance.now() - c; governor.cpu = lerp(governor.cpu, k, .1); bench.tick(raw, k); }
   tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
