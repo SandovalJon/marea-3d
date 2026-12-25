@@ -285,7 +285,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.39<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.40<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -423,7 +423,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.39</p><!--Versión 239<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.40</p><!--Versión 240<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4826,13 +4826,17 @@ const GPU = GPU_SEEN || String(MINE.gpu || '');
    LITE es el PC flojo: lleva la isla ligera del celular con sus propios perfiles. Si no se sabe la gráfica, lo decide governor midiendo. */
 const STRONG = !MOBILE && /RTX|RX ?[6-9]\d{3}/i.test(GPU);
 const WEAK = !MOBILE && !STRONG && (/(^|[^U])HD Graphics|SwiftShader|llvmpipe|Basic Render/i.test(GPU) || (() => { try { return localStorage.getItem('marea-lite') === '1'; } catch { return false; } })());
-const LOW = params.get('q') ? params.get('q') === 'low' : MOBILE || WEAK, LITE = LOW && !MOBILE;
+/* TOP es el celular potente (referencia: vivo X200 Pro, Dimensity 9400): sigue por el camino ahorrador de LOW, con más detalle y perfiles propios. ?q=top lo fuerza. */
+const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test(String(MINE.cpu || ''))));
+const LOW = params.get('q') ? /^(low|top)$/.test(params.get('q')) : MOBILE || WEAK, LITE = LOW && !MOBILE && !TOP;
+const LEAN = LOW && !TOP, TIER = TOP ? 'top' : LOW;   // LEAN: piezas con menos detalle · TIER: a qué versión pertenece la prueba de rendimiento guardada
 
 /** Presupuesto por dispositivo. La resolución, además, se adapta en vivo (ver Governor). */
 const Q = LOW
   ? { terrain: 160, grass: 16000, leaves: 230, shadow: 1024, reflect: .42, whale: 9000, msaa: 2, dpr: 1.5, sim: 256, lamps: 6, dof: 12, water: [76, 96] }
   : { terrain: 360, grass: 52000, leaves: 520, shadow: 2048, reflect: .5, whale: 26000, msaa: 4, dpr: 2, sim: 512, lamps: 12, dof: 26, water: [170, 220] };
 
+if (TOP) Object.assign(Q, { terrain: 260, grass: 40000, leaves: 400, shadow: 2048, reflect: .5, whale: 18000, sim: 384, water: [120, 150] });
 if (LITE) Object.assign(Q, { reflect: .34, sim: 192 });   // lo que menos se nota y más descansa a la Intel HD
 
 const TER = 220;          // lado del terreno (m)
@@ -5153,7 +5157,7 @@ function makeNoiseTexture() {
     D[k * 4] = clamp(h * .85 + .5) * 255; D[k * 4 + 1] = clamp(dx * 5 + .5) * 255; D[k * 4 + 2] = clamp(dy * 5 + .5) * 255; D[k * 4 + 3] = clamp(f2 - f1) * 255;
   }
   const t = new THREE.DataTexture(D, N, N, THREE.RGBAFormat);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = LOW ? 2 : 8; t.needsUpdate = true;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = LEAN ? 2 : 8; t.needsUpdate = true;
   return t;
 }
 /** Mapa de alturas en GPU (R: suelo, G: columnas) para la espuma, la profundidad y los rebotes de las ondas. */
@@ -5290,7 +5294,7 @@ function buildSky() {
   sky.frustumCulled = false; skyGroup.add(sky);
   envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), shader(skyVert, skyFrag(false), {}, { side: THREE.BackSide })));
 
-  const n = LOW ? 900 : 2200, pos = [], dat = [], tint = [], spread = [];
+  const n = LEAN ? 900 : 2200, pos = [], dat = [], tint = [], spread = [];
   // Las nueve primeras dibujan la ballena, en el cielo que queda sobre el faro visto desde el templo
   const fig = [[-.42, -.02], [-.26, .13], [0, .15], [.24, .04], [.36, .10], [.46, .24], [.52, .05], [-.02, -.10], [-.26, -.13]].map(([x, y]) => { const e = .74 + y, a = Math.atan2(LIGHTHOUSE.x, -LIGHTHOUSE.z) + x / Math.cos(.74); return V3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); });
   for (let i = 0; i < n; i++) {
@@ -5323,7 +5327,7 @@ function buildTerrain() {
 
   // Farallones en mar abierto: dan escala y silueta contra la luna
   const rocks = [], big = [[-31, -66, 7, 15], [-23, -74, 4, 8], [36, -84, 8, 21], [27, -92, 5, 10], [-64, -96, 11, 25], [84, -120, 14, 33], [-6, -118, 5, 9]];
-  for (const [x, z, r, h] of big) { const g = erode(new THREE.IcosahedronGeometry(1, LOW ? 8 : 14).scale(r, h, r * .8), r * .55, 1.7 / r, x), m = mat4(x, -3, z, rnd(6)); wall(SHAPE.rock(g), m); rocks.push(prep(g, m).clone()); solids.push({ x, z, r: r * .9, top: h }); }
+  for (const [x, z, r, h] of big) { const g = erode(new THREE.IcosahedronGeometry(1, LEAN ? 8 : 14).scale(r, h, r * .8), r * .55, 1.7 / r, x), m = mat4(x, -3, z, rnd(6)); wall(SHAPE.rock(g), m); rocks.push(prep(g, m).clone()); solids.push({ x, z, r: r * .9, top: h }); }
   for (let i = 0; i < 90; i++) {
     const a = rnd(6.283), r = rnd(30, 74), x = Math.sin(a) * r, z = Math.cos(a) * r, y = terrainAt(x, z), s = rnd(.35, 1.9);
     if (y < -3.5 || (Math.abs(x) < 6 && z > 0) || Math.hypot(x - LIGHTHOUSE.x, z - LIGHTHOUSE.z) < 6) continue;
@@ -5334,7 +5338,7 @@ function buildTerrain() {
 
 /* ── Templo, campanas y astrolabio ── */
 const column = (h, r = .42) => { // fuste estriado con éntasis
-  const seg = LOW ? 24 : 48, g = new THREE.CylinderGeometry(r * .84, r, h, seg, LOW ? 6 : 14, false), p = g.attributes.position;
+  const seg = LEAN ? 24 : 48, g = new THREE.CylinderGeometry(r * .84, r, h, seg, LEAN ? 6 : 14, false), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(x, z), rr = Math.hypot(x, z); if (rr < .01) continue; const k = 1 - .055 * Math.abs(Math.cos(a * 8)); p.setX(i, x * k); p.setZ(i, z * k); }
   return erode(g.translate(0, h / 2, 0), .05, 1.6, rnd(90));
 };
@@ -5342,7 +5346,7 @@ const NOTES = [146.83, 174.61, 196, 220, 261.63, 293.66, 349.23];   // Re menor 
 const astro = { rings: [], spin: 0, core: null, group: new THREE.Group() };
 
 function buildTemple() {
-  const fine = LOW ? 1.7 : 3;            // subdivisiones por metro de los bloques
+  const fine = LEAN ? 1.7 : 3;            // subdivisiones por metro de los bloques
   const S = [];
   const post = (h, r, m) => wall(SHAPE.cyl(h / 2, t => r * (.92 - .08 * t)), m.clone().multiply(mat4(0, h / 2, 0)));
   const block = (w, h, d, m, e = .05, solid = true) => { if (solid) wall(SHAPE.box(w / 2, h / 2, d / 2), m); S.push(prep(erode(new THREE.BoxGeometry(w, h, d, Math.ceil(w * fine), Math.ceil(h * fine), Math.ceil(d * fine)), e, 1.4, rnd(99)), m)); };
@@ -5522,7 +5526,7 @@ function buildTrees() {
   const vertex = { pars: 'attribute float aT;uniform vec4 uShake;\n', begin: `vec3 transformed=position;vec3 I=vec3(instanceMatrix[3]);float g=texture2D(tN,I.xz*.012-uAir*.022).r;
     transformed.xy+=vec2(sin(uTime*2.6+I.x*3.+I.y*5.),cos(uTime*3.1+I.z*4.))*.10*g*2.;transformed.xy+=vec2(sin(uTime*41.+I.y*9.),cos(uTime*37.+I.x*7.))*.35*uShake.w*smoothstep(5.,2.5,distance(I.xz,uShake.xy));vLeaf=mix(vec3(.13,.022,.012),mix(vec3(.42,.095,.022),vec3(.66,.27,.055),aT),aT);` };
   lg.setAttribute('aT', new THREE.InstancedBufferAttribute(new Float32Array(tint), 1));
-  const leaves = new THREE.InstancedMesh(lg, pbr('leaf', { side: THREE.DoubleSide }, vertex), n), o = new THREE.Object3D(), k = LOW ? 1.5 : 1;
+  const leaves = new THREE.InstancedMesh(lg, pbr('leaf', { side: THREE.DoubleSide }, vertex), n), o = new THREE.Object3D(), k = LEAN ? 1.5 : TOP ? 1.15 : 1;
   for (let i = 0; i < n; i++) { o.position.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); o.rotation.set(rnd(-.9, .9), rnd(6.28), rnd(-.9, .9)); o.scale.setScalar(rnd(.24, .46) * k); o.updateMatrix(); leaves.setMatrixAt(i, o.matrix); }
   leaves.frustumCulled = false; foliage.mesh = add(leaves);
 }
@@ -5534,17 +5538,17 @@ function buildDrift() {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aS', new THREE.Float32BufferAttribute(s, 1));
     const m = new THREE.Points(g, shader('attribute float aS;varying float vA;uniform float uPx;\n' + vs, 'varying float vA;\n' + fs, {}, { transparent: true, depthWrite: false, blending })); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); layers.particles.push(m); return m;
   };
-  mk(LOW ? 130 : 420, () => { let x, z, y; do { const a = rnd(6.28), r = rnd(30, 68); x = Math.sin(a) * r; z = Math.cos(a) * r; y = terrainAt(x, z); } while (y < 1.6); return [x, y + rnd(.3, 2.4), z]; },
+  mk(LEAN ? 130 : TOP ? 260 : 420, () => { let x, z, y; do { const a = rnd(6.28), r = rnd(30, 68); x = Math.sin(a) * r; z = Math.cos(a) * r; y = terrainAt(x, z); } while (y < 1.6); return [x, y + rnd(.3, 2.4), z]; },
     `void main(){float t=uTime*.35+aS*60.;vec3 p=position+vec3(sin(t*1.3+aS*9.)*1.6,sin(t*1.9)*.5,cos(t+aS*4.)*1.6);
       vec3 d=p-uPlayer;float l=length(d);p+=d/(l+.01)*smoothstep(2.6,.4,l)*1.6; // se apartan al pasar
       vA=pow(.5+.5*sin(uTime*(1.1+aS)+aS*40.),4.)+pulses(p)*2.;vA*=smoothstep(3.2,4.2,distance(p.xz,vec2(${HOME.x.toFixed(2)},${HOME.z.toFixed(2)})));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(uPx*.16/-m.z,60.);}`,
     `void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.85,1.,.35)*(exp(-r*r*22.)*4.+exp(-r*r*4.)*.22)*vA*max(1.-r,0.),1.);}`, THREE.AdditiveBlending);
-  foliage.drift = mk(LOW ? 70 : 240, i => { const t = trees[i % trees.length]; return [t.x + rnd(-2, 2), t.y, t.z + rnd(-2, 2)]; },
+  foliage.drift = mk(LEAN ? 70 : TOP ? 150 : 240, i => { const t = trees[i % trees.length]; return [t.x + rnd(-2, 2), t.y, t.z + rnd(-2, 2)]; },
     `void main(){float f=fract(uTime*.045*(.7+aS)+aS*7.);vec2 way=uWind.xy/uWind.z*f*20.;vec3 p=position+vec3(way.x+sin(uTime+aS*30.)*.6,-f*8.5,way.y+cos(uTime*1.3+aS*20.)*.7);
       vA=smoothstep(0.,.06,f)*smoothstep(1.,.85,f)*(.55+.45*sin(uTime*5.*(.5+aS)+aS*50.));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=uPx*.11/-m.z;}`,
     `void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(vec2(p.x*1.7+p.y*.5,p.y));if(r>1.)discard;gl_FragColor=vec4(vec3(.50,.14,.035)*(.25+vA*.75)*uMoonCol*1.2,vA);}`, THREE.NormalBlending);
   // Bajo el agua: plancton que flota y burbujas que suben, siempre alrededor de quien bucea
-  layers.motes = mk(LOW ? 160 : 520, () => [rnd(14), rnd(14), rnd(14)],
+  layers.motes = mk(LEAN ? 160 : TOP ? 320 : 520, () => [rnd(14), rnd(14), rnd(14)],
     `void main(){float b=step(.82,aS);vec3 p=position+vec3(sin(uTime*.3+aS*40.)*.5,uTime*mix(.05,1.1+aS*.5,b),cos(uTime*.27+aS*30.)*.5);
       p=cameraPosition+mod(p-cameraPosition,14.)-7.;float l=distance(p,cameraPosition);vA=smoothstep(7.,3.,l)*smoothstep(.25,.9,l)*step(p.y,uTide-.05)*mix(.35+.65*sin(uTime*2.+aS*50.)*sin(uTime*2.+aS*50.),1.,b);
       vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(uPx*mix(.022,.045,b)/-m.z,26.);}`,
@@ -5689,7 +5693,7 @@ function buildWater() {
 /* ══════════════════════════════════════════════════════════════════════
    3b. Vida bajo el agua, tesoros y lluvia. Todo se mueve en la gráfica; la CPU solo lleva el rumbo de cada banco
    ══════════════════════════════════════════════════════════════════════ */
-const NS = LOW ? 6 : 10;
+const NS = LEAN ? 6 : 10;
 const life = { schools: [], manta: null, u: { value: Array.from({ length: NS }, () => new THREE.Vector4()) }, all: [] };
 /** ¿Cabe algo de radio r aquí, sobre el fondo y lejos de rocas y columnas? */
 const freeSea = (x, z, r, deep = -4.2) => terrainAt(x, z) < deep && groundAt(x, z) < terrainAt(x, z) + .1 && !solids.some(s => (s.x - x) ** 2 + (s.z - z) ** 2 < (s.r + r) ** 2);
@@ -5698,7 +5702,7 @@ function buildLife() {
   const seaMesh = (g, m, order = 0) => { const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; o.visible = false; scene.add(o); layers.sea.push(o); layers.noReflect.push(o); return o; };
   // Algas: bosquecillos que se mecen y se apartan al pasar
   {
-    const N = LOW ? 1500 : 5200, root = [], dat = [], pos = [], nor = [], idx = [], L = 8;
+    const N = LEAN ? 1500 : TOP ? 3200 : 5200, root = [], dat = [], pos = [], nor = [], idx = [], L = 8;
     for (let k = 0; k < N * 30 && dat.length < N * 2; k++) {
       const a = rnd(6.2832), r = Math.sqrt(rnd(14 ** 2, 82 ** 2)), x = Math.sin(a) * r, z = Math.cos(a) * r, y = terrainAt(x, z), n = fbm(x * .09, z * .09, 21, 3);
       if (y > -3.4 || y < -8 || n < .06 || BR.at(x, z, .8) || !freeSea(x, z, .1, -3.4)) continue;
@@ -5958,7 +5962,7 @@ function soft(w, h, d, r, wr = 0) {
 }
 function buildHome() {
   homeSurfaces();
-  const M = mat4(HOME.x, HOME.y, HOME.z, HOME.ry), at = (...a) => M.clone().multiply(mat4(...a)), L = 2.4, D = 1.8, H = 2.4, tan = .97, tilt = Math.atan(tan), top = H + D * tan, fine = LOW ? 1.6 : 3;
+  const M = mat4(HOME.x, HOME.y, HOME.z, HOME.ry), at = (...a) => M.clone().multiply(mat4(...a)), L = 2.4, D = 1.8, H = 2.4, tan = .97, tilt = Math.atan(tan), top = H + D * tan, fine = LEAN ? 1.6 : 3;
   const S = [], Q = [], W = [], G = [], B = [], stone = (w, h, d, m, e = .04) => (h > 3 ? S : Q).push(prep(erode(new THREE.BoxGeometry(w, h, d, Math.ceil(w * fine), Math.ceil(h * fine), Math.ceil(d * fine)), e, 1.5, w * 7 + h * 3), m));
   const box = (w, h, d, m) => timber(new THREE.BoxGeometry(w, h, d), m);
   // Zócalo (baja hasta tapar la ladera) y muros huecos, con vanos de verdad
@@ -5977,7 +5981,7 @@ function buildHome() {
   // Tejado de tablas solapadas
   const run = D + .28, rows = 8; for (const s of [-1, 1]) {
     for (let i = 0; i < rows; i++) { const r = (i + .5) * run / rows; const len = run / rows / Math.cos(tilt) * 1.3, R = at(0, top - r * tan + .09, s * r, 0, s * (tilt - .09)); W.push(box(L * 2 + .46, .06, len, R));
-      let u = -L - .25; for (let k = 0; u < L + .25 - .01; k++) { const z = (k * 7 + i * 13 + (s > 0 ? 5 : 0)) * .7548 % 1, w = Math.min((LOW ? .3 : .19) + .09 * z, L + .25 - u); W.push(box(w - .006, .026, len + .05 * ((z * 5.3) % 1) - .02, R.clone().multiply(mat4(u + w / 2, .042 + .008 * ((z * 3.7) % 1), 0, (z - .5) * .03, 0, ((z * 9.1) % 1 - .5) * .035)))); u += w; } }   // tejas de madera, una a una
+      let u = -L - .25; for (let k = 0; u < L + .25 - .01; k++) { const z = (k * 7 + i * 13 + (s > 0 ? 5 : 0)) * .7548 % 1, w = Math.min((LEAN ? .3 : .19) + .09 * z, L + .25 - u); W.push(box(w - .006, .026, len + .05 * ((z * 5.3) % 1) - .02, R.clone().multiply(mat4(u + w / 2, .042 + .008 * ((z * 3.7) % 1), 0, (z - .5) * .03, 0, ((z * 9.1) % 1 - .5) * .035)))); u += w; } }   // tejas de madera, una a una
     wall(SHAPE.box(L + .25, .1, run / Math.cos(tilt) / 2), at(0, top - run / 2 * tan + .02, s * run / 2, 0, s * tilt));
   }
   W.push(box(L * 2 + .56, .1, .24, at(0, top + .12, 0))); wall(SHAPE.box(L, .08, D), at(0, H + .1, 0));   // techo invisible: nadie salta por encima de las vigas
@@ -6019,7 +6023,7 @@ function buildHome() {
         if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(vec3(.62,.30,.12)*.8,far);return;}line=smoothstep(.06,.0,m-th);}
       if(gl_FrontFacing){float f=.95+.05*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(1.,.66,.31),vec3(.95,.38,.11),e*1.2)*1.05*f,mix(.20,1.,smoothstep(2.,9.,d)));}else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));if(br>.5){gl_FragColor.rgb+=(uMoonCol*.5+vec3(.10,.12,.13))*line*.6;gl_FragColor.a=max(gl_FragColor.a,.30+.5*line);}}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); glass.renderOrder = 4; scene.add(glass);
   // Humo de la chimenea
-  const n = LOW ? 14 : 30, o = V3(L + .3, 5.25, 0).applyMatrix4(M), sp = [], ss = []; for (let i = 0; i < n; i++) { sp.push(o.x, o.y, o.z); ss.push(i / n); }
+  const n = LEAN ? 14 : 30, o = V3(L + .3, 5.25, 0).applyMatrix4(M), sp = [], ss = []; for (let i = 0; i < n; i++) { sp.push(o.x, o.y, o.z); ss.push(i / n); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sg.setAttribute('aS', new THREE.Float32BufferAttribute(ss, 1));
   const smoke = new THREE.Points(sg, shader(`attribute float aS;varying float vA,vR;uniform float uPx;void main(){float f=fract(uTime*.075+aS);vR=aS*40.;vec3 p=position+vec3(uWind.x,0.,uWind.y)/uWind.z*f*f*(3.2+uStorm*7.)+vec3(sin(uTime*.7+aS*19.)*.35*f,f*4.6*(1.-uStorm*.45),cos(uTime*.6+aS*23.)*.35*f);
       vA=smoothstep(0.,.08,f)*pow(1.-f,1.4);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(uPx*(.35+f*1.5)/-m.z,260.);}`,
@@ -6081,7 +6085,7 @@ function seated(dt) {
 }
 /** Barca de tingladillo: descansa en la arena con la marea baja y flota cuando sube. */
 function buildBoat() {
-  const K = LOW ? 18 : 28, N = 12, p = [], I = [], beam = u => .66 * Math.max(0, 1 - Math.abs(u) ** 2.7) ** .75, rim = u => .56 + .24 * u * u, keel = u => .3 * u ** 6;
+  const K = LEAN ? 18 : 28, N = 12, p = [], I = [], beam = u => .66 * Math.max(0, 1 - Math.abs(u) ** 2.7) ** .75, rim = u => .56 + .24 * u * u, keel = u => .3 * u ** 6;
   for (let i = 0; i <= K; i++) for (let j = 0; j <= N; j++) { const u = i / K * 2 - 1, s = j / N * 2 - 1, a = Math.abs(s); p.push(Math.sign(s) * a ** .62 * beam(u) + s * .012, lerp(keel(u), rim(u), a ** 2.3), u * (1.95 + .1 * a)); if (i < K && j < N) { const k = i * (N + 1) + j; I.push(k, k + N + 1, k + 1, k + 1, k + N + 1, k + N + 2); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(I); g.computeVertexNormals(); const P = [];
   // Tracas: cada tabla recorre el casco de punta a punta; su ancho se mide sobre la cuaderna maestra
@@ -6129,7 +6133,7 @@ const _he = new THREE.Euler(0, 0, 0, 'YXZ');
 const canvas = $('c');
 let renderer;
 { // Sombras suaves con un disco fijo de muestras: el punteado aleatorio de serie «nadaba» sobre lo que se mueve cerca de la cámara
-  const N = LITE ? 6 : LOW ? 8 : 14, k = 'shadowmap_pars_fragment', src = THREE.ShaderChunk[k], tap = Array.from({ length: N }, (_, i) => { const r = Math.sqrt((i + .5) / N), a = i * 2.399963; return `texture(shadowMap,vec3(shadowCoord.xy+vec2(${(Math.cos(a) * r).toFixed(4)},${(Math.sin(a) * r).toFixed(4)})*radius,shadowCoord.z))`; }).join('+');
+  const N = LITE ? 6 : LEAN ? 8 : TOP ? 10 : 14, k = 'shadowmap_pars_fragment', src = THREE.ShaderChunk[k], tap = Array.from({ length: N }, (_, i) => { const r = Math.sqrt((i + .5) / N), a = i * 2.399963; return `texture(shadowMap,vec3(shadowCoord.xy+vec2(${(Math.cos(a) * r).toFixed(4)},${(Math.sin(a) * r).toFixed(4)})*radius,shadowCoord.z))`; }).join('+');
   THREE.ShaderChunk[k] = src.replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;\s*shadow = \([\s\S]*?\) \* 0\.2;/, `shadow=(${tap})/${N}.;`);
   if (THREE.ShaderChunk[k] === src) console.warn('sombras: filtro de serie');
   // Los focos solo se calculan donde alcanza su luz
@@ -6227,7 +6231,7 @@ const mirror = {
 
 /* ── Cadena de posprocesado ── */
 const T = {};                            // render targets
-const RAYS = LOW ? 20 : 40;             // muestras de los rayos de luna
+const RAYS = LEAN ? 20 : TOP ? 30 : 40;             // muestras de los rayos de luna
 const LV = LOW ? 5 : 6;                  // niveles del resplandor
 const P = {
   /* Sombra de contacto (solo Nítido en PC): cuánto tapan a cada punto las superficies cercanas, medido en la profundidad a media resolución.
@@ -6259,7 +6263,7 @@ const P = {
     return col+sc*(1.-exp(-S*.13));
   }
   void main(){vec4 c=texture2D(tC,vUv);float z=texture2D(tD,vUv).r;vec3 col=c.rgb;
-${LOW ? '' : `    if(uAO>0.&&z<1.){ // cuatro vecinos de la media resolución, según lo parecida que sea su distancia; lo que brilla no se oscurece
+${LEAN ? '' : `    if(uAO>0.&&z<1.){ // cuatro vecinos de la media resolución, según lo parecida que sea su distancia; lo que brilla no se oscurece
       vec2 q=vUv*vec2(textureSize(tAO,0))-.5,b=floor(q),f=q-b,e=1./vec2(textureSize(tAO,0));float d=uAOp.y/(z*2.-1.+uAOp.x),s=0.,t=0.;
       for(int i=0;i<4;i++){vec2 o=vec2(i&1,i>>1);vec2 a=texture2D(tAO,(b+o+.5)*e).rg;float w=(abs(1.-o.x-f.x)*abs(1.-o.y-f.y)+.01)/(.02+abs(a.g-d)/(.2+d*.04));s+=a.r*w;t+=w;}
       col*=mix(1.,s/t,uAO*(1.-smoothstep(.5,1.6,max(col.r,max(col.g,col.b)))));}`}
@@ -6285,7 +6289,7 @@ ${LOW ? '' : `    if(uAO>0.&&z<1.){ // cuatro vecinos de la media resolución, s
   // Rayos de luna: marcha radial sobre el cielo visible
   rays: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uM;uniform float uAsp;
   void main(){vec2 d=(uM-vUv)/${RAYS}.;float j=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));vec2 p=vUv+d*j;vec3 a=vec3(0);float w=1.;
-    for(int i=0;i<${RAYS};i++){vec4 c=texture2D(tC,p);vec2 q=(p-uM)*vec2(uAsp,1.);a+=min(c.rgb,vec3(3.))*step(1.,c.a)*w*exp(-dot(q,q)*26.);w*=${LOW ? '.95' : '.975'};p+=d;}
+    for(int i=0;i<${RAYS};i++){vec4 c=texture2D(tC,p);vec2 q=(p-uM)*vec2(uAsp,1.);a+=min(c.rgb,vec3(3.))*step(1.,c.a)*w*exp(-dot(q,q)*26.);w*=${LEAN ? '.95' : TOP ? '.966' : '.975'};p+=d;}
     gl_FragColor=vec4(a/${RAYS}.,1.);}`, { tC: { value: null }, uM: { value: new THREE.Vector2() }, uAsp: { value: 1 } }),
   // Desenfoque en espiral áurea, ponderado por el círculo de confusión de cada muestra
   dof: pass(/* glsl */`uniform sampler2D tC;uniform vec2 uE;uniform float uF,uA,uN,uFar,uCount;
@@ -6360,6 +6364,13 @@ if (LITE) Object.assign(GFX, { // PC flojo: imagen interna pequeña y reconstrui
   high: { ms: 52, up: 34, floor: .6, dpr: .85, msaa: 0, taa: true },
   sharp: { ms: 70, up: 45, floor: .6, dpr: 1, msaa: 0, taa: true },
 });
+if (TOP) Object.assign(GFX, { // celular potente: todas buscan 60 FPS; full renueva sombras y reflejo en cada imagen, grass es la parte de la hierba que se dibuja
+  smooth: { ms: 17.6, up: 17, floor: .5, dpr: 1.75, msaa: 0, taa: true, start: 1, firm: true, sure: 2, shadow: 1024, reflect: .42, grass: .5 },
+  smoothplus: { ms: 18, up: 17, floor: .5, dpr: 2, msaa: 0, taa: true, start: 1, firm: true, sure: 2, shadow: 1536, reflect: .46, grass: .65 },
+  balanced: { ms: 18.5, up: 17.1, floor: .5, dpr: 2.25, msaa: 0, taa: true, start: 1, firm: true, sure: 2, grass: .8 },
+  high: { ms: 19.5, up: 17.2, floor: .5, dpr: 2.5, msaa: 0, taa: true, start: 2, firm: true, sure: 2, reflect: .6, full: true },
+  sharp: { ms: 21, up: 17.4, floor: .5, dpr: 3, msaa: 0, taa: true, start: 2, firm: true, sure: 2, shadow: 3072, reflect: .7, full: true, ao: .65, rich: true },
+});
 else if (!LOW) { // PC: ss dibuja por encima de la pantalla; grass multiplica las briznas
   Object.assign(GFX.balanced, { shadow: 3072, reflect: .6, dof: 30, grass: 1.5 });
   Object.assign(GFX.high, { ss: 1.25, shadow: 4096, reflect: .7, dof: 36, grass: 2 });
@@ -6368,14 +6379,14 @@ else if (!LOW) { // PC: ss dibuja por encima de la pantalla; grass multiplica la
 const Q0 = { ...Q };
 /** Lleva a la escena lo que pide el perfil elegido. */
 function applyGfx() {
-  const p = gfx.p; Q.msaa = p.msaa; if (LOW) return; for (const k of ['shadow', 'reflect', 'dof']) Q[k] = p[k] || Q0[k];
-  P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
+  const p = gfx.p; Q.msaa = p.msaa; if (LEAN) return; for (const k of ['shadow', 'reflect', 'dof']) Q[k] = p[k] || Q0[k];
+  P.dof.uniforms.uCount.value = Q.dof; if (!LOW) layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
-const gfx = { best: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, get p() { return GFX[this.name]; },
+const gfx = { best: LITE ? 'smooth' : TOP ? 'high' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, get p() { return GFX[this.name]; },
   /** Escalón de nitidez con el que empieza: el que midió la prueba de rendimiento o el del perfil. */
   get first() { return this.fit[this.name] ?? this.p.start ?? (LOW ? 3 : 0); } };
-try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === LOW && GFX[b.best]) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
+try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === TIER && GFX[b.best]) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
 gfx.name = gfx.best; try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
@@ -6408,7 +6419,7 @@ function drawFrame(now) {
   renderer.info.reset(); camera.updateMatrixWorld(); skyGroup.position.copy(camera.position); scene.matrixWorldAutoUpdate = false; scene.updateMatrixWorld(); blaze.paint();
   const u = P;
   layers.particles.forEach(o => o.visible = !!fx.particles); U.uFxP.value = fx.particles; U.uDetail.value = fx.pbr; scene.environmentIntensity = fx.pbr ? 1.15 : .55;
-  if (LOW) for (const o of layers.grass) { const d = o.geometry.boundingSphere.center.distanceTo(camera.position); o.geometry.instanceCount = view.shot ? o.geometry.blades : Math.ceil(o.geometry.blades * (d < 24 ? 1 : d < 44 ? .6 : .35)); }
+  if (LOW) for (const o of layers.grass) { const d = o.geometry.boundingSphere.center.distanceTo(camera.position); o.geometry.instanceCount = view.shot ? o.geometry.blades : Math.ceil(o.geometry.blades * (TOP ? gfx.p.grass || 1 : 1) * (d < 24 ? 1 : d < 44 ? .6 : .35)); }
   const deep = camera.position.y < U.uTide.value - .02 && fx.fog; U.uUnder.value = deep ? 1 : 0;
   // La línea del agua corta la pantalla si pasa por el plano cercano de la cámara
   const { x: cx, y: cy, z: cz } = camera.position, lv = seaY(cx, cz), th = Math.tan(camera.fov * Math.PI / 360), reach = camera.near * Math.sqrt(1 + th * th * (1 + camera.aspect ** 2)) + .1, split = !fx.fog || cy > lv + reach ? 0 : cy < lv - reach ? 2 : 1;
@@ -6418,7 +6429,7 @@ function drawFrame(now) {
   sun.shadow.intensity = fx.shadows; waterU.uReflOn.value = fx.reflections; waterU.uSimOn.value = fx.waves;
   {
     // En móvil, sombras y reflejo se turnan: cada uno se renueva un fotograma de cada dos (en el PC flojo, sombras cada ocho y reflejo cada cuatro)
-    const all = !LOW || view.shot || view.n < 4, turn = view.n++ % (LITE ? 8 : 2), odd = LITE ? turn === 2 || turn === 6 : turn === 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || turn === 0 || !!grab.body;
+    const all = !LOW || gfx.p.full || view.shot || view.n < 4, turn = view.n++ % (LITE ? 8 : 2), odd = LITE ? turn === 2 || turn === 6 : turn === 1; updateEnv(now); renderer.shadowMap.needsUpdate = all || turn === 0 || !!grab.body;
     if (fx.reflections && split < 2 && (all || odd)) mirror.render();
     const m = T.main;
     const steady = view.up && gfx.p.taa, jit = steady ? taa.j[taa.i = (taa.i + 1) % 16] : null; view.taa = steady; taa.keep.copy(camera.projectionMatrix);
@@ -6708,8 +6719,8 @@ function buildBodies() {
   const tints = [[1, .50, .12], [.12, .85, .62], [.10, .52, 1], [1, .24, .13], [.55, .95, .30]], rope = pbr('bark');
   const spots = [[-2.7, 27], [3, 22.5], [-3.6, 19], [4.6, 29], [-6, 24], [7.5, 21], [-9, 31], [2.6, 33.5], [-4.5, 35.5], [10, 27], [-12, 14], [13, 11], [5.5, 5], [-5, -4.5]];
   spots.slice(0, LOW ? 10 : 14).forEach(([x, z], i) => {
-    const R = [.42, .32, .52, .36][i % 4], c = tints[i % 5], g = new THREE.Group(), s = new THREE.Mesh(tinted(new THREE.SphereGeometry(R, ...(LOW ? [20, 14] : [32, 24])), c), pbr('glass', { vertexColors: true })), net = [];
-    for (let k = 0; k < 4; k++) net.push(prep(new THREE.TorusGeometry(R * 1.015, R * .035, ...(LOW ? [4, 22] : [5, 40])), new THREE.Matrix4().makeRotationY(k * Math.PI / 4))); for (const y of [-.5, 0, .5]) net.push(prep(new THREE.TorusGeometry(R * 1.015 * Math.sqrt(1 - y * y), R * .032, ...(LOW ? [4, 20] : [5, 36])).rotateX(Math.PI / 2), mat4(0, y * R * 1.01, 0))); net.push(prep(new THREE.TorusGeometry(R * .2, R * .06, 6, 14), mat4(0, R * 1.18, 0)));
+    const R = [.42, .32, .52, .36][i % 4], c = tints[i % 5], g = new THREE.Group(), s = new THREE.Mesh(tinted(new THREE.SphereGeometry(R, ...(LEAN ? [20, 14] : [32, 24])), c), pbr('glass', { vertexColors: true })), net = [];
+    for (let k = 0; k < 4; k++) net.push(prep(new THREE.TorusGeometry(R * 1.015, R * .035, ...(LEAN ? [4, 22] : [5, 40])), new THREE.Matrix4().makeRotationY(k * Math.PI / 4))); for (const y of [-.5, 0, .5]) net.push(prep(new THREE.TorusGeometry(R * 1.015 * Math.sqrt(1 - y * y), R * .032, ...(LEAN ? [4, 20] : [5, 36])).rotateX(Math.PI / 2), mat4(0, y * R * 1.01, 0))); net.push(prep(new THREE.TorusGeometry(R * .2, R * .06, 6, 14), mat4(0, R * 1.18, 0)));
     const n = new THREE.Mesh(merge(net), rope); for (const m of [s, n]) { m.castShadow = m.receiveShadow = true; g.add(m); }
     const b = new Body(g, x, z, 18 * R, R, .4 * R * R, .30, SHAPE.ball(R * 1.03), [[0, 0, 0, R * 1.03]], true); b.color = V3(...c); lampSources.push(b);
   });
@@ -8202,7 +8213,7 @@ const bench = {
   stop() { if (!this.on) return; this.on = false; this.lock?.release(); this.lock = null; taa.reset = true; setGfx(this.was, false); },
   end() {
     const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), best = this.choose(R);
-    this.last = { low: LOW, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
+    this.last = { low: TIER, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
     this.draw(); $('benchgo').focus({ preventScroll: true });
   },
   /** ms: tiempo entre imágenes · cpu: lo que tardó el procesador en prepararla. */
@@ -8214,7 +8225,7 @@ const bench = {
     this.fast = this.i ? Math.max(this.fast, 1000 / mid) : 1000 / mid; this.cur.push({ g: this.L[this.i], fps: Math.round(S.length * 1000 / sum(S)), low: Math.round(W.length * 1000 / sum(W)), cpu: +(sum(this.cpu) / S.length).toFixed(1), i: governor.i, w: view.w, h: view.h }); this.next();
   },
   report() {
-    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
+    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b, k]) => `${a}: ${b || 'oculto por el navegador'}${b && k ? ' (escrito a mano)' : ''}`), `Isla: ${LITE ? 'ligera de PC' : TOP ? 'celular potente' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
       ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
   },
   draw() {
@@ -8230,7 +8241,7 @@ const bench = {
     $('benchn').textContent = H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
   },
   init() {
-    const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === LOW && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
+    const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === TIER && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
     navigator.userAgentData?.getHighEntropyValues?.(['model', 'platformVersion']).then(v => { this.more = v; if (this.open && !this.on) this.draw(); }, () => { /* el navegador no lo cuenta */ });
     $('bBench').onclick = () => { this.draw(); $('benchb').scrollTop = 0; d.showModal(); $('benchgo').focus({ preventScroll: true }); };
     $('benchgo').onclick = () => { if (!d.classList.contains('done')) return this.start(); if (gfx.name !== this.last.best) setGfx(this.last.best); d.close(); }; $('benchr').onclick = () => this.start(); $('benchx').onclick = () => { if (this.on) { this.stop(); this.draw(); } else d.close(); };
@@ -8314,7 +8325,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":239,"mejorado":["En Optimizar rendimiento, si tu navegador oculta la gráfica, el procesador o la memoria, puedes escribirlos tú y salen en el informe. El juego también los usa para elegir la calidad."],"corregido":["El tamaño de la pantalla salía mal al tener zoom en la página."]}], mine: +'239', ingame: false,
+  list: [{"v":240,"nuevo":["Los celulares potentes tienen ahora su propia versión: hierba más tupida, árboles con más hojas, piedras y casa con más detalle, y mejores sombras y reflejos. En Nítido, además, sombras suaves donde las cosas se tocan. Los demás equipos no cambian."]}], mine: +'240', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8337,7 +8348,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'239', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'240', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8424,7 +8435,10 @@ const full = {
 /** Los mismos niveles de gráficos de la pausa, también en la portada: ahí se ve el cambio detrás. */
 const gfxMenu = {
   names: { smooth: 'Fluido', smoothplus: 'Fluido +', balanced: 'Equilibrado', high: 'Alto', sharp: 'Nítido' },
-  about: LOW ? {
+  about: TOP ? {
+    smooth: 'Lo primero es que se mueva suave. Gasta menos batería.', smoothplus: 'Un poco más nítido que Fluido y con más hierba.', balanced: 'Más hierba, y sombras más finas.',
+    high: 'Toda la hierba y reflejos más definidos.', sharp: 'Todo al máximo, con sombras suaves entre las cosas. Calienta más el teléfono.',
+  } : LOW ? {
     smooth: 'Lo primero es que se mueva suave. Si hace falta, baja la nitidez.', smoothplus: 'Un poco más nítido que Fluido y casi igual de suave.', balanced: 'Reparte entre nitidez y suavidad.',
     high: 'Imagen más nítida. Pide más a tu equipo.', sharp: 'La imagen más nítida y la que menos suave se mueve.',
   } : {
@@ -8434,7 +8448,7 @@ const gfxMenu = {
   get open() { return $('gfxd').open; },
   draw() { document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name)); for (const b of $('gfxo').children) { b.setAttribute('aria-checked', b.dataset.g === gfx.name); const n = b.firstChild; n.textContent = this.names[b.dataset.g]; if (b.dataset.g === gfx.best) { const i = document.createElement('i'); i.textContent = 'Recomendado'; n.append(i); } } $('bGfx').innerHTML = `Gráficos<span>: ${this.names[gfx.name]}</span>`; $('gfxfps').textContent = '… FPS'; fpsView.t = fpsView.n = 0; },
   init() {
-    const d = $('gfxd'), L = Object.keys(this.names), who = LITE ? 'versión ligera' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'; $('gfxl').textContent = `Gráficos · ${who}`; $('gfxwho').textContent = `Tu equipo: ${who}`;
+    const d = $('gfxd'), L = Object.keys(this.names), who = LITE ? 'versión ligera' : TOP ? 'celular potente' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'; $('gfxl').textContent = `Gráficos · ${who}`; $('gfxwho').textContent = `Tu equipo: ${who}`;
     for (const g of L) { const b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('span'); b.dataset.g = g; b.setAttribute('role', 'radio'); n.textContent = this.names[g]; s.textContent = this.about[g]; b.append(n, s); b.onclick = () => g === gfx.name || setGfx(g); $('gfxo').append(b); }
     $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); $('gfxx').onclick = () => d.close(); d.addEventListener('close', () => $('bGfx').focus({ preventScroll: true })); d.addEventListener('click', e => e.target === d && d.close());
     $('bGfx').onclick = () => { this.draw(); d.showModal(); const b = $('gfxo').children[L.indexOf(gfx.name)]; b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); };
