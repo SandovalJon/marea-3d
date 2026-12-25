@@ -56,10 +56,10 @@ kbd{font:inherit;color:var(--brass)}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl,#freel,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freel,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.corregido{color:var(--brass)}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidl,#freel,#gfxo{margin:8px 0 10px}}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidb,#freel,#gfxo{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
@@ -67,12 +67,20 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 #intro .lead{font:400 clamp(18px,1.7vw,28px)/1.4 var(--serif);max-width:22em;margin:20px 0 0;text-wrap:pretty;text-shadow:0 1px 8px #021016}
 #prog{display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--dim);text-shadow:0 1px 6px #021016}#prog[hidden]{display:none}#prog ol{list-style:none;padding:0;display:flex;gap:8px;align-items:flex-end}#prog li{width:14px;height:18px;opacity:.4}#prog li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}#prog svg{display:block}
 /* Gráficos desde la portada: a un lado y sin velo, para ver el cambio detrás */
-#gfxd{background:#071920ee;margin-left:max(var(--sl),6vw)}#gfxd::backdrop{background:none}#intro{transition:opacity .35s}body:has(#gfxd[open]) #intro{opacity:0}
+:is(#gfxd,#aidd.side){background:#071920ee;margin-left:max(var(--sl),6vw)}:is(#gfxd,#aidd.side)::backdrop{background:none}#intro{transition:opacity .35s}body:has(:is(#gfxd,#aidd.side)[open]) #intro{opacity:0}
 #gfxd p{display:flex;justify-content:space-between;gap:16px;margin-top:8px;color:var(--dim)}#gfxfps{color:var(--glow);font-variant-numeric:tabular-nums;white-space:nowrap}#gfxo i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px}#gfxx{flex:none}
-@media (max-aspect-ratio:1/1){#gfxd{margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
+@media (max-aspect-ratio:1/1){:is(#gfxd,#aidd.side){margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
 @media (max-aspect-ratio:1/1){#gfxd #gfxo button:not([aria-checked=true]) span{display:none}}
-@media (max-aspect-ratio:1/1) and (max-height:720px){#gfxd{max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
+@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#gfxd,#aidd.side){max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
 @media (max-height:480px){#gfxd{width:min(430px,calc(100vw - 32px));padding:12px 18px}#gfxd p{margin-top:2px}#gfxd #gfxo{margin:8px 0;grid-template-columns:1fr 1fr}#gfxd #gfxo span{display:none}#gfxd #gfxo button{padding:6px 12px}#gfxd #gfxo button:last-child{grid-column:span 2}#gfxx{min-height:44px}}
+/* Ayuda: cuánto guía el juego y con qué se maneja. Las dos hojas ocupan el mismo hueco para que el panel no salte */
+#aidtop{display:flex;align-items:center;justify-content:space-between;gap:16px}#aidtop .seg{flex:0 1 230px;grid-template-columns:1fr 1fr;margin:0}#aidd .seg button{min-height:44px;padding:0 4px}
+#aidd #aidb{display:grid;padding-right:0}#aidb>div{grid-area:1/1;transition:opacity .2s}#aidb>div[inert]{opacity:0;visibility:hidden}#aidl{grid-template-columns:repeat(5,1fr);margin:0}#aidl button+button{border-left:1px solid var(--line)}#aidl button[aria-checked=true]{background:var(--brass);color:var(--ink)}
+#aidsay{margin:14px 0 8px;min-height:1.35em;font:400 19px/1.35 var(--serif)}#aidsay i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px;white-space:nowrap}
+#aidd dl{display:grid;margin:0}#aidd dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}#aidd dt{color:var(--dim)}#aidd dd{margin:0;text-align:right}#aidd dd.no{color:var(--dim);opacity:.75}
+#aidkeys dt{color:var(--brass);white-space:nowrap}#aidkeys dd{color:var(--bone)}
+@media (max-aspect-ratio:1/1) and (max-height:720px){#aidd dl div{padding:4px 0}#aidsay{margin:10px 0 6px;font-size:17px}}
+@media (max-height:480px){#aidd{width:min(640px,calc(100vw - 32px));padding:10px 18px}#aidb{margin:8px 0}#aidsay{margin:8px 0 4px;min-height:0;font-size:17px}#aidd dl{grid-template-columns:1fr 1fr;column-gap:24px;font-size:14px}#aidd dl div{padding:3px 0;gap:10px}#aidd .seg button{min-height:38px}#aidx{min-height:42px}}
 /* Menú de la portada: jugar manda; lo demás, en lista. Lo del programa (instalar, versión) va aparte, pequeño */
 #menu{display:flex;flex-direction:column;align-items:stretch;width:min(max(320px,21vw),100%);margin-top:26px}
 #menu .btn{text-align:left;font-size:clamp(17px,1.1vw,21px);min-height:max(46px,4.8vh);padding:0 20px;border:0;border-radius:3px;background:none;color:var(--bone);text-shadow:0 1px 6px #021016;transition:background .2s,color .2s,padding .25s}
@@ -148,8 +156,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 190px)}}
 @media (max-height:480px){#bDial{bottom:calc(var(--sb) + 108px);width:64px;height:64px;right:calc(var(--sl) + 19px)}#dial{width:212px;height:212px;margin-left:-106px;bottom:4px}.dialing #toast{top:calc(var(--st) + 78px)}}
 @media (prefers-reduced-motion:reduce){#dial.low .turn{animation:none}#dial{transition:none}}
-#freel,#aidl,#gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#aidl,#freel,#gfxo) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#aidl,#freel,#gfxo) b{display:block;font:400 18px/1.25 var(--serif)}:is(#aidl,#freel,#gfxo) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
-:is(#aidl,#freel,#gfxo) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#aidl,#freel,#gfxo) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl,#freel,#gfxo{grid-template-columns:1fr 1fr}}
+#freel,#gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#freel,#gfxo) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#freel,#gfxo) b{display:block;font:400 18px/1.25 var(--serif)}:is(#freel,#gfxo) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
+:is(#freel,#gfxo) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#freel,#gfxo) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#freel,#gfxo{grid-template-columns:1fr 1fr}}
 .noaid #goal{display:none!important}
 #dark{inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#01080c80 0,#01080cf2 62%,#01060a 100%);pointer-events:none!important}
 #air{left:50%;top:calc(var(--st) + 4px);width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .4s;pointer-events:none!important;color:var(--glow);background:radial-gradient(circle,#071920e0 57%,#0000 59%),conic-gradient(currentColor calc(var(--a,1)*360deg),#efe6d230 0)}
@@ -265,7 +273,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.28<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.29<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -306,8 +314,11 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <button class="btn go" id="gfxx">Listo</button>
 </dialog>
 <dialog id="aidd" aria-labelledby="aidt">
-  <h2 id="aidt">¿Cuánta ayuda quieres?</h2>
-  <div id="aidl" role="radiogroup" aria-labelledby="aidt"></div>
+  <div id="aidtop"><h2 id="aidt">Ayuda</h2><div class="seg" role="group" aria-label="Qué ver"><button id="aidA" aria-pressed="true">Niveles</button><button id="aidB" aria-pressed="false">Controles</button></div></div>
+  <div id="aidb">
+    <div id="aidlev"><div class="seg" id="aidl" role="radiogroup" aria-label="Cuánto te guía el juego"></div><p id="aidsay" aria-live="polite"></p><dl id="aidrows"></dl></div>
+    <div id="aidkeys" inert><dl></dl></div>
+  </div>
   <button class="btn go" id="aidx">Listo</button>
 </dialog>
 <dialog id="diary" aria-labelledby="diaryt">
@@ -393,7 +404,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.28</p><!--Versión 228<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.29</p><!--Versión 229<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7242,13 +7253,18 @@ const hunt = {
 const aid = {
   n: 3,
   names: ['Nada', 'Poca', 'Media', 'Mucha', 'Toda'],
-  about: [
-    'Sin objetivo, marcas, brillos ni consejos. Aire para 25 segundos.',
-    'Lees el objetivo y ves brillar en el agua lo que buscas. Aire para 35 segundos.',
-    'La marca dorada aparece solo si llevas un rato sin avanzar. Aire para 45 segundos.',
-    'La marca dorada te guía siempre. Aire para 60 segundos.',
-    'Consejos enseguida y melodía lenta, campana por campana. Aire y cuentas sin límite.',
-  ],
+  best: 3,   // con el que empieza todo el mundo
+  about: ['Tú y el mar, sin pistas.', 'Sabes qué hacer; encontrarlo es cosa tuya.', 'Una mano, solo si te atascas.', 'Una marca te guía siempre.', 'Para jugar con calma, sin perderte.'],
+  /** Lo que cambia en cada nivel, leído de la tabla para que nunca diga otra cosa. */
+  rows(a = this.is) {
+    const no = x => x > 1e6; return [
+      ['Objetivo escrito', a.goal ? 'Sí' : ''], ['Brillo sobre lo que buscas', a.goal ? 'Sí' : ''], ['Marca dorada', no(a.mark) ? '' : a.mark ? `Tras ${a.mark} s sin avanzar` : 'Siempre'],
+      ['Consejos', no(a.say) ? '' : `Tras ${a.say} s sin avanzar`], ['Melodía de la ballena', no(a.miss) ? 'De memoria' : a.slow > 1 ? 'Lenta y con pistas' : a.miss > 1 ? `Pista a los ${a.miss} fallos` : 'Pista al primer fallo'],
+      ['Aire bajo el agua', no(a.air) ? 'Sin límite' : `${a.air} segundos`], ['Cuentas de vidrio', a.tide ? 'Siete' : 'Sin límite'],
+    ];
+  },
+  keys: MOBILE ? [['Mando izquierdo', 'Caminar y nadar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Agarrar cosas'], ['Botón del astrolabio', 'Mover la luna']]
+    : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['Q · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Agarrar cosas'], ['E', 'Usar lo que tienes delante'], ['R y ratón', 'Mover la luna'], ['O o Esc', 'Pausa']],
   /* goal: objetivo escrito y resplandor · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
      air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
      want: segundos hasta señalar la campana · miss: fallos hasta señalarla · forgive: fallos que reinician la melodía · slow: ritmo de la ballena */
@@ -7264,15 +7280,19 @@ const aid = {
   get cue() { return song.state === 'repeat' && song.i < song.seq.length && (song.miss >= this.is.miss || song.idle > this.is.want); },
   set(n, save = true) {
     this.n = n; document.body.classList.toggle('noaid', !this.is.goal); for (const id of ['bAid', 'pAid']) $(id).textContent = `Ayuda: ${this.names[n]}`;
-    [...$('aidl').children].forEach((b, i) => b.setAttribute('aria-checked', i === n)); story.stall = story.idle = 0; story.refresh(); hunt.draw(); if (save) try { localStorage.setItem('marea-aid', n); } catch { /* sin almacenamiento */ }
+    [...$('aidl').children].forEach((b, i) => b.setAttribute('aria-checked', i === n)); this.draw(); story.stall = story.idle = 0; story.refresh(); hunt.draw(); if (save) try { localStorage.setItem('marea-aid', n); } catch { /* sin almacenamiento */ }
   },
-  open() { const d = $('aidd'); if (d.open) return; d.showModal(); $('aidl').children[this.n].focus({ preventScroll: true }); $('aidl').children[this.n].scrollIntoView({ block: 'nearest' }); },
+  list(el, L) { el.replaceChildren(...L.map(([a, b]) => { const w = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b || 'No'; v.classList.toggle('no', !b); w.append(t, v); return w; })); },
+  draw() { const p = $('aidsay'); p.textContent = this.about[this.n]; if (this.n === this.best) { const i = document.createElement('i'); i.textContent = 'Recomendado'; p.append(i); } this.list($('aidrows'), this.rows()); },
+  /** Dos hojas: niveles y controles. */
+  page(keys) { $('aidA').setAttribute('aria-pressed', !keys); $('aidB').setAttribute('aria-pressed', keys); $('aidlev').inert = keys; $('aidkeys').inert = !keys; $('aidb').scrollTop = 0; },
+  open() { const d = $('aidd'); if (d.open) return; d.classList.toggle('side', mode === 'intro'); this.page(false); d.showModal(); $('aidl').children[this.n].focus({ preventScroll: true }); $('aidl').children[this.n].scrollIntoView({ block: 'nearest' }); },
   init() {
     const d = $('aidd'); let n = 3; try { const v = localStorage.getItem('marea-aid'); if (/^[0-4]$/.test(v)) n = +v; } catch { /* almacenamiento bloqueado */ }
-    this.names.forEach((t, i) => { const b = document.createElement('button'), a = document.createElement('b'), s = document.createElement('span'); b.setAttribute('role', 'radio'); a.textContent = t; s.textContent = this.about[i]; b.append(a, s); b.onclick = () => this.set(i); $('aidl').append(b); });
-    $('bAid').onclick = $('pAid').onclick = () => this.open(); $('aidx').onclick = () => d.close(); d.addEventListener('click', e => e.target === d && d.close());
-    for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); this.set(clamp(this.n + m, 0, 4)); $('aidl').children[this.n].focus(); } });
-    d.addEventListener('close', () => { if (mode !== 'intro') pause.at = performance.now(); }); this.set(n, false);
+    this.names.forEach((t, i) => { const b = document.createElement('button'); b.setAttribute('role', 'radio'); b.textContent = t; b.onclick = () => this.set(i); $('aidl').append(b); });
+    $('bAid').onclick = $('pAid').onclick = () => this.open(); $('aidx').onclick = () => d.close(); $('aidA').onclick = () => this.page(false); $('aidB').onclick = () => this.page(true); this.list($('aidkeys').firstElementChild, this.keys); d.addEventListener('click', e => e.target === d && d.close());
+    for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m && !$('aidlev').inert) { e.preventDefault(); this.set(clamp(this.n + m, 0, 4)); $('aidl').children[this.n].focus(); } });
+    d.addEventListener('close', () => { if (mode !== 'intro') pause.at = performance.now(); else $('bAid').focus({ preventScroll: true }); }); this.set(n, false);
   },
 };
 /* ── Límites del farero: el aire al bucear y las siete cuentas de vidrio ── */
@@ -8127,7 +8147,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":228,"nuevo":["Los gráficos se pueden cambiar desde la portada. Cada nivel explica qué hace, uno viene recomendado para tu equipo, y ves el cambio y los FPS al momento."]}], mine: +'228', ingame: false,
+  list: [{"v":229,"mejorado":["La ayuda, más fácil de entender: cada nivel muestra qué cambia (marca dorada, consejos, aire, melodía) y cuál se recomienda para empezar.","Los controles se pueden ver desde la portada, los del teclado en PC y los de los botones en el celular."]}], mine: +'229', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8150,7 +8170,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'228', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'229', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
