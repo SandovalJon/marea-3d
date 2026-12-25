@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.47<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.48<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.47</p><!--Versión 247<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.48</p><!--Versión 248<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7674,49 +7674,35 @@ const BONES = [
   ['E', 'El camino de vuelta', 'Al oír la campana se detuvo. No viene a hacer daño: se perdió, y busca el camino a casa. Las campanas también suenan para ella.', 'Perdió su camino en el mar. ¿Qué guía a quien se pierde en la isla?'],
 ];
 const ghost = {
-  obj: new THREE.Group(), u: { uShow: { value: 0 }, uCalm: { value: 0 }, uC: { value: new THREE.Vector4() } }, up: 0, on: false, wait: 5, d: 0, path: null, look: 0, hush: 0, song: 6, dir: V3(0, 0, 1), warm: false,
+  obj: new THREE.Group(), u: { uShow: { value: 0 }, uCalm: { value: 0 }, uSing: { value: 0 }, uC: { value: new THREE.Vector4() } }, up: 0, on: false, wait: 5, d: 0, path: null, look: 0, hush: 0, song: 6, dir: V3(0, 0, 1), warm: false,
   get known() { return BONES.filter(b => story.has.includes(b[0])).length; },
   build() {
-    const P = [], X = [], ix = [];
-    /** Hueso: tubo por una lista de puntos [x, y, z, radio]; flat lo aplana y glow y flap van al sombreador. */
-    const bone = (L, sides = 5, flat = 1, glow = 0, flap = 0) => {
-      const c = new THREE.CatmullRomCurve3(L.map(p => V3(p[0], p[1], p[2]))), n = L.length > 2 ? (L.length - 1) * 2 : 1, base = P.length / 3, up = V3(), side = V3();
-      for (let i = 0; i <= n; i++) {
-        const t = i / n, p = c.getPoint(t), T = c.getTangent(t), f = t * (L.length - 1), k = Math.min(f | 0, L.length - 2), r = lerp(L[k][3], L[k + 1][3], f - k); side.set(0, 1, 0); if (Math.abs(T.y) > .9) side.set(0, 0, 1); side.cross(T).normalize(); up.crossVectors(T, side);
-        for (let j = 0; j < sides; j++) { const a = j / sides * 6.2832, s = Math.cos(a) * r, h = Math.sin(a) * r * flat; P.push(p.x + side.x * s + up.x * h, p.y + side.y * s + up.y * h, p.z + side.z * s + up.z * h); X.push(glow, flap * t); }
-        if (i) for (let j = 0; j < sides; j++) { const a = base + (i - 1) * sides + j, b = base + (i - 1) * sides + (j + 1) % sides; ix.push(a, a + sides, b, b, a + sides, b + sides); }
-      }
-      for (const [o, w] of [[base, 1], [base + n * sides, 0]]) for (let j = 1; j < sides - 1; j++) w ? ix.push(o, o + j, o + j + 1) : ix.push(o, o + j + 1, o + j);
-    };
-    const spine = t => 1.1 + .4 * Math.sin(t * 2.8) - t * t * 1.1, N = LEAN ? 26 : 32;
-    for (let i = 0; i < N; i++) { // vértebras con sus apófisis
-      const t = i / (N - 1), z = 5.3 - 16.6 * t, y = spine(t), r = .36 * (1 - .74 * t), w = 16.6 / N * .36, h = (.95 - .7 * t) * (t > .9 ? .3 : 1);
-      bone([[0, y, z + w, r], [0, y, z - w, r]], 6); bone([[0, y + r * .5, z, .13 * (1 - .5 * t)], [0, y + r + h, z - .28 - h * .25, .05]], 4);
-      if (t < .8) for (const s of [-1, 1]) bone([[s * r * .6, y, z, .10], [s * (r + .55 * (1 - t)), y - .06, z - .1, .05]], 4);
-    }
-    for (let i = 0; i < 12; i++) for (const s of [-1, 1]) { // costillas
-      const t = .035 + i * .037, z = 5.3 - 16.6 * t, y = spine(t), f = .62 + .38 * Math.sin(Math.PI * clamp((i + 1.5) / 12.5)), L = [];
-      for (let k = 0; k <= 5; k++) { const a = k / 5 * 2.55; L.push([s * 2.05 * f * Math.sin(a) ** .85, y - 1.55 * f * (1 - Math.cos(a)), z - .16 * k - .02 * i * k, .135 - .017 * k]); } bone(L, 5);
-    }
-    // cráneo de yubarta: rostro largo y arqueado, mandíbulas abiertas en arco
-    bone([[0, 1.35, 5.2, .55], [0, 1.6, 6.1, 1.02], [0, 1.72, 7.2, .74], [0, 1.5, 8.9, .40], [0, 1.02, 10.5, .22], [0, .72, 11.3, .07]], 8, .62);
-    for (const s of [-1, 1]) {
-      bone([[s * .8, 1.45, 6.1, .30], [s * .92, 1.4, 7.6, .22], [s * .68, 1.18, 9.4, .15], [s * .16, .76, 11.1, .07]], 5);
-      bone([[s * .5, 1.62, 6, .34], [s * 1.25, 1.35, 6.05, .28], [s * 1.5, .8, 5.7, .20]], 5);
-      bone([[s * 1.35, .55, 5.5, .27], [s * 1.95, .0, 7.2, .25], [s * 1.65, -.28, 9.3, .20], [s * .22, -.12, 11.2, .11]], 6);
-      bone([[s * 1.12, 1.02, 6.55, .13], [s * 1.2, 1.02, 6.75, .13]], 6, 1, 1);   // un resplandor donde estaba el ojo
-      // aleta: omóplato, brazo y cuatro dedos largos
-      bone([[s * 1.2, 1.1, 3.7, .12], [s * 1.75, .5, 4.1, .38], [s * 1.95, .05, 4.2, .2]], 5, .4); bone([[s * 1.95, .05, 4.2, .24], [s * 2.8, -.3, 3.7, .2]], 5, 1, 0, .25);
-      for (const q of [-1, 1]) bone([[s * 2.8, -.3, 3.7 + q * .14, .15], [s * 4, -.6, 3.05 + q * .24, .12]], 4, 1, 0, .45);
-      for (let k = 0; k < 4; k++) bone([[s * 4, -.6, 3.4 - k * .24, .09], [s * (5.2 - k * .1), -.85, 2.75 - k * .42, .10], [s * (6.6 - k * .45), -1.1, 1.75 - k * .5, .07], [s * (7.7 - k * .8), -1.35, .7 - k * .4, .025]], 4, 1, 0, 1);
-    }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(X, 2)); g.setIndex(ix); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, shader(`attribute vec2 aB;varying vec3 vW,vN2,vO;varying float vG;void main(){vec3 p=position;float s=clamp((6.-p.z)/17.,0.,1.),ph=uTime*.95+p.z*.2;
-        p.y+=sin(ph)*(.06+s*s*1.5)+sin(uTime*.95+.6)*aB.y*1.3;p.x+=sin(ph*.5)*s*s*.7;p.z-=cos(uTime*.95)*aB.y*.6;vO=position;vG=aB.x;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN2=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
-      `uniform float uShow,uCalm,uFlash;varying vec3 vW,vN2,vO;varying float vG;void main(){float l=distance(vW,cameraPosition),a=uShow*smoothstep(3.,9.,l);if(a<.99&&a<=hash1(floor(gl_FragCoord.xy)+fract(uTime)*17.))discard;
-        vec3 N=normalize(vN2),V=(cameraPosition-vW)/l;if(dot(N,V)<0.)N=-N;float n=texture2D(tN,vO.zy*.31+vO.x*.17).r,m=max(dot(N,uMoonDir),0.),r=pow(1.-max(dot(N,V),0.),2.);
-        vec3 c=vec3(.74,.73,.62)*(.35+.95*n)*(uMoonCol*(m*.62+.13+.10*N.y)+vec3(.62,.78,1.)*uFlash*(.35+max(dot(N,V),0.)));
-        vec3 g=mix(vec3(.22,.72,.68),vec3(1.,.62,.26),uCalm);c+=g*(r*.42+.045)*(.75+.25*sin(uTime*1.3+vO.z*.8));c=mix(c*(1.+1.1*smoothstep(12.,45.,l)),g*2.6,vG);gl_FragColor=vec4(c,1.);}`, { ...this.u, uFlash: U.uFlash }, { side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(kujiraBones(), shader(`attribute vec4 aB;uniform float uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){vec3 p=position;float M=aB.x,s=clamp((6.-p.z)/17.,0.,1.),ph=uTime*.95+p.z*.2;
+        if(aB.w>.5){float a=.03+.03*sin(uTime*.42)+uSing*(.13+.03*sin(uTime*2.1)),c=cos(a),n=sin(a);vec2 q=p.yz-vec2(.5,5.35);p.yz=vec2(.5,5.35)+vec2(q.x*c-q.y*n,q.x*n+q.y*c);}
+        if(M>3.5){p.xz+=vec2(sin(uTime*1.1+p.z*2.+p.y*1.7),sin(uTime*.9+p.x*3.+p.y*2.1))*.32*aB.z*aB.z+uWind.xy*.18*aB.z;}
+        else if(M>2.5)p.y+=sin(uTime*.95-2.6-abs(p.x)*.5)*.34*aB.z+sin(uTime*2.3+p.x*2.+p.z*1.4)*.07*aB.z;
+        else if(M>1.5)p.x+=sin(uTime*1.2+p.z*1.8)*.07*aB.z;
+        else if(M>.5&&aB.z<.5)p+=vec3(sin(uTime*.7+p.z*3.),sin(uTime*.9+p.z*5.),cos(uTime*.5+p.z*2.))*vec3(.26,.2,.4);
+        p.y+=sin(ph)*(.06+s*s*1.5)+sin(uTime*.95+.6)*aB.y*1.5;p.x+=sin(ph*.5)*s*s*.7;p.z-=cos(uTime*.95)*aB.y*.6;
+        vO=position;vL=normal;vB=vec3(M,aB.z,aB.w);vF=.72+.28*sin(uTime*1.7+position.z*2.)*sin(uTime*2.9+position.z);vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN2=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
+      `uniform float uShow,uCalm,uFlash,uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){float l=distance(vW,cameraPosition),a=uShow*smoothstep(3.,9.,l),M=vB.x,far=1.+.55*smoothstep(25.,65.,l);if(a<.99&&a<=hash1(floor(gl_FragCoord.xy)+fract(uTime)*17.))discard;
+        vec3 g=mix(vec3(.22,.72,.68),vec3(1.,.62,.26),uCalm),V=(cameraPosition-vW)/l,N=normalize(vN2);if(dot(N,V)<0.)N=-N;vec3 sky=uMoonCol*(.13+.10*N.y)+vec3(.62,.78,1.)*uFlash*(.35+max(dot(N,V),0.));
+        if(M>.5&&M<1.5){float e=max(dot(N,V),0.);gl_FragColor=vec4(mix(g,vec3(1.),e*e*.35)*(1.1+2.2*e*e)*vF*(1.+uSing*.6),1.);return;}
+        if(M>1.5){ // lo que cuelga: barbas, velo y algas, recortado en hebras
+          if(M<2.5){float h=hash1(vec2(floor(vO.z*21.),3.)),k=texture2D(tN,vec2(vO.z*.9,vO.y*.05)).r;if(vB.y>.30+.75*h*k*1.5||fract(vO.z*21.)<.22)discard;vec3 c=mix(vec3(.30,.25,.19),vec3(.52,.49,.40),h)*(1.1-.5*vB.y)*(sky+uMoonCol*.16)+g*.035;gl_FragColor=vec4(c*far,1.);return;}
+          if(M<3.5){vec2 u=vec2(abs(vO.x)*.95+vO.z*.10*sign(vO.x),vO.z*.05+uTime*.010);float f=texture2D(tN,u).r*.6+texture2D(tN,u*vec2(3.1,2.)+.4).r*.4,k=vB.y,h=.34+.30*k*k,q=f-h;if(q<.09*hash1(floor(gl_FragCoord.xy)+fract(uTime)*13.))discard;float ray=pow(.5+.5*sin(abs(vO.x)*15.+f*9.),3.);gl_FragColor=vec4(g*(.05+.22*(1.-k)*(1.-k)+.16*ray*(1.-.6*k)+.05*vF)*far,1.);return;}
+          vec3 c=mix(vec3(.07,.10,.05),vec3(.13,.12,.05),vB.y)*(sky*2.6+uMoonCol*max(dot(N,uMoonDir),0.)*.8)+g*.02;gl_FragColor=vec4(c*far,1.);return;}
+        // hueso: poros, grietas y vetas proyectados desde dos lados, para que no se estiren
+        vec3 an=abs(normalize(vL));float ky=smoothstep(.45,.75,an.y);vec4 A=mix(texture2D(tN,vO.zy*vec2(.33,.5)),texture2D(tN,vO.zx*vec2(.33,.5)),ky),B=mix(texture2D(tN,vO.zy*1.7+.3),texture2D(tN,vO.zx*1.7+.3),ky);
+        vec2 b=(A.gb-.5)*.55+(B.gb-.5)*.9;N=normalize(N+(ky>.5?vec3(b.y,0.,b.x):vec3(0.,b.y,b.x))*(1.-smoothstep(20.,50.,l)*.7));
+        float n=A.r*.65+B.r*.35,crack=smoothstep(.0,.075,A.a),ao=vB.y*(.72+.28*smoothstep(.30,.62,n)),wet=smoothstep(1.3,.0,vW.y-uTide),low=smoothstep(.9,-1.8,vO.y);
+        float big=texture2D(tN,vO.zy*.09+vO.x*.05+.6).r;vec3 col=mix(vec3(.60,.54,.42),vec3(.84,.81,.70),smoothstep(.25,.72,n*.6+big*.4));col=mix(col,vec3(.31,.33,.22),clamp(low*.5+smoothstep(.60,.30,big)*.5,0.,.62)*(.45+.55*smoothstep(.66,.36,B.r)));col*=(.55+.45*crack)*(1.-.35*wet);
+        float m=max(dot(N,uMoonDir),0.),r=pow(1.-max(dot(N,V),0.),2.5),sp=pow(max(dot(N,normalize(uMoonDir+V)),0.),46.)*(.35+.9*wet)*(.4+.6*B.r);
+        vec3 c=col*ao*(uMoonCol*m*.86+sky*1.15)+uMoonCol*sp*.55*ao+vec3(.62,.78,1.)*uFlash*sp;
+        // las luces del pecho y de los ojos alumbran el hueso por dentro
+        vec3 q=vO-vec3(0.,-.2,1.7);q.z*=.62;vec3 e=vec3(abs(vO.x),vO.yz)-vec3(1.62,1.08,6.25);float in_=1./(1.+dot(q,q)*.75)*vF*smoothstep(-.2,.5,dot(normalize(vL),-normalize(q)))+.35/(1.+dot(e,e)*14.);
+        c+=g*col*in_*(1.35+uSing*.9)*(.4+.6*vB.y);c+=g*(r*.30*(.4+.6*vB.y)+.022)*(.75+.25*sin(uTime*1.3+vO.z*.8));
+        gl_FragColor=vec4(c*far,1.);}`, { ...this.u, uFlash: U.uFlash }, { side: THREE.DoubleSide }));
     m.frustumCulled = false; this.obj.add(m); this.obj.scale.setScalar(1.25); this.obj.visible = false; scene.add(this.obj);
     // Su cortejo: pájaros pálidos en lo alto y peces que saltan a los lados. Todo se mueve en la gráfica
     const Q2 = [], A = [], tri = (k, ...v) => { for (const q of v) { Q2.push(...q); A.push(...k); } }, nb = LEAN ? 9 : 14, nf = LEAN ? 12 : 20;
@@ -7759,7 +7745,8 @@ const ghost = {
     this.sea = (this.sea ?? y) + (y - (this.sea ?? y)) * (1 - Math.exp(-dt * 1.5)); p.set(x, this.sea + lerp(-6.5, .75 + Math.sin(U.uTime.value * .45) * .45, e), z); o.rotation.set(-.05 - .16 * (1 - e) - .10 * Math.min(1, this.hush) + Math.sin(U.uTime.value * .45 + 1) * .035, yaw, Math.sin(U.uTime.value * .3) * .06, 'YXZ');
     o.visible = this.court.visible = true; this.u.uShow.value = smooth(0, .45, this.up); this.u.uC.value.set(x, this.sea, z, yaw); this.u.uCalm.value += ((this.hush > 0 ? 1 : this.known === 4 ? .75 : 0) - this.u.uCalm.value) * (1 - Math.exp(-dt * .9));
     if (Math.random() < dt * 2.5 * e) { const k = (Math.random() - .5) * 16, w = (Math.random() < .5 ? -1 : 1) * 2.2, a = x + Math.sin(yaw) * k + Math.cos(yaw) * w, b = z + Math.cos(yaw) * k - Math.sin(yaw) * w; splash(a, seaY(a, b), b, LOW ? 4 : 8, 1.6); }
-    if ((this.song -= dt) < 0) { this.song = 11 + Math.random() * 6; if (!pause.on) snd.bones(p); }
+    if ((this.song -= dt) < 0) { this.song = 11 + Math.random() * 6; if (!pause.on) { snd.bones(p); this.mouth = 5; } }
+    this.mouth = Math.max(0, (this.mouth || 0) - dt); this.u.uSing.value += ((this.mouth > 0 || this.hush > 6 ? 1 : 0) - this.u.uSing.value) * (1 - Math.exp(-dt * 1.4));   // abre la boca y se enciende al cantar
     if (e < .6 || mode !== 'walk') return;
     // lo que se aprende de ella
     const D = p.distanceTo(camera.position), H = story.has;
@@ -7769,6 +7756,97 @@ const ghost = {
     if (this.hush <= 0 && bells.some(b => b.ring > 2.4)) { this.hush = 12; snd.whale(p); this.learn('E', 'La campana suena y los huesos se detienen a escuchar.'); }
   },
 };
+/* ══════════════════════════════════════════════════════════════════════
+   8b6b. El esqueleto del bake-kujira: anatomía de una yubarta, hueso a hueso, en una sola pieza de dibujo
+   ══════════════════════════════════════════════════════════════════════
+   Morro en +Z, cola en −Z, sin escalar. aB = [materia, aleteo, luz propia del hueco, mandíbula].
+   Materia: 0 hueso · 1 resplandor · 2 barbas · 3 velo de la cola · 4 algas (en 2, 3 y 4 el tercer dato es cuánto cuelga). */
+function kujiraBones() {
+  const P = [], X = [], ix = []; let seed = 7; const rd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
+  const val = (v, t, p) => typeof v === 'function' ? v(t, p) : v, hi = !LEAN;
+  /** Hueso: L son puntos [x, y, z, grosor, grosor2]; el primero va hacia ref × avance y el segundo, perpendicular. Los extremos se cierran redondeados. */
+  const bone = (L, { n = 6, seg = 2, ref = [0, 1, 0], mat = 0, flap = 0, ao = 1, jaw = 0, cap = .8 } = {}) => {
+    const c = new THREE.CatmullRomCurve3(L.map(p => V3(p[0], p[1], p[2]))), N = Math.max(1, (L.length - 1) * (hi ? seg : Math.ceil(seg / 2))), R = V3(...ref), base = P.length / 3, S = [];
+    const at = t => { const f = t * (L.length - 1), k = Math.min(f | 0, L.length - 2), u = f - k, a = L[k], b = L[k + 1]; return [lerp(a[3], b[3], u), lerp(a[4] ?? a[3], b[4] ?? b[3], u)]; };
+    const caps = cap ? (hi ? [[1, .3], [.55, .78]] : [[.8, .5]]) : []; for (const [o, k] of caps) S.push([0, -o * cap, k]); for (let i = 0; i <= N; i++) S.push([i / N, 0, 1]); for (const [o, k] of [...caps].reverse()) S.push([1, o * cap, k]);
+    for (const [t, o, k] of S) {
+      const p = c.getPoint(t), T = c.getTangent(t), s = V3().crossVectors(R, T).normalize(), u = V3().crossVectors(T, s), [a, b] = at(t); p.addScaledVector(T, o * Math.min(a, b));
+      for (let j = 0; j < n; j++) { const q = j / n * 6.28318, cs = Math.cos(q) * a * k, sn = Math.sin(q) * b * k, v = V3(p.x + s.x * cs + u.x * sn, p.y + s.y * cs + u.y * sn, p.z + s.z * cs + u.z * sn); P.push(v.x, v.y, v.z); X.push(mat, val(flap, t, v), val(ao, t, v), jaw); }
+    }
+    for (let i = 1; i < S.length; i++) for (let j = 0; j < n; j++) { const a = base + (i - 1) * n + j, b = base + (i - 1) * n + (j + 1) % n; ix.push(a, b, a + n, b, b + n, a + n); }
+    const e = base + (S.length - 1) * n; for (let j = 1; j < n - 1; j++) ix.push(base, base + j + 1, base + j, e, e + j, e + j + 1);
+  };
+  /** Lámina o tubo hecho de filas de puntos; loop cierra cada fila sobre sí misma. */
+  const skin = (rows, { loop = false, mat = 0, flap = 0, ao = 1, jaw = 0 } = {}) => {
+    const base = P.length / 3, m = rows[0].length; rows.forEach((r, i) => r.forEach((p, j) => { P.push(p[0], p[1], p[2]); X.push(mat, flap, typeof ao === 'function' ? ao(i / (rows.length - 1), j / (loop ? m : m - 1), p) : ao, jaw); }));
+    for (let i = 1; i < rows.length; i++) for (let j = 0; j < (loop ? m : m - 1); j++) { const a = base + (i - 1) * m + j, b = base + (i - 1) * m + (j + 1) % m; ix.push(a, b, a + m, b, b + m, a + m); }
+  };
+  const JAW = [[1.8, .40, 5.32, .30, .34], [2.0, .26, 5.9, .24, .30], [2.28, .02, 7.1, .21, .28], [2.18, -.18, 8.5, .19, .25], [1.62, -.26, 9.9, .17, .21], [.86, -.20, 11.0, .15, .17], [.13, -.04, 11.62, .12, .14]], jawC = new THREE.CatmullRomCurve3(JAW.map(p => V3(p[0], p[1], p[2])));
+  const curve = (K, z) => { let i = 0; while (i < K.length - 2 && z > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], smooth(0, 1, (z - K[i][0]) / (K[i + 1][0] - K[i][0]))); };
+  const spine = z => { const t = clamp((5.3 - z) / 16.6); return 1.1 + .4 * Math.sin(t * 2.8) - t * t * 1.1; };
+  const weed = (x, y, z, l, w = .09, jaw = 0) => { const m = hi ? 7 : 4, a = rd(0, 3.14), R = []; for (let i = 0; i <= m; i++) { const t = i / m, k = w * (1 - t * .75) * (1 + .5 * Math.sin(t * 19)), c = Math.cos(a + t * 1.6) * k, s = Math.sin(a + t * 1.6) * k; R.push([[x - c, y - t * l, z - s], [x + c, y - t * l, z + s]]); } skin(R, { mat: 4, ao: i => i, jaw }); };
+  const barnacle = (x, y, z, dx, dy, dz, r, jaw = 0) => bone([[x, y, z, r], [x + dx * r * 1.1, y + dy * r * 1.1, z + dz * r * 1.1, r * .5]], { n: hi ? 6 : 4, seg: 1, cap: 0, ref: [.3, .2, .93], ao: t => .7 + .6 * t, jaw });
+
+  /* Columna: 7 cervicales finas, dorsales, lumbares grandes y una cola que mengua hasta casi nada */
+  const C = hi ? [7, 14, 10, 19] : [4, 12, 7, 12], V = [], rib = [];
+  C.forEach((n, k) => { for (let i = 0; i < n; i++) { const t = i / Math.max(1, n - 1); V.push({ k, t, l: [.2, lerp(.42, .58, t), .66, lerp(.62, .15, t ** .8)][k] * [7, 14, 10, 19][k] / n, r: [.42, lerp(.36, .43, t), .46, lerp(.45, .07, t ** .9)][k] }); } });
+  const len = V.reduce((s, v) => s + v.l, 0); let z = 5.0; for (const v of V) {
+    v.l *= 16.7 / len; const c = z - v.l / 2, y = spine(c), y0 = spine(z), y1 = spine(z - v.l), h = v.l * .44, r = v.r; z -= v.l; v.z = c; v.y = y; const yy = d => lerp(y0, y1, .5 - d / v.l);
+    bone([[0, yy(h), c + h, r * .94], [0, yy(h * .72), c + h * .72, r * 1.05], [0, y, c, r * .80], [0, yy(-h * .72), c - h * .72, r * 1.05], [0, yy(-h), c - h, r * .94]], { n: hi ? 10 : 6, seg: 1, cap: .12, ao: .82 });
+    const up = [.34, lerp(.75, 1.12, v.t), 1.2, 1.15 * (1 - v.t * 1.25)][v.k] * rd(.92, 1.06), wide = v.l * .35, lean = [.05, .42, .30, .34][v.k];
+    if (up > .1) bone([[0, y + r * .72, c, wide * .95, .11], [0, y + r + up * .5, c - lean * .45 * up, wide * .72, .055], [0, y + r + up, c - lean * up, wide * .86, .06]], { n: 6, seg: 2, ref: [1, 0, 0], cap: .9, ao: t => .62 + .38 * t });   // apófisis espinosa: una pala alta
+    const out = [.22, .5, 1.0 - .15 * v.t, .85 * (1 - v.t * 1.7)][v.k]; if (out > .1) for (const s of [-1, 1]) bone([[s * r * .7, y + (v.k === 1 ? .16 : 0), c, wide * .7, .09], [s * (r + out * .55), y + (v.k === 1 ? .22 : -.02), c - .05, wide * .75, .05], [s * (r + out), y + (v.k === 1 ? .16 : -.07), c - .10, wide * (v.k === 1 ? .8 : 1.15), .05]], { n: hi ? 6 : 4, seg: 1, cap: .6, ao: t => .66 + .34 * t });
+    if (v.k === 3 && v.t < .72) bone([[0, y - r * .85, c - v.l * .45, wide * .6, .10], [0, y - r - .55 * (1 - v.t), c - v.l * .6, wide * .8, .05]], { n: hi ? 6 : 4, seg: 1, ref: [1, 0, 0], cap: .6, ao: t => .6 + .4 * t });   // cheurones bajo la cola
+    if (v.k === 1) rib.push(v);
+  }
+  /* Costillas: planas, con codo junto a la vértebra. Alguna está rota */
+  rib.forEach((v, i) => { for (const s of [-1, 1]) {
+    const t = i / (rib.length - 1), f = .60 + .40 * Math.sin(Math.PI * clamp(t * .82 + .13)), W = 2.12 * f, D = 3.05 * f * (1 - .16 * t), cut = (i === 4 && s > 0) ? .52 : (i === 9 && s < 0) ? .68 : (i === rib.length - 1) ? .8 : 1, L = [[s * v.r * .85, v.y + .10, v.z, .09, .10], [s * (v.r + .36), v.y + .20, v.z - .05, .085, .13]], K = 6;
+    for (let k = 1; k <= K; k++) { const a = .42 + k / K * 2.2 * cut, b = k / K * cut; L.push([s * W * Math.sin(a) ** .8, v.y + .28 - D * (1 - Math.cos(a)) / 2 * 1.06, v.z - .08 - b * (.35 + .75 * t) + .16 * Math.sin(b * 3.1) * rd(.4, 1), lerp(.10, .055, b), lerp(i ? .17 : .25, cut < 1 ? .11 : .085, b)]); }
+    bone(L, { n: hi ? 7 : 5, seg: 2, ref: [0, 0, 1], cap: cut < 1 && i < rib.length - 1 ? .1 : 1, ao: (t, p) => lerp(.58, 1, smooth(0, .3, t)) }); v['e' + s] = L[4];
+  } });
+
+  /* Cráneo: casco y rostro en una sola superficie, ancha atrás y en punta delante; por arriba el hueco de la nariz y por debajo la quilla */
+  const Wd = [[4.85, .42], [5.25, .92], [5.9, 1.12], [6.6, 1.22], [7.4, 1.02], [8.6, .74], [9.8, .46], [10.8, .22], [11.5, .05]], Tp = [[4.85, 1.32], [5.3, 1.86], [5.95, 2.12], [6.6, 1.93], [7.4, 1.86], [8.6, 1.66], [9.8, 1.27], [10.8, .86], [11.5, .52]], Bt = [[4.85, .86], [5.3, .70], [5.95, .86], [6.6, 1.28], [7.4, 1.46], [8.6, 1.36], [9.8, 1.04], [10.8, .70], [11.5, .45]];
+  { const zs = hi ? 34 : 17, m = hi ? 28 : 16, R = []; for (let i = 0; i < zs; i++) { const q = lerp(4.85, 11.5, i / (zs - 1)), w = curve(Wd, q), T = curve(Tp, q), B = curve(Bt, q), mid = (T + B) / 2, H = (T - B) / 2, ros = smooth(6.3, 7.4, q), nose = smooth(6.25, 6.7, q) * smooth(8.5, 7.7, q), r = [];
+      for (let j = 0; j < m; j++) { const a = j / m * 6.28318, cs = Math.cos(a), sn = Math.sin(a), x = w * Math.sign(cs) * Math.abs(cs) ** lerp(.85, .62, ros), k = x / Math.max(w, .01); let y = mid + H * Math.sign(sn) * Math.abs(sn) ** lerp(.8, .95, ros); if (sn > 0) y -= (.30 * nose + .06 * ros * H) * Math.exp(-((k * w / .17) ** 2)) - .06 * ros * Math.exp(-(((Math.abs(x) - .26) / .1) ** 2)) * (1 - i / zs); else y += ros * (.20 * w * (1 - k * k) - .34 * H * Math.exp(-((x / .12) ** 2)) - .1 * w); r.push([x, y, q]); }
+      R.push(r); }
+    skin(R, { loop: true, ao: (i, j, p) => { const low = p[1] < (curve(Tp, p[2]) + curve(Bt, p[2])) / 2 - .02, n = smooth(6.25, 6.7, p[2]) * smooth(8.5, 7.7, p[2]); return low ? .5 : 1 - .8 * n * Math.exp(-((p[0] / .16) ** 2)); } });
+    for (const [row, w] of [[R[0], 0], [R[zs - 1], 1]]) { const b = P.length / 3; row.forEach(p => { P.push(...p); X.push(0, 0, .5, 0); }); for (let j = 1; j < m - 1; j++) w ? ix.push(b, b + j, b + j + 1) : ix.push(b, b + j + 1, b + j); } }
+  for (const s of [-1, 1]) {
+    const o = { n: hi ? 8 : 5 };
+    bone([[s * .5, 1.98, 5.95, .10, .06], [s * .3, 1.9, 5.3, .12, .08], [s * .1, 1.5, 4.95, .08, .06]], o);   // cresta de la nuca
+    bone([[s * .17, 1.1, 4.95, .17, .2], [s * .16, 1.08, 4.72, .15, .17]], { n: 7, seg: 1, ao: .7 });   // cóndilos
+    bone([[s * .75, 1.72, 6.25, .34, .15], [s * 1.4, 1.58, 6.35, .30, .10], [s * 2.02, 1.28, 6.4, .34, .09]], o);   // techo de la órbita
+    bone([[s * .8, 1.25, 5.45, .30, .34], [s * 1.45, 1.05, 5.3, .26, .30], [s * 1.95, .86, 5.5, .22, .24], [s * 2.1, .98, 6.0, .12, .10]], o);   // arco cigomático
+    bone([[s * 1.75, .85, 5.35, .20, .24], [s * 1.82, .52, 5.36, .17, .2]], { n: 7, seg: 1, ao: .75 });   // donde encaja la mandíbula
+    bone([[s * 2.02, 1.2, 6.72, .055], [s * 2.2, .92, 6.45, .05], [s * 2.12, .86, 6.05, .05]], { n: 5, ao: .9 });   // yugal, bajo el ojo
+    bone([[s * 1.05, 1.42, 6.75, .20, .12], [s * .98, 1.5, 7.6, .13, .08], [s * .70, 1.42, 8.8, .09, .06], [s * .36, 1.0, 10.2, .06, .05]], o);   // canto del maxilar
+    bone([[s * 1.55, 1.06, 6.2, .085], [s * 1.62, 1.06, 6.26, .075]], { n: hi ? 10 : 6, seg: 1, cap: 1, mat: 1 });   // el resplandor del ojo, en lo hondo de la cuenca
+    // mandíbula: arco robusto abierto hacia fuera, con su apófisis
+    const J = JAW.map(p => [s * p[0], ...p.slice(1)]); bone(J, { n: hi ? 10 : 6, seg: hi ? 3 : 2, jaw: 1, ao: (t, p) => p.x * s < Math.abs(lerp(2, .4, t)) * .9 ? .8 : 1 });
+    bone([[s * 2.02, .42, 6.15, .22, .08], [s * 1.98, .74, 6.0, .10, .06]], { n: 6, seg: 1, ref: [1, 0, 0], jaw: 1 });
+    // barbas: lo que queda de ellas, hechas jirones, colgando del canto del rostro
+    { const m = hi ? 22 : 11, R = []; for (let k = 0; k <= 3; k++) { const r = [], t = k / 3; for (let i = 0; i <= m; i++) { const q = lerp(6.85, 10.7, i / m), w = curve(Wd, q), l = .95 * Math.sin(Math.PI * clamp(i / m * .85 + .12)) ** .7; r.push([s * w * (.86 - .16 * t), curve(Bt, q) + .06 - l * t, q - .12 * t]); } R.push(r); } skin(R, { mat: 2, ao: i => i }); }
+    /* Aleta: omóplato en abanico, brazo corto, cúbito y radio, muñeca y cuatro dedos larguísimos */
+    const fl = (t, p) => clamp((Math.abs(p.x) - 1.9) / 6) ** 1.25, arm = { n: hi ? 7 : 5, flap: fl };
+    bone([[s * 1.98, .10, 4.02, .20, .16], [s * 2.02, .42, 4.0, .34, .08], [s * 1.86, .95, 3.92, .72, .05], [s * 1.62, 1.34, 3.84, .92, .06]], { n: hi ? 10 : 6, ref: [1, 0, 0], cap: .8 });
+    bone([[s * 2.02, .04, 4.02, .27], [s * 2.34, -.10, 3.9, .18], [s * 2.72, -.28, 3.74, .25]], arm);
+    for (const q of [0, 1]) bone([[s * 2.86, -.34, 3.86 - q * .30, .16, .13], [s * 3.5, -.55, 3.60 - q * .36, .10, .08], [s * 4.12, -.74, 3.32 - q * .42, .16, .12]], arm);
+    for (let k = 0; k < (hi ? 6 : 3); k++) bone([[s * (4.34 + (k % 2) * .2), -.82, 3.34 - k * .1, .085, .07], [s * (4.40 + (k % 2) * .2), -.84, 3.30 - k * .1, .085, .07]], { ...arm, n: 5, seg: 1 });
+    for (let k = 0; k < 4; k++) { const n = hi ? [7, 8, 5, 4][k] : [4, 4, 3, 2][k], A = [4.72, -.92, 3.24 - k * .19], B = [[8.5, -1.75, .55], [8.15, -1.72, .05], [6.95, -1.45, .55], [6.0, -1.22, 1.2]][k], at = t => [s * lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t) + .42 * Math.sin(t * 3.14) * (1 - k * .22)];
+      for (let i = 0; i < n; i++) { const a = i / n, b = (i + .9) / n, r = lerp(.105, .04, a), m = [0, .5, 1].map(u => [...at(lerp(a, b, u)), r * (u === .5 ? .62 : 1), r * (u === .5 ? .55 : .85)]); bone(m, { ...arm, n: hi ? 6 : 4, seg: 1 }); } }
+    // velo de la cola: la ballena recuerda sus aletas, pero ya no son hueso
+    { const m = hi ? 20 : 10, q = hi ? 7 : 4, R = [], y = spine(-10.9); for (let i = 0; i <= m; i++) { const t = i / m, lead = -10.15 - 2.5 * t ** 1.25, ch = (1.35 + 1.1 * Math.sin(Math.min(1, t * 1.7) * 1.57)) * (1 - t ** 2.4) + .05, r = []; for (let j = 0; j <= q; j++) { const u = j / q; r.push([s * (.06 + 4.1 * t), y + .10 * Math.sin(t * 3.1), lead - ch * u + .55 * t * t * u]); } R.push(r); } skin(R, { mat: 3, ao: (i, j) => Math.max(j, i * .55) }); }
+  }
+  /* Percebes y algas: años en el fondo */
+  for (let i = 0; i < (hi ? 34 : 14); i++) { const s = rd() < .5 ? -1 : 1, q = rd(8.6, 11.1), w = curve(Wd, q); if (i % 2) barnacle(s * w * rd(.2, .7), curve(Tp, q) - .05, q, 0, 1, .1, rd(.05, .11)); else { const b = jawC.getPoint(rd(.45, .97)), a = rd(-.6, 1.3); barnacle(s * (b.x + Math.cos(a) * .15), b.y + Math.sin(a) * .19, b.z, s * Math.cos(a), Math.sin(a), .15, rd(.04, .09), 1); } }
+  for (const [x, y, q, l, j] of [[2.24, -.1, 7.4, 1.5, 1], [-2.2, -.2, 8.7, 1.9, 1], [-1.3, -.3, 10.4, 1.2, 1], [.9, 1.5, 7.9, 1.3, 0], [-.6, 1.3, 9.3, 1.1, 0]]) weed(x, y, q, l, .10, j);
+  rib.forEach((v, i) => { if (i % 3 === 1) { const e = v['e' + (i % 2 ? 1 : -1)]; weed(e[0], e[1], e[2], rd(1.1, 2.1), .10); } }); V.forEach((v, i) => { if (v.k > 1 && i % 5 === 0 && v.r > .2) weed(rd(-.2, .2), v.y + v.r + .3, v.z, rd(1, 1.9), .09); });
+  /* Tres luces dentro del pecho */
+  for (const [x, y, q, r] of [[0, -.05, 2.9, .17], [-.5, -.45, 1.5, .11], [.42, -.25, .3, .13]]) bone([[x, y, q + .05, r], [x, y, q - .05, r]], { n: hi ? 10 : 6, seg: 1, cap: 1, mat: 1, ao: 0 });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(X, 4)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
 /* ══════════════════════════════════════════════════════════════════════
    8b7. La bitácora del farero: siete páginas en botellas y una luz en el mar
    ══════════════════════════════════════════════════════════════════════
@@ -8653,7 +8731,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":247,"nuevo":["Los grabados del templo: hay una escena tallada en la piedra sobre cada campana. Se enciende al hacerla sonar y, si te acercas, cuenta quién levantó el templo y para qué.","Con los siete grabados, algo aparece en el suelo del templo."]}], mine: +'247', ingame: false,
+  list: [{"v":248,"mejorado":["El bake-kujira, hecho de nuevo hueso a hueso: cráneo de yubarta, barbas en jirones, costillas curvas, columna completa y aletas con dedos. Lleva percebes y algas, y el agua lo moja.","Tiene luces dentro del pecho que alumbran las costillas, y una cola de luz donde ya no queda hueso.","Abre la boca y se enciende cuando canta o cuando escucha una campana."]}], mine: +'248', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8676,7 +8754,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'247', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'248', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
