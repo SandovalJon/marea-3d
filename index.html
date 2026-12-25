@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.32<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.33<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -395,7 +395,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
-      <dt>Lanzar cuentas</dt><dd>Haz clic en una campana para despertarla, o en el agua. Si el ángulo es rasante, rebotan.</dd>
+      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
@@ -407,7 +407,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.32</p><!--Versión 232<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.33</p><!--Versión 233<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6722,7 +6722,7 @@ function throwStone(target, bell = null) {
 function stoneHits(s, dt) {
   const ring = byRings(s.p, 1), k = Math.ceil(ring ? (s.v.length() + 11) * dt / .05 : s.v.length() * dt / .12) || 1, h = dt / k;
   for (let i = 0; i < k; i++) {
-    s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k);
+    s.p.addScaledVector(s.v, h); if (ring) poseRings((i + 1) / k); autumn.hit(s);
     for (const L of [wallsNear(s.p.x, s.p.z), bodies]) for (const o of L) {
       if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
       const pen = probe(o, s.p.x, s.p.y, s.p.z, .07, _n); if (pen <= 0 || o.pane && paneOpen(o, s.p.x, s.p.y, s.p.z, .03)) continue;
@@ -6741,12 +6741,12 @@ function stepStones(dt) {
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
     if (s.bell && s.p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
     if (s.deep) { if (s.p.y > y) { s.deep = false; splash(s.p.x, y, s.p.z, 10, 2); } else if (s.p.y < g + .05) { if (s.t < 5) snd.knock(s.p.x, s.p.y, s.p.z, .3, 'stone', 'sand'); s.on = false; } }   // lanzada bajo el agua
-    else if (g > y && s.p.y < g + .05) { s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
+    else if (g > y && s.p.y < g + .05) { if (s.v.y < -2) autumn.kick(s.p, s.v); s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
       ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
       if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
     }
-    if (s.t > 7) s.on = false; if (!s.on) beads.drop(s);
+    if (s.t > 9) s.on = false; if (!s.on) beads.drop(s);
   }
 }
 
@@ -7074,11 +7074,12 @@ function pick(x, y) {
   const test = (kind, c, r, ref) => { const t = raySphere(d, c, r); if (t < best.t + .25) best = { kind, t: Math.min(t, best.t), d, ref }; };
   for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); for (const r of relics) if (!r.got && r.sea.distanceTo(camera.position) < 7) test('relic', r.sea, .6 * touch, r); if (light.pos) test('light', light.pos, 2.2);
   if (best.kind === null && best.t < 200) best.kind = 'ground';
+  if (best.kind === null || best.kind === 'ground') { const t = autumn.ray(d); if (t < best.t) { best.kind = 'ground'; best.t = t; } }   // una copa por delante: se apunta a sus hojas, no a lo de detrás
   if (best.kind === 'ground' && light.pos) { const c = camera.position; if (Math.hypot(c.x + d.x * best.t - light.pos.x, c.z + d.z * best.t - light.pos.z) < 2.7) best.kind = 'light'; }   // toda la torre cuenta como faro
   if (best.kind) return best;
-  if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && awakened && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; else { const t = autumn.ray(d); if (t < 1e9) { best.kind = 'ground'; best.t = t; } } return best;
+  if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && awakened && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; return best;
 }
-const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', moon: 'Sacar el astrolabio', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
+const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
 
 const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), id: null };
 /* Mirada libre: con ratón, el cursor queda capturado y se apunta con el centro de la pantalla.
@@ -7128,7 +7129,7 @@ canvas.addEventListener('pointerdown', e => {
   if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on && !duet.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
   const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0, mouse: e.pointerType === 'mouse' };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
-  else if (h.kind === 'star' && !story.stars) { if (lock.on) story.nope('star', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'); } else if (h.kind === 'star') { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
+  else if (h.kind === 'star' && story.stars) { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
   else if (h.kind === 'body' && h.t < 16 && !grab.body) { P0.role = 'grab'; grab.body = grab.last = h.ref; grab.stuck = false; grab.dist = Math.max(2.2, h.t); grab.target.copy(h.ref.p); h.ref.held = true; }
   ptrs.set(e.pointerId, P0); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
@@ -7146,7 +7147,7 @@ function release(e) {
   const p = ptrs.get(e.pointerId); if (!p) return; ptrs.delete(e.pointerId); canvas.style.cursor = '';
   if (p.role === 'grab' && grab.body) { grab.body.held = false; const v = grab.body.v; if (v.length() > 16) v.setLength(16); grab.body = null; }
   if (lock.broken && !lock.on && e.type === 'pointerup' && e.pointerType === 'mouse' && p.role === 'look') lock.take(true);
-  if (p.role === 'star') { sky.from = -1; drawSky(); if (p.moved > 30 && sky.links.length && story.free) hint('star', 'Tu constelación va en el enlace. Cópialo desde Ayuda.'); }
+  if (p.role === 'star') { if (sky.live.angleTo(p.hit.d) > .02) p.moved = 99; sky.from = -1; drawSky(); if (p.moved > 30 && sky.links.length && story.free) hint('star', 'Tu constelación va en el enlace. Cópialo desde Ayuda.'); }
   if (e.type === 'pointerup' && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
@@ -7156,16 +7157,17 @@ canvas.addEventListener('mousedown', e => { if (e.button === 2 && !MOBILE && !du
 addEventListener('mouseup', e => { if (e.button === 2) dial.lift(); if (e.button === 0) for (const [id, p] of [...ptrs]) if (p.mouse) release({ pointerId: id, type: 'pointerup', pointerType: 'mouse' }); });
 canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (dial.open) return; if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, 14); }, { passive: false });
+/** Lanza una cuenta hacia donde se apunta, haya algo o no: al cielo sale en esa dirección. */
+function toss(h) { throwStone(V3().copy(camera.position).addScaledVector(h.d, h.t < 200 ? Math.min(h.t, 60) : 30)); }
 function act(h) {
-  if (h.kind === 'relic') return hunt.take(h.ref); if (h.kind === 'moon') return dial.toggle(true);
-  if (h.kind === 'bell' && choir.on) return choir.hit(h.ref);
+  if (h.kind === 'relic') return hunt.take(h.ref);
+  if (choir.on) return h.kind === 'bell' ? choir.hit(h.ref) : undefined;
   if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); throwStone(h.ref.pos, h.ref); } // hundida: avisa de que el mar la ahoga
-  else if (h.kind === 'astro') { if (!story.astro()) throwStone(astro.group.position); }
-  else if (h.kind === 'light') story.light();
-  else if (h.kind === 'star' && !story.stars) story.nope('star', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.');
+  else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) throwStone(astro.group.position); if (!story.moon) story.astro(); }
+  else if (h.kind === 'light') { const was = light.on; story.light(); if (light.on === was) toss(h); }   // si no se puede encender o apagar, la cuenta va igual
   else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
-  else if (h.kind === 'body') { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
-  else if (h.kind === 'ground' && h.t < 200) throwStone(V3().copy(camera.position).addScaledVector(h.d, h.t));
+  else if (h.kind === 'body' && h.t < 5) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
+  else { if (h.kind === 'star' && !story.stars) hint('star0', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.', 4500); toss(h); }
 }
 let hoverT = 0;
 function hover(x, y) {
@@ -7477,15 +7479,16 @@ function paneOpen(o, x, y, z, r) {
    8e. Hojas que caen: sacudir un árbol o lanzarle algo lo deja en ramas; las hojas se quedan en el suelo
    ══════════════════════════════════════════════════════════════════════ */
 const autumn = {
-  fall: [], on: null, base: null, wait: 0, dirty: new Set(), sent: new Set(),
+  fall: [], on: null, lying: null, hush: 0, base: null, wait: 0, dirty: new Set(), sent: new Set(),
   build() {
-    const m = foliage.mesh; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.base = m.instanceMatrix.array.slice(); this.on = new Uint8Array(m.count).fill(1); for (const b of foliage.boughs) { b.left = b.n; b.tree.boughs.push(b); }
+    const m = foliage.mesh; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.base = m.instanceMatrix.array.slice(); this.on = new Uint8Array(m.count).fill(1); this.lying = new Uint8Array(m.count); for (const b of foliage.boughs) { b.left = b.n; b.tree.boughs.push(b); }
     const d = foliage.drift.geometry.attributes.position; this.high = d.array.slice();
   },
   left: t => t.boughs.reduce((s, b) => s + b.left, 0), all: t => t.boughs.reduce((s, b) => s + b.n, 0),
   /** Suelta la hoja i de la rama b. v: empujón; wait: segundos hasta que se desprende. */
-  drop(b, i, v, wait) {
-    this.on[i] = 0; b.left--; const f = { b, i, p: V3(), q: new THREE.Quaternion(), s: 1, v: V3().copy(v), w: 1.1 + Math.random() * 1.1, a: Math.random() * 6.28, t: -wait, end: null }, z = V3(); foliage.mesh.getMatrixAt(i, _sm); _sm.decompose(f.p, f.q, z); f.s = z.x; this.fall.push(f);
+  drop(b, i, v, wait) { this.on[i] = 0; b.left--; this.loose(b, i, v, wait); },
+  loose(b, i, v, wait) {
+    const f = { b, i, p: V3(), q: new THREE.Quaternion(), s: 1, v: V3().copy(v), w: 1.1 + Math.random() * 1.1, a: Math.random() * 6.28, t: -wait, end: null }, z = V3(); foliage.mesh.getMatrixAt(i, _sm); _sm.decompose(f.p, f.q, z); f.s = z.x; this.fall.push(f);
   },
   /** Arranca las hojas a menos de r del punto p. Devuelve cuántas. */
   strip(p, v, r) {
@@ -7493,6 +7496,20 @@ const autumn = {
     for (const b of foliage.boughs) { if (!b.left || b.c.distanceToSquared(p) > (r + b.w * 1.25) ** 2) continue;
       for (let i = b.from; i < b.from + b.n; i++) { if (!this.on[i]) continue; const k = i * 16 + 12, x = M[k] - p.x, y = M[k + 1] - p.y, z = M[k + 2] - p.z, l = x * x + y * y + z * z; if (l > r * r) continue; this.drop(b, i, _t.set(x, y, z).multiplyScalar(1.2).addScaledVector(v, .07), Math.random() * .25); n++; } if (n) this.check(b.tree); }
     if (n) this.rustle(p, Math.min(1, .3 + n / 60)); return n;
+  },
+  /** La cuenta s choca con la hoja más cercana: la arranca con sus vecinas, se frena y se desvía. */
+  hit(s) {
+    if (!this.on || s.bell) return; const M = foliage.mesh.instanceMatrix.array, p = s.p, r = LOW ? .3 : .22; let best = r * r, at = -1;
+    for (const b of foliage.boughs) { if (!b.left || b.c.distanceToSquared(p) > (r + b.w * 1.25) ** 2) continue;
+      for (let i = b.from; i < b.from + b.n; i++) { if (!this.on[i]) continue; const k = i * 16 + 12, l = (M[k] - p.x) ** 2 + (M[k + 1] - p.y) ** 2 + (M[k + 2] - p.z) ** 2; if (l < best) { best = l; at = k; } } }
+    if (at < 0) return; _n.set(p.x - M[at], p.y - M[at + 1], p.z - M[at + 2]).normalize(); this.strip(p, s.v, s.v.lengthSq() > 9 ? .85 : .35);
+    const vn = s.v.dot(_n); if (vn < 0) s.v.addScaledVector(_n, -.4 * vn); s.v.multiplyScalar(.9);
+  },
+  /** Un golpe en el suelo levanta las hojas caídas de alrededor. */
+  kick(p, v) {
+    if (!this.on) return; const M = foliage.mesh.instanceMatrix.array; let n = 0;
+    for (const b of foliage.boughs) if (b.left < b.n) for (let i = b.from; i < b.from + b.n; i++) { if (!this.lying[i]) continue; const k = i * 16 + 12, x = M[k] - p.x, z = M[k + 2] - p.z, l = x * x + z * z; if (l > .5 || Math.abs(M[k + 1] - p.y) > .4) continue; this.lying[i] = 0; this.loose(b, i, _t.set(x * 2 + v.x * .12, 1.6 + Math.random() * 1.6, z * 2 + v.z * .12), 0); n++; }
+    if (n) this.rustle(p, Math.min(.6, .15 + n / 40));
   },
   /** Sacudida: caen casi la mitad de las que quedan y, al final, todas. */
   shake(t) {
@@ -7503,7 +7520,7 @@ const autumn = {
     if (t.bare || this.left(t) > this.all(t) * .12) return; t.bare = true; const d = foliage.drift.geometry.attributes.position, k = foliage.trees.indexOf(t), n = foliage.trees.length; for (let i = k; i < d.count; i += n) d.setY(i, -99); d.needsUpdate = true;   // de un árbol pelado ya no vuelan hojas
     if (!seen.has('bare')) { seen.add('bare'); toast('Solo quedan las ramas.'); }
   },
-  rustle(p, k) { if (!snd.ctx) return; const o = snd.pan(p.x, p.y, p.z, 7); snd.burst(3400, .5, .38 * k, .45, o, 'highpass'); snd.burst(1900, .8, .22 * k, .7, o); },
+  rustle(p, k) { const t = performance.now(); if (!snd.ctx || t - this.hush < 70) return; this.hush = t; const o = snd.pan(p.x, p.y, p.z, 7); snd.burst(3400, .5, .38 * k, .45, o, 'highpass'); snd.burst(1900, .8, .22 * k, .7, o); },
   /** Primera copa con hojas que cruza el rayo d de la cámara. */
   ray(d, max = 45) { const o = camera.position; let best = Infinity; for (const b of foliage.boughs) { if (b.left < b.n * .08) continue; const x = o.x - b.c.x, y = (o.y - b.c.y) * 2.6, z = o.z - b.c.z, dy = d.y * 2.6, r = b.w, A = d.x * d.x + dy * dy + d.z * d.z, B = x * d.x + y * dy + z * d.z, D = B * B - A * (x * x + y * y + z * z - r * r); if (D < 0) continue; const t = -B / A; if (t > 0 && t < max && t < best) best = t; } return best; },
   /** Árbol con hojas al alcance de la mano. */
@@ -7512,22 +7529,21 @@ const autumn = {
   flat: (f, n) => new THREE.Quaternion().setFromUnitVectors(V3(0, 0, 1), V3(Math.sin(f.a) * .2, 0, Math.cos(f.a) * .2).add(n).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), f.a)),
   /** Solo se envían a la gráfica las ramas que cambian; se acumulan hasta que se dibuja (three vacía la lista al enviarla). */
   send(boughs) { const A = foliage.mesh.instanceMatrix; if (!A.updateRanges.length) this.sent.clear(); for (const b of boughs) if (!this.sent.has(b)) { this.sent.add(b); A.addUpdateRange(b.from * 16, b.n * 16); } A.needsUpdate = true; },
-  reset() { this.fall = []; if (!this.base) return; const m = foliage.mesh, d = foliage.drift.geometry.attributes.position; m.instanceMatrix.array.set(this.base); this.send(foliage.boughs); this.on.fill(1); for (const b of foliage.boughs) b.left = b.n; for (const t of foliage.trees) t.bare = false; d.array.set(this.high); d.needsUpdate = true; },
+  reset() { this.fall = []; if (!this.base) return; const m = foliage.mesh, d = foliage.drift.geometry.attributes.position; m.instanceMatrix.array.set(this.base); this.send(foliage.boughs); this.on.fill(1); this.lying.fill(0); for (const b of foliage.boughs) b.left = b.n; for (const t of foliage.trees) t.bare = false; d.array.set(this.high); d.needsUpdate = true; },
   update(dt) {
     this.wait -= dt; const S = U.uShake.value; if (S.w > 0) S.w = Math.max(0, S.w - dt * 1.3);
-    // Lo que se lanza y atraviesa una copa se lleva las hojas por delante
-    for (const s of stones) if (s.on && !s.bell && s.v.lengthSq() > 9 && s.p.y > 2) { if (this.strip(s.p, s.v, .85)) s.v.multiplyScalar(.9); }
+    // Las cuentas chocan en su propio paso (hit); aquí, lo grande que atraviesa una copa
     for (const b of bodies) if (b.v.lengthSq() > 7 && b.p.y > 3) this.strip(b.p, b.v, b.radius + .3);
-    if (!this.fall.length) return; const m = foliage.mesh, time = U.uTime.value; let keep = 0; this.dirty.clear();
+    if (!this.fall.length) return; const m = foliage.mesh, time = U.uTime.value; let keep = 0; this.dirty.clear(); const fast = stones.filter(s => s.on && s.v.lengthSq() > 9);
     for (const f of this.fall) {
       f.t += dt; if (f.t < 0) { this.fall[keep++] = f; continue; } const p = f.p, v = f.v, k = 1 - Math.exp(-dt * 2.2), sw = Math.sin(f.t * 3.1 + f.a), g = 1 + U.uStorm.value * 3;
-      v.x += (breeze.x * .69 * g + sw * 1.1 - v.x) * k; v.z += (breeze.z * .69 * g + Math.cos(f.t * 2.6 + f.a) * 1.1 - v.z) * k; v.y += (-f.w * (1 + .45 * Math.sin(f.t * 6.2 + f.a)) - v.y) * k; p.addScaledVector(v, dt);
+      v.x += (breeze.x * .69 * g + sw * 1.1 - v.x) * k; v.z += (breeze.z * .69 * g + Math.cos(f.t * 2.6 + f.a) * 1.1 - v.z) * k; v.y += (-f.w * (1 + .45 * Math.sin(f.t * 6.2 + f.a)) - v.y) * k; p.addScaledVector(v, dt); for (const s of fast) if (s.p.distanceToSquared(p) < .16) v.lerp(s.v, .35);   // la cuenta aparta las que van cayendo
       // Rocas, troncos y muros: se posan encima o resbalan por el lado
       let rest = false; for (const o of wallsNear(p.x, p.z)) { if (o.twig || o.spin || o.bell != null) continue; const pen = probe(o, p.x, p.y, p.z, .03, _n); if (pen <= 0) continue; p.addScaledVector(_n, pen); if (_n.y > .5) { rest = true; f.end = this.flat(f, _n); } else { const vn = v.dot(_n); if (vn < 0) v.addScaledVector(_n, -vn); } }
       const y = terrainAt(p.x, p.z) + .025 + (f.a % .08), h = p.y - y; this.dirty.add(f.b);
       if (h > .7) f.q.premultiply(_dq.setFromAxisAngle(_t.set(Math.sin(f.a), .3, Math.cos(f.a)).normalize(), dt * (2.2 + 2.4 * sw))).normalize();
       else { f.end ||= this.flat(f, slopeAt(p.x, p.z, V3())); f.q.slerp(f.end, 1 - Math.exp(-dt * 7)); }
-      const down = rest || h <= 0; if (down) { if (h <= 0) p.y = y; f.q.copy(f.end || f.q); } m.setMatrixAt(f.i, _sm.compose(p, f.q, _t.setScalar(f.s))); if (!down) this.fall[keep++] = f;
+      const down = rest || h <= 0; if (down) { if (h <= 0) p.y = y; f.q.copy(f.end || f.q); } m.setMatrixAt(f.i, _sm.compose(p, f.q, _t.setScalar(f.s))); if (down) this.lying[f.i] = 1; else this.fall[keep++] = f;
     }
     this.fall.length = keep; if (this.dirty.size) this.send(this.dirty);
   },
@@ -7672,7 +7688,7 @@ const story = {
   },
   tips(h) {
     const k = h.kind; if (this.free) return TIPS[k];
-    return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'moon' && !this.moon ? 'No te escucha' : k === 'light' ? (!this.key ? 'Cerrado con llave' : this.has.includes('l') ? 'Faro' : 'Encender el faro') : k === 'star' && !this.stars ? '' : TIPS[k];
+    return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'light' ? (!this.key ? 'Cerrado con llave' : this.has.includes('l') ? 'Faro' : 'Encender el faro') : k === 'star' && !this.stars ? '' : TIPS[k];
   },
   update(dt) {
     if (duet.on) return;
@@ -8175,7 +8191,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":232,"mejorado":["Una sola tecla para cada cosa en PC: C bucea, clic derecho mueve la luna, F canta con la ballena, N abre el modo foto y F1 la ayuda. La pausa es P o Esc.","Las teclas antiguas Q, R, O y H ya no hacen nada."]}], mine: +'232', ingame: false,
+  list: [{"v":233,"nuevo":["Puedes lanzar las canicas hacia cualquier lado, también al cielo.","Las canicas chocan con las hojas de los árboles: las arrancan, se frenan y se desvían.","Si una canica cae sobre hojas del suelo, las levanta."],"mejorado":["Al hacer clic en la luna sale una canica. El astrolabio se saca con clic derecho o con su botón."]}], mine: +'233', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8198,7 +8214,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'232', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'233', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
