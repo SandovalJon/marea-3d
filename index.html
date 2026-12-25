@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.62<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.63<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.62</p><!--Versión 262<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.63</p><!--Versión 263<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -8174,7 +8174,7 @@ const _bq = new THREE.Quaternion();
    ══════════════════════════════════════════════════════════════════════
    Con su farol en el mar (Z de story.has), esperarlo en la orilla de la barca abre la escena. R = ya ha vuelto: se queda en el banco,
    con sitio al lado, y se puede hablar con él. La escena va en un solo reloj (this.t) y cada toma sale de él, así que saltarla no deja nada a medias. */
-const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 31, near: 38.8, home: 43.2, walk: 47.4, bench: 53, end: 69, stay: 92 };
+const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 32.3, near: 38.8, home: 43.2, walk: 47.4, bench: 53, end: 69, stay: 92 };
 const SAID = ['«Siéntate. Desde aquí se la ve pasar.»', '«Dejé la barca para quien viniera después. Me alegro de que fueras tú.»', '«La luna está mejor suelta. Pero el mar te hace caso, y eso no se olvida.»', '«Creía que un faro guiaba a los barcos. También me guio a mí.»', '«Siete notas, siete campanas. Ella nunca las ha olvidado.»', '«La blanca del islote no busca pelea. Solo quiere que alguien la recuerde.»'];
 const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.5, 48.3, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [57, 64, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
 const OUCH = ['«¡Eh! Esas son para las campanas.»', '«Buena puntería. Ahora apunta al mar.»', '«Setenta años, y me ganan a las canicas.»'];
@@ -8333,7 +8333,7 @@ const ending = {
   /** Pierna de dos huesos, de la cadera al tobillo, con la rodilla hacia delante. */
   leg(F, i) {
     const s = i ? 1 : -1, L = F.legs[i], b = F.boots[i], h = this._p.set(F.top.position.x + s * .092, F.top.position.y - .036 + .051 * F.sit, -.012 * (1 - F.sit)), a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), d = this._q.subVectors(a, h), l = clamp(d.length(), .1, .838), u = .42; d.normalize();
-    const c = l / 2 / u, k = this._d.set(s * .10, .25, 1); k.addScaledVector(d, -k.dot(d)).normalize().multiplyScalar(Math.sqrt(Math.max(0, 1 - c * c)) * u).addScaledVector(d, c * u); L.up.position.copy(h); L.up.quaternion.setFromUnitVectors(_dn, _t.copy(k).normalize()); L.low.position.copy(h).add(k); L.low.quaternion.setFromUnitVectors(_dn, _t.subVectors(a, L.low.position).normalize());
+    const c = l / 2 / u, k = this._d.set(s * .10 + (F.plant ? Math.sin((F.plant[i].yaw - F.o.rotation.y) * .5) : 0), F.plant ? lerp(.25, -.9, smooth(-.05, .45, -d.z) * (1 - F.sit)) : .25, 1);   /* con el pie atrás, la rodilla mira abajo y el talón sube */ k.addScaledVector(d, -k.dot(d)).normalize().multiplyScalar(Math.sqrt(Math.max(0, 1 - c * c)) * u).addScaledVector(d, c * u); L.up.position.copy(h); L.up.quaternion.setFromUnitVectors(_dn, _t.copy(k).normalize()); L.low.position.copy(h).add(k); L.low.quaternion.setFromUnitVectors(_dn, _t.subVectors(a, L.low.position).normalize());
   },
   /** El faldón pasa de colgar a cubrir las piernas y, de pie, se aparta de ellas: ninguna lo atraviesa. Sentado y quieto no se recalcula. */
   drape(F) {
@@ -8364,13 +8364,18 @@ const ending = {
   },
   /** Mueve la boca con las letras de lo que dice: vocal abierta, consonante a medias, pausa cerrada. */
   speak(F, text, at) { const i = Math.floor(at * 14.5), c = text && at >= 0 ? text[i] : ''; F.says = !!c; F.talk = !c ? 0 : /[aeiouáéíóú]/i.test(c) ? 1 : /[a-zñ]/i.test(c) ? .4 : 0; },
-  /** Dónde está cada pie al bajar de la barca (STEPS), en el mundo. t < 0: remando, con los pies apoyados delante. */
-  feet(F, B, t) {
-    const N = F.plant ||= [0, 1].map(() => ({ p: V3(), y: 0, a: 0, n: 0 })), at = (q, out) => { if (q[1] > 8) out.set(37.7, 0, 3.6 + (q[0] ? -.095 : .095)); else B.localToWorld(out.set(q[1], q[3] ?? 0, q[2])); if (q[3] === null) out.y = groundAt(out.x, out.z); return out; };
+  /** Dónde está cada pie al bajar de la barca (STEPS), en el mundo: apoyado no se mueve ni gira; despega de talón, sube, avanza y pisa con el talón. t < 0: remando. */
+  feet(F, B, t, yaw) {
+    const N = F.plant ||= [0, 1].map(() => ({ p: V3(), y: 0, a: 0, tilt: 0, yaw: 0, n: 0 })), at = (q, out) => { if (q[1] > 8) out.set(37.7, 0, 3.6 + (q[0] ? -.095 : .095)); else B.localToWorld(out.set(q[1], q[3] ?? 0, q[2])); if (q[3] === null) out.y = groundAt(out.x, out.z); return out; };
+    const slope = (p, w) => -Math.atan(clamp((groundAt(p.x + Math.sin(w) * .12, p.z + Math.cos(w) * .12) - groundAt(p.x - Math.sin(w) * .08, p.z - Math.cos(w) * .08)) / .2, -.7, .7));
     N.forEach((f, i) => {
-      const from = at([i, i ? .12 : -.12, -.06, .24], f.p), S = STEPS.filter(q => q[0] === i); f.y = from.y; f.a = -.22; let n = 0;
-      for (const q of S) { if (t <= q[4]) break; const to = at(q, _v), u = clamp((t - q[4]) / (q[5] - q[4])), e = q[6] > .5 ? smooth(.16, .92, u) : smooth(0, 1, u); f.y = lerp(from.y, to.y, e); f.p.lerp(to, e); f.p.y = f.y + q[6] * Math.sin(Math.PI * smooth(0, 1, q[6] > .5 ? u ** .82 : u)) ** .6; f.a = u < 1 ? lerp(n ? .45 : -.22, -.12, u) * Math.sin(Math.PI * Math.max(u, n ? 0 : .5)) : 0; if (u < 1) break; n++; }
-      if (n > f.n && n > 1) snd.step(S[n - 1][3] === null ? 'water' : 'wood'); f.n = n;
+      at([i, i ? .12 : -.12, -.06, .24], f.p); f.y = f.p.y; f.a = -.22; f.tilt = 0; f.yaw = yaw; let n = 0;
+      for (const q of STEPS) { if (q[0] !== i) continue; const first = n === 0; if (t <= q[4]) { if (!first) f.a = Math.max(f.a, .46 * smooth(q[4] - .22, q[4], t)); break; }
+        const to = at(q, _v), u = clamp((t - q[4]) / (q[5] - q[4])), e = u * u * u * (10 - 15 * u + 6 * u * u), w = yaw + q[7], tl = q[3] === null ? slope(to, w) : 0;
+        f.y = lerp(f.p.y, to.y, e); f.p.lerp(to, e); if (q[6] > .4 && !i) { _v.set(.15 * Math.sin(Math.PI * e), 0, 0).applyQuaternion(B.quaternion); f.p.add(_v); } f.p.y = f.y + q[6] * (i ? smooth(0, .44, u) * smooth(1, .54, u) : smooth(0, .4, u) * smooth(1, .5, u));   // el segundo pie rodea por la parte baja de la borda
+        f.yaw = lerp(f.yaw, w, smooth(.1, .85, u)); f.tilt = lerp(f.tilt, tl, smooth(.4, 1, u));
+        f.a = lerp(lerp(first ? -.22 : .46, .34, smooth(0, .3, u)), -.20, smooth(.35, .9, u)) * (1 - smooth(q[5], q[5] + .15, t)); if (u < 1) break; n++; }
+      if (n > f.n && n > 1) { const o = STEPS.filter(q => q[0] === i)[n - 1]; snd.step(o[3] === null ? 'water' : 'wood'); if (o[6] > .4) { splash(f.p.x, U.uTide.value, f.p.z, LOW ? 5 : 11, 1.2); ripple(f.p.x, f.p.z, .45, -.07); } } f.n = n;
     });
   },
   /** Avanza andando: el paso sale de los metros recorridos, así el pie apoyado no patina. Devuelve si acaba de pisar. */
@@ -8380,7 +8385,7 @@ const ending = {
     const t = U.uTime.value + F.wob, k = F.sit, snap = F.snap, ease = q => snap ? 1 : 1 - Math.exp(-dt * q), to = (n, v, q) => F[n] = snap || F[n] === undefined ? v : F[n] + (v - F[n]) * ease(q); F.snap = false;
     const g = to('gait', F.walk ? 1 : 0, 7), ges = to('ges', F.says ? 1 : 0, 2.6), ln = F.grip ? F.ln = F.lean || 0 : to('ln', F.lean || 0, 7), ph = F.step, C = Math.cos(ph), breath = Math.sin(t * 1.5), nod = ges * (.035 * Math.sin(t * 3.3) + .02 * Math.sin(t * 5.1)), lx = to('lx', F.look[0], 5), ly = to('ly', F.look[1], 4), shift = k * Math.sin(t * .23) * .02;
     // tronco: sube al pasar sobre la pierna de apoyo, se carga a ese lado y gira al revés que la cadera
-    F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); const soft = to('hike', F.hitch ? 1 : 0, 5); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
+    F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); const soft = to('hike', F.hitch ? 1 : 0, 5); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9) + to('rl', F.roll || 0, 8)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
     const sore = F.ouch = Math.max(0, (F.ouch || 0) - dt * 1.6), flinch = sore * sore * (3 - 2 * sore); F.face.rotation.set(lx - F.top.rotation.x * .75 + nod - flinch * .22, ly * .84 + .06 * g * C, -shift * .8 + ges * .03 * Math.sin(t * 1.7));
     if (F.lids) { // parpadeo: cierra deprisa, abre despacio, a ratos doble y sin compás fijo
       const n = Math.floor(t / 3.7), h = Math.sin(n * 91.7) * .5 + .5, one = q => q < 0 || q > .24 ? 0 : q < .07 ? q / .07 : 1 - (q - .07) / .17, q = t - n * 3.7 - h * 2.6, b = Math.max(one(q), h > .62 ? one(q - .34) : 0, smooth(0, .25, flinch)); F.lids.rotation.x = lerp(.47 + .05 * Math.sin(t * .4) + lx * .25, .86, b * b * (3 - 2 * b)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260;
@@ -8388,14 +8393,15 @@ const ending = {
     }
     // pies: apoyo quieto en el suelo, talón primero, y despega de puntera
     F.boots.forEach((b, i) => {
-      const N = F.plant; if (N) { b.position.copy(F.o.worldToLocal(_v.copy(N[i].p))); b.position.y += .10 * Math.max(0, Math.sin(Math.abs(N[i].a))); b.rotation.set(N[i].a, (i ? 1 : -1) * .10, 0); return; }
+      const N = F.plant; if (N) { F.left = N; F.mix = 1; const q = N[i]; b.position.copy(F.o.worldToLocal(_v.copy(q.p))); b.position.y += (q.a > 0 ? .15 : .06) * Math.sin(Math.abs(q.a)); b.rotation.set(q.a + q.tilt, q.yaw - F.o.rotation.y + (i ? 1 : -1) * .10, 0, 'YXZ'); return; }
       const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = .075 * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
       a *= g; y = y * g + (a > 0 ? .15 : .06) * Math.sin(Math.abs(a)); b.position.set((i ? 1 : -1) * lerp(.095, .115, k), y, lerp(z * g, .44, k) + k * i * .03);
       if (F.floor) { const at = z => { F.o.localToWorld(_v.set(b.position.x, 0, z)); return groundAt(_v.x, _v.z) - F.o.position.y; }, h = at(b.position.z); b.position.y += h; a -= Math.atan(clamp((at(b.position.z + .12) - at(b.position.z - .08)) / .2, -.7, .7)); }   // en la cuesta, cada pie pisa a su altura
-      b.rotation.set(a, (i ? 1 : -1) * .10, 0);
+      b.rotation.set(a, (i ? 1 : -1) * .10, 0, 'YXZ'); if (snap) F.mix = 0; if (F.mix > .004) { if (!i) F.mix *= Math.exp(-dt * 5); b.position.lerp(F.o.worldToLocal(_v.copy(F.left[i].p)), F.mix); }   // de la última pisada al paso, sin salto
     });
     // la cadera baja lo justo para que las dos piernas lleguen a su pie
-    let sink = 0; F.boots.forEach((b, i) => { const a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), x = a.x - F.top.position.x - (i ? .092 : -.092), z = a.z + .012 * (1 - k); sink = Math.max(sink, F.top.position.y - .036 + .051 * k - a.y - Math.sqrt(Math.max(.05, .833 ** 2 - x * x - z * z))); }); F.top.position.y -= sink * (1 - smooth(.6, 1, k)); F.sink = sink;
+    let sink = 0, ease_ = 0; F.boots.forEach((b, i) => { const a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), x = a.x - F.top.position.x - (i ? .092 : -.092), z = a.z + .012 * (1 - k); const n = F.top.position.y - .036 + .051 * k - a.y, h = x * x + z * z; sink = Math.max(sink, n - Math.sqrt(Math.max(.05, .833 ** 2 - h))); ease_ = Math.max(ease_, n - Math.sqrt(Math.max(.05, .800 ** 2 - h))); }); if (F.plant && k < .5) sink = Math.max(sink, to('dip', ease_ + .012, 11)); else { if (F.dip) { F.ex = F.dip - sink; F.dip = 0; } F.ex = (F.ex || 0) * (1 - ease(4)); sink += F.ex; }   // al bajar de la barca, la rodilla nunca se estira del todo
+    F.top.position.y -= sink * (1 - smooth(.6, 1, k)); F.sink = sink;
     // faldón: la cadera lo gira, las piernas lo apartan (drape), el viento lo mueve y, para pasar la borda, se lo recoge
     const o = 1 - k; F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1 - .52 * soft, 1 + .06 * Math.abs(C) * g);
     this.leg(F, 0); this.leg(F, 1); this.drape(F);
@@ -8428,7 +8434,7 @@ const ending = {
     if (this.him) return; const c = home.boat;
     this.him = this.figure([.43, .275, .050], [.085, .05, .03]); this.you = this.figure([.050, .092, .150], [.13, .12, .10], true);
     const b = this.boat = new THREE.Mesh(c.geometry, c.material); b.castShadow = b.receiveShadow = true; b.visible = false; scene.add(b); b.oars = boat.oars.map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.rotation.order = 'YZX'; b.add(q); return q; });
-    const mast = new THREE.Mesh(merge([timber(new THREE.CylinderGeometry(.017, .024, 1.16, 10), mat4(-.17, .70, 1.62)), timber(new THREE.CylinderGeometry(.011, .013, .30, 8), mat4(-.085, 1.255, 1.52, -.704, Math.PI / 2)), timber(new THREE.SphereGeometry(.018, 8, 6), mat4(0, 1.262, 1.40))]), c.material); mast.castShadow = true; b.add(mast);   // palo con brazo, a proa, para colgar el farol
+    const mast = new THREE.Mesh(merge([timber(new THREE.CylinderGeometry(.017, .024, 1.16, 10), mat4(-.24, .70, 1.50)), timber(new THREE.CylinderGeometry(.011, .013, .30, 8), mat4(-.11, 1.255, 1.473, 1.777, Math.PI / 2)), timber(new THREE.SphereGeometry(.018, 8, 6), mat4(.045, 1.262, 1.44))]), c.material); mast.castShadow = true; b.add(mast);   // palo con brazo, a proa, para colgar el farol
     // El viaje: rodea el templo por el norte y entra en la orilla de la barca
     this.path = new THREE.CatmullRomCurve3([[6, -47], [14, -36], [20, -23], [24, -10], [28.5, -1.5], [32.6, 2.6], [35.4, 3.5]].map(q => V3(q[0], 0, q[1])), false, 'centripetal'); this.len = this.path.getLength();
     const at = home.seats[0]; this.seat = at.p.clone(); this.seat.z += .36; this.solid = wall(SHAPE.cyl(.62, () => .25), mat4(0, -90, 0), { firm: true }); this.cask = wall(SHAPE.hull(2.07, .72), mat4(0, -90, 0), { mat: 'wood', firm: true }); this.pole = wall(SHAPE.cyl(.62, () => .03), mat4(0, -90, 0), { mat: 'wood', firm: true });
@@ -8452,7 +8458,7 @@ const ending = {
     const in_ = this.home || this.on; if (in_) this.build(); if (!this.him) return; const live = this.home && !this.on, s = home.seats[0]; if (this.live === live) return; this.live = live;
     const z = HOME.bench.z - (live ? .36 : 0); s.p.z = s.out.z = s.look.z = z; this.him.o.visible = this.boat.visible = live; this.you.o.visible = false;
     const put = (w, p, y) => { w.p.set(p.x, live ? p.y + y : -90, p.z); rewall(w, live ? p.x : 900, live ? p.z : 900); }; put(this.solid, this.seat, .62);
-    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; this.flesh.p.copy(this.him.o.position).y += .7; this.flesh.q = this.him.o.quaternion; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion); { const P = _v.set(-.17, .66, 1.62).applyQuaternion(this.boat.quaternion).add(this.berth); put(this.pole, P, 0); this.pole.q.copy(this.boat.quaternion); }
+    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; this.flesh.p.copy(this.him.o.position).y += .7; this.flesh.q = this.him.o.quaternion; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion); { const P = _v.set(-.24, .66, 1.50).applyQuaternion(this.boat.quaternion).add(this.berth); put(this.pole, P, 0); this.pole.q.copy(this.boat.quaternion); }
   },
   /** Varado donde no llega la marea alta, con los remos recogidos. */
   moor() { const b = this.boat; b.position.copy(this.berth); b.position.y -= .03; b.quaternion.setFromUnitVectors(_hy, slopeAt(this.berth.x, this.berth.z, V3())).multiply(_hq.setFromAxisAngle(_hy, this.lie)); b.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); },
@@ -8483,8 +8489,9 @@ const ending = {
     const left = Math.max(0, C.touch - t), far = left > 4 ? 2.35 * (left - 4) + 4.7 : .29375 * left * left, k = clamp(1 - far / this.len), p = this.path.getPointAt(k, this._bp ||= V3()), h = this.path.getTangentAt(Math.min(.995, k), this._bt ||= V3()), yaw = Math.atan2(h.x, h.z), v = left > 4 ? 2.35 : .5875 * left;
     B.visible = F.o.visible = true;
     if (t < C.bench) {
-      const sn = Math.sin(yaw), cs = Math.cos(yaw), y = Math.max(seaY(p.x, p.z) - .17, terrainAt(p.x + sn * 1.3, p.z + cs * 1.3) - .12), px = (seaY(p.x + sn * 1.5, p.z + cs * 1.5) - seaY(p.x - sn * 1.5, p.z - cs * 1.5)) / 3, T = U.uTime.value, bow = smooth(1.2, 0, left) * .055;
-      B.position.set(p.x, y, p.z); B.quaternion.setFromEuler(_he.set(Math.sin(T * .8) * .018 - Math.atan(px) * .7 - bow, yaw, Math.sin(T * 1.1 + 1) * .03 * (.3 + .7 * clamp(left)))); this.sea = V3(p.x, p.z, yaw);
+      const sn = Math.sin(yaw), cs = Math.cos(yaw), y = Math.max(seaY(p.x, p.z) - .17, terrainAt(p.x + sn * 1.3, p.z + cs * 1.3) - .12), px = (seaY(p.x + sn * 1.5, p.z + cs * 1.5) - seaY(p.x - sn * 1.5, p.z - cs * 1.5)) / 3, T = U.uTime.value, bow = smooth(1.2, 0, left) * .055, b_ = t - C.touch - .7, heel = .19 * smooth(3.9, 4.8, b_) * smooth(6.3, 5.5, b_) - .035 * Math.sin((b_ - 5.9) * 4.6) * Math.exp(-Math.max(0, b_ - 5.9) * 1.1) * smooth(5.9, 6.2, b_);   // al cargar el peso en la borda, la barca se vence y luego se mece
+     
+      B.position.set(p.x, y, p.z); B.quaternion.setFromEuler(_he.set(Math.sin(T * .8) * .018 - Math.atan(px) * .7 - bow, yaw, Math.sin(T * 1.1 + 1) * .03 * (.3 + .7 * clamp(left)) - heel)); this.sea = V3(p.x, p.z, yaw);
       this.ph = (this.ph || 0) + dt * 2.5 * (left > 1.6 ? 1 : 0); const rest = smooth(2, .8, left), P = this.ph, dip = Math.sin(P);
       B.oars.forEach((m, i) => { const q = i ? 1 : -1, trail_ = smooth(C.touch - .3, C.touch + 1.2, t), sweep = lerp(-.36 * Math.cos(P) * (1 - rest), 1.42, trail_), down = lerp(-.055 - .24 * Math.max(dip, 0), -.055, rest); m.position.set(q * .68, .68, -.46); m.rotation.set(0, i ? sweep : -Math.PI - sweep, down); });
       if (dip > .15 && !this.wet && left > 1.6) { this.wet = 1; for (const q of [-1, 1]) { const x = p.x + cs * q * 2 - sn * .3, z = p.z - sn * q * 2 - cs * .3; ripple(x, z, .3, -.05, true); splash(x, seaY(x, z), z, LOW ? 3 : 7, 1.1); } snd.splash(p.x, 0, p.z, .16); } else if (dip < 0) this.wet = 0;
@@ -8493,23 +8500,21 @@ const ending = {
       if (t > C.touch && this.mark < 1) { this.mark = 1; snd.knock(p.x, 0, p.z, .5, 'wood', 'sand'); }
     }
     // ── él ──
-    const up = clamp((t - C.touch - .7 - .4) / 1.0), tp = t - C.touch - .7, off = clamp((t - C.touch - 2) / 3.6), bowX = 37.7, seat = this._st ||= V3(), glide = (u, a = .16) => u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) ** 2 / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
+    const up = clamp((t - C.touch - .7 - .45) / 1.1), tp = t - C.touch - .7, off = clamp((t - C.touch - 2) / 3.6), bowX = 37.7, seat = this._st ||= V3(), glide = (u, a = .16) => u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) ** 2 / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
     if (t < C.bench) {
       seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw), lamp = this._lp ||= V3(); B.updateMatrixWorld(true); B.localToWorld(lamp.set(0, 1.268, 1.45)); F.grip = t < C.touch + .1; F.set = !F.taken; F.low = smooth(.8, .3, tp);
-      if (tp <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .17 - .13 * Math.cos(this.ph) * (1 - smooth(2, .8, left)) : .1; F.floor = F.hitch = false; this.feet(F, B, -1); F.look = t < C.face ? [-.04 + .03 * Math.sin(this.ph), .10 * Math.sin(t * .6)] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
+      if (tp <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .17 - .13 * Math.cos(this.ph) * (1 - smooth(2, .8, left)) : .1; F.floor = F.hitch = false; this.feet(F, B, -1, yaw); F.roll = 0; this.pel = null; F.look = t < C.face ? [-.04 + .03 * Math.sin(this.ph), .10 * Math.sin(t * .6)] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
         F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.53, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.to.y += .012; F.o.worldToLocal(m.localToWorld(g.set(-1.53, 0, 0))); (A.axis ||= V3()).copy(g).sub(A.to).normalize(); A.pole.set(A.s * .7, -.6, -.3); }); }
-      else if (tp < 5.5) { // recoge los pies, se levanta, pisa las tablas y el banco, coge el farol y pasa la borda recogiéndose el abrigo
-        const e = smooth(0, 1, up); this.feet(F, B, tp); F.walk = false; F.sit = 1 - e; F.hitch = tp > 3.25 && tp < 4.75; const [l, m] = F.plant, turn = smooth(4.55, 5.45, tp), side = 1.4 * smooth(3.05, 3.65, tp) * (1 - turn), up_ = smooth(3.3, 3.6, tp) * smooth(5, 4.6, tp), wt = .5 + (.17 * smooth(3.65, 4.05, tp) + .23 * smooth(4.1, 4.4, tp)) * smooth(4.85, 4.5, tp); F.o.position.set(lerp(l.p.x, m.p.x, wt), lerp((l.y + m.y) / 2, Math.max(l.y, m.y), up_), lerp(l.p.z, m.p.z, wt)).lerp(seat, 1 - e);   // el peso pasa al pie que ya pisa fuera
-       
-        F.o.rotation.set(0, lerp(yaw, Math.PI / 2, turn) + side, 0);   // se gira hacia la borda para pasarla de frente
-         if (e < 1) F.o.quaternion.slerp(B.quaternion, 1 - e); F.o.updateMatrixWorld(true);
-        F.near = F.taken ? 0 : smooth(2.55, 3.15, tp); if (F.near) F.reach = F.o.worldToLocal((this._rc ||= V3()).copy(lamp)).add(_v.set(0, .012, 0)); if (!F.taken && tp > 3.22) { F.taken = true; F.set = false; F.hold = 0; F.lamp.position.copy(F.o.worldToLocal(_v.copy(lamp))); }
-        F.lift = 0; F.lean = .46 * Math.sin(Math.PI * clamp(up * 1.05)) * (up < .96 ? 1 : 0) + .20 * F.near + .14 * smooth(3.3, 3.7, tp) * smooth(4.9, 4.4, tp); F.look = [.10 * F.near + .30 * smooth(1.2, 1.6, tp) * smooth(2.7, 2.3, tp) + .34 * smooth(3.3, 3.7, tp) * smooth(5, 4.5, tp), .25 * smooth(3.3, 3.7, tp) * smooth(4.9, 4.4, tp)]; F.last = null;
-        if (tp > 4.05 && this.mark < 2) { this.mark = 2; const q = m.p; splash(q.x, U.uTide.value, q.z, LOW ? 6 : 14, 1.4); ripple(q.x, q.z, .5, -.08); } }
+      else if (tp < ASHORE) { // recoge los pies, se levanta, pisa las tablas y el banco, coge el farol y pasa la borda recogiéndose el abrigo
+        const e = smooth(0, 1, up); this.feet(F, B, tp, yaw); F.walk = false; F.sit = 1 - e; F.hitch = tp > 4.05 && tp < 5.85; const [l, m] = F.plant, w = loadAt(tp), P = this.pel ||= { p: V3(), a: yaw, n: 0 }, q = P.n++ ? 1 - Math.exp(-dt * 11) : 1;
+        _v.set(lerp(l.p.x, m.p.x, w), lerp(l.y, m.y, w), lerp(l.p.z, m.p.z, w)); P.p.lerp(_v, q); P.a += (lerp(l.yaw, m.yaw, .5) - P.a) * q * .7; F.roll = -(w - .5) * .15 * e;   // la cadera va detrás del peso
+        F.o.position.copy(P.p).lerp(seat, 1 - e); F.o.rotation.set(0, P.a, 0); if (e < 1) F.o.quaternion.slerp(B.quaternion, 1 - e); F.o.updateMatrixWorld(true);
+        F.near = F.taken ? 0 : smooth(3.15, 3.8, tp); if (F.near) F.reach = F.o.worldToLocal((this._rc ||= V3()).copy(lamp)).add(_v.set(0, .012, 0)); if (!F.taken && tp > 3.88) { F.taken = true; F.set = false; F.hold = 0; F.lamp.position.copy(F.o.worldToLocal(_v.copy(lamp))); }
+        const over = smooth(4, 4.5, tp) * smooth(6, 5.4, tp); F.lift = 0; F.lean = .46 * Math.sin(Math.PI * clamp(up * 1.05)) * (up < .96 ? 1 : 0) + .20 * F.near + .15 * over; F.look = [.10 * F.near + .30 * smooth(1.4, 1.9, tp) * smooth(3.3, 2.9, tp) + .34 * over, .22 * over]; F.last = null; }
       else { // sube por la arena y, al final, echa a andar hacia la casa
-        const go = clamp((t - C.meet - .2) / 4.3), ge = glide(go); let x = lerp(bowX, 41.1, ge), z = lerp(3.6, 3.7, ge); F.plant = null; F.floor = true; F.hitch = false; F.near = 0;
+        const go = clamp((tp - ASHORE) / 4.1), ge = glide(go), rest_ = Math.exp(-Math.max(0, tp - ASHORE) * 4), P = this.pel; let x = lerp(bowX, 41.1, ge), z = lerp(3.6, 3.7, ge); F.plant = null; F.floor = true; F.hitch = false; F.near = 0;
         const away = clamp((t - C.walk) / 5.4), w = glide(away, .22), turn = smooth(0, .24, away); let head_ = Math.PI / 2; if (away > 0) { const u = 1 - w, ax = 41.1, az = 3.7, bx = 42.1, bz = 3.0, cx = 42.2, cz = -1.6; x = u * u * ax + 2 * u * w * bx + w * w * cx; z = u * u * az + 2 * u * w * bz + w * w * cz; head_ = lerp(Math.PI / 2, Math.atan2(u * (bx - ax) + w * (cx - bx), u * (bz - az) + w * (cz - bz)), turn); }
-        const d = F.last ? Math.hypot(x - F.last[0], z - F.last[1]) : 0; F.last = [x, z]; const foot = this.stride(F, Math.min(d, .2)), v = d / Math.max(dt, .001); F.walk = v > .12; F.sit = 0; const y1 = groundAt(x, z); F.o.position.set(x, y1, z); F.o.rotation.set(0, head_, 0); F.o.updateMatrixWorld(true);
+        const d = F.last ? Math.hypot(x - F.last[0], z - F.last[1]) : 0; F.last = [x, z]; const foot = this.stride(F, Math.min(d, .2)), v = d / Math.max(dt, .001); F.walk = v > .12; F.sit = 0; const y1 = groundAt(x, z); F.o.position.set(x, y1, z); F.roll = 0; if (P) { P.d ||= [P.p.x - x, P.p.y - y1, P.p.z - z, P.a - head_]; F.o.position.x += P.d[0] * rest_; F.o.position.y += P.d[1] * rest_; F.o.position.z += P.d[2] * rest_; head_ += P.d[3] * rest_; } F.o.rotation.set(0, head_, 0); F.o.updateMatrixWorld(true);
         F.lean = 0; F.lift = smooth(.45, 1, go) * (1 - .55 * smooth(42, 44, t)); const quiet = smooth(C.home + .3, C.home + 1.3, t) * smooth(C.walk + .3, C.walk - .5, t), you = smooth(C.near - .4, C.near + .6, t) * (1 - quiet) * smooth(C.walk, C.walk - .4, t);
         F.look = [-.10 * smooth(.5, 1, go) * (1 - away) + .05 * quiet, .06 * Math.sin(t * .55) * (1 - quiet) - .20 * you + .62 * quiet];   // a ti, a la casa y al camino
         if (foot && F.walk) snd.step(y1 < U.uTide.value + .05 ? 'water' : 'sand'); }
@@ -8560,8 +8565,11 @@ const ending = {
   skip() { this.dark = true; setTimeout(() => { if (this.on) { this.t = SCENE.end; this.dark = false; } }, 700); },
 };
 const _dn = V3(0, -1, 0), _gx = V3(), _gy = V3(), _gz = V3(), _gm = new THREE.Matrix4();
-/** Pisadas al bajar de la barca: pie (1, derecho), sitio en la barca, altura (null: el suelo de fuera), cuándo despega y pisa, y cuánto sube. */
-const STEPS = [[1, .11, -.42, .24, 0, .32, .05], [0, -.11, -.42, .24, .2, .52, .05], [1, .10, .08, .24, 1.25, 1.7, .09], [0, -.10, .56, .445, 1.65, 2.15, .13], [1, .10, 1.08, .24, 2.1, 2.65, .27], [0, .08, 1.33, .24, 2.6, 3.05, .27], [1, .74, 1.50, null, 3.5, 4.1, .66], [0, .82, 1.62, null, 4.0, 4.7, .60], [1, 9, 0, null, 4.75, 5.12, .12], [0, 9, 0, null, 5.08, 5.42, .10]];
+/** Pisadas al bajar de la barca: pie (1, derecho), sitio en la barca (9: ya en la arena), altura (null: el suelo de fuera), cuándo despega y pisa, cuánto sube y hacia dónde apunta respecto a la proa. */
+const STEPS = [[1, .11, -.42, .24, 0, .38, .05, 0], [0, -.11, -.42, .24, .22, .6, .05, 0], [1, .10, .04, .24, 1.55, 2.02, .08, 0], [0, -.09, .54, .445, 2.14, 2.7, .13, .05], [1, .10, 1.04, .24, 2.84, 3.42, .30, .32], [0, .02, 1.30, .24, 3.54, 4.04, .26, .5], [1, .44, 1.94, null, 4.22, 5.05, .58, .72], [0, .30, 2.12, null, 5.25, 6.05, .50, .5], [1, 9, 0, null, 6.12, 6.5, .09, .27], [0, 9, 0, null, 6.6, 6.92, .08, .27]], ASHORE = 7.05;
+/** Peso sobre el pie derecho: antes de despegar un pie, carga el otro; mientras avanza, el cuerpo avanza con él. */
+const LOAD = [[.6, .5], ...STEPS.slice(2).flatMap(q => [[q[4], q[0] ? .2 : q[6] > .4 ? .9 : .8], [q[5], q[6] > .5 ? .7 : .5]]), [ASHORE, .5]];
+const loadAt = t => { let a = LOAD[0]; for (const b of LOAD) { if (t < b[0]) return b === a ? b[1] : lerp(a[1], b[1], smooth(a[0], b[0], t)); a = b; } return .5; };
 /* ══════════════════════════════════════════════════════════════════════
    8b8. Los grabados del templo: quién lo levantó y para qué
    ══════════════════════════════════════════════════════════════════════
@@ -9559,7 +9567,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=262').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=263').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9768,7 +9776,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":262,"corregido":["Las canicas se ven siempre del mismo tamaño: ya no parecen crecer al pararse ni al alejarse, porque su brillo y su estela siguen el tamaño real de la bola."]}], mine: +'262', ingame: false,
+  list: [{"v":263,"mejorado":["Final del farero: al bajar de la barca mueve las piernas de forma natural. Carga el peso en un pie, despega el talón del otro, pasa la borda sin prisa y pisa con el talón.","La barca se inclina cuando apoya el peso en el borde y se mece al quedarse vacía."]}], mine: +'263', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9791,7 +9799,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'262', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'263', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
