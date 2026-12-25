@@ -252,10 +252,11 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @media (pointer:coarse){.paused #hud>:is(#tools,#bells){visibility:hidden}#pmenu{max-height:calc(100dvh - 32px)}}
 @media (max-height:480px) and (min-width:840px){#gfx{grid-template-columns:repeat(5,1fr)}#gfx button,#gfx button:nth-child(n+4){grid-column:auto;border-top:0}}
 @media (max-height:480px){#pmenu{width:min(620px,calc(100vw - 32px));padding:12px 22px}#pmenu h2{font-size:26px;margin-bottom:8px}#gfxl{margin-top:10px}#pmenu .cta{flex-wrap:nowrap}#pmenu .cta .btn{padding:0 8px}}
-/* Pausa en horizontal: ajustes a la izquierda y botones a la derecha, sin tener que deslizar */
-@media (max-height:480px) and (min-width:600px){#pmenu{width:min(860px,calc(100vw - 32px));display:grid;grid-template-columns:1.25fr 1fr;column-gap:24px;align-items:center;align-content:start}#pmenu h2{grid-area:1/1;margin:0}#pGo{grid-area:1/2}:is(#pUpdate,#pNote){grid-column:1/-1}#pUpdate{grid-row:2}#pNote{grid-row:3}
+/* Pausa en horizontal (celular y PC): ajustes a la izquierda y botones a la derecha, sin tener que deslizar */
+@media (max-height:480px) and (min-width:600px),(min-height:481px) and (min-width:900px) and (min-aspect-ratio:1/1){#pmenu{width:min(860px,calc(100vw - 32px));display:grid;grid-template-columns:1.25fr 1fr;column-gap:24px;align-items:center;align-content:start}#pmenu h2{grid-area:1/1;margin:0}#pGo{grid-area:1/2}:is(#pUpdate,#pNote){grid-column:1/-1}#pUpdate{grid-row:2}#pNote{grid-row:3}
   #gfxl{grid-area:4/1;margin:6px 0 4px}#gfx{grid-area:5/1;margin:0 0 8px}#skyw{grid-area:6/1;margin:0}#volw{grid-area:7/1}#fpsw{grid-area:8/1}#buzzw{grid-area:9/1}#sensw{grid-area:10/1}
   #pmenu .cta{grid-area:4/2/8/3;align-self:start;margin-top:10px;display:grid;grid-template-columns:1fr 1fr}#pmenu .cta .btn{padding:2px 6px;line-height:1.2}#pmenu .btn{min-height:44px}#pCheck{grid-area:8/2}#pQuit{grid-area:9/2;padding-block:4px}:is(#pCheck,#pQuit){margin:0 0 4px}}@media (max-height:480px) and (min-width:600px) and (max-width:839px){#pmenu .cta{grid-area:4/2/7/3}#pCheck{grid-area:7/2}#pQuit{grid-area:8/2}}
+@media (min-height:481px) and (min-width:900px) and (min-aspect-ratio:1/1){#pmenu{column-gap:32px;padding:26px 30px}#pmenu h2{margin:0 0 6px}#pmenu .cta{margin-top:10px}#gfx{grid-template-columns:repeat(5,1fr)}#gfx button,#gfx button:nth-child(n+4){grid-column:auto;border-top:0}:is(#pCheck,#pQuit){margin-bottom:8px}}
 @media (min-height:381px) and (max-height:480px) and (min-width:600px){:is(#pCheck,#pQuit){margin-bottom:8px}}
 #help dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px}
 #help dt{color:var(--brass)}#help dd{margin:0;color:var(--dim)}
@@ -302,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.42<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.43<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -440,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.42</p><!--Versión 242<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.43</p><!--Versión 243<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7748,10 +7749,10 @@ const story = {
     y = this.clear(x + w / 2, y + h / 2, out, dt) - h / 2;
     this.seen = !out; this.sx = w / 2 + x; this.sy = h / 2 + y; el.classList.toggle('out', out); el.style.transform = `translate(${(w / 2 + x).toFixed(1)}px,${(h / 2 + y).toFixed(1)}px)`; const s = far > 3 ? Math.round(far) + ' m' : ''; if (s !== this.dist) $('markd').textContent = this.dist = s;
   },
-  /** En pantallas táctiles, la marca pegada al borde se aparta para no montarse sobre los botones ni sobre el objetivo. */
+  /** En pantallas táctiles, la marca pegada al borde se aparta para no montarse sobre los botones, los avisos ni el objetivo. */
   clear(x, y, out, dt) {
     if (!MOBILE) return y;
-    if (!((this.padT -= dt) > 0)) { this.padT = .25; this.pads = ['joy', 'dive', 'jump', 'bDial', 'use'].map(i => $(i)).filter(e => e.id !== 'use' || e.classList.contains('on')).map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => b.top - a.top); this.tops = ['tools', 'bells'].map(i => $(i).getBoundingClientRect()); }
+    if (!((this.padT -= dt) > 0)) { this.padT = .25; this.pads = ['joy', 'dive', 'jump', 'bDial', 'use', 'toast'].map(i => $(i)).filter(e => (e.id !== 'use' && e.id !== 'toast') || e.classList.contains('on')).map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => b.top - a.top); this.tops = ['tools', 'bells'].map(i => $(i).getBoundingClientRect()); }
     let to = y; if (out) for (const r of this.pads) if (x + 32 > r.left && x - 32 < r.right && to + 70 > r.top && to - 30 < r.bottom) to = r.top - 72;
     if (out) for (const r of this.tops) if (x + 32 > r.left && x - 32 < r.right && to - 30 < r.bottom) to = r.bottom + 30;
     this.lift = (this.lift || 0) + (y - to - (this.lift || 0)) * Math.min(1, dt * 10); return y - this.lift;
@@ -8351,7 +8352,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":242,"mejorado":["Con el celular en horizontal, la pausa va en dos columnas: los ajustes a la izquierda y los botones a la derecha, para tenerlo todo más a mano."],"corregido":["En el celular, la marca dorada ya no se monta sobre los botones ni sobre el objetivo cuando está en el borde.","En horizontal, la lista de Optimizar rendimiento ya no sale torcida."]}], mine: +'242', ingame: false,
+  list: [{"v":243,"mejorado":["En PC, la pausa va en dos columnas: los ajustes a la izquierda y los botones a la derecha, sin tener que deslizar.","En el celular, la marca dorada también se aparta de los avisos cuando está en el borde."]}], mine: +'243', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8374,7 +8375,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'242', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'243', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
