@@ -161,9 +161,9 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #dial{left:50%;bottom:calc(var(--sb) + 8px);width:230px;height:230px;margin-left:-115px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(24px) scale(.86);transition:opacity .2s,transform .25s,visibility .2s;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 18px #000a)}
 #dial.on{opacity:1;visibility:visible;transform:none}#dial svg{display:block;width:100%;height:100%}#dial .turn{display:none}#dial.low .turn{display:block;transform-origin:100px 100px;animation:unwind 1.5s ease-in-out infinite}
 @keyframes unwind{from{transform:rotate(26deg);opacity:0}40%{opacity:1}to{transform:rotate(-30deg);opacity:0}}
-@media (pointer:coarse) and (min-height:481px){#dial{bottom:calc(var(--sb) + 296px)}}
+@media (pointer:coarse) and (min-height:481px){#dial{bottom:calc(var(--sb) + 296px)}}@media (pointer:coarse) and (min-height:481px) and (max-height:700px){#dial{width:196px;height:196px;margin-left:-98px;bottom:calc(var(--sb) + 284px)}}
 .dialing :is(#tide,#tip){opacity:0!important}.dialing #toast{bottom:auto;top:calc(var(--st) + 64px)}
-@media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 190px)}}
+@media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 140px)}}
 @media (max-height:480px){#bDial{bottom:calc(var(--sb) + 108px);width:64px;height:64px;right:calc(var(--sl) + 19px)}#dial{width:212px;height:212px;margin-left:-106px;bottom:4px}.dialing #toast{top:calc(var(--st) + 78px)}}
 @media (prefers-reduced-motion:reduce){#dial.low .turn{animation:none}#dial{transition:none}}
 #gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}#gfxo button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}#gfxo b{display:block;font:400 18px/1.25 var(--serif)}#gfxo span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
@@ -208,7 +208,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #duet{display:none;left:var(--sl);top:var(--st);flex-direction:column;align-items:flex-start;gap:5px;max-width:300px;text-shadow:0 1px 8px #041016}#hud.duet #duet{display:flex}#hud.duet>:is(#bells,#joy,#dive,#jump,#bDial,#dial,#use,#aim,#mark,#toast,#air,#tide,#tip),#hud.duet :is(#bPhoto,#bHelp){display:none!important}
 #dueln{font:400 26px/1.1 var(--serif)}#duelr{color:var(--dim);font-size:14px}#duelv{display:flex;gap:6px;margin-top:2px}#duelv[hidden]{display:none}#duelv i{width:10px;height:10px;border-radius:50%;border:1px solid var(--brass)}#duelv i.on{background:var(--brass)}#duets{margin:3px 0 0;font:400 19px/1.25 var(--serif);min-height:24px}
 #duela{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:#071920b0;color:var(--bone);font-size:14px}#duela kbd{color:var(--brass);margin-left:4px}@media (pointer:coarse){#duela kbd{display:none}}
-@media (max-width:640px) and (min-height:481px){#duet{top:calc(var(--st) + 64px)}}
+@media (max-width:640px) and (min-height:481px){#duet{max-width:calc(100vw - var(--sl) - var(--sr))}#dueln{max-width:calc(100vw - var(--sl) - var(--sr) - 110px)}}
 body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:var(--brass);margin-left:6px}@media (pointer:coarse){#choirx kbd{display:none}}   
 @media (pointer:fine){#choir{--d:clamp(58px,9.2vh,84px)}#choir i::before,#choir i.want::after{box-sizing:border-box;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2)}#choir b{width:40px;left:-20px;top:-17px;font-size:calc(var(--d)*.37);line-height:34px}}
 #choirx{pointer-events:auto;display:none;position:absolute;left:50%;top:calc(var(--st) + 4px);transform:translateX(-50%);min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:#071920c0;color:var(--bone);font-size:15px}
@@ -216,7 +216,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @media (pointer:coarse){#hud.singing.dialing #joy,#hud.dialing #choir.on #choirx{display:none}#hud.singing #dial{bottom:calc(var(--sb) + 14px)}#hud.singing.dialing #toast{opacity:0}}@media (pointer:coarse) and (max-height:480px){#hud.singing #dial{left:var(--sl);bottom:0;margin-left:0}#hud.singing.dialing #songb{visibility:hidden}}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){#choir i::before,#choir i::after{animation:none!important}}
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){#use{top:auto;bottom:calc(var(--sb) + 290px)}#toast{bottom:var(--tb,calc(var(--sb) + 290px))}#hud:has(#use.on){--tb:calc(var(--sb) + 342px)}#hud.singing{--tb:calc(var(--sb) + 222px)}#hud.singing #toast{left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px);font-size:16px}}
-@media (pointer:coarse) and (max-width:640px) and (min-height:481px) and (max-height:700px){#toast{font-size:15px;line-height:1.25}#hud:has(#use.on){--tb:calc(var(--sb) + 222px)}#hud:has(#use.on) #toast{left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px)}}@media (max-height:480px){#hud.singing #toast{max-width:340px}} /* por encima del astrolabio de bolsillo */
+@media (pointer:coarse) and (max-width:640px) and (min-height:481px) and (max-height:700px){#toast{font-size:15px;line-height:1.25}#hud:has(#use.on){--tb:calc(var(--sb) + 222px)}#hud:has(#use.on) #toast{left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px)}}@media (pointer:coarse) and (max-width:640px) and (min-height:481px) and (max-height:700px){#hud.dialing:not(.singing) #toast{top:auto;bottom:calc(var(--sb) + 222px);left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px)}}@media (max-height:480px){#hud.singing #toast{max-width:340px}} /* por encima del astrolabio de bolsillo */
 
 #aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
 #power{left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;opacity:0;transition:opacity .12s;pointer-events:none!important;background:conic-gradient(var(--glow) calc(var(--k,0)*360deg),#efe6d238 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 2px #000a)}#power.on{opacity:1}#power.full{background:var(--brass)}#power.touch{width:136px;height:136px;margin:-68px;-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px))}
@@ -259,7 +259,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 #photo label{flex:1;font-size:13.5px;color:var(--dim)}
 #photo .btn{min-height:44px;padding:0 16px;white-space:nowrap}
 @media (max-width:640px){
-  #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
+  #bFull{display:none!important}#tools{gap:0;background:#07192099}#bells #goal{max-width:calc(100vw - var(--sl) - var(--sr) - 70px)}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
 @media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:58px}.by{margin-top:4px}#intro{padding-top:var(--st);padding-bottom:var(--sb)}#intro .lead{margin-top:8px;font-size:17px;line-height:1.3}#prog{margin-top:8px}
@@ -267,7 +267,19 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @media (max-height:480px) and (max-width:740px){#menu{gap:6px}#menu .btn{padding:0 11px;font-size:15px}#menu .btn.go{padding:0 18px;font-size:19px}#menu .btn:hover{padding-left:11px}#menu .btn.go:hover{padding-left:18px}h1{font-size:50px}}
 @media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{display:grid;grid-template-columns:5fr 7fr;width:min(420px,100%);margin-top:20px}#menu .btn{grid-column:span 2}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGfx{padding:0 0 0 14px;border-left:1px solid var(--line)}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
 @media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:56px}.by{margin-top:8px}#intro .lead{margin-top:12px;font-size:17px;line-height:1.32}#prog{margin-top:10px}#menu{margin-top:14px}#menu .btn{min-height:44px}#menu .btn.go{min-height:52px;margin-bottom:4px}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}#intro>*{animation:none}}
+/* En vertical, todas las ventanas suben desde abajo, a todo el ancho y al alcance del pulgar */
+@keyframes sheet{from{opacity:0;transform:translateY(28px)}}
+@media (max-aspect-ratio:1/1){
+  :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd){margin:auto auto 0;width:100%;max-width:none;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd)[open],#pmenu,#help{animation:sheet .28s cubic-bezier(.2,.7,.2,1)}
+  :is(#gfxo,#benchb,#newslist,#diaryl,#uplist){padding-right:0}
+  #pause{place-items:end stretch}#pmenu{width:100%;max-height:92dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#pmenu h2{font-size:30px;margin-bottom:14px}#pmenu .cta{display:grid;grid-template-columns:1fr 1fr}#pmenu .cta .btn,#pCheck,#pQuit{padding:4px 8px;line-height:1.25}
+  #help{inset:auto 0 0;margin:0;width:100%;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#help .cta .btn{flex:1 1 100%}
+  :is(dialog,#pmenu,#help){box-shadow:inset 0 1px var(--line)}
+  h1{font-size:min(23vw,120px)}
+}
+@media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:min(20vw,96px)}}@media (max-aspect-ratio:1/1) and (max-height:720px){h1{font-size:56px}#intro::before{background:linear-gradient(transparent 12%,#041016b0 34%,#041016d8 56%,#041016eb)}}
+.tc{display:none}@media (pointer:coarse){.pc{display:none}.tc{display:inline}}   /* textos de la ayuda para teclado y ratón, o para dedo */
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}:is(dialog,#pmenu,#help){animation:none!important}#intro>*{animation:none}}
 </style>
 </head>
 <body>
@@ -285,7 +297,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.40<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.41<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -404,26 +416,26 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <div id="help" hidden role="dialog" aria-label="Ayuda">
     <h2>Cómo se juega con el mar</h2>
     <dl>
-      <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<kbd>J</kbd> o en la pausa) ves qué puedes hacer, por qué y qué te falta.</dd>
-      <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. Si estás cantando con la ballena, camina para volver. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
-      <dt>Usar</dt><dd><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina. En el móvil sale un botón. Tu casa está al pie del faro.</dd>
-      <dt>Bucear</dt><dd>Nadando, mantén <kbd>C</kbd> para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
-      <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
-      <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
-      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
-      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran. Mantén el clic o el dedo para elegir la fuerza, apunta y suelta: floja cae pronto y fuerte llega lejos. Para cancelar el tiro, clic derecho o toca con otro dedo.</dd>
-      <dt>Agarrar</dt><dd>Acércate a menos de cuatro metros y mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
+      <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<span class="pc"><kbd>J</kbd> o en la pausa</span><span class="tc">está en la pausa</span>) ves qué puedes hacer, por qué y qué te falta.</dd>
+      <dt>Moverse</dt><dd><span class="pc"><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar.</span><span class="tc">El mando de la izquierda para caminar y el botón de la flecha para saltar.</span> Si estás cantando con la ballena, camina para volver.</dd>
+      <dt>Usar</dt><dd><span class="pc"><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina.</span><span class="tc">Delante de una puerta, un asiento o un libro sale un botón: abrir, sentarte o leer. Para levantarte, tócalo otra vez o camina.</span> Tu casa está al pie del faro.</dd>
+      <dt>Bucear</dt><dd><span class="pc">Nadando, mantén <kbd>C</kbd> para bajar y <kbd>Espacio</kbd> para subir;</span><span class="tc">Nadando, mantén el botón de la ola para bajar y el de la flecha para subir;</span> avanzas hacia donde miras.</dd>
+      <dt>Mirar</dt><dd><span class="pc">Mueve el ratón.</span><span class="tc">Desliza el dedo por la pantalla.</span></dd>
+      <dt>Pausa</dt><dd><span class="tc">El primer botón de arriba. Ahí cambias los gráficos, el clima y el volumen.</span><span class="pc"><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</span></dd>
+      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. <span class="pc">Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo.</span><span class="tc">Toca su botón y gira el anillo con el dedo.</span> A la derecha sube la marea; a la izquierda se retira.</dd>
+      <dt>Lanzar cuentas</dt><dd><span class="pc">Haz clic</span><span class="tc">Toca</span> hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran. Mantén <span class="pc">el clic</span><span class="tc">el dedo</span> para elegir la fuerza, apunta y suelta: floja cae pronto y fuerte llega lejos. Para cancelar el tiro, <span class="pc">clic derecho</span><span class="tc">toca con otro dedo</span>.</dd>
+      <dt>Agarrar</dt><dd>Acércate a menos de cuatro metros y mantén <span class="pc">el clic</span><span class="tc">el dedo</span> sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
-      <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. Pulsa <kbd>F</kbd> o «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden (en PC también con las teclas <kbd>1</kbd> a <kbd>7</kbd>). Para oírla otra vez, pulsa <kbd>Espacio</kbd> o «Escuchar otra vez». Para volver a caminar, pulsa <kbd>C</kbd> o muévete.</dd>
-      <dt>Escribir en el cielo</dt><dd>Hace falta la brújula sin norte. Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
+      <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. <span class="pc">Pulsa <kbd>F</kbd> o</span><span class="tc">Toca</span> «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden<span class="pc"> (también con las teclas <kbd>1</kbd> a <kbd>7</kbd>)</span>. Para oírla otra vez, <span class="pc">pulsa <kbd>Espacio</kbd> o</span><span class="tc">toca</span> «Escuchar otra vez». Para volver a caminar, <span class="pc">pulsa <kbd>C</kbd> o muévete</span><span class="tc">toca «Volver a caminar» o usa el mando</span>.</dd>
+      <dt>Escribir en el cielo</dt><dd>Hace falta la brújula sin norte. Mantén <span class="pc">el clic</span><span class="tc">el dedo</span> en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Cuentas de vidrio</dt><dd>Llevas siete. Las que lanzas quedan flotando: pasa cerca para recogerlas. Si te quedas sin ninguna, la marea te trae una.</dd>
       <dt>Niveles de ayuda</dt><dd>En la portada y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
-      <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
+      <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.40</p><!--Versión 240<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.41</p><!--Versión 241<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6393,7 +6405,7 @@ const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, ape
 const taa = { reset: true, i: 0, vp: new THREE.Matrix4(), prev: new THREE.Matrix4(), keep: new THREE.Matrix4(), j: Array.from({ length: 16 }, (_, i) => [2, 3].map(b => { let f = 1, r = 0; for (let k = i + 1; k; k = k / b | 0) r += (f /= b) * (k % b); return r - .5; })) }; // j: sucesión de Halton
 function resize() { // view.shot: lado largo en píxeles mientras se toma una foto
   const od = Math.min(devicePixelRatio || 1, gfx.p.dpr * (LITE ? Math.sqrt(1920 * 1080 / (innerWidth * innerHeight || 1)) : 1)), k = view.shot ? view.shot / Math.max(innerWidth, innerHeight) : Math.min(od * (gfx.p.ss || 1), Math.max(od, 2)) * view.scale, w = Math.max(2, Math.round(innerWidth * k)), h = Math.max(2, Math.round(innerHeight * k));
-  camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 74 : 62; camera.updateProjectionMatrix();
+  camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 80 : 62; camera.updateProjectionMatrix();
   // El lienzo va a la resolución máxima del perfil; la escena puede dibujarse más pequeña y reescalarse
   const ow = view.shot ? w : Math.max(w, Math.round(innerWidth * od)), oh = view.shot ? h : Math.max(h, Math.round(innerHeight * od));
   if (ow !== view.ow || oh !== view.oh) { view.ow = ow; view.oh = oh; renderer.setSize(ow, oh, false); }
@@ -8325,7 +8337,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":240,"nuevo":["Los celulares potentes tienen ahora su propia versión: hierba más tupida, árboles con más hojas, piedras y casa con más detalle, y mejores sombras y reflejos. En Nítido, además, sombras suaves donde las cosas se tocan. Los demás equipos no cambian."]}], mine: +'240', ingame: false,
+  list: [{"v":241,"mejorado":["Con el celular en vertical ves más isla a los lados, y los botones de arriba ya no ocupan todo el ancho.","En vertical, la pausa, el diario, las novedades y la ayuda suben desde abajo, a todo el ancho y al alcance del pulgar. La pausa cabe casi entera.","En la portada vertical, el título es más grande.","En el celular, Cómo se juega explica los botones de la pantalla, no los del teclado."]}], mine: +'241', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8348,7 +8360,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'240', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'241', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
