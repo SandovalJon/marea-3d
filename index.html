@@ -56,10 +56,10 @@ kbd{font:inherit;color:var(--brass)}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freel,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freeb,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.corregido{color:var(--brass)}
 :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidb,#freel,#gfxo{margin:8px 0 10px}}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidb,#freeb,#gfxo{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
@@ -67,20 +67,23 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 #intro .lead{font:400 clamp(18px,1.7vw,28px)/1.4 var(--serif);max-width:22em;margin:20px 0 0;text-wrap:pretty;text-shadow:0 1px 8px #021016}
 #prog{display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--dim);text-shadow:0 1px 6px #021016}#prog[hidden]{display:none}#prog ol{list-style:none;padding:0;display:flex;gap:8px;align-items:flex-end}#prog li{width:14px;height:18px;opacity:.4}#prog li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}#prog svg{display:block}
 /* Gráficos desde la portada: a un lado y sin velo, para ver el cambio detrás */
-:is(#gfxd,#aidd.side){background:#071920ee;margin-left:max(var(--sl),6vw)}:is(#gfxd,#aidd.side)::backdrop{background:none}#intro{transition:opacity .35s}body:has(:is(#gfxd,#aidd.side)[open]) #intro{opacity:0}
+:is(#gfxd,#aidd.side,#free.side){background:#071920ee;margin-left:max(var(--sl),6vw)}:is(#gfxd,#aidd.side,#free.side)::backdrop{background:none}#intro{transition:opacity .35s}body:has(:is(#gfxd,#aidd.side,#free.side)[open]) #intro{opacity:0}
 #gfxd p{display:flex;justify-content:space-between;gap:16px;margin-top:8px;color:var(--dim)}#gfxfps{color:var(--glow);font-variant-numeric:tabular-nums;white-space:nowrap}#gfxo i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px}#gfxx{flex:none}
-@media (max-aspect-ratio:1/1){:is(#gfxd,#aidd.side){margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
+@media (max-aspect-ratio:1/1){:is(#gfxd,#aidd.side,#free.side){margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
 @media (max-aspect-ratio:1/1){#gfxd #gfxo button:not([aria-checked=true]) span{display:none}}
-@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#gfxd,#aidd.side){max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
+@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#gfxd,#aidd.side,#free.side){max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
 @media (max-height:480px){#gfxd{width:min(430px,calc(100vw - 32px));padding:12px 18px}#gfxd p{margin-top:2px}#gfxd #gfxo{margin:8px 0;grid-template-columns:1fr 1fr}#gfxd #gfxo span{display:none}#gfxd #gfxo button{padding:6px 12px}#gfxd #gfxo button:last-child{grid-column:span 2}#gfxx{min-height:44px}}
-/* Ayuda: cuánto guía el juego y con qué se maneja. Las dos hojas ocupan el mismo hueco para que el panel no salte */
-#aidtop{display:flex;align-items:center;justify-content:space-between;gap:16px}#aidtop .seg{flex:0 1 230px;grid-template-columns:1fr 1fr;margin:0}#aidd .seg button{min-height:44px;padding:0 4px}
-#aidd #aidb{display:grid;padding-right:0}#aidb>div{grid-area:1/1;transition:opacity .2s}#aidb>div[inert]{opacity:0;visibility:hidden}#aidl{grid-template-columns:repeat(5,1fr);margin:0}#aidl button+button{border-left:1px solid var(--line)}#aidl button[aria-checked=true]{background:var(--brass);color:var(--ink)}
-#aidsay{margin:14px 0 8px;min-height:1.35em;font:400 19px/1.35 var(--serif)}#aidsay i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px;white-space:nowrap}
-#aidd dl{display:grid;margin:0}#aidd dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}#aidd dt{color:var(--dim)}#aidd dd{margin:0;text-align:right}#aidd dd.no{color:var(--dim);opacity:.75}
+/* Ayuda (y Canto libre, con el mismo formato): cuánto guía el juego y con qué se maneja. Las dos hojas ocupan el mismo hueco para que el panel no salte */
+#aidtop{display:flex;align-items:center;justify-content:space-between;gap:16px}#aidtop .seg{flex:0 1 230px;grid-template-columns:1fr 1fr;margin:0}:is(#aidd,#free) .seg button{min-height:44px;padding:0 4px}
+#aidd #aidb{display:grid;padding-right:0}#aidb>div{grid-area:1/1;transition:opacity .2s}#aidb>div[inert]{opacity:0;visibility:hidden}:is(#aidl,#freel){grid-template-columns:repeat(5,1fr);margin:0}:is(#aidl,#freel) button+button{border-left:1px solid var(--line)}:is(#aidl,#freel) button[aria-checked=true]{background:var(--brass);color:var(--ink)}
+:is(#aidsay,#freesay){margin:14px 0 8px;min-height:1.35em;font:400 19px/1.35 var(--serif)}:is(#aidsay,#freesay) i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px;white-space:nowrap}
+:is(#aidd,#free) dl{display:grid;margin:0}:is(#aidd,#free) dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}:is(#aidd,#free) dt{color:var(--dim)}:is(#aidd,#free) dd{margin:0;text-align:right}:is(#aidd,#free) dd.no{color:var(--dim);opacity:.75}
 #aidkeys dt{color:var(--brass);white-space:nowrap}#aidkeys dd{color:var(--bone)}
-@media (max-aspect-ratio:1/1) and (max-height:720px){#aidd dl div{padding:4px 0}#aidsay{margin:10px 0 6px;font-size:17px}}
-@media (max-height:480px){#aidd{width:min(640px,calc(100vw - 32px));padding:10px 18px}#aidb{margin:8px 0}#aidsay{margin:8px 0 4px;min-height:0;font-size:17px}#aidd dl{grid-template-columns:1fr 1fr;column-gap:24px;font-size:14px}#aidd dl div{padding:3px 0;gap:10px}#aidd .seg button{min-height:38px}#aidx{min-height:42px}}
+@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#aidd,#free) dl div{padding:4px 0}:is(#aidsay,#freesay){margin:10px 0 6px;font-size:17px}}
+@media (max-height:480px){:is(#aidd,#free){width:min(640px,calc(100vw - 32px));padding:10px 18px}:is(#aidb,#freeb){margin:8px 0}:is(#aidsay,#freesay){margin:8px 0 4px;min-height:0;font-size:17px}:is(#aidd,#free) dl{grid-template-columns:1fr 1fr;column-gap:24px;font-size:14px}:is(#aidd,#free) dl div{padding:3px 0;gap:10px}:is(#aidd,#free) .seg button{min-height:38px}:is(#aidx,#free .cta .btn){min-height:42px}}
+#free #freeb{padding-right:0}#freel button{font-size:clamp(13px,3.7vw,16px)}#free .cta{flex-wrap:nowrap}#free .cta .btn{white-space:nowrap;padding-inline:14px}#freego{flex:1}
+@media (max-aspect-ratio:1/1){#free.side{max-height:67dvh}}@media (max-aspect-ratio:1/1) and (max-height:720px){#free.side{max-height:75dvh}}
+@media (max-height:480px){#freetop{display:flex;align-items:baseline;gap:18px}#freetop h2{flex:none}#freetop #freem{margin:0}}
 /* Menú de la portada: jugar manda; lo demás, en lista. Lo del programa (instalar, versión) va aparte, pequeño */
 #menu{display:flex;flex-direction:column;align-items:stretch;width:min(max(320px,21vw),100%);margin-top:26px}
 #menu .btn{text-align:left;font-size:clamp(17px,1.1vw,21px);min-height:max(46px,4.8vh);padding:0 20px;border:0;border-radius:3px;background:none;color:var(--bone);text-shadow:0 1px 6px #021016;transition:background .2s,color .2s,padding .25s}
@@ -156,8 +159,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 190px)}}
 @media (max-height:480px){#bDial{bottom:calc(var(--sb) + 108px);width:64px;height:64px;right:calc(var(--sl) + 19px)}#dial{width:212px;height:212px;margin-left:-106px;bottom:4px}.dialing #toast{top:calc(var(--st) + 78px)}}
 @media (prefers-reduced-motion:reduce){#dial.low .turn{animation:none}#dial{transition:none}}
-#freel,#gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#freel,#gfxo) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#freel,#gfxo) b{display:block;font:400 18px/1.25 var(--serif)}:is(#freel,#gfxo) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
-:is(#freel,#gfxo) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#freel,#gfxo) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#freel,#gfxo{grid-template-columns:1fr 1fr}}
+#gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}#gfxo button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}#gfxo b{display:block;font:400 18px/1.25 var(--serif)}#gfxo span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
+#gfxo button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}#gfxo button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#gfxo{grid-template-columns:1fr 1fr}}
 .noaid #goal{display:none!important}
 #dark{inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#01080c80 0,#01080cf2 62%,#01060a 100%);pointer-events:none!important}
 #air{left:50%;top:calc(var(--st) + 4px);width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .4s;pointer-events:none!important;color:var(--glow);background:radial-gradient(circle,#071920e0 57%,#0000 59%),conic-gradient(currentColor calc(var(--a,1)*360deg),#efe6d230 0)}
@@ -194,7 +197,7 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 #choir i.want::after{content:"";position:absolute;width:52px;height:52px;left:-29px;top:-29px;border-radius:50%;border:3px solid var(--bone);animation:ping 1.3s ease-out infinite}
 #choir b{position:absolute;left:-12px;top:-12px;width:24px;line-height:24px;text-align:center;font:600 21px/24px "Segoe UI",system-ui,sans-serif;color:var(--c);transition:color .15s,transform .15s}#choir i:is(.cue,.ok) b{color:#04121a;transform:scale(1.25)}#choir i.no b{color:#fff}
 #hud.locked.singing #tools{display:none}
-#freem{margin:12px 0 0;line-height:1.45}#free .cta{flex:none;margin:0}#freel b{display:flex;justify-content:space-between;gap:12px}#freel em{font:inherit;font-size:14px;line-height:1.6;color:var(--glow)}@media (max-height:480px){#freem{margin-top:6px;font-size:14px}}
+#freem{margin:12px 0 0;line-height:1.45}#free .cta{flex:none;margin:0}@media (max-height:480px){#freem{margin-top:6px;font-size:14px}}
 #duet{display:none;left:var(--sl);top:var(--st);flex-direction:column;align-items:flex-start;gap:5px;max-width:300px;text-shadow:0 1px 8px #041016}#hud.duet #duet{display:flex}#hud.duet>:is(#bells,#joy,#dive,#jump,#bDial,#dial,#use,#aim,#mark,#toast,#air,#tide,#tip),#hud.duet :is(#bPhoto,#bHelp){display:none!important}
 #dueln{font:400 26px/1.1 var(--serif)}#duelr{color:var(--dim);font-size:14px}#duelv{display:flex;gap:6px;margin-top:2px}#duelv[hidden]{display:none}#duelv i{width:10px;height:10px;border-radius:50%;border:1px solid var(--brass)}#duelv i.on{background:var(--brass)}#duets{margin:3px 0 0;font:400 19px/1.25 var(--serif);min-height:24px}
 #duela{pointer-events:auto;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:#071920b0;color:var(--bone);font-size:14px}#duela kbd{color:var(--brass);margin-left:4px}@media (pointer:coarse){#duela kbd{display:none}}
@@ -273,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.29<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.30<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -302,9 +305,8 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <div id="gigrow"><button class="btn go" id="gigplay">Pausa</button><div class="seg" id="gigpart" role="group" aria-label="Qué se toca"><button data-p="ring">Tu canción</button><button data-p="solo" aria-label="Solo melodía"><span class="w">Solo </span>melodía</button></div><label id="gigmixw"><span class="r">Canción</span><span class="s">Original</span><input id="gigmix" type="range" min="0" max="1" step=".05" value=".5"><span class="r">Campana</span></label><button class="btn" id="gigother" aria-label="Otra canción">Otra<span class="w"> canción</span></button><button class="btn" id="gigx">Volver</button></div>
 </div>
 <dialog id="free" aria-labelledby="freet">
-  <h2 id="freet">Canto libre</h2>
-  <p id="freem"></p>
-  <div id="freel" role="radiogroup" aria-label="Dificultad"></div>
+  <div id="freetop"><h2 id="freet">Canto libre</h2><p id="freem"></p></div>
+  <div id="freeb"><div class="seg" id="freel" role="radiogroup" aria-label="Dificultad"></div><p id="freesay" aria-live="polite"></p><dl id="freerows"></dl></div>
   <div class="cta"><button class="btn go" id="freego">Empezar</button><button class="btn" id="freex">Cerrar</button></div>
 </dialog>
 <dialog id="gfxd" aria-labelledby="gfxt">
@@ -404,7 +406,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.29</p><!--Versión 229<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.30</p><!--Versión 230<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7996,11 +7998,11 @@ const duet = {
   /* from/to: notas al empezar y como máximo · grow: melodías hasta alargarse · beat: segundos por nota · leap: salto mayor · swing: cuánto juega con el ritmo
      lives: fallos (0: sin límite) · help: segundos hasta señalar la campana · limit: segundos por nota · blind: solo se ilumina la primera · again: se puede volver a escuchar */
   levels: [
-    { name: 'Calma', about: 'Melodías cortas y lentas, sin límite de fallos. Si dudas, se ilumina la campana.', from: 3, to: 6, grow: 3, beat: .95, leap: 1, swing: 0, lives: 0, help: 5, again: true },
-    { name: 'Brisa', about: 'Un poco más largas. Cinco vidas.', from: 3, to: 8, grow: 3, beat: .8, leap: 2, swing: .15, lives: 5, help: 10, again: true },
-    { name: 'Marea', about: 'Más notas y con ritmo. Cuatro vidas y ninguna pista.', from: 4, to: 10, grow: 2, beat: .66, leap: 3, swing: .35, lives: 4, again: true },
-    { name: 'Oleaje', about: 'Rápidas y con saltos. Tres vidas y 6 segundos por nota.', from: 5, to: 12, grow: 2, beat: .54, leap: 4, swing: .5, lives: 3, limit: 6 },
-    { name: 'Tormenta', about: 'De oído: solo se ilumina la primera nota. Dos vidas y 5 segundos por nota.', from: 5, to: 14, grow: 2, beat: .5, leap: 5, swing: .6, lives: 2, limit: 5, blind: true },
+    { name: 'Calma', about: 'Para escuchar sin prisa.', from: 3, to: 6, grow: 3, beat: .95, leap: 1, swing: 0, lives: 0, help: 5, again: true },
+    { name: 'Brisa', about: 'Un poco más largas.', from: 3, to: 8, grow: 3, beat: .8, leap: 2, swing: .15, lives: 5, help: 10, again: true },
+    { name: 'Marea', about: 'Con más ritmo y sin pistas.', from: 4, to: 10, grow: 2, beat: .66, leap: 3, swing: .35, lives: 4, again: true },
+    { name: 'Oleaje', about: 'Rápidas, con saltos y a contrarreloj.', from: 5, to: 12, grow: 2, beat: .54, leap: 4, swing: .5, lives: 3, limit: 6 },
+    { name: 'Tormenta', about: 'Casi todo de oído.', from: 5, to: 14, grow: 2, beat: .5, leap: 5, swing: .6, lives: 2, limit: 5, blind: true },
   ],
   get is() { return this.levels[this.lv]; },
   get size() { const L = this.is; return Math.min(L.to, L.from + Math.floor(this.round / L.grow)); },
@@ -8018,10 +8020,20 @@ const duet = {
     this.scale ||= [...bells].sort((a, b) => a.freq - b.freq); this.seq = S.map((d, i) => ({ b: this.scale[d], d: D[i] }));
   },
   open(over) {
-    const d = $('free'); if (d.open) return; lock.free(); $('freet').textContent = over ? 'La ballena se despide' : 'Canto libre'; $('freem').textContent = over || 'La ballena inventa una melodía distinta cada vez. Escúchala y repítela en las campanas.'; $('freego').textContent = over ? 'Otra vez' : 'Empezar'; $('freex').textContent = over ? 'Volver a la portada' : 'Cerrar';
-    this.paint(); d.showModal(); (over ? $('freego') : $('freel').children[this.lv]).focus({ preventScroll: true });
+    const d = $('free'); if (d.open) return; lock.free(); $('freet').textContent = over ? 'La ballena se despide' : 'Canto libre'; $('freem').textContent = over || 'Escucha a la ballena y repite su melodía.'; $('freego').textContent = over ? 'Otra vez' : 'Empezar'; $('freex').textContent = over ? 'Volver a la portada' : 'Cerrar';
+    d.classList.toggle('side', mode === 'intro'); this.paint(); d.showModal(); (over ? $('freego') : $('freel').children[this.lv]).focus({ preventScroll: true });
   },
-  paint() { [...$('freel').children].forEach((b, i) => { b.setAttribute('aria-checked', i === this.lv); b.firstChild.lastChild.textContent = this.best[i] ? `Récord: ${this.best[i]}` : ''; }); },
+  /** Lo que cambia en cada nivel, leído de la tabla. */
+  rows(L = this.is) {
+    return [
+      ['Notas por melodía', `De ${L.from} a ${L.to}`], ['Ritmo', L.beat > .9 ? 'Lento' : L.beat > .7 ? 'Tranquilo' : L.beat > .6 ? 'Animado' : L.beat > .52 ? 'Rápido' : 'Muy rápido'], ['Vidas', L.lives ? `${L.lives}` : 'Sin límite'],
+      ['Tiempo por nota', L.limit ? `${L.limit} segundos` : 'Sin límite'], ['Campanas que se iluminan', L.blind ? 'Solo la primera' : 'Todas'], ['Pista si dudas', L.help ? `A los ${L.help} segundos` : ''], ['Volver a escucharla', L.again ? 'Sí' : ''],
+    ];
+  },
+  paint() {
+    [...$('freel').children].forEach((b, i) => b.setAttribute('aria-checked', i === this.lv)); const p = $('freesay'), n = this.best[this.lv]; p.textContent = this.is.about;
+    if (n) { const i = document.createElement('i'); i.textContent = `Récord: ${n}`; p.append(i); } aid.list($('freerows'), this.rows());
+  },
   pick(i) { this.lv = i; this.paint(); try { localStorage.setItem('marea-libre', i); } catch { /* sin almacenamiento */ } },
   start() {
     $('free').close('go'); if (!this.on) {
@@ -8065,7 +8077,7 @@ const duet = {
   },
   init() {
     try { const v = localStorage.getItem('marea-libre'); if (/^[0-4]$/.test(v)) this.lv = +v; (localStorage.getItem('marea-libre-best') || '').split(',').forEach((n, i) => { if (i < 5 && +n > 0) this.best[i] = +n; }); } catch { /* almacenamiento bloqueado */ }
-    const d = $('free'); this.levels.forEach((l, i) => { const b = document.createElement('button'), a = document.createElement('b'), r = document.createElement('em'), s = document.createElement('span'); b.setAttribute('role', 'radio'); a.append(`${i + 1}. ${l.name}`, r); s.textContent = l.about; b.append(a, s); b.onclick = () => this.pick(i); $('freel').append(b); });
+    const d = $('free'); this.levels.forEach((l, i) => { const b = document.createElement('button'); b.setAttribute('role', 'radio'); b.textContent = l.name; b.onclick = () => this.pick(i); $('freel').append(b); });
     $('bFree').onclick = () => this.open(); $('freego').onclick = () => this.start(); $('freex').onclick = () => d.close(); d.addEventListener('click', e => e.target === d && !this.on && d.close()); $('duela').onclick = () => { this.again(); canvas.focus({ preventScroll: true }); };
     d.addEventListener('close', () => { const go = d.returnValue === 'go'; d.returnValue = ''; if (go) return; if (this.on) pause.exit(); $('bFree').focus({ preventScroll: true }); });
     for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); this.pick(clamp(this.lv + m, 0, 4)); $('freel').children[this.lv].focus(); } });
@@ -8147,7 +8159,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":229,"mejorado":["La ayuda, más fácil de entender: cada nivel muestra qué cambia (marca dorada, consejos, aire, melodía) y cuál se recomienda para empezar.","Los controles se pueden ver desde la portada, los del teclado en PC y los de los botones en el celular."]}], mine: +'229', ingame: false,
+  list: [{"v":230,"mejorado":["Canto libre tiene el mismo aspecto que Ayuda y Gráficos: a un lado en PC y abajo en el celular, con la isla a la vista.","Cada dificultad muestra qué cambia: notas, ritmo, vidas, tiempo y pistas, junto a tu récord."]}], mine: +'230', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8170,7 +8182,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'229', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'230', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
