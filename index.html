@@ -243,7 +243,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.24 · <u>Novedades</u></button>
+  <button class="ver" id="bNews">Versión 2.25 · <u>Novedades</u></button>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +365,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.24</p><!--Versión 224<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.25</p><!--Versión 225<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4802,6 +4802,7 @@ const U = {
   uMoonDir: { value: V3(0, .4, -1).normalize() }, uMoonCol: { value: V3(1, 1, 1) }, uMoonT: { value: .3 },
   uPulse: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPulseA: { value: [0, 0, 0, 0] },
   uLamp: { value: Array.from({ length: Q.lamps }, () => new THREE.Vector4(0, -99, 0, 0)) },
+  uShake: { value: new THREE.Vector4() },   // árbol sacudido: x, z, –, fuerza
   uPane: { value: new Array(16).fill(0) },
   uLampC: { value: Array.from({ length: Q.lamps }, () => V3()) },
   uPlayer: { value: V3() }, uPx: { value: 900 }, uUnder: { value: 0 }, uMeteor: { value: 0 }, uStorm: { value: 0 }, uSwell: { value: 1 }, uFlash: { value: 0 }, uGift: { value: 0 }, uFxP: { value: 1 },
@@ -5430,14 +5431,14 @@ function buildGrass() {
 }
 
 /* ── Árboles modelados por el viento, con hojas instanciadas ── */
-const trees = [];
+const trees = [], foliage = { mesh: null, drift: null, boughs: [], trees: [] };   // foliage: qué hojas son de cada rama, para poder tirarlas
 function buildTrees() {
   const bark = [], pos = [], tint = [], spots = [[-15.5, 45], [19, 43], [-31, 36], [36, 30], [-44, 17], [50, 9], [-9, 57], [30, 48], [-52, -16]];
   spots.forEach(([x, z], ti) => {
     const y = terrainAt(x, z); if (y < 1.6) return; const S = rnd(.85, 1.3), H = 5.2 * S;
     const c = [V3(0, -.4, 0), V3(.15, 1.3, 0), V3(.75, 2.7, .2), V3(1.25, 4.2, -.1), V3(2.3, 5.2, .1)].map(p => p.multiplyScalar(S).add(V3(rnd(-.2, .2), 0, rnd(-.3, .3)))), tc = new THREE.CatmullRomCurve3(c);
     const tube = (curve, r0, r1, seg) => { const g = new THREE.TubeGeometry(curve, seg, 1, 9), p = g.attributes.position; for (let i = 0; i <= seg; i++) { const o = curve.getPointAt(i / seg), r = lerp(r0, r1, (i / seg) ** .7); for (let j = 0; j <= 9; j++) { const k = i * 10 + j; p.setXYZ(k, o.x + (p.getX(k) - o.x) * r, o.y + (p.getY(k) - o.y) * r, o.z + (p.getZ(k) - o.z) * r); } } return prep(g, mat4(x, y, z)); };
-    bark.push(tube(tc, .34 * S, .09, 18)); trees.push(V3(x + 1.6, y + H, z)); solids.push({ x, z, r: .4 * S, top: y + 4 });
+    bark.push(tube(tc, .34 * S, .09, 18)); trees.push(V3(x + 1.6, y + H, z)); const tree = { p: V3(x, y, z), top: V3(x + 1.6, y + H, z), boughs: [], bare: false }; foliage.trees.push(tree); solids.push({ x, z, r: .4 * S, top: y + 4 });
     for (let i = 0; i < 6; i++) { // tronco curvo: seis tramos rectos
       const a = tc.getPointAt(i / 6), b = tc.getPointAt((i + 1) / 6), r = lerp(.34, .09, ((i + .5) / 6) ** .7) * S, d = b.clone().sub(a), l = d.length();
       wall(SHAPE.cyl(l / 2, () => r), new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)), { mat: 'wood' });
@@ -5450,18 +5451,18 @@ function buildTrees() {
         shape.t = r; shape.skin = []; for (let k = 0, n = Math.ceil(l / .09); k <= n; k++) shape.skin.push(V3(0, lerp(-h, h, k / n), 0));
         wall(shape, new THREE.Matrix4().compose(a.add(c).multiplyScalar(.5).add(V3(x, y, z)), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.divideScalar(l)), V3(1, 1, 1)), { mat: 'wood', twig: true });
       }
-      const n = Q.leaves / 8 | 0, w = rnd(.95, 1.5) * S;
+      const n = Q.leaves / 8 | 0, w = rnd(.95, 1.5) * S; foliage.boughs.push({ tree, c: V3(x + e.x, y + e.y + .15, z + e.z), w, from: pos.length / 3, n: n * 3, left: 0 });
       for (let l = 0; l < n * 3; l++) { const u = rnd(6.283), v = Math.acos(rnd(-1, 1)), R = Math.cbrt(rnd(.25, 1)), q = V3(Math.sin(v) * Math.cos(u) * R * w * 1.25, Math.cos(v) * R * w * .42, Math.sin(v) * Math.sin(u) * R * w); pos.push(x + e.x + q.x, y + e.y + .15 + q.y, z + e.z + q.z); tint.push(clamp(rnd(.0, .55) + (q.y / w + .4) * .55 + (ti % 3) * .08)); }
     }
   });
   addTiles(merge(bark), pbr('bark'));
   const n = pos.length / 3, lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute([0, -.5, 0, .27, 0, .06, 0, .55, 0, -.27, 0, .06], 3)); lg.setAttribute('normal', new THREE.Float32BufferAttribute([0, .3, 1, .5, .3, .8, 0, .3, 1, -.5, .3, .8], 3)); lg.setIndex([0, 1, 2, 0, 2, 3]);
-  const vertex = { pars: 'attribute float aT;\n', begin: `vec3 transformed=position;vec3 I=vec3(instanceMatrix[3]);float g=texture2D(tN,I.xz*.012-vec2(.8,.35)*uTime*.022).r;
-    transformed.xy+=vec2(sin(uTime*2.6+I.x*3.+I.y*5.),cos(uTime*3.1+I.z*4.))*.10*g*2.;vLeaf=mix(vec3(.13,.022,.012),mix(vec3(.42,.095,.022),vec3(.66,.27,.055),aT),aT);` };
+  const vertex = { pars: 'attribute float aT;uniform vec4 uShake;\n', begin: `vec3 transformed=position;vec3 I=vec3(instanceMatrix[3]);float g=texture2D(tN,I.xz*.012-vec2(.8,.35)*uTime*.022).r;
+    transformed.xy+=vec2(sin(uTime*2.6+I.x*3.+I.y*5.),cos(uTime*3.1+I.z*4.))*.10*g*2.;transformed.xy+=vec2(sin(uTime*41.+I.y*9.),cos(uTime*37.+I.x*7.))*.35*uShake.w*smoothstep(5.,2.5,distance(I.xz,uShake.xy));vLeaf=mix(vec3(.13,.022,.012),mix(vec3(.42,.095,.022),vec3(.66,.27,.055),aT),aT);` };
   lg.setAttribute('aT', new THREE.InstancedBufferAttribute(new Float32Array(tint), 1));
   const leaves = new THREE.InstancedMesh(lg, pbr('leaf', { side: THREE.DoubleSide }, vertex), n), o = new THREE.Object3D(), k = LOW ? 1.5 : 1;
   for (let i = 0; i < n; i++) { o.position.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); o.rotation.set(rnd(-.9, .9), rnd(6.28), rnd(-.9, .9)); o.scale.setScalar(rnd(.24, .46) * k); o.updateMatrix(); leaves.setMatrixAt(i, o.matrix); }
-  leaves.frustumCulled = false; add(leaves);
+  leaves.frustumCulled = false; foliage.mesh = add(leaves);
 }
 
 /* ── Luciérnagas y hojas al viento (animadas en GPU) ── */
@@ -5476,7 +5477,7 @@ function buildDrift() {
       vec3 d=p-uPlayer;float l=length(d);p+=d/(l+.01)*smoothstep(2.6,.4,l)*1.6; // se apartan al pasar
       vA=pow(.5+.5*sin(uTime*(1.1+aS)+aS*40.),4.)+pulses(p)*2.;vA*=smoothstep(3.2,4.2,distance(p.xz,vec2(${HOME.x.toFixed(2)},${HOME.z.toFixed(2)})));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(uPx*.16/-m.z,60.);}`,
     `void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.85,1.,.35)*(exp(-r*r*22.)*4.+exp(-r*r*4.)*.22)*vA*max(1.-r,0.),1.);}`, THREE.AdditiveBlending);
-  mk(LOW ? 70 : 240, i => { const t = trees[i % trees.length]; return [t.x + rnd(-2, 2), t.y, t.z + rnd(-2, 2)]; },
+  foliage.drift = mk(LOW ? 70 : 240, i => { const t = trees[i % trees.length]; return [t.x + rnd(-2, 2), t.y, t.z + rnd(-2, 2)]; },
     `void main(){float f=fract(uTime*.045*(.7+aS)+aS*7.);vec3 p=position+vec3(f*17.+sin(uTime+aS*30.)*.6,-f*8.5,f*4.+cos(uTime*1.3+aS*20.)*.7);
       vA=smoothstep(0.,.06,f)*smoothstep(1.,.85,f)*(.55+.45*sin(uTime*5.*(.5+aS)+aS*50.));vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=uPx*.11/-m.z;}`,
     `void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(vec2(p.x*1.7+p.y*.5,p.y));if(r>1.)discard;gl_FragColor=vec4(vec3(.50,.14,.035)*(.25+vA*.75)*uMoonCol*1.2,vA);}`, THREE.NormalBlending);
@@ -6002,6 +6003,7 @@ home.find = function () {
   test(d.at, 2.4, d.open ? 'Cerrar la puerta' : 'Abrir la puerta', door, true); if (d.open) test(d.leaf, 1.7, 'Cerrar la puerta', door, true);
   for (const q of this.seats) if (!!q.room === this.inside) test(q.look, 2.3, 'Sentarte', () => { player.sit = { q, t: 0, up: false }; player.v.set(0, 0, 0); });
   for (const b of bodies) if (b.fire && !b.fire.on) { const r = b.held ? 3.2 : 2.3; if (c.distanceTo(b.p) > r) continue; const ok = blaze.can(b), n = bd; test(b.p, r, ok ? `Encender ${b.name}` : b.name === 'el barril' ? 'Está mojado: no prende' : 'Está mojada: no prende', () => blaze.light(b)); if (bd < n && !ok) best.warn = true; }
+  if (!best) { const t = autumn.near(); if (t) test(_ah.set(t.p.x, c.y, t.p.z), 2.6, 'Sacudir el árbol', () => autumn.shake(t), true); }
   if (this.inside) test(this.book, 1.9, 'Leer el diario', () => story.open());
   if (d.open && this.blocked() && (!best || best.go === door)) return { say: 'Aléjate un poco para cerrar la puerta', go: door, warn: true }; return best;   // avisa aunque no la estés mirando
 };
@@ -6039,7 +6041,7 @@ function buildBoat() {
   // La cuerda también es sólida: cápsula fina que sigue a la barca, con puntos propios para chocar con las cajas
   const cord = home.cord = { h: 1, skin: Array.from({ length: 17 }, () => V3()) }; home.line = wall({ R: 3.4, t: .04, skin: cord.skin, d: (x, y, z) => Math.hypot(x, y - clamp(y, -cord.h, cord.h), z) - .04 }, mat4((x + px) / 2 + .9, py + .75, (z + pz) / 2), { mat: 'wood', firm: true, thin: true });
 }
-const _hq = new THREE.Quaternion(), _hv = V3(), _hy = V3(0, 1, 0);
+const _ah = V3(), _hq = new THREE.Quaternion(), _hv = V3(), _hy = V3(0, 1, 0);
 function updateHome(dt) {
   const [ha, hy, hb] = inHome(camera.position), D0 = home.door; home.inside = Math.abs(ha) < 2.3 && Math.abs(hb) < 1.72 && hy > -.5 && hy < 4;
   const pp = player.p, jam = [.84, 1.42].some(h => probe(D0.solid, pp.x, pp.y + h, pp.z, .32, _hv) > .07);   // aparta a quien toca, pero si no cabe se para
@@ -7031,7 +7033,7 @@ function pick(x, y) {
   if (best.kind === null && best.t < 200) best.kind = 'ground';
   if (best.kind === 'ground' && light.pos) { const c = camera.position; if (Math.hypot(c.x + d.x * best.t - light.pos.x, c.z + d.z * best.t - light.pos.z) < 2.7) best.kind = 'light'; }   // toda la torre cuenta como faro
   if (best.kind) return best;
-  if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && awakened && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; return best;
+  if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && awakened && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; else { const t = autumn.ray(d); if (t < 1e9) { best.kind = 'ground'; best.t = t; } } return best;
 }
 const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', moon: 'Sacar el astrolabio', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
 
@@ -7391,6 +7393,65 @@ function paneOpen(o, x, y, z, r) {
   const w = o.pane; if (!w) return false; _lp.set(x, y, z).applyMatrix4(w.inv); const ax = Math.abs(_lp.x), dy = _lp.y - .06;
   return !!w.gone[(_lp.x > 0 ? 1 : 0) + (dy > 0 ? 2 : 0)] && ax > .02 + r && ax < w.w / 2 - .035 - r && Math.abs(dy) > .02 + r && Math.abs(_lp.y) < w.h / 2 - .035 - r;
 }
+/* ══════════════════════════════════════════════════════════════════════
+   8e. Hojas que caen: sacudir un árbol o lanzarle algo lo deja en ramas; las hojas se quedan en el suelo
+   ══════════════════════════════════════════════════════════════════════ */
+const autumn = {
+  fall: [], on: null, base: null, wait: 0, dirty: new Set(), sent: new Set(),
+  build() {
+    const m = foliage.mesh; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.base = m.instanceMatrix.array.slice(); this.on = new Uint8Array(m.count).fill(1); for (const b of foliage.boughs) { b.left = b.n; b.tree.boughs.push(b); }
+    const d = foliage.drift.geometry.attributes.position; this.high = d.array.slice();
+  },
+  left: t => t.boughs.reduce((s, b) => s + b.left, 0), all: t => t.boughs.reduce((s, b) => s + b.n, 0),
+  /** Suelta la hoja i de la rama b. v: empujón; wait: segundos hasta que se desprende. */
+  drop(b, i, v, wait) {
+    this.on[i] = 0; b.left--; const f = { b, i, p: V3(), q: new THREE.Quaternion(), s: 1, v: V3().copy(v), w: 1.1 + Math.random() * 1.1, a: Math.random() * 6.28, t: -wait, end: null }, z = V3(); foliage.mesh.getMatrixAt(i, _sm); _sm.decompose(f.p, f.q, z); f.s = z.x; this.fall.push(f);
+  },
+  /** Arranca las hojas a menos de r del punto p. Devuelve cuántas. */
+  strip(p, v, r) {
+    let n = 0; const M = foliage.mesh.instanceMatrix.array;
+    for (const b of foliage.boughs) { if (!b.left || b.c.distanceToSquared(p) > (r + b.w * 1.25) ** 2) continue;
+      for (let i = b.from; i < b.from + b.n; i++) { if (!this.on[i]) continue; const k = i * 16 + 12, x = M[k] - p.x, y = M[k + 1] - p.y, z = M[k + 2] - p.z, l = x * x + y * y + z * z; if (l > r * r) continue; this.drop(b, i, _t.set(x, y, z).multiplyScalar(1.2).addScaledVector(v, .07), Math.random() * .25); n++; } if (n) this.check(b.tree); }
+    if (n) this.rustle(p, Math.min(1, .3 + n / 60)); return n;
+  },
+  /** Sacudida: caen casi la mitad de las que quedan y, al final, todas. */
+  shake(t) {
+    if (this.wait > 0) return; this.wait = .55; const n = this.left(t), k = Math.max(n * .45, this.all(t) * .22) / n; for (const b of t.boughs) for (let i = b.from; b.left && i < b.from + b.n; i++) if (this.on[i] && Math.random() < k || this.on[i] && k >= 1) this.drop(b, i, _t.set((Math.random() - .5) * 1.4, 0, (Math.random() - .5) * 1.4), Math.random() * .9);
+    U.uShake.value.set(t.p.x, t.p.z, 1, 1); this.rustle(t.top, 1); snd.knock(t.p.x, t.p.y + 1.2, t.p.z, .35, 'wood'); this.check(t);
+  },
+  check(t) {
+    if (t.bare || this.left(t) > this.all(t) * .12) return; t.bare = true; const d = foliage.drift.geometry.attributes.position, k = foliage.trees.indexOf(t), n = foliage.trees.length; for (let i = k; i < d.count; i += n) d.setY(i, -99); d.needsUpdate = true;   // de un árbol pelado ya no vuelan hojas
+    if (!seen.has('bare')) { seen.add('bare'); toast('Solo quedan las ramas.'); }
+  },
+  rustle(p, k) { if (!snd.ctx) return; const o = snd.pan(p.x, p.y, p.z, 7); snd.burst(3400, .5, .38 * k, .45, o, 'highpass'); snd.burst(1900, .8, .22 * k, .7, o); },
+  /** Primera copa con hojas que cruza el rayo d de la cámara. */
+  ray(d, max = 45) { const o = camera.position; let best = Infinity; for (const b of foliage.boughs) { if (b.left < b.n * .08) continue; const x = o.x - b.c.x, y = (o.y - b.c.y) * 2.6, z = o.z - b.c.z, dy = d.y * 2.6, r = b.w, A = d.x * d.x + dy * dy + d.z * d.z, B = x * d.x + y * dy + z * d.z, D = B * B - A * (x * x + y * y + z * z - r * r); if (D < 0) continue; const t = -B / A; if (t > 0 && t < max && t < best) best = t; } return best; },
+  /** Árbol con hojas al alcance de la mano. */
+  near() { const p = player.p; for (const t of foliage.trees) if (Math.hypot(p.x - t.p.x, p.z - t.p.z) < 2.1 && Math.abs(p.y - t.p.y) < 1.6 && this.left(t)) return t; return null; },
+  /** Postura tumbada sobre una superficie de normal n, cada hoja a su manera. */
+  flat: (f, n) => new THREE.Quaternion().setFromUnitVectors(V3(0, 0, 1), V3(Math.sin(f.a) * .2, 0, Math.cos(f.a) * .2).add(n).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), f.a)),
+  /** Solo se envían a la gráfica las ramas que cambian; se acumulan hasta que se dibuja (three vacía la lista al enviarla). */
+  send(boughs) { const A = foliage.mesh.instanceMatrix; if (!A.updateRanges.length) this.sent.clear(); for (const b of boughs) if (!this.sent.has(b)) { this.sent.add(b); A.addUpdateRange(b.from * 16, b.n * 16); } A.needsUpdate = true; },
+  reset() { this.fall = []; if (!this.base) return; const m = foliage.mesh, d = foliage.drift.geometry.attributes.position; m.instanceMatrix.array.set(this.base); this.send(foliage.boughs); this.on.fill(1); for (const b of foliage.boughs) b.left = b.n; for (const t of foliage.trees) t.bare = false; d.array.set(this.high); d.needsUpdate = true; },
+  update(dt) {
+    this.wait -= dt; const S = U.uShake.value; if (S.w > 0) S.w = Math.max(0, S.w - dt * 1.3);
+    // Lo que se lanza y atraviesa una copa se lleva las hojas por delante
+    for (const s of stones) if (s.on && !s.bell && s.v.lengthSq() > 9 && s.p.y > 2) { if (this.strip(s.p, s.v, .85)) s.v.multiplyScalar(.9); }
+    for (const b of bodies) if (b.v.lengthSq() > 7 && b.p.y > 3) this.strip(b.p, b.v, b.radius + .3);
+    if (!this.fall.length) return; const m = foliage.mesh, time = U.uTime.value; let keep = 0; this.dirty.clear();
+    for (const f of this.fall) {
+      f.t += dt; if (f.t < 0) { this.fall[keep++] = f; continue; } const p = f.p, v = f.v, k = 1 - Math.exp(-dt * 2.2), sw = Math.sin(f.t * 3.1 + f.a), g = 1 + U.uStorm.value * 3;
+      v.x += (.55 * g + sw * 1.1 - v.x) * k; v.z += (.24 * g + Math.cos(f.t * 2.6 + f.a) * 1.1 - v.z) * k; v.y += (-f.w * (1 + .45 * Math.sin(f.t * 6.2 + f.a)) - v.y) * k; p.addScaledVector(v, dt);
+      // Rocas, troncos y muros: se posan encima o resbalan por el lado
+      let rest = false; for (const o of wallsNear(p.x, p.z)) { if (o.twig || o.spin || o.bell != null) continue; const pen = probe(o, p.x, p.y, p.z, .03, _n); if (pen <= 0) continue; p.addScaledVector(_n, pen); if (_n.y > .5) { rest = true; f.end = this.flat(f, _n); } else { const vn = v.dot(_n); if (vn < 0) v.addScaledVector(_n, -vn); } }
+      const y = terrainAt(p.x, p.z) + .025 + (f.a % .08), h = p.y - y; this.dirty.add(f.b);
+      if (h > .7) f.q.premultiply(_dq.setFromAxisAngle(_t.set(Math.sin(f.a), .3, Math.cos(f.a)).normalize(), dt * (2.2 + 2.4 * sw))).normalize();
+      else { f.end ||= this.flat(f, slopeAt(p.x, p.z, V3())); f.q.slerp(f.end, 1 - Math.exp(-dt * 7)); }
+      const down = rest || h <= 0; if (down) { if (h <= 0) p.y = y; f.q.copy(f.end || f.q); } m.setMatrixAt(f.i, _sm.compose(p, f.q, _t.setScalar(f.s))); if (!down) this.fall[keep++] = f;
+    }
+    this.fall.length = keep; if (this.dirty.size) this.send(this.dirty);
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    8c. La historia: cada poder tiene un porqué, un momento y un uso
@@ -7440,7 +7501,7 @@ const story = {
   cover() { $('enter').textContent = this.begun ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = !this.begun; },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
-    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); blaze.reset(); shards.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
+    sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
     setMoon(21, .13); player.p.set(0, groundAt(0, 36.5), 36.5); player.v.set(0, 0, 0); player.yaw = 0; player.pitch = .03; player.dive = false; player.climb = null; player.ground = true;
     this.save(); hunt.draw(); this.refresh(); this.cover(); if (mode !== 'intro') { choir.leave(); choir.walked = false; seen.add('hi'); this.begin(); }
   },
@@ -8020,7 +8081,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":224,"corregido":["En equipos sencillos y en el celular, la ballena y otras luces, como la del astrolabio, desaparecían al nadar. Ya se ven también desde el agua."]}], mine: +'224', ingame: false,
+  list: [{"v":225,"nuevo":["Puedes dejar los árboles sin hojas: acércate al tronco y pulsa E para sacudirlo, o toca el botón en el celular. También puedes lanzarles canicas.","Las hojas caen despacio y se quedan en el suelo. Cuando un árbol se queda en ramas, el viento deja de llevarse hojas de él."]}], mine: +'225', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8043,7 +8104,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'224', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'225', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8208,7 +8269,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateHome(dt); blaze.update(dt); shards.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); updateLamps(dt); updateHome(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -8226,7 +8287,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); blaze.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = gfx.p.start ?? 3; view.scale = governor.steps[governor.i]; } resize();
+  ['Soltando la luna', () => { stackHome(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = gfx.p.start ?? 3; view.scale = governor.steps[governor.i]; } resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -8236,7 +8297,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet };   // para curiosos en la consola
+window.MAREA = { autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet };   // para curiosos en la consola
 
 </script>
 </body>
