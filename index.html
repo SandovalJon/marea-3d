@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.49<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.50<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.49</p><!--Versión 249<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.50</p><!--Versión 250<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4844,9 +4844,15 @@ const GPU = GPU_SEEN || String(MINE.gpu || '');
    LITE es el PC flojo: lleva la isla ligera del celular con sus propios perfiles. Si no se sabe la gráfica, lo decide governor midiendo. */
 const STRONG = !MOBILE && /RTX|RX ?[6-9]\d{3}/i.test(GPU);
 const WEAK = !MOBILE && !STRONG && (/(^|[^U])HD Graphics|SwiftShader|llvmpipe|Basic Render/i.test(GPU) || (() => { try { return localStorage.getItem('marea-lite') === '1'; } catch { return false; } })());
+/* Los iPhone y iPad no dicen su modelo, pero estas medidas de pantalla solo las llevan los que tienen chip A14, A12X, M1 o más nuevo.
+   La de 12,9 pulgadas la tuvo también un iPad Pro antiguo, que se quedó en iPadOS 17: por eso se mira la versión. */
+const APPLE = MOBILE && /iPhone|iPad|Macintosh/.test(navigator.userAgent), FRESH = APPLE && (() => {
+  const s = [screen.width, screen.height].map(v => Math.round(v * devicePixelRatio)).sort((a, b) => a - b).join('x'), v = +(navigator.userAgent.match(/Version\/(\d+)/) || [])[1] || 0;
+  return /^(1640x2360|1668x2388|1668x2420|2064x2752|1488x2266|1170x2532|1284x2778|1179x2556|1290x2796|1206x2622|1320x2868|1260x2736)$/.test(s) || s === '2048x2732' && v >= 18;
+})();
 /* TOP es el celular potente (referencia: vivo X200 Pro, Dimensity 9400): sigue por el camino ahorrador de LOW, con más detalle y perfiles propios. ?q=top lo fuerza. */
 const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test(String(MINE.cpu || '')))
-  || (!GPU_SEEN && /iPhone|iPad|Macintosh/.test(navigator.userAgent) && /\bM[1-9]\b|\bA1[5-9]\b|iPhone ?1[4-9]/i.test([MINE.gpu, MINE.cpu, MINE.model].join(' '))));   // iPad con M1 o más y iPhone recientes: solo se sabe si el usuario lo escribe
+  || (!GPU_SEEN && APPLE && /\bM[1-9]\b|\bA1[5-9]\b|iPhone ?1[4-9]/i.test([MINE.gpu, MINE.cpu, MINE.model].join(' '))) || FRESH);   // con la pantalla en modo zoom no cuadra la medida: entonces vale lo que escriba el usuario
 const LOW = params.get('q') ? /^(low|top)$/.test(params.get('q')) : MOBILE || WEAK, LITE = LOW && !MOBILE && !TOP;
 const LEAN = LOW && !TOP, TIER = TOP ? 'top' : LOW;   // LEAN: piezas con menos detalle · TIER: a qué versión pertenece la prueba de rendimiento guardada
 
@@ -8648,7 +8654,7 @@ const bench = {
   rows() {
     const H = this.hw(), eg = { gpu: MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti', cpu: MOBILE ? 'Ej.: Dimensity 6100+' : 'Ej.: i5-13500', mem: 'Ej.: 16 GB', model: 'Ej.: realme 12 5G' }; if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) Object.assign(eg, { gpu: 'Ej.: Apple M1', cpu: 'Ej.: Apple M1', mem: 'Ej.: 8 GB', model: 'Ej.: iPad Air M1' }); aid.list($('benchhw'), H);
     H.forEach(([a, b, k], i) => { if (!k) return; const e = document.createElement('input'), dd = $('benchhw').children[i].lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = eg[k]; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a); e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } $('benchn').textContent = 'Guardado. Recarga la página para que el juego lo tenga en cuenta.'; }; dd.className = ''; dd.replaceChildren(e); });
-    $('benchn').textContent = H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
+    $('benchn').textContent = FRESH ? 'Tu equipo ya se reconoce por su pantalla: no hace falta escribir nada. Si quieres que el informe diga el modelo exacto, puedes ponerlo. No se envía a nadie.' : H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
   },
   init() {
     const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === TIER && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
@@ -8735,7 +8741,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":249,"mejorado":["En iPad y iPhone puedes escribir tu modelo en Optimizar rendimiento. Con un iPad M1 o más nuevo, el juego carga la versión para equipos potentes.","Si el sistema limita el juego a 30 FPS, por ejemplo por el ahorro de batería, la prueba te avisa."],"corregido":["Con ese límite de 30 FPS, el juego bajaba la nitidez sin motivo. Ahora la mantiene."]}], mine: +'249', ingame: false,
+  list: [{"v":250,"mejorado":["Los iPad y iPhone recientes se reconocen solos y cargan la versión para equipos potentes, sin escribir nada."]}], mine: +'250', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8758,7 +8764,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'249', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'250', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
