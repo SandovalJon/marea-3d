@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.34<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.35<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -396,7 +396,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
       <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran.</dd>
-      <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
+      <dt>Agarrar</dt><dd>Acércate a menos de cuatro metros y mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
       <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. Pulsa <kbd>F</kbd> o «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden (en PC también con las teclas <kbd>1</kbd> a <kbd>7</kbd>). Para oírla otra vez, pulsa <kbd>Espacio</kbd> o «Escuchar otra vez». Para volver a caminar, pulsa <kbd>C</kbd> o muévete.</dd>
@@ -407,7 +407,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.34</p><!--Versión 234<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.35</p><!--Versión 235<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7081,6 +7081,7 @@ function pick(x, y) {
 }
 const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
 
+const REACH = 4;   // metros a los que se llega a agarrar o empujar algo
 const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), off: V3(), id: null };
 /* Mirada libre: con ratón, el cursor queda capturado y se apunta con el centro de la pantalla.
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
@@ -7135,7 +7136,7 @@ canvas.addEventListener('pointerdown', e => {
   const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0, mouse: e.pointerType === 'mouse' };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && story.stars) { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
-  else if (h.kind === 'body' && h.t < 16 && !grab.body) P0.role = 'grab';
+  else if (h.kind === 'body' && h.t < REACH && !grab.body) P0.role = 'grab';
   ptrs.set(e.pointerId, P0); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
 canvas.addEventListener('pointermove', e => {
@@ -7161,7 +7162,7 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('mousedown', e => { if (e.button === 2 && !MOBILE && !duet.on && (lock.on || lock.broken)) dial.press(); });
 addEventListener('mouseup', e => { if (e.button === 2) dial.lift(); if (e.button === 0) for (const [id, p] of [...ptrs]) if (p.mouse) release({ pointerId: id, type: 'pointerup', pointerType: 'mouse' }); });
 canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
-canvas.addEventListener('wheel', e => { e.preventDefault(); if (dial.open) return; if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, 14); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (dial.open) return; if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, REACH + .5); }, { passive: false });
 /** Lanza una cuenta hacia donde se apunta, haya algo o no: al cielo sale en esa dirección. */
 function toss(h) { throwStone(V3().copy(camera.position).addScaledVector(h.d, h.t < 200 ? Math.min(h.t, 60) : 30)); }
 function act(h) {
@@ -7171,7 +7172,7 @@ function act(h) {
   else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) throwStone(astro.group.position); if (!story.moon) story.astro(); }
   else if (h.kind === 'light') { const was = light.on; story.light(); if (light.on === was) toss(h); }   // si no se puede encender o apagar, la cuenta va igual
   else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
-  else if (h.kind === 'body' && h.t < 5) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
+  else if (h.kind === 'body' && h.t < REACH) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
   else { if (h.kind === 'star' && !story.stars) hint('star0', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.', 4500); toss(h); }
 }
 let hoverT = 0;
@@ -7692,7 +7693,7 @@ const story = {
     this.give('f'); snd.chime(); if (bells.every(b => b.rung)) this.call(); else this.tell(['Su figura ya brilla en el cielo. Cuando suenen las siete campanas, la verá.', 6500]); this.refresh();
   },
   tips(h) {
-    const k = h.kind; if (this.free) return TIPS[k];
+    const k = h.kind; if (k === 'body' && h.t >= REACH) return ''; if (this.free) return TIPS[k];
     return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'light' ? (!this.key ? 'Cerrado con llave' : this.has.includes('l') ? 'Faro' : 'Encender el faro') : k === 'star' && !this.stars ? '' : TIPS[k];
   },
   update(dt) {
@@ -8196,7 +8197,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":234,"corregido":["Al lanzar canicas a las bolas de cristal, las cajas o los barriles, ya no se acercan a ti: el golpe los empuja hacia el otro lado.","Para agarrar algo hay que mantener el clic o el dedo; un toque rápido solo lanza la canica."]}], mine: +'234', ingame: false,
+  list: [{"v":235,"mejorado":["Para agarrar una bola, una caja o un barril hay que estar cerca, a unos 4 metros. Antes se podía desde 16."],"corregido":["Al lanzar canicas a las bolas de cristal, ya no se acercan a ti: el golpe las empuja."]}], mine: +'235', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8219,7 +8220,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'234', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'235', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
