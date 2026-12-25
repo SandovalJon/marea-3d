@@ -55,17 +55,24 @@ kbd{font:inherit;color:var(--brass)}
   padding:calc(var(--st) + 48px) var(--sr) calc(var(--sb) + 5vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
-:is(#news,#upd,#diary,#aidd,#tune,#free){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune,#free)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl,#freel{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
-:is(#news,#upd,#diary,#aidd,#tune,#free) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.corregido{color:var(--brass)}
-:is(#news,#upd,#diary,#aidd,#tune,#free) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font-size:26px}#newslist,#diaryl,#aidl,#freel{margin:8px 0 10px}}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)[open]{display:flex;flex-direction:column}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl,#freel,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.corregido{color:var(--brass)}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidl,#freel,#gfxo{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
 .by{margin:14px 0 0;font:400 clamp(16px,1.6vw,21px)/1.2 var(--serif);font-style:italic;color:var(--brass);text-shadow:0 1px 6px #021016}
 #intro .lead{font:400 clamp(18px,1.7vw,28px)/1.4 var(--serif);max-width:22em;margin:20px 0 0;text-wrap:pretty;text-shadow:0 1px 8px #021016}
 #prog{display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--dim);text-shadow:0 1px 6px #021016}#prog[hidden]{display:none}#prog ol{list-style:none;padding:0;display:flex;gap:8px;align-items:flex-end}#prog li{width:14px;height:18px;opacity:.4}#prog li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}#prog svg{display:block}
+/* Gráficos desde la portada: a un lado y sin velo, para ver el cambio detrás */
+#gfxd{background:#071920ee;margin-left:max(var(--sl),6vw)}#gfxd::backdrop{background:none}#intro{transition:opacity .35s}body:has(#gfxd[open]) #intro{opacity:0}
+#gfxd p{display:flex;justify-content:space-between;gap:16px;margin-top:8px;color:var(--dim)}#gfxfps{color:var(--glow);font-variant-numeric:tabular-nums;white-space:nowrap}#gfxo i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px}#gfxx{flex:none}
+@media (max-aspect-ratio:1/1){#gfxd{margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
+@media (max-aspect-ratio:1/1){#gfxd #gfxo button:not([aria-checked=true]) span{display:none}}
+@media (max-aspect-ratio:1/1) and (max-height:720px){#gfxd{max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
+@media (max-height:480px){#gfxd{width:min(430px,calc(100vw - 32px));padding:12px 18px}#gfxd p{margin-top:2px}#gfxd #gfxo{margin:8px 0;grid-template-columns:1fr 1fr}#gfxd #gfxo span{display:none}#gfxd #gfxo button{padding:6px 12px}#gfxd #gfxo button:last-child{grid-column:span 2}#gfxx{min-height:44px}}
 /* Menú de la portada: jugar manda; lo demás, en lista. Lo del programa (instalar, versión) va aparte, pequeño */
 #menu{display:flex;flex-direction:column;align-items:stretch;width:min(max(320px,21vw),100%);margin-top:26px}
 #menu .btn{text-align:left;font-size:clamp(17px,1.1vw,21px);min-height:max(46px,4.8vh);padding:0 20px;border:0;border-radius:3px;background:none;color:var(--bone);text-shadow:0 1px 6px #021016;transition:background .2s,color .2s,padding .25s}
@@ -141,8 +148,8 @@ input[type=range]::-moz-range-thumb{border:0;width:20px;height:20px;border-radiu
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px){.dialing #toast{bottom:auto;top:calc(var(--st) + 190px)}}
 @media (max-height:480px){#bDial{bottom:calc(var(--sb) + 108px);width:64px;height:64px;right:calc(var(--sl) + 19px)}#dial{width:212px;height:212px;margin-left:-106px;bottom:4px}.dialing #toast{top:calc(var(--st) + 78px)}}
 @media (prefers-reduced-motion:reduce){#dial.low .turn{animation:none}#dial{transition:none}}
-#freel,#aidl{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#aidl,#freel) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#aidl,#freel) b{display:block;font:400 18px/1.25 var(--serif)}:is(#aidl,#freel) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
-:is(#aidl,#freel) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#aidl,#freel) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl,#freel{grid-template-columns:1fr 1fr}}
+#freel,#aidl,#gfxo{display:grid;gap:8px;grid-auto-rows:max-content;align-content:start}:is(#aidl,#freel,#gfxo) button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--bone);background:none;min-height:44px}:is(#aidl,#freel,#gfxo) b{display:block;font:400 18px/1.25 var(--serif)}:is(#aidl,#freel,#gfxo) span{display:block;color:var(--dim);font-size:14px;line-height:1.35;margin-top:2px}
+:is(#aidl,#freel,#gfxo) button[aria-checked=true]{border-color:var(--brass);background:#e0ab6226}:is(#aidl,#freel,#gfxo) button[aria-checked=true] b{color:var(--brass)}#aidx{flex:none}@media (max-height:480px){#aidl,#freel,#gfxo{grid-template-columns:1fr 1fr}}
 .noaid #goal{display:none!important}
 #dark{inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#01080c80 0,#01080cf2 62%,#01060a 100%);pointer-events:none!important}
 #air{left:50%;top:calc(var(--st) + 4px);width:54px;height:54px;margin-left:-27px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .4s;pointer-events:none!important;color:var(--glow);background:radial-gradient(circle,#071920e0 57%,#0000 59%),conic-gradient(currentColor calc(var(--a,1)*360deg),#efe6d230 0)}
@@ -236,8 +243,9 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
 @media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:58px}.by{margin-top:4px}#intro{padding-top:var(--st);padding-bottom:var(--sb)}#intro .lead{margin-top:8px;font-size:17px;line-height:1.3}#prog{margin-top:8px}
-  #menu{flex-flow:row wrap;width:auto;max-width:100%;margin-top:12px;gap:8px}#menu .btn{min-height:46px;padding:0 16px;background:#071920a6;font-size:16px}#menu .btn.go{min-height:46px;margin:0;padding:0 24px;font-size:20px;background:var(--bone)}#menu .btn:not(.go){border-radius:3px}#menu .btn:not(.go)+.btn:not(.go){border-top:0}#menu .btn:hover{padding-left:16px}#foot{right:auto;left:max(var(--sl),6vw);justify-content:flex-start}#menu .btn.go:hover{padding-left:24px}}
-@media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{width:min(420px,100%);margin-top:20px}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
+  #menu{flex-flow:row wrap;width:auto;max-width:100%;margin-top:12px;gap:8px}#menu .btn{min-height:46px;padding:0 16px;background:#071920a6;font-size:16px}#menu .btn.go{min-height:46px;margin:0;padding:0 24px;font-size:20px;background:var(--bone)}#menu .btn:not(.go){border-radius:3px}#menu .btn:not(.go)+.btn:not(.go){border-top:0}#bGfx span{display:none}#menu .btn:hover{padding-left:16px}#foot{right:auto;left:max(var(--sl),6vw);justify-content:flex-start}#menu .btn.go:hover{padding-left:24px}}
+@media (max-height:480px) and (max-width:740px){#menu{gap:6px}#menu .btn{padding:0 11px;font-size:15px}#menu .btn.go{padding:0 18px;font-size:19px}#menu .btn:hover{padding-left:11px}#menu .btn.go:hover{padding-left:18px}h1{font-size:50px}}
+@media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{display:grid;grid-template-columns:5fr 7fr;width:min(420px,100%);margin-top:20px}#menu .btn{grid-column:span 2}#menu .btn:is(#bAid,#bGfx){grid-column:auto;white-space:nowrap}#menu #bGfx{padding:0 0 0 14px;border-left:1px solid var(--line)}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
 @media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:56px}.by{margin-top:8px}#intro .lead{margin-top:12px;font-size:17px;line-height:1.32}#prog{margin-top:10px}#menu{margin-top:14px}#menu .btn{min-height:44px}#menu .btn.go{min-height:52px;margin-bottom:4px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}#intro>*{animation:none}}
 </style>
@@ -256,8 +264,8 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
-  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.27<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.28<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -290,6 +298,12 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p id="freem"></p>
   <div id="freel" role="radiogroup" aria-label="Dificultad"></div>
   <div class="cta"><button class="btn go" id="freego">Empezar</button><button class="btn" id="freex">Cerrar</button></div>
+</dialog>
+<dialog id="gfxd" aria-labelledby="gfxt">
+  <h2 id="gfxt">Gráficos</h2>
+  <p><span id="gfxwho"></span><span id="gfxfps"></span></p>
+  <div id="gfxo" role="radiogroup" aria-labelledby="gfxt"></div>
+  <button class="btn go" id="gfxx">Listo</button>
 </dialog>
 <dialog id="aidd" aria-labelledby="aidt">
   <h2 id="aidt">¿Cuánta ayuda quieres?</h2>
@@ -379,7 +393,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.27</p><!--Versión 227<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.28</p><!--Versión 228<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6325,8 +6339,8 @@ function applyGfx() {
   P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
-const gfx = { name: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', get p() { return GFX[this.name]; } };
-try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
+const gfx = { best: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', get p() { return GFX[this.name]; } };
+gfx.name = gfx.best; try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
 const taa = { reset: true, i: 0, vp: new THREE.Matrix4(), prev: new THREE.Matrix4(), keep: new THREE.Matrix4(), j: Array.from({ length: 16 }, (_, i) => [2, 3].map(b => { let f = 1, r = 0; for (let k = i + 1; k; k = k / b | 0) r += (f /= b) * (k % b); return r - .5; })) }; // j: sucesión de Halton
@@ -8113,7 +8127,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":227,"mejorado":["La portada, más clara: el templo ya no queda tapado por el título, jugar destaca sobre lo demás, e instalar y actualizar quedan aparte.","Si ya tienes una partida, la portada te cuenta cómo vas: campanas despiertas y tesoros.","En PC puedes recorrer el menú con las flechas del teclado."]}], mine: +'227', ingame: false,
+  list: [{"v":228,"nuevo":["Los gráficos se pueden cambiar desde la portada. Cada nivel explica qué hace, uno viene recomendado para tu equipo, y ves el cambio y los FPS al momento."]}], mine: +'228', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8136,7 +8150,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'227', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'228', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8220,14 +8234,34 @@ const full = {
     full.was = full.on; $('pFull').textContent = full.on ? 'Salir de pantalla completa' : 'Pantalla completa'; $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
 };
 /** Cambia el perfil gráfico y lo recuerda para la próxima visita. */
+/** Los mismos niveles de gráficos de la pausa, también en la portada: ahí se ve el cambio detrás. */
+const gfxMenu = {
+  names: { smooth: 'Fluido', smoothplus: 'Fluido +', balanced: 'Equilibrado', high: 'Alto', sharp: 'Nítido' },
+  about: LOW ? {
+    smooth: 'Lo primero es que se mueva suave. Si hace falta, baja la nitidez.', smoothplus: 'Un poco más nítido que Fluido y casi igual de suave.', balanced: 'Reparte entre nitidez y suavidad.',
+    high: 'Imagen más nítida. Pide más a tu equipo.', sharp: 'La imagen más nítida y la que menos suave se mueve.',
+  } : {
+    smooth: 'Lo primero es que se mueva suave. Si hace falta, baja la nitidez.', smoothplus: 'Suave, pero cuida más la nitidez.', balanced: 'Más hierba, y sombras y reflejos más finos.',
+    high: 'Bordes más limpios, el doble de hierba y mejores sombras.', sharp: 'Todo al máximo: hierba muy tupida, reflejos completos y sombras suaves entre las cosas. Para una PC potente.',
+  },
+  get open() { return $('gfxd').open; },
+  draw() { document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name)); for (const b of $('gfxo').children) b.setAttribute('aria-checked', b.dataset.g === gfx.name); $('bGfx').innerHTML = `Gráficos<span>: ${this.names[gfx.name]}</span>`; $('gfxfps').textContent = '… FPS'; fpsView.t = fpsView.n = 0; },
+  init() {
+    const d = $('gfxd'), L = Object.keys(this.names), who = LITE ? 'versión ligera' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'; $('gfxl').textContent = `Gráficos · ${who}`; $('gfxwho').textContent = `Tu equipo: ${who}`;
+    for (const g of L) { const b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('span'); b.dataset.g = g; b.setAttribute('role', 'radio'); n.textContent = this.names[g]; if (g === gfx.best) { const i = document.createElement('i'); i.textContent = 'Recomendado'; n.append(i); } s.textContent = this.about[g]; b.append(n, s); b.onclick = () => g === gfx.name || setGfx(g); $('gfxo').append(b); }
+    $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); $('gfxx').onclick = () => d.close(); d.addEventListener('close', () => $('bGfx').focus({ preventScroll: true })); d.addEventListener('click', e => e.target === d && d.close());
+    $('bGfx').onclick = () => { this.draw(); d.showModal(); const b = $('gfxo').children[L.indexOf(gfx.name)]; b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); };
+    for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); const i = clamp(L.indexOf(gfx.name) + m, 0, 4); if (L[i] !== gfx.name) setGfx(L[i]); $('gfxo').children[i].focus(); } });
+    this.draw();
+  },
+};
 function setGfx(name) {
   gfx.name = name; applyGfx(); try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
-  document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === name)); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.p.start ?? (LOW ? 3 : 0)); governor.hold = 2;
+  gfxMenu.draw(); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.p.start ?? (LOW ? 3 : 0)); governor.hold = 2;
 }
 function wireUI() {
   fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init();
-  $('gfxl').textContent = `Gráficos · ${LITE ? 'versión ligera' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'}`;
-  $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name));
+  gfxMenu.init();
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
   $('bHelp').onclick = () => toggleHelp(); $('helpClose').onclick = () => toggleHelp(false);
@@ -8279,8 +8313,8 @@ const fpsView = {
   toggle(v = !this.on) { this.on = v; this.t = this.n = 0; $('fps').textContent = '… FPS'; $('fps').hidden = !v; $('fpson').checked = v; try { localStorage.setItem('marea-fps', v ? 1 : 0); } catch { /* sin almacenamiento */ } },
   init() { let v = true; try { v = localStorage.getItem('marea-fps') !== '0'; } catch { /* almacenamiento bloqueado */ } this.toggle(v); $('fpson').onchange = e => this.toggle(e.target.checked); },
   tick(ms) {
-    if (!this.on) return; if (ms > 1000) { this.t = this.n = 0; return; } // la pestaña estaba oculta
-    this.t += ms; this.n++; if (this.t < 500) return; $('fps').textContent = `${Math.round(this.n * 1000 / this.t)} FPS`; this.t = this.n = 0;
+    if (!this.on && !gfxMenu.open) return; if (ms > 1000) { this.t = this.n = 0; return; } // la pestaña estaba oculta
+    this.t += ms; this.n++; if (this.t < 500) return; $('fps').textContent = $('gfxfps').textContent = `${Math.round(this.n * 1000 / this.t)} FPS`; this.t = this.n = 0;
   },
 };
 
