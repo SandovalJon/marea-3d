@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.33<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.34<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -407,7 +407,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.33</p><!--Versión 233<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.34</p><!--Versión 234<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7081,7 +7081,7 @@ function pick(x, y) {
 }
 const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
 
-const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), id: null };
+const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), off: V3(), id: null };
 /* Mirada libre: con ratón, el cursor queda capturado y se apunta con el centro de la pantalla.
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
 const lock = {
@@ -7112,9 +7112,14 @@ function turn(dx, dy, s) {
   if (mode === 'choir') { if (lock.on) choir.move(dx, dy); return; }   // al cantar, el ratón mueve el puntero sobre las campanas
   s *= camera.fov / 62; if (mode === 'walk') { player.yaw += dx * s; player.pitch = clamp(player.pitch + dy * s, -1.35, 1.35); }
 }
+/** Agarra de verdad: solo al mantener o arrastrar. Un clic suelto lanza una cuenta y no debe mover nada. Se toma por su centro y donde está, sin tirón. */
+function seize(p, d) {
+  const b = p.hit.ref; if (p.got || grab.body || !bodies.includes(b)) return; p.got = true; grab.body = grab.last = b; grab.stuck = false; b.held = true;
+  grab.dist = Math.max(2.2, _t.subVectors(b.p, camera.position).dot(d)); grab.off.copy(b.p).sub(camera.position).addScaledVector(d, -grab.dist);
+}
 /** Lleva lo que esté agarrado (objeto o trazo entre estrellas) hacia la dirección d. */
 function dragTo(p, d) {
-  if (p.role === 'grab') grab.target.copy(camera.position).addScaledVector(d, grab.dist);
+  if (p.role === 'grab') { if (!p.got && (p.moved >= 9 || performance.now() - p.t > 200)) seize(p, d); if (p.got) grab.target.copy(camera.position).addScaledVector(d, grab.dist).add(grab.off.multiplyScalar(.96)); }
   else if (p.role === 'star') { sky.live.copy(d); const i = nearStar(d, MOBILE ? .055 : .035); if (i >= 0 && i !== sky.from) linkStar(i); drawSky(); }
 }
 const free = { x: 0, y: 0, over: false, get on() { return (lock.broken || lock.loose) && !lock.on && !MOBILE && this.over && !ptrs.size && !photo.on && !pause.on && $('help').hidden && mode !== 'intro'; } };
@@ -7130,7 +7135,7 @@ canvas.addEventListener('pointerdown', e => {
   const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0, mouse: e.pointerType === 'mouse' };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && story.stars) { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
-  else if (h.kind === 'body' && h.t < 16 && !grab.body) { P0.role = 'grab'; grab.body = grab.last = h.ref; grab.stuck = false; grab.dist = Math.max(2.2, h.t); grab.target.copy(h.ref.p); h.ref.held = true; }
+  else if (h.kind === 'body' && h.t < 16 && !grab.body) P0.role = 'grab';
   ptrs.set(e.pointerId, P0); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
 canvas.addEventListener('pointermove', e => {
@@ -7145,10 +7150,10 @@ canvas.addEventListener('pointermove', e => {
 });
 function release(e) {
   const p = ptrs.get(e.pointerId); if (!p) return; ptrs.delete(e.pointerId); canvas.style.cursor = '';
-  if (p.role === 'grab' && grab.body) { grab.body.held = false; const v = grab.body.v; if (v.length() > 16) v.setLength(16); grab.body = null; }
+  if (p.got && grab.body) { grab.body.held = false; const v = grab.body.v; if (v.length() > 16) v.setLength(16); grab.body = null; }
   if (lock.broken && !lock.on && e.type === 'pointerup' && e.pointerType === 'mouse' && p.role === 'look') lock.take(true);
   if (p.role === 'star') { if (sky.live.angleTo(p.hit.d) > .02) p.moved = 99; sky.from = -1; drawSky(); if (p.moved > 30 && sky.links.length && story.free) hint('star', 'Tu constelación va en el enlace. Cópialo desde Ayuda.'); }
-  if (e.type === 'pointerup' && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
+  if (e.type === 'pointerup' && !p.got && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
 /* Clic derecho: el astrolabio mientras se mantiene. El navegador solo avisa del primer botón con pointerdown y del último con pointerup; los demás llegan por aquí. */
@@ -8191,7 +8196,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":233,"nuevo":["Puedes lanzar las canicas hacia cualquier lado, también al cielo.","Las canicas chocan con las hojas de los árboles: las arrancan, se frenan y se desvían.","Si una canica cae sobre hojas del suelo, las levanta."],"mejorado":["Al hacer clic en la luna sale una canica. El astrolabio se saca con clic derecho o con su botón."]}], mine: +'233', ingame: false,
+  list: [{"v":234,"corregido":["Al lanzar canicas a las bolas de cristal, las cajas o los barriles, ya no se acercan a ti: el golpe los empuja hacia el otro lado.","Para agarrar algo hay que mantener el clic o el dedo; un toque rápido solo lanza la canica."]}], mine: +'234', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8214,7 +8219,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'233', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'234', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
