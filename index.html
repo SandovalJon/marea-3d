@@ -212,6 +212,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px) and (max-height:700px){#toast{font-size:15px;line-height:1.25}#hud:has(#use.on){--tb:calc(var(--sb) + 222px)}#hud:has(#use.on) #toast{left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px)}}@media (max-height:480px){#hud.singing #toast{max-width:340px}} /* por encima del astrolabio de bolsillo */
 
 #aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
+#power{left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;opacity:0;transition:opacity .12s;pointer-events:none!important;background:conic-gradient(var(--glow) calc(var(--k,0)*360deg),#efe6d238 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 2px #000a)}#power.on{opacity:1}#power.full{background:var(--brass)}
 #hud.locked #aim{opacity:.85}#aim.hot{transform:scale(2);background:var(--glow)}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
@@ -276,7 +277,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.36<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.37<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -372,6 +373,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <button id="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="M12 17V5M6.500 10.500L12 5l5.500 5.500M6 20.500h12"/></svg></button>
   <div id="toast" role="status"></div>
   <div id="aim" aria-hidden="true"></div>
+  <div id="power" aria-hidden="true"></div>
   <div id="tip"></div>
   <button id="use" aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span id="uset"></span></button>
   <div id="duet"><b id="dueln"></b><span id="duelr"></span><span id="duelv" role="img"></span><p id="duets" role="status"></p><button id="duela" aria-keyshortcuts="Space">Escuchar otra vez <kbd aria-hidden="true">Espacio</kbd></button></div>
@@ -395,7 +397,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
-      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran.</dd>
+      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran. En PC, mantén el clic para elegir la fuerza y suelta: floja cae pronto y fuerte llega lejos. El clic derecho cancela el tiro.</dd>
       <dt>Agarrar</dt><dd>Acércate a menos de cuatro metros y mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
@@ -407,7 +409,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.36</p><!--Versión 236<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.37</p><!--Versión 237<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6712,11 +6714,20 @@ function buildStones() {
   const g = new THREE.SphereGeometry(.09, 12, 8).scale(1, .55, 1), m = shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `void main(){gl_FragColor=vec4(vec3(.45,1.,.85)*3.2,1.);}`);
   for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), on: false, rest: false, bell: null, hops: 0, t: 0 }); }
 }
-function throwStone(target, bell = null) {
+/** ¿Llega la curva de o hasta el objetivo sin rozar un muro? El último tramo no cuenta: ahí está lo apuntado. */
+function openWay({ o, v, T }, target) {
+  const L = target.distanceTo(o), n = Math.ceil(L / .1), end = 1 - .45 / L;
+  for (let i = 0; i / n < end; i++) { const t = i / n * T, x = o.x + v.x * t, y = o.y + v.y * t - 4.9 * t * t, z = o.z + v.z * t; for (const w of wallsNear(x, z)) if (!w.pane && !w.spin && probe(w, x, y, z, .09, _n) > 0) return false; }
+  return true;
+}
+const HANDS = [[.35, -.35, -.6], [-.35, -.35, -.6], [0, -.25, -.5], [0, -.06, -.4]];   // de dónde sale la cuenta: la mano derecha y, si una columna estorba, la izquierda o el centro
+/** Sin `speed`, el tiro compensa la caída y llega justo al objetivo. Con `speed` (m/s) sale recto hacia él y la gravedad hace el resto: flojo cae antes, fuerte llega casi recto. */
+function throwStone(target, bell = null, speed = 0) {
   if (!beads.take()) return;
   if (bell) target = bell.now;
-  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), o = V3(.35, -.35, -.6).applyQuaternion(camera.quaternion).add(camera.position), d = target.distanceTo(o), T = Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)); // de cerca vuela más despacio, para que se vea
-  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.subVectors(target, o).divideScalar(T); s.v.y += 4.9 * T;
+  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); if (!speed) v.y += 4.9 * T; return { o, v, T }; },
+    way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0]; // de cerca vuela más despacio, para que se vea
+  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.copy(v); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
 }
 /** Mueve la piedra en tramos cortos para que no atraviese nada, y rebota en muros y objetos. */
 function stoneHits(s, dt) {
@@ -6729,7 +6740,7 @@ function stoneHits(s, dt) {
       if (o.pane && s.v.dot(_n) < -2.5 && shards.hit(o.pane, s.p, s.v)) { s.v.multiplyScalar(.72); continue; }   // atraviesa el cristal y pierde algo de fuerza
       s.p.addScaledVector(_n, pen); const b = L === bodies ? o : null;
       if (b) b.velAt(_ra.subVectors(s.p, b.p), _vb); else _vb.copy(surface(o, s.p)); const vn = _j.subVectors(s.v, _vb).dot(_n); if (vn >= 0) continue;
-      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.bell = null; } else struck(o, 1, s.v);
+      if (b) b.impulse(_j.copy(_n).multiplyScalar(.8 * vn), _ra); else if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.bell = null; } else struck(o, clamp(-vn / 14, .35, 1), s.v);   // cuanto más fuerte el golpe, más suena
       if (vn < -1.5) snd.knock(s.p.x, s.p.y, s.p.z, Math.min(.8, -vn / 12), 'stone', b ? b.mat : o.mat || 'stone'); s.v.addScaledVector(_n, -1.5 * vn).multiplyScalar(.86); if (s.v.length() < 1) s.t += .1;
     }
   }
@@ -6746,7 +6757,7 @@ function stepStones(dt) {
       ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
       if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
     }
-    if (s.t > 9) s.on = false; if (!s.on) beads.drop(s);
+    if (s.t > 10) s.on = false; if (!s.on) beads.drop(s);
   }
 }
 
@@ -7070,7 +7081,7 @@ function rayWalls(d, max = 240) {
 }
 const inMoon = d => d.angleTo(U.uMoonDir.value) < (MOBILE ? .13 : .085);
 function pick(x, y) {
-  const d = ray(x, y); if (choir.on) { const b = choir.pick(x, y); return b ? { kind: 'bell', t: 9, d, ref: b } : { kind: null, t: 400, d }; } const mk = story.tap(x, y); if (mk) return { kind: 'bell', t: mk.pos.distanceTo(camera.position), d, ref: mk }; let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
+  const d = ray(x, y); if (choir.on) { const b = choir.pick(x, y); return b ? { kind: 'bell', t: 9, d, ref: b } : { kind: null, t: 400, d }; } const mk = MOBILE && story.tap(x, y); if (mk) return { kind: 'bell', mark: true, t: mk.pos.distanceTo(camera.position), d, ref: mk }; let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
   const test = (kind, c, r, ref) => { const t = raySphere(d, c, r); if (t < best.t + .25) best = { kind, t: Math.min(t, best.t), d, ref }; };
   for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); for (const r of relics) if (!r.got && r.sea.distanceTo(camera.position) < 7) test('relic', r.sea, .6 * touch, r); if (light.pos) test('light', light.pos, 2.2);
   if (best.kind === null && best.t < 200) best.kind = 'ground';
@@ -7127,8 +7138,23 @@ const free = { x: 0, y: 0, over: false, get on() { return (lock.broken || lock.l
 function edgeTurn(dt) { // junto al borde, el giro continúa solo
   if (!free.on || dial.open) return; const e = v => Math.sign(v) * smooth(.8, 1, Math.abs(v)); turn(e(free.x / innerWidth * 2 - 1) * dt * 520, e(free.y / innerHeight * 2 - 1) * dt * 260, -.0021);
 }
+/** Fuerza del tiro con ratón: un clic lanza a donde se apunta; mantenerlo carga, y al soltar sale con esa fuerza. El clic derecho lo cancela. */
+const charge = {
+  s: '', held: p => !!p.load && p.moved < 9 && performance.now() - p.t > 200,
+  k: p => clamp((performance.now() - p.t - 200) / 1100),
+  now() { for (const p of ptrs.values()) if (this.held(p)) return p; return null; },
+  drop() { const p = this.now(); if (p) { p.load = false; p.moved = 99; } return !!p; },
+  fire(p) {
+    const h = lock.on ? pick(innerWidth / 2, innerHeight / 2) : pick(p.x, p.y), c = h.kind === 'bell' ? h.ref.now : h.kind === 'astro' ? astro.group.position : null;
+    const t = c ? Math.min(rayGround(h.d), rayWalls(h.d), _t.subVectors(c, camera.position).dot(h.d)) : h.t; throwStone(V3().copy(camera.position).addScaledVector(h.d, t < 200 ? clamp(t, 1.5, 60) : 30), null, lerp(7, 40, this.k(p)));
+  },
+  tick() {
+    const p = this.now(), k = p ? this.k(p) : 0, s = p ? k.toFixed(2) : ''; if (s === this.s) return; this.s = s; const e = $('power'); e.classList.toggle('on', !!p); e.classList.toggle('full', k === 1); e.style.setProperty('--k', k.toFixed(2));
+    if (p) { e.style.left = lock.on ? '50%' : `${p.x}px`; e.style.top = lock.on ? '50%' : `${p.y}px`; }
+  },
+};
 function updateAim() {
-  if (!lock.on) { ptrs.forEach(p => { if (p.role === 'grab') dragTo(p, ray(p.x, p.y)); }); return; } // con el dedo o el cursor quieto, lo agarrado también sigue a la cámara
+  charge.tick(); if (!lock.on) { ptrs.forEach(p => { if (p.role === 'grab') dragTo(p, ray(p.x, p.y)); }); return; } // con el dedo o el cursor quieto, lo agarrado también sigue a la cámara
   const C = choir.on, x = C ? choir.x : innerWidth / 2, y = C ? choir.y : innerHeight / 2; if (ptrs.size) { const d = ray(x, y); ptrs.forEach(p => dragTo(p, d)); } else hover(x, y); }
 canvas.addEventListener('pointerdown', e => {
   if (mode === 'intro') return; if (e.pointerType === 'mouse' && e.button) { if (!lock.on && !lock.broken && !photo.on && !duet.on) lock.take(); return; }   // solo el botón izquierdo toca, lanza y agarra
@@ -7137,6 +7163,7 @@ canvas.addEventListener('pointerdown', e => {
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && story.stars) { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
   else if (h.kind === 'body' && h.t < REACH && !grab.body) P0.role = 'grab';
+  P0.load = P0.mouse && !MOBILE && P0.role === 'look' && mode === 'walk' && !photo.on;
   ptrs.set(e.pointerId, P0); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
 canvas.addEventListener('pointermove', e => {
@@ -7154,22 +7181,25 @@ function release(e) {
   if (p.got && grab.body) { grab.body.held = false; const v = grab.body.v; if (v.length() > 16) v.setLength(16); grab.body = null; }
   if (lock.broken && !lock.on && e.type === 'pointerup' && e.pointerType === 'mouse' && p.role === 'look') lock.take(true);
   if (p.role === 'star') { if (sky.live.angleTo(p.hit.d) > .02) p.moved = 99; sky.from = -1; drawSky(); if (p.moved > 30 && sky.links.length && story.free) hint('star', 'Tu constelación va en el enlace. Cópialo desde Ayuda.'); }
+  if (e.type === 'pointerup' && charge.held(p)) { charge.fire(p); return; }
   if (e.type === 'pointerup' && !p.got && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
 /* Clic derecho: el astrolabio mientras se mantiene. El navegador solo avisa del primer botón con pointerdown y del último con pointerup; los demás llegan por aquí. */
 canvas.addEventListener('contextmenu', e => e.preventDefault());
-canvas.addEventListener('mousedown', e => { if (e.button === 2 && !MOBILE && !duet.on && (lock.on || lock.broken)) dial.press(); });
+canvas.addEventListener('mousedown', e => { if (e.button === 2 && !MOBILE && !duet.on && (lock.on || lock.broken)) { if (charge.drop()) return; dial.press(); } });
 addEventListener('mouseup', e => { if (e.button === 2) dial.lift(); if (e.button === 0) for (const [id, p] of [...ptrs]) if (p.mouse) release({ pointerId: id, type: 'pointerup', pointerType: 'mouse' }); });
 canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (dial.open) return; if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, REACH + .5); }, { passive: false });
 /** Lanza una cuenta hacia donde se apunta, haya algo o no: al cielo sale en esa dirección. */
 function toss(h) { throwStone(V3().copy(camera.position).addScaledVector(h.d, h.t < 200 ? Math.min(h.t, 60) : 30)); }
+/** Igual, hacia algo con huecos centrado en c: al punto exacto que se ve, o a través, a la altura de c. */
+function tossAt(h, c) { toss({ d: h.d, t: Math.min(rayGround(h.d), rayWalls(h.d), Math.max(.5, _t.subVectors(c, camera.position).dot(h.d))) }); }
 function act(h) {
   if (h.kind === 'relic') return hunt.take(h.ref);
   if (choir.on) return h.kind === 'bell' ? choir.hit(h.ref) : undefined;
-  if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); throwStone(h.ref.pos, h.ref); } // hundida: avisa de que el mar la ahoga
-  else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) toss({ d: h.d, t: Math.min(rayGround(h.d), rayWalls(h.d), Math.max(.5, _t.subVectors(astro.group.position, camera.position).dot(h.d))) }); if (!story.moon) story.astro(); }
+  if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); h.mark ? throwStone(h.ref.pos, h.ref) : tossAt(h, h.ref.now); } // hundida: avisa de que el mar la ahoga. Solo tocar la marca dorada, con el dedo, lleva la cuenta a la campana
+  else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) tossAt(h, astro.group.position); if (!story.moon) story.astro(); }
   else if (h.kind === 'light') { const was = light.on; story.light(); if (light.on === was) toss(h); }   // si no se puede encender o apagar, la cuenta va igual
   else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
   else if (h.kind === 'body' && h.t < REACH) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
@@ -7290,7 +7320,7 @@ const aid = {
     ];
   },
   keys: MOBILE ? [['Mando izquierdo', 'Caminar y nadar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Agarrar cosas'], ['Botón del astrolabio', 'Mover la luna']]
-    : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Agarrar cosas'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
+    : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Lanzar fuerte · Agarrar'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
   /* goal: objetivo escrito y resplandor · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
      air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
      want: segundos hasta señalar la campana · miss: fallos hasta señalarla · forgive: fallos que reinician la melodía · slow: ritmo de la ballena */
@@ -8197,7 +8227,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":236,"corregido":["Al lanzar canicas al astrolabio del templo, van a donde apuntas: a un aro, a un borde o por el hueco. Antes iban siempre al centro."]}], mine: +'236', ingame: false,
+  list: [{"v":237,"nuevo":["En PC, mantén el clic para cargar la canica: un aro muestra la fuerza y, al soltar, sale floja o fuerte y cae según su impulso. Un clic rápido va justo a donde apuntas; el clic derecho cancela."],"mejorado":["Las canicas van justo a donde apuntas también con las campanas: ahora suenan solo si les das.","En el celular, tocar la marca dorada de una campana sigue llevando la canica hasta ella."]}], mine: +'237', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8220,7 +8250,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'236', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'237', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
