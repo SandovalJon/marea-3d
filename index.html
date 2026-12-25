@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.35<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.36<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -407,7 +407,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.35</p><!--Versión 235<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.36</p><!--Versión 236<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7169,7 +7169,7 @@ function act(h) {
   if (h.kind === 'relic') return hunt.take(h.ref);
   if (choir.on) return h.kind === 'bell' ? choir.hit(h.ref) : undefined;
   if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); throwStone(h.ref.pos, h.ref); } // hundida: avisa de que el mar la ahoga
-  else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) throwStone(astro.group.position); if (!story.moon) story.astro(); }
+  else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) toss({ d: h.d, t: Math.min(rayGround(h.d), rayWalls(h.d), Math.max(.5, _t.subVectors(astro.group.position, camera.position).dot(h.d))) }); if (!story.moon) story.astro(); }
   else if (h.kind === 'light') { const was = light.on; story.light(); if (light.on === was) toss(h); }   // si no se puede encender o apagar, la cuenta va igual
   else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
   else if (h.kind === 'body' && h.t < REACH) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
@@ -8197,7 +8197,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":235,"mejorado":["Para agarrar una bola, una caja o un barril hay que estar cerca, a unos 4 metros. Antes se podía desde 16."],"corregido":["Al lanzar canicas a las bolas de cristal, ya no se acercan a ti: el golpe las empuja."]}], mine: +'235', ingame: false,
+  list: [{"v":236,"corregido":["Al lanzar canicas al astrolabio del templo, van a donde apuntas: a un aro, a un borde o por el hueco. Antes iban siempre al centro."]}], mine: +'236', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8220,7 +8220,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'235', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'236', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
