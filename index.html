@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.46<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.47<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.46</p><!--Versión 246<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.47</p><!--Versión 247<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6860,7 +6860,7 @@ function ringBell(b, power = 1, dir) {
   if (dir) { const k = (dir.z * b.body.axis.x - dir.x * b.body.axis.z) / (dir.length() || 1); b.vel = clamp(b.vel - (Math.sign(k) || 1) * Math.max(.4, Math.abs(k)) * (under ? .25 : 1.5) * power, Math.min(b.vel, -top), Math.max(b.vel, top)); }   // se aleja del golpe
   snd.bell(b, power, under);
   if (under) { ripple(b.pos.x, b.pos.z, 1, .05); toast(story.moon ? 'El mar la ahoga. Baja la luna para que se retire el agua.' : 'El mar la ahoga. Si alguien pudiera retirar el agua…'); return; }
-  b.ring = 2.6; pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (buzz.on && navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
+  b.ring = 2.6; carvings.wake(b.idx); pulse(b.pos, 1); splash(b.pos.x, b.mouth, b.pos.z, 10, 1.5); if (buzz.on && navigator.userActivation?.hasBeenActive && performance.now() - (b.buzz || 0) > 350) { b.buzz = performance.now(); navigator.vibrate?.(18); } // seguido, el motor zumba y ensucia el sonido
   if (!b.rung && !duet.on) {
     b.rung = true; const n = bells.filter(q => q.rung).length; drawBells(); saveBells();
     if (n < 7) toast(n === 1 ? 'Una despierta. Quedan seis.' : n === 5 && bells.filter(q => !q.rung).every(q => q.drowned) ? 'Quedan las dos hundidas. Necesitan la marea baja.' : `${n} de 7 campanas despiertas`);
@@ -7856,11 +7856,86 @@ const bottles = {
   },
 };
 const _bq = new THREE.Quaternion();
+/* ══════════════════════════════════════════════════════════════════════
+   8b8. Los grabados del templo: quién lo levantó y para qué
+   ══════════════════════════════════════════════════════════════════════
+   Un friso en el dintel de cada campana: se enciende al sonar y se lee de cerca (h, i, j, k, o, m, n en story.has).
+   Con los siete, en el suelo del templo aparece un círculo de figuras (Y). */
+const CARVED = [
+  ['h', 'Los que seguían', 'Llegaron en canoas, detrás de una ballena. No buscaban tierra: buscaban a quien cantaba.'],
+  ['i', 'El trato', 'Ella les enseñó dónde había peces y dónde había rocas. Ellos prometieron contestarle siempre.'],
+  ['j', 'Siete voces', 'Fundieron siete campanas, una por cada nota de su canción. Dos las pusieron en el agua, para que las oyera desde lejos.'],
+  ['k', 'Puertas sin muros', 'Levantaron puertas y ningún muro, para que entraran la luna y la marea. El templo no era para rezar. Era para escuchar.'],
+  ['o', 'El turno del mar', 'La luna subía y bajaba el mar sin que nadie la atara. Cuando el agua tapaba estas campanas, ellos callaban: le tocaba cantar a ella.'],
+  ['m', 'El que se quedó', 'Un invierno, los demás se marcharon. Uno se quedó para contestar, y encendió un fuego en la roca más alta. Así empezó el faro.'],
+  ['n', 'Los que vendrán', 'Cuando uno se va, el mar trae a otro. Siempre hay siete voces y alguien que las despierta.'],
+];   // la «l» no se usa: ya es el faro
+const carvings = {
+  lit: new Float32Array(8), at: [], look: 0, show: 0, mesh: null, floor: null,
+  got: i => story.has.includes(CARVED[i][0]),
+  get n() { return CARVED.filter((_, i) => this.got(i)).length; },
+  /** Trazos sencillos, como cortados con cincel. En verde lo antiguo y en rojo la octava figura. */
+  art(w, h) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = '#0f0'; g.lineWidth = 11;
+    const path = (...p) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }, arc = (x, y, r, a = 0, b = 6.2832) => { g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); }, at = (x, y, s, r, f) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
+    return {
+      c, g, path, arc, at,
+      man: (x, y, s = 1, r = 0, up = 0) => at(x, y, s, r, () => { g.beginPath(); g.arc(0, -66, 10, 0, 7); g.fill(); path([0, -52], [0, -24], [-12, 0]); path([0, -24], [12, 0]); path([-20, up ? -66 : -30], [0, -46], [20, up > 1 || !up ? -30 : -66]); }),
+      whale: (x, y, s = 1, r = 0) => at(x, y, s, r, () => { g.beginPath(); g.moveTo(-92, 4); g.bezierCurveTo(-80, -42, -10, -44, 40, -12); g.quadraticCurveTo(66, 2, 88, -8); g.moveTo(-92, 4); g.bezierCurveTo(-70, 34, 0, 30, 44, 6); g.quadraticCurveTo(66, 0, 88, -8); g.moveTo(88, -8); g.quadraticCurveTo(92, -28, 112, -34); g.moveTo(88, -8); g.quadraticCurveTo(104, 0, 118, 10); g.moveTo(-34, 22); g.quadraticCurveTo(-22, 44, -2, 48); g.stroke(); g.beginPath(); g.arc(-62, -4, 5, 0, 7); g.fill(); path([-88, 8], [-56, 14], [-30, 10]); }),
+      boat: (x, y, s = 1) => at(x, y, s, 0, () => { g.beginPath(); g.moveTo(-54, -18); g.quadraticCurveTo(0, 26, 54, -18); g.stroke(); path([-46, -8], [46, -8]); }),
+      sea: (x0, x1, y) => { g.beginPath(); for (let x = x0; x <= x1; x += 4) { const q = y + Math.sin(x * .13) * 6; x === x0 ? g.moveTo(x, q) : g.lineTo(x, q); } g.stroke(); },
+      bell: (x, y, s = 1, r = 0) => at(x, y, s, r, () => { g.beginPath(); g.moveTo(-22, 24); g.quadraticCurveTo(-12, 12, -12, -8); g.quadraticCurveTo(-10, -24, 0, -24); g.quadraticCurveTo(10, -24, 12, -8); g.quadraticCurveTo(12, 12, 22, 24); g.closePath(); g.stroke(); g.beginPath(); g.arc(0, 32, 5, 0, 7); g.fill(); }),
+      gate: (x, y) => { path([x - 26, y], [x - 26, y - 70]); path([x + 26, y], [x + 26, y - 70]); path([x - 38, y - 76], [x + 38, y - 76]); },
+      tex() { const t = new THREE.DataTexture(new Uint8Array(g.getImageData(0, 0, w, h).data.buffer), w, h, THREE.RGBAFormat); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = LOW ? 2 : 8; t.needsUpdate = true; return t; },
+    };
+  },
+  build() {
+    const A = this.art(1024, 1024), { g, arc, path, man, whale, boat, sea, bell, gate } = A, row = [
+      () => { sea(30, 994, 114); for (const x of [120, 300, 480]) { boat(x, 88, 1.25); man(x, 84, .85, 0, 1); } whale(790, 58, 1.4); },
+      () => { sea(440, 994, 114); path([30, 116], [400, 116]); for (const x of [80, 180]) man(x, 112, 1.3, 0, 1); for (let i = 1; i < 4; i++) arc(270, 60, 30 * i, -.7, .7); whale(620, 58, 1.4); for (const x of [860, 950]) A.at(x, 44 + (x % 7) * 6, 1, 0, () => { g.beginPath(); g.ellipse(0, 0, 26, 12, 0, 0, 7); g.moveTo(26, 0); g.lineTo(42, -14); g.lineTo(42, 14); g.closePath(); g.stroke(); }); },
+      () => { for (let i = 0; i < 7; i++) bell(100 + i * 137, i === 2 || i === 4 ? 74 : 50, 1.45); sea(300, 450, 60); sea(574, 724, 60); },
+      () => { for (const x of [130, 330, 694, 894]) { path([x - 52, 118], [x - 52, 26]); path([x + 52, 118], [x + 52, 26]); path([x - 74, 16], [x + 74, 16]); bell(x, 58, 1.1); } man(512, 118, 1.1, 0, 1); arc(512, 22, 13); for (const x of [230, 794]) man(x, 118, .9, 0, 1); },
+      () => { arc(512, 44, 34); arc(290, 54, 26, .8, 5.4); arc(734, 54, 26, 3.9, 8.6); sea(30, 994, 96); sea(30, 994, 118); bell(110, 52, 1.3); bell(914, 52, 1.3); },
+      () => { sea(30, 420, 114); for (const x of [100, 300]) { boat(x, 88, 1.25); man(x, 84, .8); } path([500, 120], [650, 74], [840, 74], [990, 120]); man(690, 70, .95, 0, 1); g.beginPath(); g.moveTo(776, 70); g.quadraticCurveTo(752, 40, 782, 8); g.quadraticCurveTo(816, 42, 800, 70); g.closePath(); g.stroke(); for (const a of [-.5, 0, .5]) path([830 + Math.cos(a) * 10, 34 + Math.sin(a) * 10], [830 + Math.cos(a) * 80, 34 + Math.sin(a) * 60]); },
+      () => { path([30, 120], [994, 120]); for (let i = 0; i < 7; i++) man(80 + i * 112, 114, .85 + i * .08, 0, i === 6 ? 1 : 0); arc(914, 58, 24); for (let i = 0; i < 8; i++) path([914 + Math.cos(i * .785) * 38, 58 + Math.sin(i * .785) * 38], [914 + Math.cos(i * .785) * 54, 58 + Math.sin(i * .785) * 54]); },
+    ]; row.forEach((f, i) => { g.save(); g.translate(0, i * 128); f(); g.restore(); });
+    const quad = (geo, m, i, uv) => { const q = geo.attributes.uv, n = q.count, U2 = new Float32Array(n * 3); for (let k = 0; k < n; k++) { const [a, b] = uv(q.getX(k), q.getY(k)); U2.set([a, b, i], k * 3); } prep(geo, m); geo.setAttribute('aU', new THREE.BufferAttribute(U2, 3)); return geo; };
+    const vs = `attribute vec3 aU;varying vec3 vU;varying vec3 vW;void main(){vU=aU;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+      fs = `uniform sampler2D uArt;uniform float uLit[8];uniform float uShow;varying vec3 vU,vW;void main(){vec2 t=texture2D(uArt,vU.xy).rg;float h=hash1(floor(gl_FragCoord.xy)+fract(uTime)*13.);int k=int(vU.z+.5);float l=0.;for(int i=0;i<8;i++)if(i==k)l=uLit[i];
+        float s=t.g;if(k==7){float r=length(vU.xy-.5)*2.;s=max(t.g*smoothstep(r-.12,r,uShow*1.5),t.r*smoothstep(1.,1.5,uShow*1.5));}
+        if(s<(k==7?.32:.2)+.3*h)discard;float w=.8+.2*sin(uTime*1.3+vW.x*1.7+vW.z*1.3);vec3 c=mix(vec3(.16,.85,.70),vec3(1.7,.95,.32),step(t.g,t.r));gl_FragColor=vec4(vec3(.012,.016,.018)*(.4+uMoonCol)+c*l*w*(k==7?1.:1.9),1.);}`;
+    const P = bells.map(b => { const a = Math.atan2(b.pos.x, b.pos.z), y = b.mouth + 1.2 * b.len + .28, x = b.pos.x - Math.sin(a) * .585, z = b.pos.z - Math.cos(a) * .585; this.at[b.idx] = { p: V3(x, y, z), nx: -Math.sin(a), nz: -Math.cos(a) }; return quad(new THREE.PlaneGeometry(3.9, .53), mat4(x, y, z, a + Math.PI), b.idx, (u, v) => [u, (b.idx + 1 - v) / 8]); });
+    const mk = t => shader(vs, fs, { uArt: { value: t }, uLit: { value: this.lit }, uShow: this.uShow = this.uShow || { value: 0 } });
+    this.mesh = new THREE.Mesh(merge(P), mk(A.tex())); scene.add(this.mesh);
+    // Suelo: la ballena da la vuelta al pedestal y ocho figuras la rodean
+    const F = this.art(1024, 1024), f = F.g, ring = (n, r, fn, o = 0) => { for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + o; F.at(512 + Math.sin(a) * r, 512 - Math.cos(a) * r, 1, a, () => fn(i)); } }; f.lineWidth = 7;
+    f.beginPath(); for (let i = 0; i <= 360; i++) { const a = i / 360 * 6.2832, r = 300 + Math.sin(a * 24) * 9; f[i ? 'lineTo' : 'moveTo'](512 + Math.sin(a) * r, 512 - Math.cos(a) * r); } f.stroke();
+    ring(3, 212, () => F.whale(0, 0, 1.12, 0), .5);
+    ring(8, 368, i => { if (i === 4) { f.strokeStyle = f.fillStyle = '#f00'; } F.man(0, -26, 1.12, Math.PI, 1); if (i === 4) { f.beginPath(); f.arc(-24, 62, 12, 0, 7); f.fill(); } f.strokeStyle = f.fillStyle = '#0f0'; });
+    ring(8, 392, i => F.at(0, 0, .8, 0, () => { f.beginPath(); f.arc(0, 0, 9, 0, 7); f.fill(); }), Math.PI / 8);
+    this.floor = new THREE.Mesh(quad(new THREE.PlaneGeometry(14.8, 14.8).rotateX(-Math.PI / 2), mat4(0, DAIS_Y + .035, 0), 7, (u, v) => [u, 1 - v]), mk(F.tex())); this.floor.visible = false; scene.add(this.floor);
+  },
+  wake(i) { this.lit[i] = Math.max(this.lit[i], 1.6); if (this.show > .5) this.lit[7] = 1.5; },
+  update(dt) {
+    const c = camera.position, n = this.n, calm = !story.busy && !duet.on && !concert.on && (song.done || song.state === 'off') && (mode === 'walk' || mode === 'choir') && !pause.on;
+    let aim = -1; const F = camera.getWorldDirection(_hv);
+    for (let i = 0; i < 7; i++) {
+      const rest = this.got(i) ? .2 : 0; this.lit[i] = rest + (this.lit[i] - rest) * Math.exp(-dt * .13); if (this.lit[i] < .35 || this.got(i)) continue;
+      const q = this.at[i], x = q.p.x - c.x, y = q.p.y - c.y, z = q.p.z - c.z, l = Math.hypot(x, y, z), see = (x * F.x + y * F.y + z * F.z) / l; if (x * q.nx + z * q.nz > -.6 || see < .8) continue;   // solo desde dentro del templo, que es donde están tallados
+      if (l < 7.5 && see > .9) aim = i; else if (calm && l < 20) hint('carve', 'Sobre la campana se ha encendido un grabado. Acércate a mirarlo antes de que se apague.', 6000);
+    }
+    this.look = aim >= 0 && calm ? this.look + dt : 0;
+    if (this.look > .9) { this.look = 0; story.give(CARVED[aim][0]); this.lit[aim] = 2; snd.star(aim); const k = this.n; story.tell([CARVED[aim][2], 8000], ...(k === 1 ? [['Hay un grabado sobre cada campana. El diario los guarda.', 5000]] : k === 7 ? [['Siete grabados. Algo despierta en el suelo del templo.', 5500]] : [])); }
+    const near = Math.hypot(c.x, c.z) < 60; if (n === 7 && (this.show > 0 || (Math.hypot(player.p.x, player.p.z) < 9 && !story.busy) || story.has.includes('Y'))) { if (!this.show && !story.has.includes('Y')) snd.chime(); this.show = Math.min(1, this.show + dt / 7); } else if (n < 7) this.show = 0;
+    const m = story.has.includes('Y') ? .42 : .9; this.lit[7] = this.show ? m + (this.lit[7] - m) * Math.exp(-dt * .25) : 0; this.uShow.value = this.show; this.floor.visible = this.show > 0 && near; this.mesh.visible = near;
+    if (this.show >= 1 && calm && !story.has.includes('Y') && Math.hypot(player.p.x, player.p.z) < 12) { story.give('Y'); story.tell(['Ocho figuras en círculo, alrededor de la ballena. Siete llevan siglos ahí.', 7000], ['La octava acaba de aparecer. Lleva una cuenta de vidrio en la mano. Eres tú.', 8000]); }
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    8c. La historia: cada poder tiene un porqué, un momento y un uso
    ══════════════════════════════════════════════════════════════════════
-   Flags guardados: B, C, D, E = páginas del bake-kujira (5b6-ghost.js), 1–7 y Z = bitácora y vuelta del farero (5b7-log.js), a = astrolabio tocado (luna), l = faro encendido, f = figura de la ballena trazada, w = la ballena ha vuelto.
+   Flags guardados: B, C, D, E = páginas del bake-kujira (5b6-ghost.js), 1–7 y Z = bitácora y vuelta del farero (5b7-log.js), h, i, j, k, o, m, n e Y = grabados del templo (5b8-carve.js), a = astrolabio tocado (luna), l = faro encendido, f = figura de la ballena trazada, w = la ballena ha vuelto.
    La llave (cofre) y la brújula son tesoros, así que ya se guardan con ellos. Acabada la melodía, todo queda libre. */
 const TALES = [
   'Los barcos seguían a la ballena. Donde ella cantaba, había paso.',
@@ -8044,6 +8119,8 @@ const story = {
       li(this.free, 'Modo libre', this.free ? 'Has cantado con ella. Todo te obedece, desde cualquier sitio.' : 'Se abre al terminar la melodía de la ballena.')]));
     const log = ul(PAGES.map(([a, b, no], i) => li(bottles.got(i), bottles.got(i) ? a : '…', bottles.got(i) ? b : no))); part(`La bitácora del farero: ${bottles.n} de 7`, log);
     if (bottles.n === 7) part('La última página', el('p', this.has.includes('Z') ? 'Está en blanco. No hace falta escribirla: hay un farol en el mar, rodeando la isla. Las campanas sonaron, él las oyó, y ya no tiene prisa. Conoce el camino.' : `Está en blanco. Él dijo que volvería al oír las campanas. ${!this.free ? 'Falta que la ballena vuelva a cantar.' : ghost.known < 4 ? 'Falta conocer a quien siguió aquella noche, en la tormenta.' : 'Falta que el faro lo guíe en una noche en calma.'}`));
+    const cut = carvings.n; part(cut ? `Los grabados del templo: ${cut} de 7` : '¿Quién levantó el templo?', cut ? ul(CARVED.map(([, a, b], i) => li(carvings.got(i), carvings.got(i) ? a : '…', carvings.got(i) ? b : `Sobre la campana ${['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima'][i]}. Hazla sonar y acércate por dentro del templo.`))) : el('p', 'Nadie lo sabe. Pero hay marcas en la piedra, encima de cada campana, y dicen que el sonido las despierta.'));
+    if (cut === 7) part('El círculo', el('p', this.has.includes('Y') ? 'Siete figuras talladas hace siglos y una que acaba de aparecer, con una cuenta de vidrio en la mano. El templo ya sabe quién contesta ahora.' : 'Los siete grabados están despiertos. Falta verlos desde el centro del templo.'));
     const seen = this.has.includes('B'), bk = seen ? ul(BONES.map(([k, a, b, no]) => li(this.has.includes(k), this.has.includes(k) ? a : '…', this.has.includes(k) ? b : no))) : el('p', 'Los pescadores no salen en las noches de tormenta. Dicen que algo blanco ronda la costa.');
     part(seen ? `Bake-kujira: ${ghost.known} de 4` : 'Lo que se cuenta en el puerto', bk);
     part(`Lo que cuentan los tesoros: ${hunt.n} de 8`, hunt.n ? ul(relics.filter(r => r.got).map(r => li(true, r.name, TALES[r.i]))) : el('p', 'Todavía ninguno. Están en el fondo del mar.'));
@@ -8576,7 +8653,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":246,"nuevo":["La bitácora del farero: siete páginas suyas, metidas en botellas y repartidas por la isla. Cuentan cómo llegó, qué pasó con el último barco y por qué se fue. El diario da una pista de cada una.","Un final para quien descubra toda la historia: la bitácora, el bake-kujira y la canción de la ballena."]}], mine: +'246', ingame: false,
+  list: [{"v":247,"nuevo":["Los grabados del templo: hay una escena tallada en la piedra sobre cada campana. Se enciende al hacerla sonar y, si te acercas, cuenta quién levantó el templo y para qué.","Con los siete grabados, algo aparece en el suelo del templo."]}], mine: +'247', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8599,7 +8676,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'246', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'247', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8791,7 +8868,7 @@ function autofocus(dt) {
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); breeze.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
   phys = Math.min(phys + dt, .05); while (phys >= H) { stepWorld(H); phys -= H; } for (const b of bodies) b.sync(phys / H);
-  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); bottles.update(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
+  updateBells(dt); song.update(dt); duet.update(dt); updateAstrolabe(dt); updateLight(dt); updateWhale(dt); ghost.update(dt); updateLamps(dt); updateHome(dt); bottles.update(dt); carvings.update(dt); blaze.update(dt); shards.update(dt); autumn.update(dt); updateLife(dt); hunt.update(dt); lungs.update(dt); beads.update(dt); story.update(dt); if (Math.random() < dt * 1.2) ripple(rnd(-26, 26), rnd(-26, 26), rnd(.3, .6), .05); // peces y gotas
   autofocus(dt); snd.update(time);
 }
 function frame(ms) {
@@ -8809,7 +8886,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); bottles.build(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
+  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -8819,7 +8896,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge };   // para curiosos en la consola
+window.MAREA = { carvings, bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge };   // para curiosos en la consola
 
 </script>
 </body>
