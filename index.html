@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.63<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.64<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -429,7 +429,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
     <label id="sensw">Sensibilidad del ratón<input id="sens" type="range" min=".2" max="2.5" step=".1" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
-    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="pExit">Volver a la portada</button></div>
+    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="pExit">Menú principal</button></div>
     <button class="btn" id="pCheck" aria-live="polite" hidden>Buscar actualizaciones</button>
     <button class="btn" id="pQuit" aria-live="polite" hidden>Salir</button>
   </div>
@@ -490,13 +490,13 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
       <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. <span class="pc">Pulsa <kbd>F</kbd> o</span><span class="tc">Toca</span> «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden<span class="pc"> (también con las teclas <kbd>1</kbd> a <kbd>7</kbd>)</span>. Para oírla otra vez, <span class="pc">pulsa <kbd>Espacio</kbd> o</span><span class="tc">toca</span> «Escuchar otra vez». Para volver a caminar, <span class="pc">pulsa <kbd>C</kbd> o muévete</span><span class="tc">toca «Volver a caminar» o usa el mando</span>.</dd>
       <dt>Escribir en el cielo</dt><dd>Hace falta la brújula sin norte. Mantén <span class="pc">el clic</span><span class="tc">el dedo</span> en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
-      <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
+      <dt>Instalar</dt><dd>Usa el botón Instalar del menú principal o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Cuentas de vidrio</dt><dd>Llevas siete. Las que lanzas quedan flotando: pasa cerca para recogerlas. Si te quedas sin ninguna, la marea te trae una.</dd>
-      <dt>Niveles de ayuda</dt><dd>En la portada y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
+      <dt>Niveles de ayuda</dt><dd>En el menú principal y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.63</p><!--Versión 263<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.64</p><!--Versión 264<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -9376,7 +9376,7 @@ const duet = {
     this.scale ||= [...bells].sort((a, b) => a.freq - b.freq); this.seq = S.map((d, i) => ({ b: this.scale[d], d: D[i] }));
   },
   open(over) {
-    const d = $('free'); if (d.open) return; lock.free(); $('freet').textContent = over ? 'La ballena se despide' : 'Canto libre'; $('freem').textContent = over || 'Escucha a la ballena y repite su melodía.'; $('freego').textContent = over ? 'Otra vez' : 'Empezar'; $('freex').textContent = over ? 'Volver a la portada' : 'Cerrar';
+    const d = $('free'); if (d.open) return; lock.free(); $('freet').textContent = over ? 'La ballena se despide' : 'Canto libre'; $('freem').textContent = over || 'Escucha a la ballena y repite su melodía.'; $('freego').textContent = over ? 'Otra vez' : 'Empezar'; $('freex').textContent = over ? 'Menú principal' : 'Cerrar';
     d.classList.toggle('side', mode === 'intro'); this.paint(); d.showModal(); (over ? $('freego') : $('freel').children[this.lv]).focus({ preventScroll: true });
   },
   /** Lo que cambia en cada nivel, leído de la tabla. */
@@ -9567,7 +9567,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=263').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=264').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9776,7 +9776,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":263,"mejorado":["Final del farero: al bajar de la barca mueve las piernas de forma natural. Carga el peso en un pie, despega el talón del otro, pasa la borda sin prisa y pisa con el talón.","La barca se inclina cuando apoya el peso en el borde y se mece al quedarse vacía."]}], mine: +'263', ingame: false,
+  list: [{"v":264,"mejorado":["El botón «Volver a la portada» ahora se llama «Menú principal», en la pausa, en Canto libre y en la Ayuda."]}], mine: +'264', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9799,7 +9799,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'263', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'264', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
