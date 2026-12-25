@@ -325,8 +325,8 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
-  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.58<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.59<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -397,7 +397,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <section id="cineend" aria-labelledby="cineh" hidden><h2 id="cineh">MAREA</h2><p>El farero ha vuelto a casa.</p><div id="cinel"></div><p>Gracias por jugar.</p><button class="btn go" id="cinego" style="margin-top:14px">Seguir en la isla</button></section>
 </div>
 <aside id="dev" aria-labelledby="devt" hidden>
-  <div id="devtop"><h2 id="devt" tabindex="-1">Desarrollador</h2><button class="btn" id="devx">Cerrar</button></div>
+  <div id="devtop"><h2 id="devt" tabindex="-1">Desarrollador</h2><button class="btn" id="devx">Cerrar <kbd class="pc">F2</kbd></button></div>
   <div id="devb">
     <p>Partida de prueba. Tu avance de verdad está apartado y vuelve al salir.</p>
     <h3>Historia</h3><div class="chips" id="devstage"></div>
@@ -429,7 +429,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
     <label id="sensw">Sensibilidad del ratón<input id="sens" type="range" min=".2" max="2.5" step=".1" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
-    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pDev" hidden>Desarrollador</button><button class="btn" id="pExit">Volver a la portada</button></div>
+    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="pExit">Volver a la portada</button></div>
     <button class="btn" id="pCheck" aria-live="polite" hidden>Buscar actualizaciones</button>
     <button class="btn" id="pQuit" aria-live="polite" hidden>Salir</button>
   </div>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.58</p><!--Versión 258<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.59</p><!--Versión 259<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5117,15 +5117,16 @@ ${LEAN && !LITE ? `    if(P.y<uTide&&cameraPosition.y>uTide)P.xz+=(texture2D(tN,
     c=mix(c,vec3(.12,.15,.08),smoothstep(1.6,-.4,P.y+a.r)*.7);
     diffuseColor.rgb=c;rough=.74-.12*b.r;bump=g1*.5+g2*.7;porous=.7;`,
   keeper: `
-    float k=floor(vM+.5),cl=step(k,.5),me=step(2.5,k)*step(k,3.5),hr=step(1.5,k)*step(k,2.5),bt=step(4.5,k)*step(k,5.5),ey=step(5.5,k)*step(k,6.5),kn=step(6.5,k),sk=step(.5,k)*step(k,1.5);vec3 g3;w=pow(abs(normalize(vNl)),vec3(4.));w/=w.x+w.y+w.z;
+    float k=floor(vM+.5),cl=step(k,.5),me=step(2.5,k)*step(k,3.5),hr=step(1.5,k)*step(k,2.5),bt=step(4.5,k)*step(k,5.5),ey=step(5.5,k)*step(k,6.5),kn=step(6.5,k)*step(k,7.5),cv=step(7.5,k)*step(k,8.5),sk=step(.5,k)*step(k,1.5);vec3 g3;w=pow(abs(normalize(vNl)),vec3(4.));w/=w.x+w.y+w.z;
     vec4 a=triN(vO,w,1.1,g1),b=triN(vO,w,4.3,g2),d=triN(vO,w,13.,g3);
     vec3 c=vT*mix(1.,(.84+.30*a.r)*(.90+.20*b.r),1.-ey);c=mix(c,vT*vec3(1.45,1.4,1.3),cl*smoothstep(.62,.86,d.r*.45+b.b*.6)*.35);c*=1.-cl*.30*smoothstep(.62,.30,a.b);   // hule gastado, con mugre en lo hondo
     {vec2 q=vec2(abs(vO.x)-.050,vO.y-.099);float l=length(q),h=atan(q.y,q.x);c*=1.-sk*step(0.,vO.z)*.34*pow(.5+.5*cos(h*8.),5.)*smoothstep(.003,.010,l)*smoothstep(.027,.013,l)*smoothstep(-.002,.004,q.x);}   // patas de gallo
     c*=mix(1.,.62+.38*smoothstep(-.7,.5,sin(atan(vO.x,vO.z)*70.)+.5*sin(vO.y*420.)),kn);
+    c*=mix(1.,.74+.46*d.r,cv);
     float st=.5+.5*sin(atan(vO.x,vO.z)*46.+vO.y*30.+b.r*9.);c*=mix(1.,.74+.42*st,hr);
     if(k>3.5&&k<4.5){c=vec3(.2);emi+=vec3(1.,.56,.20)*5.;}
-    diffuseColor.rgb=c;metal=me*.75;rough=cl>.5?.40+.26*b.r:me>.5?.38:bt>.5?.36:ey>.5?.07:hr>.5?.74:kn>.5?.95:.52+.10*d.r;porous=0.;
-    bump=((g1*.15+g2*.13)*cl+g3*(.07*cl+.10+.20*hr+.5*kn+.10*sk)+g2*.10*(1.-cl))*(1.-ey);bump=vR*bump;emi+=c*uMoonCol*pow(1.-max(dot(Nw,V),0.),3.)*.35;`,
+    diffuseColor.rgb=c;metal=me*.75;rough=cl>.5?.40+.26*b.r:me>.5?.38:bt>.5?.36:ey>.5?.07:hr>.5?.74:kn+cv>.5?.95:.52+.10*d.r;porous=0.;
+    bump=((g1*.15+g2*.13)*cl+g3*(.07*cl+.10+.20*hr+.5*kn+.10*sk+.16*cv)+g2*.10*(1.-cl))*(1.-ey);bump=vR*bump;emi+=c*uMoonCol*pow(1.-max(dot(Nw,V),0.),3.)*.35;`,
   grass: `
     vec3 c=mix(vec3(.018,.034,.014),mix(vec3(.10,.17,.055),vec3(.26,.235,.095),vLeaf.y),vLeaf.x);
     diffuseColor.rgb=c;rough=.66;porous=0.;Nw=normalize(vec3(Nw.x*.6,1.,Nw.z*.6));
@@ -7607,7 +7608,7 @@ const hunt = {
   update(dt) {
     U.uGift.value += ((this.n === 8 ? 1 : 0) - U.uGift.value) * (1 - Math.exp(-dt * .8)); const time = U.uTime.value, under = U.uUnder.value > .5, eye = camera.position; let best = 1e9, near = null;
     for (const r of relics) {
-      r.t = Math.max(0, r.t - dt * 1.3); const fly = r.got && r.t > 0, at = r.got && !fly ? r.home : r.sea, m = r.mesh; r.pos.copy(at); m.position.copy(at); if (fly) m.position.y += (1 - r.t) * 1.4; m.rotation.set(0, fly ? time * 9 : r.got ? r.yaw : r.i, r.got ? 0 : .22); if (r.set !== r.got) { r.set = r.got; r.solid.p.set(r.home.x, r.got ? r.home.y + r.mid : -90, r.home.z); rewall(r.solid, r.got ? r.home.x : 900, r.got ? r.home.z : 900); } m.scale.setScalar(fly ? r.t : 1);
+      r.t = Math.max(0, r.t - dt * 1.3); const fly = r.got && r.t > 0, at = r.got && !fly ? r.home : r.sea, m = r.mesh; r.pos.copy(at); m.position.copy(at); const up = 1 - r.t; if (fly) m.position.y += smooth(0, .7, up) * .9 + up ** 3 * .7; m.rotation.set(0, fly ? r.i + up * up * 8 : r.got ? r.yaw : r.i, r.got && !fly ? 0 : fly ? .22 * (1 - smooth(0, .4, up)) : .22); if (r.set !== r.got) { r.set = r.got; r.solid.p.set(r.home.x, r.got ? r.home.y + r.mid : -90, r.home.z); rewall(r.solid, r.got ? r.home.x : 900, r.got ? r.home.z : 900); } m.scale.setScalar(fly ? 1 - smooth(.5, 1, up) : 1);
       m.visible = r.got || !LOW || under; if (!r.got) { const d = eye.distanceTo(r.sea); if (d < best) { best = d; near = r; } }
     }
     this.near = near; const mark = relics.find(r => story.marked(r)), key = mark ? mark.i : -1; if (key !== this.key) { this.key = key; this.draw(); }
@@ -8172,18 +8173,18 @@ const _bq = new THREE.Quaternion();
    ══════════════════════════════════════════════════════════════════════
    Con su farol en el mar (Z de story.has), esperarlo en la orilla de la barca abre la escena. R = ya ha vuelto: se queda en el banco,
    con sitio al lado, y se puede hablar con él. La escena va en un solo reloj (this.t) y cada toma sale de él, así que saltarla no deja nada a medias. */
-const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 31, bench: 49, end: 65, stay: 88 };
+const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 31, near: 38.8, home: 43.2, walk: 47.4, bench: 53, end: 69, stay: 92 };
 const SAID = ['«Siéntate. Desde aquí se la ve pasar.»', '«Dejé la barca para quien viniera después. Me alegro de que fueras tú.»', '«La luna está mejor suelta. Pero el mar te hace caso, y eso no se olvida.»', '«Creía que un faro guiaba a los barcos. También me guio a mí.»', '«Siete notas, siete campanas. Ella nunca las ha olvidado.»', '«La blanca del islote no busca pelea. Solo quiere que alguien la recuerde.»'];
-const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.4, 48.4, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [53, 60, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
+const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.5, 48.3, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [57, 64, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
 const ending = {
   on: false, t: 0, gone: 0, n: 0, him: null, you: null, boat: null, solid: null, cask: null, spot: V3(38.5, 0, 3.5), say: '', mark: 0, foot: 0, rang: 0, _p: V3(), _q: V3(), _d: V3(),
   get home() { return story.has.includes('R'); },
   /** Una figura hecha de piezas que se mueven: cuerpo, cabeza, mandíbula, párpados, faldón, botas y brazos con codo.
-      aT: color; aM: 0 hule, 1 piel, 2 pelo, 3 metal, 4 llama, 5 goma, 6 ojo, 7 lana. */
+      aT: color; aM: 0 hule, 1 piel, 2 pelo, 3 metal, 4 llama, 5 goma, 6 ojo, 7 lana, 8 paño, 9 piel joven. hood: el protagonista. */
   figure(coat, trim, hood) {
     const S = LEAN ? 10 : TOP ? 20 : 28, D = LEAN ? .42 : TOP ? .75 : .95, o = new THREE.Group(), mt = this.mat ||= makePbr('keeper', { side: THREE.DoubleSide }), hash = i => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); }, G = (x, s) => Math.exp(-x * x / (s * s)), tint = (c, k) => c.map(q => q * k), n_ = k => Math.max(3, Math.round(k * D));
     /** c: un color o una función del punto (antes de colocarlo). */
-    const paint = (g, c, k, m) => { const p = g.attributes.position, n = p.count, T = new Float32Array(n * 3), K = new Float32Array(n).fill(k), v = V3(); for (let i = 0; i < n; i++) T.set(typeof c === 'function' ? c(v.fromBufferAttribute(p, i), i) : c, i * 3); prep(g, m); g.setAttribute('aT', new THREE.BufferAttribute(T, 3)); g.setAttribute('aM', new THREE.BufferAttribute(K, 1)); return g; };
+    const paint = (g, c, k, m) => { if (hood) k = k === 0 ? 8 : k === 1 ? 9 : k; const p = g.attributes.position, n = p.count, T = new Float32Array(n * 3), K = new Float32Array(n).fill(k), v = V3(); for (let i = 0; i < n; i++) T.set(typeof c === 'function' ? c(v.fromBufferAttribute(p, i), i) : c, i * 3); prep(g, m); g.setAttribute('aT', new THREE.BufferAttribute(T, 3)); g.setAttribute('aM', new THREE.BufferAttribute(K, 1)); return g; };
     const ball = (r, a = S, b = S * .7 | 0) => new THREE.SphereGeometry(r, a, b), rod = (a, b, h, n = S * .6 | 0) => new THREE.CylinderGeometry(a, b, h, n), ring = (r, w, a = S, b = LEAN ? 5 : 7) => new THREE.TorusGeometry(r, w, b, a);
     const bend = (g, f) => { const p = g.attributes.position, v = V3(); for (let i = 0; i < p.count; i++) { f(v.fromBufferAttribute(p, i)); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; };
     const part = (L, at, up = o) => { const m = new THREE.Mesh(merge(L), mt); m.castShadow = m.receiveShadow = true; m.position.set(...at); up.add(m); return m; };
@@ -8200,7 +8201,7 @@ const ending = {
       const c = new THREE.CatmullRomCurve3(pts), n = pts.length * 2 - 1 - (LEAN ? 1 : 0), t = V3(), b = V3(), q = V3(), a = V3();
       return wrap((u, v, p) => { c.getPoint(v, q); c.getTangent(v, t); b.crossVectors(t, out).normalize(); a.crossVectors(b, t).normalize(); const w = u * Math.PI * 2, r = rad(v); p.copy(q).addScaledVector(b, Math.cos(w) * r).addScaledVector(a, Math.sin(w) * r * flat); }, sides, n);
     };
-    const skin = [.47, .30, .215], hair = [.60, .58, .54], boot = [.040, .036, .034], brass = [.62, .47, .22], TAU = Math.PI * 2;
+    const skin = hood ? [.50, .325, .235] : [.47, .30, .215], hair = hood ? [.105, .062, .036] : [.60, .58, .54], cream = [.46, .40, .31], wood = [.34, .19, .085], boot = [.040, .036, .034], brass = [.62, .47, .22], TAU = Math.PI * 2;
     // ── Tronco: abrigo de hule con esclavina, solapa, botones y cinturón
     const top = new THREE.Group(); top.position.y = .95; o.add(top);
     const bodyR = curve([[.085, .53], [.165, .487], [.222, .40], [.231, .29], [.219, .16], [.199, .04], [.203, -.05]]), BY = y => clamp((.53 - y) / .58);
@@ -8209,75 +8210,106 @@ const ending = {
     const lay = (g, f, a0, y0, r) => bend(g, v => f(a0 + v.x / r, y0 + v.y, v.z, v));
     const capeR = curve([[.088, .545], [.17, .487], [.243, .375], [.262, .27], [.266, .232]]);
     const cape = (u, v, p) => { const a = u * TAU + Math.PI, w = v > .9 ? (v - .9) / .1 : 0, q = capeR(Math.min(1, v / .9)), k = clamp((.45 - q.y) * 4), r = (q.x - w * .012) * (1 + .030 * k * Math.sin(a * 7 + .8) + .012 * k * Math.sin(a * 17)); p.set(Math.sin(a) * r, q.y + (w ? .006 * Math.sin(w * 3) : 0) - .018 * k * Math.cos(a) ** 2 * Math.sign(Math.cos(a)), Math.cos(a) * r * .84); p.x += Math.sign(p.x) * .046 * Math.sin(a) ** 4 * smooth(.50, .40, q.y); };
+    /** Botón de madera con su presilla de cordón. */
+    const toggle = (q, a, rx = 0) => [paint(rod(.0065, .0065, .046, 8), wood, 5, mat4(q.x, q.y, q.z + .006, a, rx, Math.PI / 2)), paint(ring(.017, .0024, 14, 5), tint(cream, .8), 7, mat4(q.x, q.y, q.z + .001, a, rx, 0, V3(2.1, .55, 1)))];
+    /** Mochila de lona con manta enrollada y un astrolabio pequeño, las correas y la capucha caída a la espalda. */
+    const pack = () => {
+      const lona = [.215, .150, .080], cuero = [.135, .070, .034], box = (w, h, d, r) => bend(new THREE.BoxGeometry(w, h, d, n_(12), n_(12), n_(7)), v => { const c = V3(clamp(v.x, r - w / 2, w / 2 - r), clamp(v.y, r - h / 2, h / 2 - r), clamp(v.z, r - d / 2, d / 2 - r)), n = v.clone().sub(c), l = n.length(); if (l > 1e-5) v.copy(c).addScaledVector(n, r / l); v.z += (v.z < 0 ? -.014 : 0) * (1 - (2 * v.x / w) ** 2) * (1 - (2 * v.y / h) ** 2); v.x *= 1 + .05 * G(v.y + h * .3, h * .3); }), Z = -.236;
+      return [paint(box(.255, .30, .125, .042), v => tint(lona, .82 + .18 * smooth(-.15, .02, v.y)), 0, mat4(0, .265, Z)), paint(box(.270, .125, .142, .040), tint(lona, 1.16), 0, mat4(0, .372, Z - .003, 0, .05)), paint(box(.150, .105, .048, .020), tint(lona, 1.05), 0, mat4(0, .205, Z - .078)),
+        ...[-1, 1].flatMap(s => [paint(new THREE.BoxGeometry(.020, .165, .006, 1, 4, 1), cuero, 5, mat4(s * .070, .322, Z - .083, 0, .06)), paint(ring(.013, .0028, 10, 4), brass, 3, mat4(s * .070, .268, Z - .090, 0, 0, Math.PI / 4)),
+          paint(tube([V3(s * .080, .455, -.190), V3(s * .092, .520, -.075), V3(s * .098, .500, .055), V3(s * .112, .385, .166), V3(s * .132, .235, .172), V3(s * .185, .110, .095), V3(s * .205, .105, -.030), V3(s * .120, .150, -.190)], () => .0125, LEAN ? 5 : 8, 1, V3(1, 0, 0)), cuero, 5)]),
+        paint(bend(rod(.050, .050, .300, S), v => { const r = 1 + .05 * Math.cos(v.y * 60); v.x *= r; v.z *= r; }), v => tint(Math.abs(Math.abs(v.y) - .085) < .012 ? cuero : [.26, .055, .042], Math.abs(v.y) > .148 ? .6 : 1), 7, mat4(0, .478, Z, 0, 0, Math.PI / 2)),
+        ...[[0, 0], [1.2, .5], [.3, 1.4]].slice(0, LEAN ? 2 : 3).map(([a, b]) => paint(ring(.027, .0024, 18, 5), brass, 3, mat4(.142, .215, Z - .040, a, b))), paint(rod(.0016, .0016, .06, 4), brass, 3, mat4(.142, .270, Z - .040)),
+        paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, w = v * TAU, b = clamp(.5 - .75 * Math.cos(a)), h = lerp(.018, .050, b), R = lerp(.112, .128, b); p.set(Math.sin(a) * (R + h * Math.cos(w)) * 1.06, lerp(.492, .528, b) + h * (.85 + .1 * Math.sin(a * 5)) * Math.sin(w), Math.cos(a) * (R * .92 + h * .8 * Math.cos(w)) - .004); }, S * 2, n_(14)), (v) => tint(coat, .80 + .25 * smooth(.48, .57, v.y)), 0),   // capucha caída
+        paint(tube([V3(.055, .550, -.095), V3(.085, .530, -.160), V3(.120, .440, -.200), V3(.150, .330, -.205), V3(.158, .250, -.190)], v => v > .98 ? .012 : .026, S * .7 | 0, .34, V3(.6, 0, -1)), v => tint(cream, .86 + .2 * smooth(.2, .5, v.y)), 7)];
+    };
     const cut = new THREE.Vector3(), seam = (c, y) => v => tint(c, .72 + .28 * smooth(0, .05, Math.abs(v.y - y)));
     part([
       paint(wrap((u, v, p) => body(u * TAU + Math.PI, .53 - v * .58, 0, p), S * 2, n_(22)), seam(coat, .235), 0),
-      paint(wrap(cape, S * 2, n_(16)), v => tint(coat, .90 - .16 * smooth(.262, .235, v.y)), 0),
-      ...(LEAN ? [] : [paint(wrap((u, v, p) => { cape(u, .80, cut); const w = v * TAU; p.copy(cut).multiplyScalar(1 + .010 * Math.cos(w)); p.y = cut.y + .0028 * Math.sin(w); }, S * 2, 4), tint(coat, .70), 0)]),   // pespunte de la esclavina
-      ...[-1, 1].map(s => paint(bend(new THREE.BoxGeometry(.105, .062, .008, 6, 3, 1), v => { const a = s * (.52 + v.x * 6.6), y = .515 + v.y * 1.05 - Math.abs(a) * .012, r = .112 + (.031 - v.y) * .62; v.set(Math.sin(a) * (r + v.z), y, Math.cos(a) * (r + v.z) * .92 + .008); }), tint(coat, .74), 0)),   // cuello vuelto
+      ...(hood ? [] : [paint(wrap(cape, S * 2, n_(16)), v => tint(coat, .90 - .16 * smooth(.262, .235, v.y)), 0)]),
+      ...(LEAN || hood ? [] : [paint(wrap((u, v, p) => { cape(u, .80, cut); const w = v * TAU; p.copy(cut).multiplyScalar(1 + .010 * Math.cos(w)); p.y = cut.y + .0028 * Math.sin(w); }, S * 2, 4), tint(coat, .70), 0)]),   // pespunte de la esclavina
+      ...(hood ? [] : [-1, 1]).map(s => paint(bend(new THREE.BoxGeometry(.105, .062, .008, 6, 3, 1), v => { const a = s * (.52 + v.x * 6.6), y = .515 + v.y * 1.05 - Math.abs(a) * .012, r = .112 + (.031 - v.y) * .62; v.set(Math.sin(a) * (r + v.z), y, Math.cos(a) * (r + v.z) * .92 + .008); }), tint(coat, .74), 0)),   // cuello vuelto
       paint(lay(new THREE.BoxGeometry(.062, .27, .009, 4, n_(12), 1), body, .13, .105, .2), tint(coat, .88), 0),
-      paint(bend(ring(.205, .018, S * 2), v => { v.z *= 1.25; }), trim, 5, mat4(0, .012, 0, 0, Math.PI / 2, 0, V3(1, .77, 1))),
-      paint(new THREE.TorusGeometry(.026, .0052, 6, 4), brass, 3, mat4(0, .012, .172, 0, 0, Math.PI / 4)), paint(rod(.0035, .0035, .034, 6), brass, 3, mat4(0, .012, .176)),
-      ...[.075, .145, .215].flatMap(y => { body(.24, y, .012, cut); return [paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .24, Math.PI / 2)), paint(ring(.0115, .0022, 12, 5), tint(brass, .8), 3, mat4(cut.x + .001, cut.y, cut.z + .004, .24, 0))]; }),
+      ...(hood ? pack() : [paint(bend(ring(.205, .018, S * 2), v => { v.z *= 1.25; }), trim, 5, mat4(0, .012, 0, 0, Math.PI / 2, 0, V3(1, .77, 1))),
+      paint(new THREE.TorusGeometry(.026, .0052, 6, 4), brass, 3, mat4(0, .012, .172, 0, 0, Math.PI / 4)), paint(rod(.0035, .0035, .034, 6), brass, 3, mat4(0, .012, .176))]),
+      ...(hood ? [.06, .18, .30] : [.075, .145, .215]).flatMap(y => { body(.24, y, .012, cut); return hood ? toggle(cut, .24) : [paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .24, Math.PI / 2)), paint(ring(.0115, .0022, 12, 5), tint(brass, .8), 3, mat4(cut.x + .001, cut.y, cut.z + .004, .24, 0))]; }),
       // Bufanda de lana: dos vueltas y un cabo
-      ...[[.092, .022, .555, .1], [.098, .020, .528, -.12]].map(([r, w, y, k], i) => paint(bend(ring(r, w, S * 1.4 | 0, LEAN ? 6 : 9), v => { const a = Math.atan2(v.y, v.x); v.z += .006 * Math.sin(a * 3 + i); }), hood ? [.10, .10, .11] : [.17, .035, .03], 7, mat4(0, y, .004, 0, Math.PI / 2 + k, 0))),
+      ...(hood ? [[.080, .024, .578, .1], [.094, .026, .545, -.12]] : [[.092, .022, .555, .1], [.098, .020, .528, -.12]]).map(([r, w, y, k], i) => paint(bend(ring(r, w, S * 1.4 | 0, LEAN ? 6 : 9), v => { const a = Math.atan2(v.y, v.x); v.z += .006 * Math.sin(a * 3 + i); }), hood ? cream : [.17, .035, .03], 7, mat4(0, y, .004, 0, Math.PI / 2 + k, 0))),
     ], [0, 0, 0], top);
     // ── Cabeza
+    if (hood) o.scale.set(.90, 1, .93);
     const face = new THREE.Group(); face.position.set(0, .6, .012); top.add(face); let jaw = null, lids = null;
     /** El rostro sale de una sola superficie: cráneo más relieves (x, y, cuánto sale, ancho, alto). */
-    const MARKS = [[.030, .1235, .0085, .024, .0085], [0, .121, .003, .016, .010], [.0335, .101, -.0120, .0160, .0115], [0, .100, .013, .0085, .018], [0, .079, .022, .0105, .016], [0, .066, .0145, .0135, .0105], [.0135, .0625, .0085, .0065, .0070], [.047, .076, .0080, .017, .013], [.030, .050, -.0045, .009, .016], [.052, .050, -.0060, .016, .016], [0, .032, .0070, .026, .015], [0, .0235, -.0050, .020, .0030], [0, .0165, .0045, .016, .0050], [0, -.012, .0110, .021, .014], [.034, .0855, .0028, .013, .0045]];
+    const MARKS = [[.030, .1235, .0085, .024, .0085], [0, .121, .003, .016, .010], [.0335, .101, -.0120, .0160, .0115], [0, .100, .013, .0085, .018], [0, .079, .022, .0105, .016], [0, .066, .0145, .0135, .0105], [.0135, .0625, .0085, .0065, .0070], [.047, .076, .0080, .017, .013], [.030, .050, -.0045, .009, .016], [.052, .050, -.0060, .016, .016], [0, .032, .0070, .026, .015], [0, .0235, -.0050, .020, .0030], [0, .0165, .0045, .016, .0050], [0, -.012, .0110, .021, .014], [.034, .0855, .0028, .013, .0045]].map((m, i) => hood ? [m[0], m[1], m[2] * [.45, .3, .85, .75, .72, .82, .7, .8, .25, .15, .8, .8, 1.25, .6, .3][i], m[3], m[4]] : m);
     const skull = (x, y, z, p) => {
       const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; const j = smooth(.1, -1, y); p.set(x * .083 * (1 - .34 * j), y * .124 + .08, z * (z > 0 ? .092 : .098) * (1 - .22 * j) + .010 * j);
       const f = smooth(.12, .55, z); if (f) { let d = 0; for (const m of MARKS) d += m[2] * (m[0] ? G(p.x - m[0], m[3]) + G(p.x + m[0], m[3]) : G(p.x, m[3])) * G(p.y - m[1], m[4]); p.z += d * f; } return p;
     };
-    const flesh = v => { const r = clamp(G(v.y - .066, .018) * G(v.x, .02) * .9 + G(v.y - .073, .016) * G(Math.abs(v.x) - .047, .018) * .75), d = 1 - .34 * G(v.y - .104, .013) * G(Math.abs(v.x) - .031, .019) - .25 * G(v.y - .052, .008) * G(Math.abs(v.x) - .024, .010); return [lerp(skin[0], .52, r) * d, lerp(skin[1], .235, r) * d, lerp(skin[2], .175, r) * d]; };
-    if (hood) {
-      const hoodie = (u, v, p) => { const a = u * TAU, e = lerp(-1.25, 1.571, v), c = Math.cos(e); p.set(Math.sin(a) * c * .138, Math.sin(e) * .165 + .075, Math.cos(a) * c * .142 - .018); if (p.y > .12) p.z -= (p.y - .12) * .75; const f = clamp(Math.cos(a) * c); p.z -= f ** 6 * .075; const k = 1 + .02 * Math.sin(p.y * 70 + Math.cos(a) * 3) * clamp(.8 - f); p.x *= k; };
-      part([paint(wrap(hoodie, S * 2, n_(26)), v => tint(coat, .92 * (1 - .8 * G(v.x, .06) * G(v.y - .07, .08) * smooth(.02, .07, v.z))), 0)], [0, 0, 0], face);
-    } else {
+    const flesh = v => { let r = clamp(G(v.y - .066, .018) * G(v.x, .02) * .9 + G(v.y - .073, .016) * G(Math.abs(v.x) - .047, .018) * .75); const d = 1 - .34 * G(v.y - .104, .013) * G(Math.abs(v.x) - .031, .019) - .25 * G(v.y - .052, .008) * G(Math.abs(v.x) - .024, .010); const l = hood ? clamp(G(v.y - .0245, .0085) * G(v.x, .021) * 1.15) * step_(v.z) : 0, q = hood ? .55 : 1; r *= q; return [lerp(lerp(skin[0], .52, r) * d, .40, l), lerp(lerp(skin[1], .235, r) * d, .150, l), lerp(lerp(skin[2], .175, r) * d, .125, l)]; }, step_ = z => z > .03 ? 1 : 0;
+    {
       const nu = n_(76), nv = n_(62), H = [], lock = (pts, w, c, fl = .55, out = _hz) => paint(tube(pts, v => w * (v < .25 ? .55 + 1.8 * v : Math.pow(Math.max(0, 1 - (v - .25) / .75), .75) + .03), LEAN ? 4 : 6, fl, out), c, 2), _hz = V3(0, 0, 1), eye = [.0330, .1010, .0650], onSkull = (a, y, off = 0) => { const h = (y - .08) / .124, c = Math.sqrt(Math.max(0, 1 - h * h)), p = skull(Math.sin(a) * c, h, Math.cos(a) * c, V3()); if (off) { p.x += Math.sin(a) * off; p.z += Math.cos(a) * off; } return p; }, grey = i => tint(hair, .72 + .42 * hash(i));
       H.push(paint(wrap((u, v, p) => { let a = u * TAU - Math.PI; a = Math.PI - (a - .62 * Math.sin(a)); const s = 1 - 2 * v, e = Math.PI / 2 * (.62 * s + .38 * s ** 3); skull(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e), p); }, nu, nv), flesh, 1), paint(rod(.050, .058, .13), tint(skin, .8), 1, mat4(0, -.035, -.012)));
       for (const s of [-1, 1]) {
         H.push(paint(new THREE.SphereGeometry(.0130, LEAN ? 12 : 20, LEAN ? 14 : 24), v => { const a = Math.acos(clamp(v.y / .0130, -1, 1)); return a < .22 ? [.006, .006, .008] : a < .52 ? (a > .43 ? [.03, .05, .06] : [.09, .16, .19]) : tint([.46, .40, .35], 1 - .35 * smooth(.6, 1.3, a)); }, 6, mat4(s * eye[0], eye[1], eye[2], s * .05, Math.PI / 2 + .04)));
         H.push(paint(new THREE.SphereGeometry(.0144, LEAN ? 12 : 20, 6, 0, TAU, 0, 1.12), tint(skin, .70), 1, mat4(s * eye[0], eye[1], eye[2] - .0004, 0, Math.PI - .02)));
         H.push(paint(bend(ball(.026, n_(16), n_(12)), v => { const e = Math.hypot(v.y, v.z) / .026; v.x *= .30 + .25 * G(e - .85, .2); v.y *= 1.32; if (v.y < 0) v.z *= .75; }), v => tint([.54, .27, .18], .55 + .45 * smooth(.3, .85, Math.hypot(v.y / 1.3, v.z) / .026)), 1, mat4(s * .084, .078, -.004, s * .35, 0, -s * .1)));
-        for (let i = 0; i < 7; i++) { const x = .014 + i * .0062, y = .1225 + .003 * Math.sin(i * .5), p = V3(s * x, y, onSkull(Math.asin(clamp(x / .083)), y).z + .001); H.push(lock([p, V3(s * (x + .008), y + .0035 + .002 * hash(i), p.z + .0055), V3(s * (x + .018), y - .001 + .004 * hash(i + 9), p.z + .001 - i * .001)], .0044, grey(i + 5 * s), .8)); }   // cejas
-        for (let i = 0, n = n_(11); i < n; i++) { const e = i / (n - 1), x = .003 + e * .021, y = .0505 - e * .003 - .003 * hash(i), z = onSkull(Math.asin(x / .08), y).z + .004; H.push(lock([V3(s * x, y, z), V3(s * (x + .010 + .006 * e), y - .010, z + .010 - e * .004), V3(s * (x + .021 + .012 * e), y - .024 - .006 * e, z + .004 - e * .010), V3(s * (x + .030 + .014 * e), y - .036 - .004 * hash(i + 3), z - .006 - e * .014)], .0072, grey(i + 31 * s), .7)); }   // bigote
+        for (let i = 0; i < 7; i++) { const x = .014 + i * .0062, y = .1225 + .003 * Math.sin(i * .5), p = V3(s * x, y, onSkull(Math.asin(clamp(x / .083)), y).z + .001), l = hood ? .4 : 1; H.push(lock([p, V3(s * (x + .008), y + (.0035 + .002 * hash(i)) * l, p.z + .001 + .0045 * l), V3(s * (x + .018), y - .001 + .004 * hash(i + 9) * l, p.z + .001 - i * .001)], hood ? .0030 : .0044, grey(i + 5 * s), .8)); }   // cejas
+        if (!hood) for (let i = 0, n = n_(11); i < n; i++) { const e = i / (n - 1), x = .003 + e * .021, y = .0505 - e * .003 - .003 * hash(i), z = onSkull(Math.asin(x / .08), y).z + .004; H.push(lock([V3(s * x, y, z), V3(s * (x + .010 + .006 * e), y - .010, z + .010 - e * .004), V3(s * (x + .021 + .012 * e), y - .024 - .006 * e, z + .004 - e * .010), V3(s * (x + .030 + .014 * e), y - .036 - .004 * hash(i + 3), z - .006 - e * .014)], .0072, grey(i + 31 * s), .7)); }   // bigote
       }
+      if (hood) { // pelo corto y revuelto: casco con raya y mechones que el viento lleva a un lado
+        const line = a => { const q = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); return lerp(lerp(.158, .118, smooth(.45, .95, q)), .004, smooth(1.0, 1.75, q)) + .004 * Math.sin(a * 9); };
+        H.push(paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, y = lerp(.2036, line(a), 1 - Math.cos(v * Math.PI / 2)); p.copy(onSkull(a, Math.min(y, .2036), .016 * smooth(1, .72, v) + .003)); p.y += .012 * (1 - v); }, S * 2, n_(20)), v => tint(hair, .72 + .3 * smooth(.02, .2, v.y)), 2));
+        const N = [[.196, 9, .050, .017], [.172, 15, .056, .017], [.138, 17, .052, .016], [.100, 15, .046, .015], [.062, 13, .044, .014]]; let k = 0;
+        for (const [y0, m, L, w] of N) for (let i = 0, n = Math.round(m * (LEAN ? .7 : 1)); i < n; i++, k++) {
+          const a = (i + .5 * hash(k)) / n * TAU, q = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); if (y0 < line(a) + .008) continue; const l = L * (.75 + .5 * hash(k + 20)), sw = .16 + .22 * hash(k + 50), front = smooth(1.0, .5, q), y1 = Math.max(y0 - l * (front ? .55 : .8), y0 > .15 && front ? .140 : -.03);
+          const up = .010 + .012 * hash(k + 70) + (y0 > .18 ? .010 : 0), u = V3(Math.sin(a + sw), 0, Math.cos(a + sw)), A = onSkull(a, y0, .010), B = onSkull(a + sw * .6, (y0 + y1) / 2, up), C = onSkull(a + sw * 1.3, Math.max(y1, -.03), .010 + .014 * hash(k + 90)); A.y += .004; B.y += .010; H.push(lock([A, B, C], w, tint(hair, .75 + .65 * hash(k + 5)), .55, u));
+        }
+      } else {
       for (let i = 0, n = n_(26); i < n; i++) { const a = 1.62 + (TAU - 3.24) * i / (n - 1), p = onSkull(a, .085, .002), u = V3(Math.sin(a), 0, Math.cos(a)); H.push(lock([p, onSkull(a, .055, .008), p.clone().addScaledVector(u, .012).setY(.018 - .012 * hash(i))], .013, grey(i + 60), .5, u)); }   // melena bajo el sueste
       // Sueste: copa de seis gajos con costuras, ribete y ala que cae por detrás
       const crown = curve([[.004, .128], [.050, .120], [.090, .091], [.107, .046], [.1125, -.002]]), brim = curve([[.109, .010], [.128, .006], [.152, -.004], [.176, -.018]]), brimAt = (a, t, off, p) => { const q = brim(t), z0 = Math.cos(a), b = clamp(-z0), l = q.x - .1; p.set(Math.sin(a) * q.x * .96, q.y + off - b * l * 1.05 + (z0 > 0 ? l * .10 * z0 : 0) + .004 * t * Math.sin(a * 5 + 1), z0 * q.x * (1.06 + .40 * b)); }, tilt = mat4(0, .148, -.006, 0, -.1);
       H.push(paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, q = crown(v), k = 1 + .030 * Math.pow(Math.abs(Math.cos(a * 3)), 14) * smooth(0, .2, v) + .008 * Math.sin(a * 9 + v * 8); p.set(Math.sin(a) * q.x * k * .95, q.y, Math.cos(a) * q.x * k * 1.08); }, Math.max(24, S * 2), n_(14)), v => tint(coat, 1.02 - .20 * Math.pow(Math.abs(Math.cos(Math.atan2(v.x, v.z) * 3)), 40)), 0, tilt));
       H.push(paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, t = v < .5 ? v * 2 : 2 - v * 2; brimAt(a, t, v < .5 ? .002 : -.002, p); }, S * 2, n_(12)), coat.map(c => c * .96), 0, tilt), paint(wrap((u, v, p) => { const w = v * TAU; brimAt(u * TAU + Math.PI, 1, 0, p); const l = Math.hypot(p.x, p.z); p.x *= 1 + .0036 * Math.cos(w) / l; p.z *= 1 + .0036 * Math.cos(w) / l; p.y += .0036 * Math.sin(w); }, S * 2, 5), tint(coat, .70), 0, tilt), paint(bend(ring(.112, .0055, S * 2, 5), v => { v.x *= .95; v.y *= 1.08; }), tint(coat, .66), 0, mat4(0, .154, -.006, 0, Math.PI / 2 - .1)));
+      }
       part(H, [0, 0, 0], face);
       // Párpados: una sola pieza que gira sobre el eje de los ojos
       lids = part([-1, 1].map(s => paint(new THREE.SphereGeometry(.0145, LEAN ? 12 : 20, LEAN ? 6 : 10, 0, TAU, 0, 1.27), tint(skin, .74), 1, mat4(s * eye[0], 0, 0, 0, 0, -s * .10))), eye.map((q, i) => i ? q : 0), face); lids.castShadow = false;
-      // Barba: un fondo oscuro y mechones por hileras, los de arriba sobre los de abajo; se mueve al hablar
+      if (!hood) { // Barba: un fondo oscuro y mechones por hileras, los de arriba sobre los de abajo; se mueve al hablar
       const B = [paint(bend(ball(.080, S, S), v => { const a = Math.atan2(v.x, v.z); v.y *= 1.25; if (v.y < 0) { v.y *= 1.12; v.x *= 1 + v.y * 2.2; } v.z *= .92; const f = 1 + .05 * Math.sin(a * 13); v.x *= f; v.z *= f; if (v.y > .03 && v.z > 0) v.z *= .55; }), tint(hair, .42), 2, mat4(0, -.062, -.022)), paint(bend(ball(.013, n_(14), n_(10)), v => { v.x *= 1.35; v.y *= .42; v.z *= .7; }), [.44, .20, .15], 1, mat4(0, -.0425, .040))];
       for (let r = 0, i = 0; r < 5; r++) for (let j = 0, n = n_(15 + r * 2); j < n; j++, i++) {
         const e = (j + .5 * (r % 2)) / (n - 1) * 2 - 1, a = clamp(e, -1, 1) * 1.62, side = Math.abs(a) / 1.62, y = lerp(-.030 + r * .0105, .000 + r * .016, side ** 1.5), p = onSkull(a, y, .001), u = V3(Math.sin(a), 0, Math.cos(a)), L = lerp(.100 - r * .008, .052, side ** 1.3) * (.85 + .3 * hash(i)), sw = (hash(i + 40) - .5) * .022, q = k => V3(p.x, p.y, p.z).addScaledVector(u, k);
         const m1 = q(.020), m2 = q(.030), m3 = q(.018); m1.y -= L * .28; m2.y -= L * .66; m2.x = m2.x * .92 + sw * .5; m3.y -= L; m3.x = m3.x * .74 + sw; m2.z += .006 * (1 - side); m3.z += .024 * (1 - side); for (const v of [p, m1, m2, m3]) { v.y -= .060; v.z -= .0; } B.push(lock([p, m1, m2, m3], lerp(.0135, .0105, side) * (.85 + .3 * hash(i + 7)), tint(hair, (.66 + .10 * r / 4) + .40 * hash(i + 90)), .55, u));
       }
-      jaw = part(B, [0, .060, 0], face);
+      jaw = part(B, [0, .060, 0], face); }
     }
     // ── Faldón: cae en pliegues, con solapa, bolsillos y dobladillo
     const skirtR = curve([[.201, .03], [.214, -.08], [.234, -.26], [.257, -.46], [.284, -.67], [.290, -.705]]), drape = (a, y, off, p) => { const q = skirtR((.03 - y) / .735), k = clamp(-q.y / .7), r = q.x * (1 + .070 * k * Math.sin(a * 7 + .6 + .5 * Math.sin(a * 2)) + .026 * k * Math.sin(a * 15 + 1)) + off; return p.set(Math.sin(a) * r, q.y, Math.cos(a) * r * .77 + off * .2); };
-    const skirt = part([paint(wrap((u, v, p) => { const a = u * TAU + Math.PI; v < .86 ? drape(a, .03 - v / .86 * .735, 0, p) : drape(a, -.705 + (v - .86) / .14 * .09, -.010, p); }, S * 2 + 8, n_(24)), v => tint(coat, .94 - .22 * G(v.y + .668, .006)), 0), paint(lay(new THREE.BoxGeometry(.058, .66, .009, 4, n_(18), 1), drape, .12, -.325, .25), tint(coat, .86), 0),
+    /** Sentado: por delante cubre los muslos y cae tras las rodillas; por detrás queda extendido en el asiento. */
+    const lap = (a, y, off, p) => {
+      a = Math.atan2(Math.sin(a), Math.cos(a)); const t = clamp((.03 - y) / .735), q = t * .735, S = Math.sign(a) || 1, e = Math.abs(a) / (Math.PI / 2), ring = _v.set(Math.sin(a) * .205, .03 - q * .4, Math.cos(a) * .158);
+      const w = smooth(1.30, .62, e), f = q * w, over = Math.max(0, f - .40), c = Math.min(e / .62, 1), low = smooth(.62, 1.15, e), z = .07 + Math.min(f, .40) + .085 * (1 - Math.exp(-over * 14)), fold = (.006 * Math.sin(q * 34 + a * 4) + .005 * Math.sin(a * 13)) * smooth(1.1, .7, e);
+      p.set(S * (lerp(c * .185, .215, low) + .10 * t * (1 - w) + .025 * over * c), .135 - .040 * (1 - c) ** 2 - .16 * low - over * .92 * w - .03 * smooth(.1, .4, f) + fold + off * (over > .03 ? .2 : 1), z + (over > .03 ? off : 0));
+      p.lerp(_t.set(Math.sin(a) * (.215 + .10 * t), -.030 + fold * .4 + off, Math.cos(a) * (.16 + .13 * t)), smooth(.86, 1.45, e));   // de lado pasa de caer a quedar extendido, sin escalón
+      return p.lerpVectors(ring, p, smooth(0, .16, t));
+    };
+    const tail = (drape, sit) => merge([paint(wrap((u, v, p) => { const a = u * TAU + Math.PI; v < .86 ? drape(a, .03 - v / .86 * .735, 0, p) : drape(a, -.705 + (v - .86) / .14 * .09, -.010, p); }, S * 2 + 8, n_(24)), (v, i) => { const q = Math.floor(i / (S * 2 + 9)) / n_(24); return tint(coat, .94 - .22 * G(q - .82, .012)); }, 0), paint(lay(new THREE.BoxGeometry(.058, .66, .009, 4, n_(18), 1), drape, .12, -.325, .25), tint(coat, .86), 0),
       ...[-1, 1].flatMap(s => [paint(lay(new THREE.BoxGeometry(.115, .125, .008, 6, 5, 1), drape, s * .86, -.235, .24), tint(coat, .88), 0), paint(lay(new THREE.BoxGeometry(.127, .044, .014, 6, 3, 1), drape, s * .86, -.170, .24), tint(coat, .76), 0)]),
-      ...[-.09, -.20].map(y => { drape(.22, y, .012, cut); return paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .22, Math.PI / 2)); })], [0, .95, 0]);
+      ...[-.09, -.20].map(y => { drape(.22, y, .012, cut); if (hood) return merge(toggle(cut, .22, sit ? -1.4 : 0)); return paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .22, sit ? .1 : Math.PI / 2)); })]);
+    const up_ = tail(drape), sit_ = tail(lap, true), skirt = new THREE.Mesh(up_, mt); skirt.castShadow = skirt.receiveShadow = true; skirt.position.y = .95; o.add(skirt); skirt.forms = [up_, sit_].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]); skirt.at = 0; up_.boundingSphere = new THREE.Sphere(V3(0, -.2, .1), 1.1);
     // ── Botas de goma: caña con arrugas en el tobillo, puntera, suela y tacón
-    const shaft = curve([[.076, .415], [.071, .30], [.066, .18], [.064, .10], [.066, .03]]), boots = [-1, 1].map(s => part([
-      paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, q = shaft(v), k = G(q.y - .145, .05), r = q.x * (1 + .045 * k * Math.sin(q.y * 190 + Math.cos(a) * 2.2)); p.set(Math.sin(a) * r, q.y, Math.cos(a) * r); }, S, n_(22)), boot, 5),
-      paint(bend(ball(.070), v => { const t = clamp(v.z / .07); v.z *= v.z > 0 ? 2.05 : 1.05; v.x *= 1 + .10 * G(t - .55, .3); v.y *= lerp(1.12, .80, t); if (v.y < -.030) v.y = -.030; }), boot, 5, mat4(0, .052, .012)), paint(rod(.073, .073, .017, S), [.10, .085, .065], 5, mat4(0, .0125, .046, 0, 0, 0, V3(1.02, 1, 1.68))), paint(rod(.060, .062, .026, S), [.085, .07, .055], 5, mat4(0, .013, -.018)),
-      paint(rod(.060, .066, .10), [.055, .06, .075], 7, mat4(0, .385, 0)), paint(ball(.060, S, n_(12)), [.055, .06, .075], 7, mat4(0, .435, 0, 0, 0, 0, V3(1, .55, 1))),   // pantalón de lana dentro de la caña
-      paint(ring(.0755, .0065, S), tint(boot, 2.1), 5, mat4(0, .412, 0, 0, Math.PI / 2)), paint(new THREE.TorusGeometry(.0745, .0030, 4, S), [.30, .24, .13], 5, mat4(0, .385, 0, 0, Math.PI / 2))], [s * .1, 0, 0]));
+    const shaft = curve([[.076, .415], [.071, .30], [.066, .18], [.064, .10], [.066, .03]]), wool = [.050, .058, .078], knit = hood ? tint(cream, .75) : [.060, .075, .115], boots = [-1, 1].map(s => part([
+      paint(bend(ball(.070), v => { const t = clamp(v.z / .07); v.z *= v.z > 0 ? 2.05 : 1.05; v.x *= 1 + .10 * G(t - .55, .3); v.y *= lerp(1.12, .80, t); if (v.y < -.030) v.y = -.030; }), boot, 5, mat4(0, .052, .012)), paint(ball(.0655), boot, 5, mat4(0, .085, 0)), paint(rod(.073, .073, .017, S), [.10, .085, .065], 5, mat4(0, .0125, .046, 0, 0, 0, V3(1.02, 1, 1.68))), paint(rod(.060, .062, .026, S), [.085, .07, .055], 5, mat4(0, .013, -.018))], [s * .1, 0, 0]));
+    // ── Piernas: muslo y espinilla de pantalón de lana; la caña de la bota va con la espinilla
+    const thighR = curve([[.030, .075], [.082, .035], [.092, -.04], [.086, -.18], [.074, -.33], [.069, -.42]]), calfR = curve([[.030, .070], [.066, .035], [.071, -.02], [.066, -.09], [.060, -.20]]), leg = (R, wr, y0) => wrap((u, v, p) => { const a = u * TAU + Math.PI, q = R(v), r = q.x * (1 + wr * G(q.y - y0, .07) * Math.sin(q.y * 130 + Math.sin(a) * 2)); p.set(Math.sin(a) * r, q.y, Math.cos(a) * r); }, S, n_(18));
+    const legs = [-1, 1].map(s => ({ up: part([paint(leg(thighR, .04, -.36), wool, 7), paint(ball(.069, S, n_(14)), wool, 7, mat4(0, -.42, 0))], [s * .1, .88, 0]), low: part([paint(leg(calfR, .04, -.02), wool, 7),
+      paint(wrap((u, v, p) => { const a = u * TAU + Math.PI, q = shaft(v), k = G(q.y - .145, .05), r = q.x * (1 + .045 * k * Math.sin(q.y * 190 + Math.cos(a) * 2.2)); p.set(Math.sin(a) * r, q.y - .5, Math.cos(a) * r); }, S, n_(22)), boot, 5), paint(ring(.0755, .0065, S), tint(boot, 2.1), 5, mat4(0, -.088, 0, 0, Math.PI / 2)), paint(new THREE.TorusGeometry(.0745, .0030, 4, S), [.30, .24, .13], 5, mat4(0, -.115, 0, 0, Math.PI / 2))], [s * .1, .46, 0]) }));
     // ── Brazos: mangas con arrugas en el codo, puño vuelto y manos con dedos
-    const upR = curve([[.060, .055], [.077, .02], [.077, -.06], [.069, -.16], [.062, -.25], [.052, -.305]]), lowR = curve([[.050, .045], [.061, .01], [.059, -.06], [.055, -.14], [.057, -.205]]), sleeve = (R, y0, wr) => wrap((u, v, p) => { const a = u * TAU + Math.PI, q = R(v), r = q.x * (1 + wr * G(q.y - y0, .075) * Math.sin(q.y * 150 + Math.sin(a) * 2.6) + .015 * Math.sin(a * 4 + q.y * 30)); p.set(Math.sin(a) * r, q.y, Math.cos(a) * r); }, S, n_(20));
+    const upR = curve([[.060, .055], [.077, .02], [.077, -.06], [.069, -.16], [.062, -.25], [.052, -.305]]), lowR = curve([[.050, .045], [.061, .01], [.059, -.06], [.054, -.14], [.055, -.205]]), sleeve = (R, y0, wr) => wrap((u, v, p) => { const a = u * TAU + Math.PI, q = R(v), r = q.x * (1 + wr * G(q.y - y0, .075) * Math.sin(q.y * 150 + Math.sin(a) * 2.6) + .015 * Math.sin(a * 4 + q.y * 30)); p.set(Math.sin(a) * r, q.y, Math.cos(a) * r); }, S, n_(20));
     const arms = [-1, 1].map(s => {
-      const hc = hood ? boot : skin, hk = hood ? 5 : 1, knuckle = v => tint(hood ? hc : [lerp(hc[0], .56, .4), hc[1] * .95, hc[2] * .92], .80 + .2 * smooth(-.36, -.30, v.y)), F = [];
+      const hc = hood ? [.21, .175, .135] : skin, hk = hood ? 7 : 1, knuckle = v => tint(hood ? hc : [lerp(hc[0], .56, .4), hc[1] * .95, hc[2] * .92], .80 + .2 * smooth(-.36, -.30, v.y)), F = [];
       for (let i = 0; i < 4; i++) { const z = .0265 - i * .0172, k = [.94, 1.06, 1, .82][i]; F.push(paint(tube([V3(s * .003, -.292, z * .9), V3(s * .006, -.318, z), V3(-s * .002, -.318 - .027 * k, z), V3(-s * .021, -.318 - .036 * k, z * .97), V3(-s * .034, -.318 - .024 * k, z * .94)], v => v > .97 ? .002 : .0092 - .0018 * v, LEAN ? 5 : 8, 1, V3(0, 0, 1)), knuckle, hk)); }
       F.push(paint(tube([V3(-s * .002, -.262, .026), V3(-s * .008, -.284, .041), V3(-s * .019, -.306, .043), V3(-s * .029, -.324, .034)], v => v > .97 ? .002 : .0112 - .002 * v, LEAN ? 5 : 8, 1, V3(1, 0, 0)), knuckle, hk));
-      const up = part([paint(sleeve(upR, -.25, .055), coat, 0)], [0, 0, 0], o), low = part([paint(sleeve(lowR, -.03, .055), coat, 0), paint(wrap((u, v, p) => { const a = u * TAU, w = v * TAU, r = .0625 + .0055 * Math.cos(w); p.set(Math.sin(a) * r, -.205 + .031 * Math.sin(w), Math.cos(a) * r); }, S, LEAN ? 6 : 10), tint(coat, .74), 0), paint(rod(.030, .036, .05, S * .6 | 0), tint(hc, .85), hk, mat4(0, -.232, 0, 0, 0, 0, V3(.85, 1, 1))), paint(bend(ball(.040), v => { v.x *= .46; v.y *= .95; v.z *= .90; }), knuckle, hk, mat4(0, -.284, .001)), ...F], [0, 0, 0], o);
+      const up = part([paint(sleeve(upR, -.25, .055), coat, 0)], [0, 0, 0], o), low = part([paint(sleeve(lowR, -.03, .055), coat, 0), paint(wrap((u, v, p) => { const a = u * TAU, w = v * TAU, r = .0585 + .0055 * Math.cos(w); p.set(Math.sin(a) * r, -.205 + .031 * Math.sin(w), Math.cos(a) * r); }, S, LEAN ? 6 : 10), tint(coat, .74), 0), paint(rod(.047, .043, .16, S), knit, 7, mat4(0, -.150, 0)), paint(rod(.043, .036, .034, S), tint(knit, 1.25), 7, mat4(0, -.243, 0, 0, 0, 0, V3(.92, 1, 1))), paint(ring(.0335, .0052, S, 6), tint(knit, 1.1), 7, mat4(0, -.259, 0, 0, Math.PI / 2, 0, V3(.92, 1, 1))), paint(rod(.028, .030, .04, S * .6 | 0), tint(hc, .85), hk, mat4(0, -.262, 0, 0, 0, 0, V3(.85, 1, 1))), paint(bend(ball(.040), v => { v.x *= .46; v.y *= .95; v.z *= .90; }), knuckle, hk, mat4(0, -.284, .001)), ...F], [0, 0, 0], o);
       return { s, up, low, to: V3(s * .28, .62, .1), pole: V3(s * .5, -.6, -.6) };
     });
     let lamp = null; if (!hood) {
@@ -8287,34 +8319,78 @@ const ending = {
       const w = lamp.glow = new THREE.Points(g, shader(`uniform float uPx;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);float l=-m.z;vA=smoothstep(.4,1.6,l)*(.9+.1*sin(uTime*7.3)*sin(uTime*3.1));gl_Position=projectionMatrix*m;gl_PointSize=clamp(uPx*(1.5+l*.05)/max(l,.1),10.,420.);}`,
         `varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(1.,.60,.24)*vA*(exp(-r*r*60.)*1.1+exp(-r*r*7.)*.26)*max(1.-r,0.),1.);}`, {}, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); w.renderOrder = 5; lamp.add(w); layers.particles.push(w);
     }
-    o.visible = false; scene.add(o); return { o, top, face, jaw, lids, talk: 0, skirt, boots, arms, lamp, step: 0, sit: 0, lift: 0, swing: 0, look: [0, 0], wob: Math.random() * 9 };
+    o.visible = false; scene.add(o); return { o, top, face, jaw, lids, talk: 0, skirt, boots, legs, arms, lamp, step: 0, sit: 0, lift: 0, swing: 0, look: [0, 0], wob: Math.random() * 9 };
   },
   /** Brazo de dos huesos: el codo cae hacia donde pide la postura. */
   reach(F, A) {
     const a = this._p.set(A.s * .2, .385, 0).applyQuaternion(F.top.quaternion).add(F.top.position), d = this._q.subVectors(A.to, a), l = Math.min(d.length(), .545), u = .27, w = .285; d.normalize(); const c = (u * u + l * l - w * w) / (2 * u * l), h = Math.sqrt(Math.max(0, 1 - c * c)) * u, e = this._d.copy(A.pole).addScaledVector(d, -A.pole.dot(d)).normalize().multiplyScalar(h).addScaledVector(d, c * u);
-    A.up.position.copy(a); A.up.quaternion.setFromUnitVectors(_dn, _t.copy(e).normalize()); A.low.position.copy(a).add(e); A.low.quaternion.setFromUnitVectors(_dn, _t.copy(d).multiplyScalar(l).sub(e).normalize()).multiply(_hq.setFromAxisAngle(_hy, -A.s * 1.35 * F.sit));   /* sentado, la palma mira abajo */ A.hand = (A.hand || V3()).copy(a).addScaledVector(d, l);
+    A.up.position.copy(a); A.up.quaternion.setFromUnitVectors(_dn, _t.copy(e).normalize()); A.low.position.copy(a).add(e); A.low.quaternion.setFromUnitVectors(_dn, _t.copy(d).multiplyScalar(l).sub(e).normalize()).multiply(_hq.setFromAxisAngle(_hy, -A.s * 1.35 * F.sit * (F.grip ? 1 : A.palm ?? 1)));   /* sentado, la palma mira abajo */ A.hand = (A.hand || V3()).copy(a).addScaledVector(d, l);
   },
-  /** Postura de una figura: andar (step), sentarse (sit), levantar el farol (lift). */
+  /** Pierna de dos huesos, de la cadera al tobillo, con la rodilla hacia delante. */
+  leg(F, i) {
+    const s = i ? 1 : -1, L = F.legs[i], b = F.boots[i], h = this._p.set(F.top.position.x + s * .092, F.top.position.y - .036 + .051 * F.sit, -.012 * (1 - F.sit)), a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), d = this._q.subVectors(a, h), l = clamp(d.length(), .1, .838), u = .42; d.normalize();
+    const c = l / 2 / u, k = this._d.set(s * .10, .25, 1); k.addScaledVector(d, -k.dot(d)).normalize().multiplyScalar(Math.sqrt(Math.max(0, 1 - c * c)) * u).addScaledVector(d, c * u); L.up.position.copy(h); L.up.quaternion.setFromUnitVectors(_dn, _t.copy(k).normalize()); L.low.position.copy(h).add(k); L.low.quaternion.setFromUnitVectors(_dn, _t.subVectors(a, L.low.position).normalize());
+  },
+  /** El faldón pasa de colgar a cubrir las piernas; solo se recalcula mientras cambia. */
+  drape(F) {
+    const m = F.skirt, k = Math.round(F.sit * 200) / 200; if (m.at === k) return; m.at = k; const g = m.geometry; ['position', 'normal'].forEach((n, j) => { const A = g.attributes[n], a = m.forms[0][j], b = m.forms[1][j], q = A.array; for (let i = 0; i < q.length; i++) q[i] = a[i] + (b[i] - a[i]) * k; A.needsUpdate = true; });
+  },
+  /** Mueve la boca con las letras de lo que dice: vocal abierta, consonante a medias, pausa cerrada. */
+  speak(F, text, at) { const i = Math.floor(at * 14.5), c = text && at >= 0 ? text[i] : ''; F.says = !!c; F.talk = !c ? 0 : /[aeiouáéíóú]/i.test(c) ? 1 : /[a-zñ]/i.test(c) ? .4 : 0; },
+  /** Avanza andando: el paso sale de los metros recorridos, así el pie apoyado no patina. Devuelve si acaba de pisar. */
+  stride(F, d) { const a = Math.floor(F.step / Math.PI); F.step += d * Math.PI * 2 / .92; return Math.floor(F.step / Math.PI) !== a; },
+  /** Postura de una figura: andar (step), sentarse (sit), levantar el farol (lift), hablar (says). Nada salta: manos, cabeza y espalda llegan con su inercia. */
   pose(F, dt) {
-    const t = U.uTime.value + F.wob, w = F.walk ? 1 : 0, k = F.sit, s = Math.sin(F.step), breath = Math.sin(t * 1.5) * .004; F.gait = (F.gait || 0) + (w - (F.gait || 0)) * (1 - Math.exp(-dt * 6)); const g = F.gait;
-    F.top.position.set(0, .95 - .45 * k + Math.abs(Math.cos(F.step)) * .022 * g + breath, .0); F.top.rotation.set((F.lean || 0) + .05 * g, s * .06 * g, Math.sin(t * .7) * .008);
-    F.face.rotation.set(F.look[0] - F.top.rotation.x * .6, F.look[1], 0); if (F.lids) { const q = t % 4.7, b = q < .17 ? Math.sin(q / .17 * Math.PI) : 0; F.lids.rotation.x = Math.max(b * .82, .47 + .05 * Math.sin(t * .4)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260; F.mouth = (F.mouth || 0) + (F.talk - (F.mouth || 0)) * (1 - Math.exp(-dt * 9)); F.jaw.rotation.x = F.mouth * (.055 + .055 * Math.sin(t * 12.7) * Math.sin(t * 5.3 + 1)); } F.skirt.position.y = F.top.position.y; F.skirt.rotation.set(-1.32 * k + Math.sin(t * .9) * .012, 0, 0); F.skirt.scale.set(1 + .02 * k, lerp(1, .74, k), lerp(1 + .10 * Math.abs(s) * g, .78, k));
-    F.boots.forEach((b, i) => { const p = F.step + i * Math.PI, z = Math.sin(p) * .19 * g; b.position.set((i ? 1 : -1) * lerp(.095, .115, k), Math.max(0, Math.cos(p)) * .07 * g, lerp(z, .44, k)); b.rotation.x = -Math.min(0, Math.sin(p)) * .35 * g; });
-    if (!F.grip) for (const A of F.arms) { const q = A.s * (F.lamp && A.s > 0 ? .4 : 1); A.to.set(A.s * lerp(.29, .15, k), lerp(.5, .575, k) + breath, lerp(.05 - q * s * .17 * g, .33, k)); if (F.lamp && A.s > 0) A.to.lerp(_v.set(.33, 1.5, .36), F.lift); A.pole.set(A.s * .55, -.5, -.6); }
+    const t = U.uTime.value + F.wob, k = F.sit, snap = F.snap, ease = q => snap ? 1 : 1 - Math.exp(-dt * q), to = (n, v, q) => F[n] = snap || F[n] === undefined ? v : F[n] + (v - F[n]) * ease(q); F.snap = false;
+    const g = to('gait', F.walk ? 1 : 0, 7), ges = to('ges', F.says ? 1 : 0, 2.6), ln = F.grip ? F.ln = F.lean || 0 : to('ln', F.lean || 0, 7), ph = F.step, C = Math.cos(ph), breath = Math.sin(t * 1.5), nod = ges * (.035 * Math.sin(t * 3.3) + .02 * Math.sin(t * 5.1)), lx = to('lx', F.look[0], 5), ly = to('ly', F.look[1], 4), shift = k * Math.sin(t * .23) * .02;
+    // tronco: sube al pasar sobre la pierna de apoyo, se carga a ese lado y gira al revés que la cadera
+    F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
+    F.face.rotation.set(lx - F.top.rotation.x * .75 + nod, ly * .84 + .06 * g * C, -shift * .8 + ges * .03 * Math.sin(t * 1.7));
+    if (F.lids) { // parpadeo: cierra deprisa, abre despacio, a ratos doble y sin compás fijo
+      const n = Math.floor(t / 3.7), h = Math.sin(n * 91.7) * .5 + .5, one = q => q < 0 || q > .24 ? 0 : q < .07 ? q / .07 : 1 - (q - .07) / .17, q = t - n * 3.7 - h * 2.6, b = Math.max(one(q), h > .62 ? one(q - .34) : 0); F.lids.rotation.x = lerp(.47 + .05 * Math.sin(t * .4) + lx * .25, .86, b * b * (3 - 2 * b)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260;
+      if (F.jaw) F.jaw.rotation.x = to('mouth', F.talk, 17) * .115, F.jaw.rotation.z = Math.sin(t * 2.3) * .012 * ges;
+    }
+    // faldón: la cadera lo gira, las rodillas lo empujan y el viento lo mueve
+    const o = 1 - k; this.drape(F); F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1, lerp(Math.max(1 + .13 * Math.abs(C) * g, (Math.max(F.legs[0].low.position.z, F.legs[1].low.position.z) + .105) / .182), 1, smooth(0, .5, k)));   // la rodilla empuja la tela
+    // pies: apoyo quieto en el suelo, talón primero, y despega de puntera
+    F.boots.forEach((b, i) => {
+      const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = (.075 + .24 * (F.high || 0)) * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
+      a *= g; y = y * g + (a > 0 ? .15 : .06) * Math.sin(Math.abs(a)); b.position.set((i ? 1 : -1) * lerp(.095, .115, k), y, lerp(z * g, .44, k) + k * i * .03); b.rotation.set(a, (i ? 1 : -1) * .10, 0);
+    });
+    this.leg(F, 0); this.leg(F, 1);
+    // manos; al soltar algo empiezan despacio
+    F.free = F.grip ? 0 : Math.min(1, (F.free ?? 1) + dt * .9); const near = to('nr', F.near || 0, F.near ? 14 : 3.2);
+    const muse = to('muse', F.idle && !F.says && t % 27 < 5.5 ? 1 : 0, 2.2);   // sentado y a solas, de vez en cuando se acaricia la barba
+    if (!F.grip) for (const A of F.arms) {
+      const s = A.s, right = F.lamp && s > 0 && !F.set, G = A.goal ||= V3(), P = A.pg ||= V3(), q = right ? .3 : 1; G.set(s * lerp(.285 + .012 * g, .15, k), lerp(.505 + .035 * g * Math.abs(C), .685, k) + breath * .004, lerp(.05 + s * C * .16 * g * q, .33, k)); P.set(s * .55, -.5, -.6);
+      if (right) G.lerp(_v.set(.33, 1.5 + breath * .006, .36), F.lift);
+      if (F.reach && s > 0 && near > .002) { G.lerp(F.reach, near); P.set(.7, -.4, -.4); }
+      if (s < 0) { const e = ges * (.62 + .38 * Math.sin(t * 1.35)); G.lerp(k > .5 ? _v.set(-.23 + .04 * Math.sin(t * 2.1), .76 + .03 * Math.sin(t * 2.7), .36) : _v.set(-.27 + .05 * Math.sin(t * 2.1), 1.02 + .05 * Math.sin(t * 2.7), .34), e); if (muse > .001) { G.lerp(_v.set(-.045, 1.0 + .035 * Math.sin(t * 2.4), .215), muse); P.lerp(_v.set(-.5, -.8, .1), muse); } A.palm = 1 - Math.max(ges * .8, muse); }
+      const v = F.free < 1 ? lerp(2.5, 13, F.free * F.free) : right && F.lift > .02 ? 8 : 13; A.to.lerp(G, ease(v)); A.pole.lerp(P, ease(Math.min(v, 10)));
+    }
     for (const A of F.arms) this.reach(F, A);
-    if (F.lamp) { const h = F.arms[1].hand, on = !F.grip && !F.set; if (on) { F.lamp.position.copy(h); F.lamp.position.y -= .03; } F.lamp.rotation.set(Math.sin(t * 1.9) * .05 + s * .10 * g, 0, Math.sin(t * 1.4) * .06); }
+    if (F.lamp) this.swing(F, dt);
+  },
+  /** El farol cuelga de la mano como un péndulo: se retrasa al arrancar y se mece al parar. */
+  swing(F, dt) {
+    const L = F.lamp, w = F.pend ||= { x: 0, z: 0, vx: 0, vz: 0, p: V3(), v: V3() }, t = U.uTime.value; if (!F.grip && !F.set) { _v.copy(F.arms[1].hand); _v.y -= .03; const e = F.hold = Math.min(1, (F.hold ?? 1) + dt * 2.2); if (e < 1) L.position.lerp(_v, e * e * (3 - 2 * e)); else L.position.copy(_v); }
+    F.o.updateMatrixWorld(true); const p = L.getWorldPosition(_t); if (dt > .0005) {
+      const h = Math.min(dt, .04), vx = (p.x - w.p.x) / dt, vz = (p.z - w.p.z) / dt; let ax = (vx - w.v.x) / dt, az = (vz - w.v.z) / dt; if (Math.hypot(vx, vz) > 6 || Math.hypot(w.v.x, w.v.z) > 6) ax = az = 0; w.p.copy(p); w.v.set(vx, 0, vz);
+      const y = F.o.rotation.y, c = Math.cos(y), n = Math.sin(y), lx = clamp(ax * c - az * n, -5, 5), lz = clamp(ax * n + az * c, -5, 5), m = F.set ? 0 : 1; for (let i = 0; i < 3; i++) { const q = h / 3; w.vx += (lz * 1.1 * m - 32 * w.x - 1.7 * w.vx) * q; w.vz += (-lx * 1.1 * m - 32 * w.z - 1.7 * w.vz) * q; w.x = clamp(w.x + w.vx * q, -.45, .45); w.z = clamp(w.z + w.vz * q, -.45, .45); }
+    }
+    const b = F.set ? .15 : 1; L.rotation.set(w.x + Math.sin(t * 1.9) * .022 * b, 0, w.z + Math.sin(t * 1.4) * .026 * b);
   },
   build() {
     if (this.him) return; const c = home.boat;
-    this.him = this.figure([.43, .275, .050], [.085, .05, .03]); this.you = this.figure([.045, .085, .125], [.13, .12, .10], true);
+    this.him = this.figure([.43, .275, .050], [.085, .05, .03]); this.you = this.figure([.050, .092, .150], [.13, .12, .10], true);
     const b = this.boat = new THREE.Mesh(c.geometry, c.material); b.castShadow = b.receiveShadow = true; b.visible = false; scene.add(b); b.oars = boat.oars.map(m => { const q = new THREE.Mesh(m.geometry, m.material); q.rotation.order = 'YZX'; b.add(q); return q; });
     // El viaje: rodea el templo por el norte y entra en la orilla de la barca
     this.path = new THREE.CatmullRomCurve3([[6, -47], [14, -36], [20, -23], [24, -10], [28.5, -1.5], [32.6, 2.6], [35.4, 3.5]].map(q => V3(q[0], 0, q[1])), false, 'centripetal'); this.len = this.path.getLength();
     const at = home.seats[0]; this.seat = at.p.clone(); this.seat.z += .36; this.solid = wall(SHAPE.cyl(.62, () => .25), mat4(0, -90, 0), { firm: true }); this.cask = wall(SHAPE.hull(2.07, .72), mat4(0, -90, 0), { mat: 'wood', firm: true });
-    // Su bote queda en lo más llano de la arena alta, sin piedras cerca
-    let best = 9; const n = V3(), q = V3(); for (let x = 43.4; x < 48; x += .4) for (let z = 1; z < 11; z += .5) {
-      const g = terrainAt(x, z); if (g < 2.95 || walls.some(w => Math.hypot(w.p.x - x, w.p.z - z) < w.shape.R + 2.4 && w.p.y > 0)) continue; slopeAt(x, z, n);
-      for (let a = 0; a < 3.1; a += .26) { let gap = 0; for (const k of [-1.9, -1.3, -.7, .7, 1.3, 1.9]) { q.set(Math.sin(a) * k, 0, Math.cos(a) * k); gap = Math.max(gap, Math.abs(terrainAt(x + q.x, z + q.z) - g + (n.x * q.x + n.z * q.z) / n.y)); } const v = gap + (1 - n.y) * 1.5; if (v < best) { best = v; this.berth = V3(x, g, z); this.lie = a; } }
+    // Su bote queda varado en la arena donde desembarca, con la proa hacia tierra, justo por encima de la marea más alta: ni en la hierba ni en el agua
+    let best = 1e9; const n = V3(), q = V3(); for (let x = 39.5; x < 44.5; x += .25) for (let z = 4.5; z < 13; z += .5) {
+      const g = terrainAt(x, z), need = TIDE_HIGH + .30; if (g < need || walls.some(w => Math.hypot(w.p.x - x, w.p.z - z) < w.shape.R + 2.4 && w.p.y > 0)) continue; slopeAt(x, z, n); const up = Math.atan2(-n.x, -n.z);
+      for (const d of [-.5, -.3, .3, .5]) { const a = up + d; let gap = 0; for (const k of [-1.9, -1.3, -.7, .7, 1.3, 1.9]) { q.set(Math.sin(a) * k, 0, Math.cos(a) * k); gap = Math.max(gap, Math.abs(terrainAt(x + q.x, z + q.z) - g + (n.x * q.x + n.z * q.z) / n.y)); } const v = gap * 2 + (g - need) * 1.2 + Math.abs(z - 7) * .06; if (v < best) { best = v; this.berth = V3(x, g, z); this.lie = a; } }
     }
   },
   /** Lo que queda en la isla cuando ya ha vuelto: él en el banco, sitio para ti y su bote en lo alto de la arena. */
@@ -8326,13 +8402,13 @@ const ending = {
   },
   /** Varado donde no llega la marea alta, con los remos recogidos. */
   moor() { const b = this.boat; b.position.copy(this.berth); b.position.y -= .03; b.quaternion.setFromUnitVectors(_hy, slopeAt(this.berth.x, this.berth.z, V3())).multiply(_hq.setFromAxisAngle(_hy, this.lie)); b.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); },
-  bench(F, z) { const b = HOME.bench; F.sit = 1; F.walk = F.grip = false; F.lift = F.lean = 0; F.o.position.set(b.x - .02, home.seats[0].p.y, b.z + z); F.o.rotation.y = -Math.PI / 2; if (F.lamp) { F.set = true; F.lamp.position.set(.40, .325, .30); } },
+  bench(F, z) { const b = HOME.bench; F.snap = true; F.says = false; F.talk = 0; F.reach = null; F.high = 0; F.sit = 1; F.walk = F.grip = false; F.lift = F.lean = 0; F.o.position.set(b.x - .02, home.seats[0].p.y, b.z + z); F.o.rotation.y = -Math.PI / 2; if (F.lamp) { F.set = true; F.lamp.position.set(.40, .325, .30); } },
   ready() { return story.has.includes('Z') && !this.home && bottles.back > .9 && !this.on; },
   start() {
     if (this.on) return; this.build(); dial.toggle(false); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (grab.body) grab.body = null; if (boat.on) boat.leave(); if (Math.hypot(home.rest.x - 36, home.rest.z - 3.5) < 6 || isle.far(home.rest.x, home.rest.z) > 60) boat.reset();
     this.on = true; this.live = null; this.t = -1.6; this.rang = this.mark = 0; this.say = ''; this.gone = 0; this.set = this.dark = false; weather.k = 0; keys.clear(); setMode('end'); lock.free(); trans.t = 1; story.q = []; $('toast').classList.remove('on'); player.sit = null; player.dive = false; player.climb = null; player.v.set(0, 0, 0);
     document.body.classList.add('cine'); const c = $('cine'); c.className = 'black'; c.hidden = false; $('cineend').hidden = true; $('cinet').textContent = ''; $('cineskip').hidden = false; $('cineskip').focus({ preventScroll: true });
-    this.him.sit = 1; this.him.step = 0; this.him.set = false; this.sky = [weather.on, weather.t];
+    this.him.sit = 1; this.him.step = 0; this.him.set = this.him.snap = true; this.him.idle = this.him.taken = false; this.him.reach = null; this.him.high = this.him.near = 0; this.you.idle = false; this.him.hold = 0; this.him.last = null; this.sky = [weather.on, weather.t];
   },
   /** Cierra la escena, la hayan visto entera o no: el farero queda en casa y tú a su lado. */
   finish() {
@@ -8363,30 +8439,39 @@ const ending = {
       if (t > C.touch && this.mark < 1) { this.mark = 1; snd.knock(p.x, 0, p.z, .5, 'wood', 'sand'); }
     }
     // ── él ──
-    const up = clamp((t - C.touch - .7) / 1.1), off = clamp((t - C.touch - 1.9) / 1.3), bowX = 37.7, seat = this._st ||= V3(), end = this._en ||= V3();
+    const up = clamp((t - C.touch - .7) / 1.3), off = clamp((t - C.touch - 2) / 3.6), bowX = 37.7, seat = this._st ||= V3(), glide = (u, a = .16) => u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) ** 2 / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
     if (t < C.bench) {
-      seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw); F.grip = t < C.touch - .6; F.set = up <= 0;
-      if (up <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .16 + .13 * Math.cos(this.ph) : .1; F.look = t < C.face ? [-.04, 0] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
-        B.updateMatrixWorld(true); F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.50, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.pole.set(A.s * .7, -.6, -.3); });
-        F.lamp.position.copy(F.o.worldToLocal(B.localToWorld(_v.set(0, 1.03, 1.72)))); }
-      else { const e = smooth(0, 1, off), go = clamp((t - C.meet - .3) / 3.4), ge = go < 1 ? go * (1.15 - .15 * go) : 1, x = lerp(lerp(seat.x + sx * .55 * up, bowX, e), 41.1, ge), z = lerp(lerp(seat.z + sz * .55 * up, 3.6, e), 3.7, ge);
-        F.sit = 1 - smooth(0, 1, up); F.walk = (off > 0 && off < 1) || (go > 0 && go < 1); F.step += F.walk ? dt * 5.6 : 0; F.lean = .12 * (1 - up) * 1; const y0 = seat.y + .22 * up, y1 = Math.max(groundAt(x, z), -3); F.o.position.set(x, lerp(y0, y1, smooth(.45, .95, e)) + Math.sin(e * Math.PI) * .22, z); F.o.rotation.set(0, lerp(yaw, Math.PI / 2, e), 0); F.lift = smooth(.2, .9, go) * (1 - .55 * smooth(42, 44, t)); F.look = [-.10 * smooth(.5, 1, go) + .16 * smooth(43.2, 44.2, t) * smooth(47, 46, t), .10 * Math.sin(t * .5) * smooth(1, .9, off)];
-        if (F.walk && Math.sin(F.step * 1) * this.foot < 0) snd.step(y1 < U.uTide.value + .05 ? 'water' : 'sand'); this.foot = Math.sin(F.step) || 1; if (off > .8 && this.mark < 2) { this.mark = 2; splash(x, U.uTide.value, z, LOW ? 6 : 14, 1.4); ripple(x, z, .5, -.08); } }
+      seat.set(0, .0, -.86).applyQuaternion(B.quaternion).add(B.position); const sx = Math.sin(yaw), sz = Math.cos(yaw), lamp = this._lp ||= V3(); B.updateMatrixWorld(true); B.localToWorld(lamp.set(0, 1.03, 1.72)); F.grip = t < C.touch - .6; F.set = !F.taken;
+      if (up <= 0) { F.sit = 1; F.walk = false; F.o.position.copy(seat); F.o.quaternion.copy(B.quaternion); F.lean = F.grip ? .16 + .13 * Math.cos(this.ph) : .1; F.look = t < C.face ? [-.04 + .03 * Math.sin(this.ph), .10 * Math.sin(t * .6)] : [-.06, .22 * smooth(C.face, C.face + 2, t)];
+        F.o.updateMatrixWorld(true); if (F.grip) B.oars.forEach((m, i) => { m.updateMatrixWorld(true); const A = F.arms[i], g = _v.set(-.50, 0, 0); F.o.worldToLocal(m.localToWorld(g)); A.to.copy(g); A.pole.set(A.s * .7, -.6, -.3); }); }
+      else { // se levanta echando el cuerpo adelante, recorre la barca, coge el farol de la proa, pasa la borda y sube por la arena
+        const e = glide(off), go = clamp((t - C.meet - .2) / 4.3), ge = glide(go); let x = lerp(lerp(seat.x + sx * .16 * up, bowX, e), 41.1, ge), z = lerp(lerp(seat.z + sz * .16 * up, 3.6, e), 3.7, ge); const in_ = (x - B.position.x) * sx + (z - B.position.z) * sz, over = smooth(1.5, 1.95, in_) * smooth(2.65, 2.2, in_);
+        const away = clamp((t - C.walk) / 5.4), w = glide(away, .22), turn = smooth(0, .24, away); let head_ = Math.PI / 2; if (away > 0) { const u = 1 - w, ax = 41.1, az = 3.7, bx = 42.1, bz = 3.0, cx = 42.2, cz = -1.6; x = u * u * ax + 2 * u * w * bx + w * w * cx; z = u * u * az + 2 * u * w * bz + w * w * cz; head_ = lerp(Math.PI / 2, Math.atan2(u * (bx - ax) + w * (cx - bx), u * (bz - az) + w * (cz - bz)), turn); }   // echa a andar hacia la casa
+        const d = F.last ? Math.hypot(x - F.last[0], z - F.last[1]) : 0; F.last = [x, z]; const foot = this.stride(F, Math.min(d, .2)), v = d / Math.max(dt, .001); F.walk = v > .12; F.high = over; F.sit = 1 - smooth(.18, 1, up);
+        const y1 = Math.max(groundAt(x, z), -3); F.o.position.set(x, lerp(seat.y + .22 * smooth(.18, 1, up), y1, smooth(1.95, 2.6, in_)) + .26 * over, z); F.o.rotation.set(0, away > 0 ? head_ : lerp(yaw, Math.PI / 2, e), 0); if (up < 1) F.o.quaternion.slerp(B.quaternion, 1 - smooth(0, 1, up)); F.o.updateMatrixWorld(true);
+        const far = Math.hypot(lamp.x - x, lamp.z - z); if (!F.taken && (far < .30 || in_ > 1.62)) { F.taken = true; F.set = false; F.hold = 0; F.lamp.position.copy(F.o.worldToLocal(_v.copy(lamp))); } F.near = F.taken ? 0 : smooth(1.45, .80, far) * (off > 0 ? 1 : 0); if (F.near) F.reach = F.o.worldToLocal((this._rc ||= V3()).copy(lamp)).add(_v.set(0, .03, 0));   /* después de cogerlo, el brazo baja desde ahí */
+        F.lean = .42 * Math.sin(Math.PI * clamp(up * 1.05)) + .46 * F.near + .10 * over; F.lift = smooth(.45, 1, go) * (1 - .55 * smooth(42, 44, t)); const quiet = smooth(C.home + .3, C.home + 1.3, t) * smooth(C.walk + .3, C.walk - .5, t), you = smooth(C.near - .4, C.near + .6, t) * (1 - quiet) * smooth(C.walk, C.walk - .4, t);
+        F.look = [.34 * F.near + .24 * over * (1 - go) - .10 * smooth(.5, 1, go) * (1 - away) + .05 * quiet, off < 1 ? .12 * Math.sin(t * .5) : .06 * Math.sin(t * .55) * (1 - quiet) - .20 * you + .62 * quiet];   // a ti, a la casa y al camino
+        if (foot && F.walk) snd.step(in_ < 2.1 ? 'wood' : y1 < U.uTide.value + .05 ? 'water' : 'sand'); if (in_ > 2.35 && this.mark < 2) { this.mark = 2; splash(x, U.uTide.value, z, LOW ? 6 : 14, 1.4); ripple(x, z, .5, -.08); } }
       Y.o.visible = false;
     } else { // ── el banco ──
       if (this.mark < 3) { this.mark = 3; this.moor(); this.bench(F, .36); this.bench(Y, -.36); Y.o.visible = true; whale.phi = tall ? 2.05 : 2.36; }
-      const s = smooth(C.bench + 3, C.bench + 5, t); F.look = [-.10 * s, .10 + .22 * Math.sin((t - C.bench) * .35)]; Y.look = [-.14 * s, -.12 + .16 * Math.sin((t - C.bench) * .3 + 1)]; this.pose(Y, dt);
+      const q = t - C.bench, s = smooth(4, 6, q), m = smooth(.8, 1.4, q) * smooth(3.9, 3.1, q); F.look = [-.10 * s + .05 * m, lerp(.10 + .20 * Math.sin(q * .35), -.95, m)]; Y.look = [-.14 * s - .04 * smooth(1.6, 1.9, q) * m, lerp(-.10 + .15 * Math.sin(q * .3 + 1), .95, smooth(1.2, 1.8, q) * m)]; this.pose(Y, dt);   // se miran un momento y luego, los dos, a la ballena
       const n = bells.filter(b => U.uTide.value < b.mouth + .3), i = Math.floor((t - C.bench - 2) / 1.15); if (i >= this.rang && this.rang < n.length) ringBell(n[this.rang++], .7); if (t > C.bench + 8.5 && this.mark < 4) { this.mark = 4; snd.whale(whale.obj.position); }
     }
-    if (t > C.meet && this.mark < 2.5) { this.mark = 2.5; whale.phi = -.9; }   /* la ballena, a su espalda no: a la tuya */ F.talk = this.say.startsWith('«') ? 1 : 0; this.pose(F, dt); F.o.updateMatrixWorld(true); if (up > 0 && up < 1) F.lamp.position.lerp(F.o.worldToLocal(B.localToWorld(_v.set(0, 1.03, 1.72))), 1 - smooth(0, 1, up));   // toma el farol de la proa
+    if (t > C.meet && this.mark < 2.5) { this.mark = 2.5; whale.phi = 1.45; }   /* la ballena sale del agua a lo lejos, detrás de él; más cerca, su polvo lo tapaba */ { const l = LINES.find(q => t > q[0] && t < q[1] && q[2][0] === '«'); this.speak(F, l?.[2], l ? t - l[0] - .15 : -1); } this.pose(F, dt); if (t < C.bench && !F.taken) { F.o.updateMatrixWorld(true); F.lamp.position.copy(F.o.worldToLocal(_v.copy(this._lp))); } F.o.updateMatrixWorld(true);
     // ── la cámara ──
     const head = _v.copy(F.o.position); head.y += 1.5 - .45 * F.sit;
     if (t < C.row) { const e = clamp((t + 1.6) / 13); out.position.set(lerp(27.5, 29, e), lerp(2.6, 2.1, e), lerp(-20, -15, e)); L.copy(p); L.y = lerp(3.4, 2.4, e); f = out.position.distanceTo(p); }
     else if (t < C.face) { const e = (t - C.row) / 5.5, a = yaw + Math.PI + lerp(.62, .42, e), d = tall ? 7 : 5.6; out.position.set(p.x + Math.sin(a) * d, B.position.y + lerp(2.1, 2.3, e), p.z + Math.cos(a) * d); L.set(p.x + Math.sin(yaw) * 6, 1.5, p.z + Math.cos(yaw) * 6); L.lerp(_t.set(49, 9, -13), .16); f = d; }
     else if (t < C.land) { const e = (t - C.face) / 5, a = yaw - lerp(.62, .42, e), d = tall ? 3.6 : 2.9; out.position.set(p.x + Math.sin(a) * d, B.position.y + 1.05, p.z + Math.cos(a) * d); L.copy(head); L.y -= .22; f = d - .6; }
-    else if (t < C.meet) { const e = smooth(C.land, C.meet, t); out.position.set(lerp(39.2, 39.7, e), 0, lerp(7.4, 6.5, e)); out.position.y = groundAt(out.position.x, out.position.z) + lerp(.9, 1.15, e); L.copy(head); L.y -= .25; f = out.position.distanceTo(head); }
-    else if (t < C.bench) { const e = smooth(C.meet, C.meet + 5, t), x = tall ? 43 : 42.65; out.position.set(x, groundAt(x, 3.7) + 1.22 + (CALM ? 0 : Math.sin(t * 1.1) * .008), 3.75); L.copy(head); L.y -= lerp(.2, .02, e); f = out.position.distanceTo(head); }
-    else { const e = smooth(C.end - 2, C.stay, t), q = (t - C.bench) * .012; out.position.set(lerp(46.75, 45.2, e), lerp(7.05 + q, 13.5, e), lerp(-16.1, -20.5, e)); L.set(lerp(38, 10, e), lerp(7.3, 5, e), lerp(-11.4, -6, e)); if (tall) { out.position.set(lerp(46.45, 45.4, e), lerp(7.2 + q, 13.5, e), lerp(-14.0, -19, e)); L.set(lerp(38, 10, e), lerp(6.2, 5, e), lerp(-11.7, -4, e)); } f = lerp(3, 40, e); }
+    else if (t < C.meet) { const e = smooth(C.land, C.meet, t); out.position.set(lerp(39.5, 39.8, e), 0, lerp(6.7, 5.9, e)); out.position.y = groundAt(out.position.x, out.position.z) + lerp(.8, 1.2, e); L.copy(head); L.y -= .25; f = out.position.distanceTo(head); }
+    else if (t < C.near) { const e = smooth(C.meet, C.near, t), x = lerp(43.5, tall ? 43 : 42.7, e); out.position.set(x, groundAt(x, 3.7) + lerp(.85, 1.25, e), lerp(4.15, 3.75, e)); L.copy(head); L.y -= lerp(.28, .04, e); f = out.position.distanceTo(head); }   // sube de la orilla y se para delante de ti
+    else if (t < C.home) { const e = (t - C.near) / (C.home - C.near), a = Math.PI / 2 - lerp(.52, .40, e), d = lerp(1.02, .90, e) * (tall ? 1.7 : 1); out.position.set(F.o.position.x + Math.sin(a) * d, F.o.position.y + 1.60, F.o.position.z + Math.cos(a) * d); L.copy(head); L.y += tall ? -.02 : .10; if (tall) { L.x -= .10; L.z -= .20; } f = d - .08; }   // la cara, de cerca
+    else if (t < C.walk) { const e = (t - C.home) / (C.walk - C.home), a = Math.PI / 2 + lerp(.50, .62, e), d = (tall ? 2.5 : 2) - .15 * e; out.position.set(41.1 + Math.sin(a) * d, F.o.position.y + 1.42, 3.7 + Math.cos(a) * d); L.copy(head); L.y -= .10; f = d; }   // mira hacia la casa
+    else if (t < C.bench) { const e = smooth(C.walk, C.bench, t), x = lerp(39.9, 40.3, e), z = lerp(7.1, 6.3, e); out.position.set(x, groundAt(x, z) + 1.35, z); L.copy(head).lerp(_t.set(tall ? 45.5 : 46, tall ? 8 : 5.5, -10), lerp(.25, .5, e)); f = out.position.distanceTo(head); }   // se va hacia la luz del faro
+    else { const e = smooth(C.end - 2, C.stay, t), q = (t - C.bench) * .012; out.position.set(lerp(46.75, 45.2, e), lerp(7.05 + q, 13.5, e), lerp(-16.1, -20.5, e)); L.set(lerp(38, 10, e), lerp(7.3, 5, e), lerp(-11.4, -6, e)); if (tall) { out.position.set(lerp(46.45, 45.4, e), lerp(7.2 + q, 13.5, e), lerp(-14.0, -19, e)); L.set(lerp(38, 10, e), lerp(6.2, 5, e), lerp(-10.9, -4, e)); } f = lerp(3, 40, e); }
+    if (!CALM) { const a = Math.min(.012, f * .0035); out.position.x += a * Math.sin(t * .83); out.position.y += a * Math.sin(t * 1.13 + 1); L.x += a * Math.sin(t * .61 + 2); L.y += a * .7 * Math.sin(t * .97); }   // cámara al hombro, apenas
     out.up.set(0, 1, 0); out.lookAt(L); out.quaternion.multiply(_dq.set(0, 1, 0, 0)); view.focusLock = Math.max(1.2, f);
     // ── los letreros ──
     const l = LINES.find(q => t > q[0] && t < q[1]), s = l ? l[2] : ''; if (s !== this.say) { this.say = s; const e = $('cinet'); e.classList.toggle('on', !!s); if (s) e.textContent = s; }
@@ -8401,13 +8486,13 @@ const ending = {
     this.settle(); if (this.ready() && mode === 'walk' && !duet.on && !photo.on && !bench.on && !player.sit && !player.dive && !story.busy && Math.hypot(player.p.x - this.spot.x, player.p.z - this.spot.z) < 6) return this.start(); if (!this.him) return; const F = this.him, c = camera.position;
     if (!this.on) {
       if (!this.live) { if (this.boat.visible) this.boat.visible = F.o.visible = false; return; } const d = c.distanceTo(F.o.position); F.o.visible = d < 70; this.boat.visible = c.distanceTo(this.berth) < 90; if (d > 40) return;
-      const y = Math.atan2(c.x - F.o.position.x, c.z - F.o.position.z) - F.o.rotation.y, a = Math.atan2(Math.sin(y), Math.cos(y)), see = d < 6 && Math.abs(a) < 1.75 && mode === 'walk', k = 1 - Math.exp(-dt * 3); F.look[1] += ((see ? clamp(a, -1.05, 1.05) : .25 * Math.sin(U.uTime.value * .21)) - F.look[1]) * k; F.look[0] += ((see ? clamp(-(c.y - F.o.position.y - 1.12) / Math.max(1, d), -.35, .3) : 0) - F.look[0]) * k; this.voice = Math.max(0, (this.voice || 0) - dt); F.talk = this.voice > 0 ? 1 : 0; this.pose(F, dt);
+      const y = Math.atan2(c.x - F.o.position.x, c.z - F.o.position.z) - F.o.rotation.y, a = Math.atan2(Math.sin(y), Math.cos(y)), see = d < 6 && Math.abs(a) < 1.75 && mode === 'walk'; F.look[1] = (see ? clamp(a, -1.05, 1.05) : .25 * Math.sin(U.uTime.value * .21) + .12 * Math.sin(U.uTime.value * .083)); F.look[0] = (see ? clamp(-(c.y - F.o.position.y - 1.12) / Math.max(1, d), -.35, .3) : 0); this.said = (this.said ?? 99) + dt; this.speak(F, this.words, this.said - .1); F.idle = !see; this.pose(F, dt);
     } else if (this.t < SCENE.bench) boat.hull.value.set(this.boat.position.x, this.boat.position.z, Math.sin(this.sea.z), Math.cos(this.sea.z));
     if (!F.o.visible) return; let i = -1, m = 0; lampSources.forEach((b, j) => { if (j < Q.lamps - 3 && b.p.distanceToSquared(c) > m) { m = b.p.distanceToSquared(c); i = j; } }); if (i < 0) return;
     F.lamp.getWorldPosition(_t); U.uLamp.value[i].set(_t.x, _t.y - .2, _t.z, 2.1 * (.95 + .05 * Math.sin(U.uTime.value * 7.3)) * (this.on ? 1 : smooth(40, 30, c.distanceTo(F.o.position)))); U.uLampC.value[i].set(1, .60, .27);
   },
   /** Lo que ofrece la tecla de usar cerca de él. */
-  talk() { const s = SAID[this.n++ % SAID.length]; toast(s, 5500); this.voice = Math.min(5, s.length * .055); snd.step('wood'); },
+  talk() { const s = SAID[this.n++ % SAID.length]; toast(s, 5500); this.words = s; this.said = 0; snd.step('wood'); },
   init() {
     $('cineskip').onclick = () => { if (this.t > SCENE.end - 1) return; $('cineskip').hidden = true; this.skip(); }; $('cinego').onclick = () => this.finish();
   },
@@ -9412,7 +9497,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=258').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=259').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9542,7 +9627,7 @@ const dev = {
     canvas.addEventListener('pointerdown', e => { if (this.open && e.pointerType === 'mouse') { e.stopImmediatePropagation(); this.show(false); } }, true);
     $('dev').addEventListener('click', e => { if (this.open && e.detail && e.target.tagName === 'BUTTON') $('devt').focus({ preventScroll: true }); });   // con el ratón o el dedo, Espacio sigue siendo saltar
     addEventListener('keydown', e => { if (e.code === 'Escape' && this.open && !pause.on && $('help').hidden && !document.querySelector('dialog[open]')) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) this.show(false); } }, true);
-    addEventListener('keydown', e => { if (e.code === 'F2' && this.ok && !e.repeat && !document.querySelector('dialog[open]')) { e.preventDefault(); this.show(); } }); let was = 0; try { was = localStorage.getItem('marea-taller') && cloud.mem.uid; } catch { /* sin almacenamiento */ } was ? this.ok = !($('bDev').hidden = $('pDev').hidden = false) : this.check(null);   // si ya entró antes, no hace falta esperar a la nube
+    addEventListener('keydown', e => { if (e.code === 'F2' && this.ok && !e.repeat && !document.querySelector('dialog[open]')) { e.preventDefault(); mode === 'intro' ? $('bDev').click() : this.show(); } }); let was = 0; try { was = localStorage.getItem('marea-taller') && cloud.mem.uid; } catch { /* sin almacenamiento */ } was ? this.ok = !($('bDev').hidden = $('pDev').hidden = false) : this.check(null);   // si ya entró antes, no hace falta esperar a la nube
   },
 };
 
@@ -9621,7 +9706,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":258,"mejorado":["El farero, rehecho de pies a cabeza: rostro con arrugas, ojos que parpadean, barba de mechones que se mueve al hablar y manos con dedos.","Su abrigo tiene pliegues, solapa, botones, bolsillos y bufanda, y sus botas, suela y arrugas.","Los tesoros ya no flotan: descansan en la arena del fondo y, al encontrarlos, cada uno se apoya en su pedestal de piedra del templo."]}], mine: +'258', ingame: false,
+  list: [{"v":259,"corregido":["El farero ya tiene piernas y brazos bajo la ropa: antes, de cerca, el abrigo se veía hueco. Al sentarse, el abrigo le cae sobre las rodillas.","La barca del farero queda varada en la arena de la orilla, no en medio de la hierba."],"mejorado":["El farero se mueve con naturalidad: pisa sin patinar, se levanta echando el cuerpo adelante, coge el farol de la proa y pasa por encima de la borda.","Habla moviendo la boca con las palabras y las manos con el gesto. En el banco os miráis un momento, y a ratos se acaricia la barba.","Tu personaje, al que ves en el banco del final, es nuevo: tiene cara, pelo revuelto, abrigo marinero, bufanda y mochila.","El final del farero tiene más planos: el desembarco más cerca, su cara mientras habla, y al terminar echa a andar hacia la casa del faro.","El farol se mece con cada paso, el abrigo acompaña a las piernas y los tesoros suben con más gracia al encontrarlos."]}], mine: +'259', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9644,7 +9729,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'258', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'259', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
