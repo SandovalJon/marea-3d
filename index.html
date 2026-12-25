@@ -303,7 +303,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.43<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.44<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -441,7 +441,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.43</p><!--Versión 243<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.44</p><!--Versión 244<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -5876,6 +5876,19 @@ function buildRain() {
   const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(new Float32Array(44 * 6 * 3), 3).setUsage(THREE.DynamicDrawUsage));
   layers.bolt = new THREE.Mesh(b, shader(`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `uniform float uFlash;void main(){gl_FragColor=vec4(vec3(.75,.88,1.)*9.*uFlash,1.);}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); layers.bolt.frustumCulled = false; layers.bolt.renderOrder = 11; layers.bolt.visible = false; skyGroup.add(layers.bolt);
 }
+/** Arco de luna: el arcoíris de noche que queda enfrente de la luna cuando se va la lluvia. Solo se dibuja mientras se ve (weather.bow). */
+function buildBow() {
+  const n = 96, A = 34, B = 45, p = [], q = [], ix = [], R = Math.PI / 180;
+  for (let i = 0; i <= n; i++) for (const a of [A, B]) { const t = i / n * Math.PI * 2, s = Math.sin(a * R); p.push(Math.sin(t) * s * 1300, Math.cos(t) * s * 1300, -Math.cos(a * R) * 1300); q.push(a); }
+  for (let i = 0; i < n; i++) { const k = i * 2; ix.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aA', new THREE.Float32BufferAttribute(q, 1)); g.setIndex(ix);
+  const m = layers.bow = new THREE.Mesh(g, shader(`attribute float aA;varying float vA;varying vec3 vD;void main(){vA=aA;vD=mat3(modelMatrix)*position/1300.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    `uniform float uBow;varying float vA;varying vec3 vD;void main(){float x=(vA-39.6)/3.4;vec3 e=(vec3(.76,.53,.24)-x)/vec3(.25,.25,.22);vec3 c=exp(-e*e)*vec3(1.,.78,.95);
+      c=mix(c,vec3(dot(c,vec3(.34))),.32)+vec3(.55,.75,.9)*.13*smoothstep(34.,40.5,vA)*smoothstep(41.8,40.2,vA);
+      float n=texture2D(tN,vD.xz*.7+uAir*.0015).r;gl_FragColor=vec4(c*uMoonCol*uBow*(.55+.9*n)*smoothstep(.0,.13,vD.y)*.15,1.);}`, { uBow: { value: 0 } },
+    { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }));
+  m.frustumCulled = false; m.renderOrder = 11; m.visible = false; skyGroup.add(m);
+}
 /** Traza un rayo nuevo con una rama, a unos 330 m en la dirección az. */
 function drawBolt(az) {
   const P = layers.bolt.geometry.attributes.position, sx = Math.cos(az), sz = -Math.sin(az), R = 330, a = P.array; let k = 0;
@@ -7301,15 +7314,21 @@ addEventListener('keydown', e => { // al echar a andar, el ratón vuelve a mirar
    8b. Reglas del clima y de los tesoros
    ══════════════════════════════════════════════════════════════════════ */
 const weather = {
-  k: 0, on: false, t: 170 + Math.random() * 120, mode: 'auto', bolt: 6, flash: 0, env: 0, boom: [],
+  k: 0, on: false, t: 170 + Math.random() * 120, mode: 'auto', bolt: 6, flash: 0, env: 0, boom: [], bow: 0, wet: 0,
   set(m, save = true) {
     this.mode = m; document.querySelectorAll('#sky button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === m)); if (save) try { localStorage.setItem('marea-weather', m); } catch { /* sin almacenamiento */ }
     this.on = m === 'storm' ? true : m === 'clear' ? false : this.on; if (m === 'auto') this.t = this.on ? 40 : 120 + Math.random() * 120;
   },
+  /** El arco sale cuando la lluvia afloja, dura minuto y medio y se va. Mira siempre al lado contrario de la luna; con ella alta se sube un poco, para que no quede bajo el horizonte. */
+  arc(dt) {
+    const s = U.uStorm.value; if (s > .7) this.wet = 90; else if (s < .5) this.wet = Math.max(0, this.wet - dt);
+    this.bow += clamp((this.wet > 0 ? 1 - smooth(.12, .6, s) : 0) - this.bow, -dt / (this.on ? 4 : 14), dt / 7); const b = layers.bow; b.visible = this.bow > .01 && !U.uUnder.value; if (!b.visible) return;
+    const e = Math.min(moon.el, 20) * Math.PI / 180, a = U.uMoonDir.value, l = Math.hypot(a.x, a.z) || 1; b.quaternion.setFromUnitVectors(this.fwd ||= V3(0, 0, -1), _hv.set(-a.x / l * Math.cos(e), -Math.sin(e), -a.z / l * Math.cos(e))); b.material.uniforms.uBow.value = this.bow;
+  },
   init() { let m = 'auto'; try { m = localStorage.getItem('marea-weather') || m; } catch { /* almacenamiento bloqueado */ } this.set(/^(auto|clear|storm)$/.test(m) ? m : 'auto', false); $('sky').onclick = e => { if (e.target.dataset.w) this.set(e.target.dataset.w); }; },
   update(dt) {
-    if (this.mode === 'auto' && mode !== 'intro' && (this.t -= dt) < 0) { this.on = !this.on; this.t = this.on ? 70 + Math.random() * 40 : 240 + Math.random() * 200; if (mode === 'walk') toast(this.on ? 'Se acerca una tormenta' : 'Amaina la tormenta'); }
-    const goal = this.on && mode !== 'intro' ? 1 : 0; this.k += clamp(goal - this.k, -dt / 11, dt / 11); const s = smooth(0, 1, this.k);
+    if (this.mode === 'auto' && mode !== 'intro' && (this.t -= dt) < 0) { this.on = !this.on; this.t = this.on ? 70 + Math.random() * 40 : 240 + Math.random() * 200; if (mode === 'walk') toast(this.on ? 'Se acerca una tormenta' : 'Amaina la tormenta. Mira de espaldas a la luna.'); }
+    this.arc(dt); const goal = this.on && mode !== 'intro' ? 1 : 0; this.k += clamp(goal - this.k, -dt / 11, dt / 11); const s = smooth(0, 1, this.k);
     U.uStorm.value = s; U.uSwell.value = 1 + s * 1.7; if (Math.abs(s - this.env) > .12 || (s !== this.env && (s === 0 || s === 1))) { this.env = s; env.dir.set(0, 0, 0); }
     if (s > .75 && (this.bolt -= dt) < 0) { this.bolt = 6 + Math.random() * 11; const far = Math.random(); if (!CALM) { this.flash = 1 - far * .45; drawBolt((mode === 'walk' ? player.yaw + Math.PI : camera.rotation.y + Math.PI) + (Math.random() - .5) * 3); } this.boom.push([.7 + far * 2.2, 1 - far * .55]); }
     this.flash *= Math.exp(-dt * 5.5); if (this.flash < .01) this.flash = 0; U.uFlash.value = this.flash; ambient.intensity = this.flash * .9; ambient.color.setRGB(.7, .85, 1);
@@ -8352,7 +8371,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":243,"mejorado":["En PC, la pausa va en dos columnas: los ajustes a la izquierda y los botones a la derecha, sin tener que deslizar.","En el celular, la marca dorada también se aparta de los avisos cuando está en el borde."]}], mine: +'243', ingame: false,
+  list: [{"v":244,"nuevo":["Arco de luna: cuando se va una tormenta sale un arcoíris de noche, enfrente de la luna. También se refleja en el mar y se apaga al cabo de un minuto y medio."]}], mine: +'244', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8375,7 +8394,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'243', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'244', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8585,7 +8604,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
+  ['Soltando la luna', () => { stackHome(); buildBow(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
