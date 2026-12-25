@@ -332,7 +332,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.72<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.73<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -495,7 +495,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
     <dl>
       <dt>Tu objetivo</dt><dd>Está arriba a la izquierda y siempre dice el paso siguiente de la historia; la marca dorada señala dónde es y a cuántos metros. En el diario (<span class="pc"><kbd>J</kbd> o en la pausa</span><span class="tc">está en la pausa</span>) ves qué puedes hacer, por qué y qué te falta.</dd>
       <dt>Moverse</dt><dd><span class="pc"><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar.</span><span class="tc">El mando de la izquierda para caminar y el botón de la flecha para saltar.</span> En la barca, lo mismo sirve para remar y girar; puedes bajarte donde quieras, también en mar abierto. Si estás cantando con la ballena, camina para volver.</dd>
-      <dt>Usar</dt><dd><span class="pc"><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina.</span><span class="tc">Delante de una puerta, un asiento o un libro sale un botón: abrir, sentarte o leer. Para levantarte, tócalo otra vez o camina.</span> Tu casa está al pie del faro.</dd>
+      <dt>Usar</dt><dd><span class="pc"><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina.</span><span class="tc">Delante de una puerta, un asiento o un libro sale un botón: abrir, sentarte o leer. Para levantarte, tócalo otra vez o camina.</span> Tu casa está al pie del faro. Al faro también se entra: la palanca que lo enciende está arriba.</dd>
       <dt>Bucear</dt><dd><span class="pc">Nadando, mantén <kbd>C</kbd> para bajar y <kbd>Espacio</kbd> para subir;</span><span class="tc">Nadando, mantén el botón de la ola para bajar y el de la flecha para subir;</span> avanzas hacia donde miras.</dd>
       <dt>Mirar</dt><dd><span class="pc">Mueve el ratón.</span><span class="tc">Desliza el dedo por la pantalla.</span></dd>
       <dt>Pausa</dt><dd><span class="tc">El primer botón de arriba. Ahí cambias los gráficos y el volumen.</span><span class="pc"><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</span></dd>
@@ -512,7 +512,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.72</p><!--Versión 272<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.73</p><!--Versión 273<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4967,7 +4967,7 @@ const U = {
   uLamp: { value: Array.from({ length: Q.lamps }, () => new THREE.Vector4(0, -99, 0, 0)) },
   uWind: { value: V3(.8, .35, 1) }, uAir: { value: new THREE.Vector2() },   // viento: x, z y fuerza de la ráfaga · uAir: camino recorrido por el aire (ver breeze)
   uShake: { value: new THREE.Vector4() },   // árbol sacudido: x, z, –, fuerza
-  uPane: { value: new Array(16).fill(0) },
+  uPane: { value: new Array(32).fill(0) },
   uLampC: { value: Array.from({ length: Q.lamps }, () => V3()) },
   uPlayer: { value: V3() }, uPx: { value: 900 }, uUnder: { value: 0 }, uMeteor: { value: 0 }, uStorm: { value: 0 }, uSwell: { value: 1 }, uFlash: { value: 0 }, uGift: { value: 0 }, uFxP: { value: 1 },
 };
@@ -6080,7 +6080,8 @@ function buildRain() {
   // Cada gota es una tira de dos píxeles con el borde suave: a lo largo va position.x, a lo ancho position.y
   const m = layers.rain = new THREE.Mesh(g, shader(`attribute vec4 aS;uniform vec2 uRes;varying float vA,vS;void main(){vec3 B=vec3(26.),v=vec3(uWind.x*5.5,-15.,uWind.y*5.5)*(.9+aS.x*.2);vec3 q=aS.xyz*B+vec3(uAir.x*5.5,-15.*uTime,uAir.y*5.5)*(.9+aS.x*.2);q=cameraPosition+mod(q-cameraPosition,B)-B*.5;vec3 tail=q-v*.034,c=mix(q,tail,position.x);
       float l=distance(c,cameraPosition);vA=step(aS.w,uStorm)*step(uTide-.1,c.y)*smoothstep(.6,1.6,l)*smoothstep(12.4,7.5,l)*(1.-position.x*.7);vS=position.y;
-      vec3 r=c-vec3(${[HOME.x, HOME.y, HOME.z].map(v => v.toFixed(2))});vec2 h=abs(vec2(r.x*${Math.cos(HOME.ry).toFixed(5)}-r.z*${Math.sin(HOME.ry).toFixed(5)},r.x*${Math.sin(HOME.ry).toFixed(5)}+r.z*${Math.cos(HOME.ry).toFixed(5)}));if(h.x<2.5&&h.y<1.95&&r.y>-1.&&r.y<4.25-h.y*.97)vA=0.;   // bajo techo no llueve
+      vec3 r=c-vec3(${[HOME.x, HOME.y, HOME.z].map(v => v.toFixed(2))});vec2 h=abs(vec2(r.x*${Math.cos(HOME.ry).toFixed(5)}-r.z*${Math.sin(HOME.ry).toFixed(5)},r.x*${Math.sin(HOME.ry).toFixed(5)}+r.z*${Math.cos(HOME.ry).toFixed(5)}));if(h.x<2.5&&h.y<1.95&&r.y>-1.&&r.y<4.25-h.y*.97)vA=0.;
+      r=c-vec3(${[LIGHTHOUSE.x, LIGHTHOUSE.y, LIGHTHOUSE.z].map(v => v.toFixed(2))});if(r.y<13.&&r.y>-.5&&dot(r.xz,r.xz)<(r.y<9.7?2.9:1.5))vA=0.;   // bajo techo no llueve
       vec3 a=(viewMatrix*vec4(q,1.)).xyz,b=(viewMatrix*vec4(tail,1.)).xyz,e=mix(a,b,position.x);e+=normalize(cross(b-a,e)+vec3(1e-6,0.,0.))*position.y*2.*abs(e.z)/(projectionMatrix[1][1]*uRes.y);gl_Position=projectionMatrix*vec4(e,1.);}`,
     `uniform float uFlash;uniform sampler2D tD;uniform vec2 uRes;varying float vA,vS;void main(){if(gl_FragCoord.z>texture2D(tD,gl_FragCoord.xy/uRes).r)discard;gl_FragColor=vec4((vec3(.20,.27,.30)*(.5+uMoonCol)+uFlash*.5)*vA*(1.-abs(vS))*${LOW ? '1.3' : '.6'},1.);}`, rainU,
     // suma color sin tocar el alfa, que en ese lienzo guarda la profundidad para el desenfoque
@@ -6259,7 +6260,7 @@ function buildHome() {
   add(new THREE.Mesh(merge(G), shader(`varying vec2 vQ;void main(){vQ=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     `varying vec2 vQ;void main(){float f=.9+.1*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(.95,.36,.10),vec3(1.,.68,.32),exp(-dot(vQ-vec2(.5,.35),vQ-vec2(.5,.35))*5.))*1.05*f,1.);}`)), false);
   // Cristales: de lejos brillan; de cerca dejan ver el interior, y desde dentro, la laguna
-  const glass = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[16];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+  const glass = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[32];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     `varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);
       vec2 k=step(vec2(.5,.575),vQ),lo=mix(vec2(0.),vec2(.5,.575),k),hi=mix(vec2(.5,.575),vec2(1.),k),c=(vQ-lo)/(hi-lo)*2.-1.;float br=mix(mix(vB.x,vB.y,k.x),mix(vB.z,vB.w,k.x),k.y),line=0.;
       if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+vW*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));   // roto: quedan picos alrededor del marco
@@ -6310,6 +6311,7 @@ home.find = function () {
     if (l > r || l > bd || (tall ? g > .3 && (x * dir.x + z * dir.z) / g / e < .7 : (x * dir.x + y * dir.y + z * dir.z) / l < .78)) return; bd = l; best = { say, go }; };
   const door = () => { if (d.open && this.blocked()) { toast('Aléjate un poco para cerrar la puerta.'); return; } d.open = !d.open; snd.knock(d.at.x, d.at.y, d.at.z, .55, 'wood'); };
   test(d.at, 2.4, d.open ? 'Cerrar la puerta' : 'Abrir la puerta', door, true); if (d.open) test(d.leaf, 1.7, 'Cerrar la puerta', door, true);
+  if (!this.inside) { const t = light.door, w = () => light.use(); test(t.at, 2.2, t.open ? 'Cerrar la puerta' : 'Abrir la puerta', w, true); if (t.open) test(t.leaf, 1.5, 'Cerrar la puerta', w, true); if (c.y > LIGHTHOUSE.y + 10) test(light.knob, 1.7, light.on ? 'Apagar el faro' : 'Encender el faro', () => story.light(), true); }
   for (const q of this.seats) if (!!q.room === this.inside) test(q.look, 2.3, 'Sentarte', () => { player.sit = { q, t: 0, up: false }; player.v.set(0, 0, 0); });
   if (!this.inside) { const b = bottles.near(c); if (b) { const o = best; test(b.p, 2.7, 'Abrir la botella', () => bottles.take(b), true); if (best !== o) return best; } }   // antes que los barriles que floten cerca
   if (!this.inside) { isle.find(test); test(_ah.copy(this.boat.position).setY(c.y - .5), 2.9, 'Subir a la barca', () => boat.board(), true); }
@@ -6361,19 +6363,23 @@ function updateHome(dt) {
   const [ha, hy, hb] = inHome(camera.position), D0 = home.door; home.inside = Math.abs(ha) < 2.3 && Math.abs(hb) < 1.72 && hy > -.5 && hy < 4;
   const pp = player.p, jam = [.84, 1.42].some(h => probe(D0.solid, pp.x, pp.y + h, pp.z, .32, _hv) > .07);   // aparta a quien toca, pero si no cabe se para
   if (!jam) D0.k = clamp(D0.k + (D0.open ? dt : -dt) * 1.7); const swing = smooth(0, 1, D0.k); D0.pivot.quaternion.copy(D0.base).multiply(_hq.setFromAxisAngle(_hy, swing * 1.8)); D0.solid.q.copy(D0.pivot.quaternion); D0.solid.p.set(.495, .98, 0).applyQuaternion(D0.pivot.quaternion).add(D0.pivot.position);   // el cuerpo gira con la hoja
-  D0.leaf.set(.5, 1.2, 0).applyQuaternion(D0.pivot.quaternion).add(D0.pivot.position); home.hush += ((home.inside ? .28 + .35 * swing : 1) - home.hush) * (1 - Math.exp(-dt * 4));
+  D0.leaf.set(.5, 1.2, 0).applyQuaternion(D0.pivot.quaternion).add(D0.pivot.position); home.hush += ((home.inside ? .28 + .35 * swing : light.inside ? .42 : 1) - home.hush) * (1 - Math.exp(-dt * 4));
   const aim = home.find(), say = aim && !aim.quiet && !pause.on ? aim.say : ''; if (say !== home.said) { home.said = say; $('use').classList.toggle('on', !!say); $('use').classList.toggle('warn', !!aim?.warn); if (say) $('uset').textContent = say; }
   // El farol ocupa el último hueco de luces cuando se está cerca de la casa
   const d = Math.hypot(camera.position.x - HOME.x, camera.position.z - HOME.z), k = smooth(36, 26, d), i = Q.lamps - 1; if (d < 46) { const w = U.uLamp.value[i]; if (d < 36) { w.set(home.lamp.x, home.lamp.y, home.lamp.z, 3 * k * (.94 + .06 * Math.sin(U.uTime.value * 7.3))); U.uLampC.value[i].copy(home.col); } else w.w *= smooth(36, 46, d); }
   if (d < 14) { const t = U.uTime.value, q = home.inside ? 1 : Math.max(.22, swing * .8) * smooth(14, 11, d), n = Math.sin(t * 9.1) * .07 + Math.sin(t * 23.7 + Math.sin(t * 5)) * .05; U.uLamp.value[i - 1].set(home.fire.x, home.fire.y, home.fire.z, 2.7 * q * (1 + n)); U.uLampC.value[i - 1].set(1, .56, .27); U.uLamp.value[i - 2].set(home.oil.x, home.oil.y, home.oil.z, 1.5 * q); U.uLampC.value[i - 2].set(1, .68, .36);
     if (snd.ctx && !pause.on && d < 7 && Math.random() < dt * (home.inside ? 5 : 1)) snd.burst(1800 + Math.random() * 2600, 2.5, .03 + Math.random() * .07, .03, snd.pan(home.fire.x, home.fire.y, home.fire.z, 2)); }   // la leña chisporrotea
-  boat.update(dt);
+  light.update(dt); boat.update(dt);
   if (mode === 'walk' && d < 9) hint('home', 'La casa del farero. La luz sigue encendida: ahora es la tuya.', 6000);
 }
 const _he = new THREE.Euler(0, 0, 0, 'YXZ');
-/* ── El faro: torre de sillares, puerta, ventanas, balcón sobre ménsulas, linterna de cristal con su lente y veleta ──
+/* ── El faro: torre hueca de sillares con escalera de caracol, puerta, ventanas que se rompen, balcón, linterna con su lente y veleta ──
    Se construye después de la casa porque comparte sus materiales (sillar y tabla). Nada aquí usa rnd(). */
-const light = { on: true, power: 1, angle: 2.2, head: new THREE.Group(), cones: null, vane: null };
+const light = { on: true, power: 1, angle: 2.2, head: new THREE.Group(), cones: null, vane: null, inside: false, lever: null, knob: V3(), lamps: [], door: { open: false, k: 0, pivot: new THREE.Object3D(), base: new THREE.Quaternion(), at: V3(), leaf: V3(), solid: null } };
+/** Medidas de dentro, contadas desde la base: FL suelo del balcón, ST peldaños, A0 rumbo del primero, TH lo que gira la escalera, LAND el rellano. */
+const TOWER = { DOOR: -2.15, BALC: -1.31, FL: 9.95, G: .28, ST: 51, LAND: 1, TOP: 11.9 }; TOWER.A0 = TOWER.DOOR + .55; TOWER.TH = TOWER.BALC - .42 - TOWER.A0 + 8 * Math.PI; TOWER.DA = TOWER.TH / TOWER.ST; TOWER.UP = (TOWER.FL - TOWER.G) / TOWER.ST;
+const rad = h => 1.32 + .63 * Math.max(0, 1 - (h - .7) / 10.3) ** 1.35, inr = h => h < TOWER.FL ? rad(Math.max(h, .1)) - .25 : 1.1, wrapA = a => a - Math.round(a / 6.283185) * 6.283185, stairH = a => TOWER.G + a / TOWER.TH * (TOWER.FL - TOWER.G);
+const boxD = (x, y, z) => Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0);
 function buildLighthouse() {
   // Sillares curvos bajo la pintura: se desconcha en juntas y cerca del suelo, y el agua deja churretes
   SURF.tower = `
@@ -6394,40 +6400,96 @@ function buildLighthouse() {
     diffuseColor.rgb=c;rough=mix(.62,.90,max(chip,1.-joint));porous=.6;
     vec2 gr=vec2(fx<.5?-1.:1.,fy<.5?-1.:1.)*-bev*.55*(ds.x<ds.y?vec2(1.,0.):vec2(0.,1.));
     bump=(T*gr.x+vec3(0.,gr.y,0.)+g2*mix(.10,.42,chip)+g3*mix(.12,.46,chip)+g2*lip*.5)/(1.+fw*22.);`;
-  const { x, y, z } = LIGHTHOUSE, Y = y - .2, DOOR = -2.15, V2 = q => new THREE.Vector2(...q), fine = LEAN ? 0 : TOP ? 1 : 2, turn = [36, 56, 96][fine];   // DOOR: rumbo de la puerta, hacia el banco y la luna, lejos de la pared de la casa
-  const rad = h => 1.32 + .63 * Math.max(0, 1 - (h - .7) / 10.3) ** 1.35, lathe = (P, n = turn) => new THREE.LatheGeometry(P.map(V2), n), on = (h, a, d, ...r) => mat4(x + Math.sin(a) * d, Y + h, z + Math.cos(a) * d, a, ...r);
-  const T = [], S = [], M = [], W = [], G = [];
+  // Cal vieja sobre los mismos sillares: gris abajo y en las juntas, con humedad y desconchones
+  SURF.limewash = `
+    vec2 ax=P.xz-vec2(${LIGHTHOUSE.x.toFixed(4)},${LIGHTHOUSE.z.toFixed(4)});float R=length(ax),an=atan(ax.x,ax.y),up=P.y-(${(LIGHTHOUSE.y - .2).toFixed(4)}),wal=1.-smoothstep(.5,.8,abs(Nw.y));vec3 T=vec3(ax.y,0.,-ax.x)/max(R,.01),g3;float fw=max(length(dFdx(P)),length(dFdy(P)));
+    vec4 a=triN(P,w,.5,g1),b=triN(P,w,2.3,g2),d=triN(P,w,7.5,g3);float row=floor(up/.33),x=(an/6.28318+.5)*14.+.5*mod(row,2.),id=mod(floor(x),14.),fx=fract(x),fy=fract(up/.33);
+    vec2 ds=vec2(min(fx,1.-fx)*6.28318*R/14.,min(fy,1.-fy)*.33);float e=min(ds.x,ds.y)+(b.r-.5)*.012,joint=mix(1.,smoothstep(0.,.030+fw,e),wal/(1.+fw*14.)),bev=(1.-smoothstep(.004,.045,e))*wal,h1=hash1(vec2(id,row));
+    float chip=smoothstep(.70,.735,b.r*.6+d.r*.3+a.r*.22-.05*smoothstep(0.,2.5,up));
+    vec3 c=vec3(.60,.565,.49)*(.86+.20*h1)*(.78+.40*a.r)*(.86+.28*d.r);c=mix(c,mix(vec3(.20,.19,.17),vec3(.33,.30,.25),h1)*(.6+.8*d.r),chip);c*=mix(.62,1.,joint);
+    c=mix(c,vec3(.10,.115,.07)*(.6+.8*d.r),smoothstep(1.6,.2,up+a.r)*.55);c*=mix(.72,1.,smoothstep(.0,.5,up-.28));
+    diffuseColor.rgb=c;rough=.88;porous=.5;vec2 gr=vec2(fx<.5?-1.:1.,fy<.5?-1.:1.)*-bev*.4*(ds.x<ds.y?vec2(1.,0.):vec2(0.,1.));
+    bump=(-T*gr.x+vec3(0.,gr.y,0.)+g1*.12+g2*mix(.22,.45,chip)+g3*.22)/(1.+fw*30.);`;
+  const { x, y, z } = LIGHTHOUSE, Y = y - .2, { DOOR, BALC, FL, G: GF, ST, LAND, TOP: CEIL, A0, TH, DA, UP } = TOWER, V2 = q => new THREE.Vector2(...q), fine = LEAN ? 0 : TOP ? 1 : 2, turn = [36, 56, 96][fine];   // DOOR: rumbo de la puerta, hacia el banco y la luna, lejos de la pared de la casa
+  const lathe = (P, n = turn) => new THREE.LatheGeometry(P.map(V2), n), on = (h, a, d, ...r) => mat4(x + Math.sin(a) * d, Y + h, z + Math.cos(a) * d, a, ...r);
+  const T = [], S = [], M = [], W = [], G = [], I = [], panes = [], holes = [];
   const block = (w, h, d, m, e = .018, R = 0) => { const k = n => fine ? Math.max(1, Math.ceil(n * (fine > 1 ? 7 : 4))) : 1; const g = new THREE.BoxGeometry(w, h, d, k(w), k(h), k(d)), p = g.attributes.position; if (R) for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (R + p.getY(i)) / R); S.push(prep(erode(g, e, 1.6, w * 7 + h * 3), m)); };   // R: dovela, en cuña hacia el centro del arco
   const bar = (r, l, m, n = [6, 8, 12][fine]) => M.push(prep(new THREE.CylinderGeometry(r, r, l, n), m)), hoop = (R, r, h) => M.push(prep(new THREE.TorusGeometry(R, r, [5, 8, 10][fine], [40, 56, 80][fine]).rotateX(Math.PI / 2), mat4(x, Y + h, z)));
-  // Torre: arranca ancha y se afina en curva; arriba, un cordón y el antepecho de la linterna
-  { const P = [[2.04, -.2], [2.02, .5]]; for (let i = 0; i <= 14; i++) { const h = .7 + 10.1 * i / 14; P.push([rad(h), h]); } P.push([1.33, 10.82], [1.44, 10.86], [1.44, 10.96], [1.34, 11], [1.34, 11.4]); T.push(prep(lathe(P), mat4(x, Y, z)), prep(lathe([[1.13, 11.5], [1.13, 11.98], [1.2, 12], [1.2, 12.07], [0, 12.07]]), mat4(x, Y, z))); }
+  // Vanos: la puerta, la salida al balcón y cuatro ventanas que siguen a quien sube
+  const wins = [5.73, 9.7, 13.7, 17.5].map(a => ({ a: A0 + a, h: stairH(a) + 1.5, w: .52, t: .82 }));
+  holes.push({ a: DOOR, w: 1, h0: -1, h1: 2.14 }, { a: BALC, w: .8, h0: FL, h1: FL + 1.88 }, ...wins.map(o => ({ a: o.a, w: o.w, h0: o.h - o.t / 2, h1: o.h + o.t / 2 })));
+  /** Pared de revolución con los vanos recortados; in = mirando hacia dentro. */
+  const skin = (r, hs, inn = false) => {
+    const lo = hs[0], hi = hs[hs.length - 1], hole = holes.map(o => ({ ...o, k: Math.asin(o.w / 2 / r(clamp((Math.max(o.h0, 0) + o.h1) / 2, lo, hi))) })).filter(o => o.h1 > lo && o.h0 < hi), n = inn ? turn * .66 | 0 : turn;
+    const A = Array.from({ length: n }, (_, i) => i / n * 6.283185), P6 = 6.283185; for (const o of hole) for (const s of [-1, 1]) A.push(((o.a + s * o.k) % P6 + P6) % P6); A.sort((a, b) => a - b); A.push(A[0] + P6);
+    const H = [...hs]; for (const o of hole) for (const h of [o.h0, o.h1]) if (h > lo && h < hi) H.push(h); H.sort((a, b) => a - b);
+    const p = [], q = [], ix = [], sg = inn ? -1 : 1, m = A.length; for (const h of H) for (const a of A) { const R = r(h), k = (r(h + .01) - r(h - .01)) / .02, l = Math.hypot(1, k); p.push(Math.sin(a) * R, h, Math.cos(a) * R); q.push(sg * Math.sin(a) / l, -sg * k / l, sg * Math.cos(a) / l); }
+    for (let j = 0; j < H.length - 1; j++) for (let i = 0; i < m - 1; i++) { const a = (A[i] + A[i + 1]) / 2, h = (H[j] + H[j + 1]) / 2; if (A[i + 1] - A[i] < 1e-5 || H[j + 1] - H[j] < 1e-5 || hole.some(o => h > o.h0 && h < o.h1 && Math.abs(wrapA(a - o.a)) < o.k)) continue; const k = j * m + i; inn ? ix.push(k, k + m + 1, k + 1, k, k + m, k + m + 1) : ix.push(k, k + 1, k + m + 1, k, k + m + 1, k + m); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(q, 3)); g.setIndex(ix); return prep(g, mat4(x, Y, z));
+  };
+  const steps = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => lerp(a, b, i / n));
+  T.push(skin(h => h < .7 ? lerp(2.04, rad(.7), clamp((h + .2) / .9)) : rad(h), [-.2, ...steps(.7, 9.24, 13)]), skin(() => 1.2, [FL - .05, 12]), prep(lathe([[rad(9.2), 9.2], [1.46, 9.26], [1.46, 9.36], [1.35, 9.4], [1.35, 9.75]]), mat4(x, Y, z)), prep(lathe([[1.19, 11.88], [1.27, 11.94], [1.27, 12.03], [1.22, 12.07], [0, 12.07]]), mat4(x, Y, z)));
+  // Por dentro: pared encalada, derrames de los vanos, techo y suelo
+  I.push(skin(inr, steps(.2, FL - .01, 12), true), skin(() => 1.1, [FL - .01, CEIL], true), prep(lathe([[0, CEIL], [1.12, CEIL]]), mat4(x, Y, z)));
+  const reveal = (m, w, h, z0, z1) => { const d = z1 - z0, c = (z0 + z1) / 2, f = (g, ...a) => I.push(prep(g, m.clone().multiply(mat4(...a)))); f(new THREE.PlaneGeometry(d, h), -w / 2, 0, c, Math.PI / 2); f(new THREE.PlaneGeometry(d, h), w / 2, 0, c, -Math.PI / 2); f(new THREE.PlaneGeometry(w, d), 0, -h / 2, c, 0, -Math.PI / 2); f(new THREE.PlaneGeometry(w, d), 0, h / 2, c, 0, Math.PI / 2); };
+  reveal(on(1.16, DOOR, 0), 1, 1.96, 1.6, 1.9); reveal(on(FL + .94, BALC, 0), .8, 1.88, 1, 1.18); S.push(prep(lathe([[2.1, GF], [0, GF]]), mat4(x, Y, z)));
+  // Escalera de caracol: cada peldaño sale del muro y llega al árbol central
+  { const wedge = (a0, a1, r1, top, th, k) => { const g = new THREE.BoxGeometry(1, th, 1, 1, 1, k), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const r = lerp(.05, r1, p.getX(i) + .5), a = lerp(a1, a0, p.getZ(i) + .5); p.setXYZ(i, Math.sin(a) * r, p.getY(i) + top - th / 2, Math.cos(a) * r); } g.computeVertexNormals(); S.push(prep(g, mat4(x, Y, z))); };
+    for (let i = 0; i < ST; i++) { const top = GF + (i + 1) * UP; wedge(A0 + i * DA - .03, A0 + (i + 1) * DA, inr(top) + .06, top, .22, LEAN ? 2 : 4); } wedge(A0 + TH - .001, A0 + TH + LAND, 1.13, FL, .06, 8);
+    S.push(prep(new THREE.CylinderGeometry(.09, .09, FL + .95 - GF, [10, 16, 24][fine]), mat4(x, Y + (FL + .95 + GF) / 2, z)), prep(new THREE.SphereGeometry(.12, 16, 10), mat4(x, Y + FL + .98, z)));
+    const c = new THREE.CatmullRomCurve3(Array.from({ length: 81 }, (_, i) => { const a = .25 + (TH - .25) * i / 80, h = stairH(a), r = inr(h + .85) - .06; return V3(x + Math.sin(A0 + a) * r, Y + h + .95, z + Math.cos(A0 + a) * r); })); M.push(prep(new THREE.TubeGeometry(c, [120, 180, 300][fine], .018, [5, 6, 8][fine])));   // pasamanos
+    const e = mat4(x, Y, z, A0 + TH + LAND); for (let i = 0; i < 4; i++) W.push(timber(new THREE.BoxGeometry(.045, .2, 1.0), e.clone().multiply(mat4(0, FL + .11 + i * .215, .6)))); W.push(timber(new THREE.BoxGeometry(.09, .05, 1.0), e.clone().multiply(mat4(0, FL + .9, .6)))); }   // antepecho del rellano
+  // Faroles: uno cada vuelta; al subir, dos dan luz de verdad (light.update)
+  for (const [a, h] of [...[2.2, 7.8, 13.4, 19].map(a => [A0 + a, stairH(a) + 1.75]), [BALC + 2.6, FL + 1.5]]) { const l = on(h, a, inr(h)).multiply(mat4(0, 0, 0, Math.PI)); for (const [g, ...m] of [[new THREE.BoxGeometry(.024, .024, .15), 0, .15, .07], [new THREE.CylinderGeometry(.02, .085, .07, 14), 0, .11, .12], [new THREE.CylinderGeometry(.07, .07, .025, 14), 0, -.11, .12]]) M.push(prep(g, l.clone().multiply(mat4(...m)))); G.push([new THREE.CylinderGeometry(.045, .045, .17, 12), l.clone().multiply(mat4(0, -.01, .12)), 2]); light.lamps.push(V3(0, 0, .2).applyMatrix4(l)); }
   // Zócalo: dos hiladas de sillares, abiertas en la puerta
   { const n = LEAN ? 18 : 22; for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) { const a = (i + r * .5) / n * 6.28319, o = Math.abs(Math.atan2(Math.sin(a - DOOR), Math.cos(a - DOOR))); if (o < .42) continue; const R = r ? 2.13 : 2.23; block(6.28319 * R / n * 1.03, r ? .3 : .55, .34, on(r ? .62 : .2, a, R - .03, 0, (i * .618 % 1 - .5) * .012), .022); } }
   // Balcón: losa con moldura sobre ménsulas de dos piezas
-  S.push(prep(lathe([[1.3, 11.3], [1.72, 11.3], [1.84, 11.36], [2, 11.38], [2.03, 11.42], [2.03, 11.51], [1.98, 11.55], [1.05, 11.55]]), mat4(x, Y, z)));
-  { const n = LEAN ? 10 : 16; for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.28319; block(.17, .16, .62, on(11.22, a, 1.56), .008); block(.17, .17, .36, on(11.06, a, 1.45), .008); } }
-  { const n = LEAN ? 12 : 20, R = 1.9; for (let i = 0; i < n; i++) { const a = i / n * 6.28319; bar(i % 2 ? .017 : .027, .92, on(12.0, a, R)); if (i % 2 === 0) M.push(prep(new THREE.SphereGeometry(.05, [8, 10, 14][fine], [6, 8, 10][fine]), on(12.5, a, R))); } hoop(R, .03, 12.45); hoop(R, .016, 12.12); if (!LEAN) hoop(R, .016, 11.8); }
+  S.push(prep(lathe([[1.3, 9.7], [1.85, 9.7], [2, 9.76], [2.16, 9.78], [2.2, 9.82], [2.2, 9.91], [2.15, FL], [1.115, FL]]), mat4(x, Y, z)));
+  { const n = LEAN ? 10 : 16; for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.28319; block(.17, .16, .76, on(9.62, a, 1.66), .008); block(.17, .17, .42, on(9.46, a, 1.5), .008); } }
+  { const n = LEAN ? 12 : 20, R = 2.05; for (let i = 0; i < n; i++) { const a = i / n * 6.28319; bar(i % 2 ? .017 : .027, .92, on(FL + .45, a, R)); if (i % 2 === 0) M.push(prep(new THREE.SphereGeometry(.05, [8, 10, 14][fine], [6, 8, 10][fine]), on(FL + .95, a, R))); } hoop(R, .03, FL + .9); hoop(R, .016, FL + .57); hoop(R, .016, FL + .25); }
   // Linterna: montantes, aros y cúpula con nervios, respiradero y pararrayos
   for (let i = 0; i < 10; i++) bar(.028, 1.16, on(12.64, i / 10 * 6.28319, 1.08)); hoop(1.08, .03, 12.1); hoop(1.08, .018, 12.62); hoop(1.08, .035, 13.18);
   const D = [[1.2, 0], [1.33, -.05], [1.36, .05], [1.24, .12], [1.14, .26], [.95, .47], [.7, .69], [.45, .87], [.27, .97], [.21, 1.03], [.21, 1.17], [.31, 1.2], [.31, 1.26], [.2, 1.31], [.06, 1.4], [.03, 1.5]]; M.push(prep(lathe([[0, .02], ...D, [.022, 2.9], [0, 2.95]], [30, 40, 64][fine]), mat4(x, Y + 13.2, z)), prep(new THREE.SphereGeometry(.13, 16, 12), mat4(x, Y + 14.78, z)));
   if (!LEAN) for (let i = 0; i < 10; i++) { const a = (i + .5) / 10 * 6.28319, c = new THREE.CatmullRomCurve3(D.slice(3, 9).map(([r, h]) => V3(Math.sin(a) * (r + .008), h, Math.cos(a) * (r + .008)))); M.push(prep(new THREE.TubeGeometry(c, 12, .024, 6), mat4(x, Y + 13.2, z))); }
   // Puerta en arco: jambas, dovelas, hoja de tablas con herrajes, umbral y farolito
-  { const q = (...a) => on(.2, DOOR, 0).multiply(mat4(...a)), w = .5, sp = 1.5, k = LEAN ? 5 : 7;
+  { const q = (...a) => on(.2, DOOR, 0).multiply(mat4(...a)), w = .5, sp = 1.44, k = LEAN ? 5 : 7;
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) block(i % 2 ? .24 : .32, sp / 4 - .008, .52, q(s * (w + (i % 2 ? .12 : .16)), sp / 4 * (i + .5), 2.12));
     for (let i = 0; i < k; i++) { const a = ((i + .5) / k - .5) * Math.PI, o = i === (k - 1) / 2, R = w + (o ? .17 : .14); block(R * 2 * Math.tan(Math.PI / k / 2) * .985, o ? .36 : .29, o ? .6 : .52, q(Math.sin(a) * R, sp + Math.cos(a) * R, 2.12, 0, 0, -a), .01, R); }
-    for (let i = 0; i < 6; i++) { const c = (i + .5) / 6 * 2 * w - w, h = sp + Math.sqrt(Math.max(0, w * w - c * c)) + .05; W.push(timber(new THREE.BoxGeometry(2 * w / 6 - .006, h, .07), q(c, h / 2, 2.13))); }
-    for (const h of [.38, 1.32]) M.push(prep(new THREE.BoxGeometry(.8, .06, .02), q(-.08, h, 2.175))); for (const h of [.38, 1.32]) for (let i = 0; i < 4; i++) M.push(prep(new THREE.SphereGeometry(.018, 8, 6), q(-.4 + i * .2, h, 2.187)));
-    M.push(prep(new THREE.TorusGeometry(.06, .012, 8, 20), q(.34, .92, 2.19)), prep(new THREE.SphereGeometry(.026, 10, 8), q(.34, .98, 2.18)));
-    block(1.5, .3, .62, q(0, -.07, 2.62), .02); wall(SHAPE.box(.75, .15, .31), q(0, -.07, 2.62)); wall(SHAPE.box(.84, 1.2, .3), q(0, 1.1, 2.09));
+    // La hoja gira hacia dentro sobre su canto izquierdo
+    const D0 = light.door, L = [], N = [], hinge = D0.pivot; q(-w, 0, 1.885).decompose(hinge.position, hinge.quaternion, hinge.scale); D0.base.copy(hinge.quaternion);
+    for (let i = 0; i < 6; i++) { const c = (i + .5) / 6 * 2 * w - w, h = sp + Math.sqrt(Math.max(0, w * w - c * c)) - .02; L.push(timber(new THREE.BoxGeometry(2 * w / 6 - .006, h - .09, .07), mat4(c + w, h / 2 + .045, .035))); }
+    for (const h of [.42, 1.3]) { L.push(timber(new THREE.BoxGeometry(.9, .1, .03), mat4(w, h, -.012))); N.push(prep(new THREE.BoxGeometry(.8, .06, .02), mat4(w - .08, h, .08))); for (let i = 0; i < 4; i++) N.push(prep(new THREE.SphereGeometry(.018, 8, 6), mat4(w - .4 + i * .2, h, .092))); }
+    N.push(prep(new THREE.TorusGeometry(.06, .012, 8, 20), mat4(w + .34, .92, .095)), prep(new THREE.SphereGeometry(.026, 10, 8), mat4(w + .34, .98, .085)), prep(new THREE.SphereGeometry(.04, 14, 10), mat4(w + .38, .95, -.05)));
+    for (const [g, m] of [[L, pbr('plank', { color: new THREE.Color(.34, .72, 1.45) })], [N, pbr('bronze')]]) { const o = new THREE.Mesh(merge(g), m); o.castShadow = o.receiveShadow = true; hinge.add(o); } scene.add(hinge);
+    D0.at.set(0, 1.2, 1.9).applyMatrix4(q(0, 0, 0)); D0.solid = wall(SHAPE.box(.49, .94, .045, .02), q(0, .98, 1.92), { mat: 'wood', firm: true });
+    block(1.5, .3, .62, q(0, -.07, 2.62), .02); wall(SHAPE.box(.75, .15, .31), q(0, -.07, 2.62)); block(1.0, .06, .5, q(0, .055, 2.12), .004);
     const l = q(.98, 1.62, 2.02); for (const [g, ...m] of [[new THREE.BoxGeometry(.026, .026, .34), 0, .2, .1], [new THREE.CylinderGeometry(.025, .12, .1, 16), 0, .13, .24], [new THREE.CylinderGeometry(.1, .1, .03, 16), 0, -.16, .24]]) M.push(prep(g, l.clone().multiply(mat4(...m)))); for (let i = 0; i < 4; i++) M.push(prep(new THREE.BoxGeometry(.012, .25, .012), l.clone().multiply(mat4(Math.sin(i * 1.5708) * .082, -.03, .24 + Math.cos(i * 1.5708) * .082)))); G.push([new THREE.CylinderGeometry(.062, .062, .24, 14), l.clone().multiply(mat4(0, -.03, .24)), 1]); wall(SHAPE.box(.12, .2, .2), l.clone().multiply(mat4(0, 0, .16)), { mat: 'metal' }); }
   // Ventanas: suben en espiral con la escalera; desde cualquier lado se ve alguna
-  for (const [h, a] of [[3.95, 0], [5.6, 1.9], [7.4, 3.7], [9.1, 5.45]]) { const q = (...m) => on(h, DOOR + a, rad(h), 0, -.07).multiply(mat4(...m)), w = .44, t = .78;
-    block(w + .34, .15, .24, q(0, t / 2 + .075, .02), .01); block(w + .3, .11, .3, q(0, -t / 2 - .055, .05), .01); for (const s of [-1, 1]) block(.13, t, .2, q(s * (w / 2 + .065), 0, .01), .01);
-    for (const s of [-1, 1]) W.push(timber(new THREE.BoxGeometry(.035, t, .05), q(s * (w / 2 - .017), 0, .05)), timber(new THREE.BoxGeometry(w, .035, .05), q(0, s * (t / 2 - .017), .05))); W.push(timber(new THREE.BoxGeometry(.026, t, .04), q(0, 0, .05)), timber(new THREE.BoxGeometry(w, .026, .04), q(0, .08, .05)));
-    G.push([new THREE.PlaneGeometry(w, t), q(0, 0, .035), 0]); wall(SHAPE.box(w / 2 + .15, t / 2 + .13, .12), q(0, 0, .02)); }
-  add(new THREE.Mesh(merge(T), pbr('tower'))); add(new THREE.Mesh(merge(S), pbr('dressed'))); add(new THREE.Mesh(merge(M), pbr('bronze'))); add(new THREE.Mesh(merge(W), pbr('plank', { color: new THREE.Color(.34, .72, 1.45) })));
-  // Lo que se ve lo es también para las cuentas: fuste, balcón, antepecho, cristal y cúpula
-  wall(SHAPE.cyl(.42, t => 2.4 - .1 * Math.max(0, t)), mat4(x, Y + .4, z), { firm: true }); wall(SHAPE.cyl(5.35, t => rad(6.05 + t * 5.35)), mat4(x, Y + 6.05, z)); wall(SHAPE.cyl(.13, t => 1.94 + .07 * t), mat4(x, Y + 11.42, z)); wall(SHAPE.cyl(.85, () => 1.12), mat4(x, Y + 12.35, z), { mat: 'glass' }); wall(SHAPE.cyl(.52, t => lerp(1.34, .22, (t + 1) / 2)), mat4(x, Y + 13.7, z), { mat: 'metal' });
+  for (const { a, h, w, t } of wins) { const m0 = on(h, a, rad(h), 0, -.07), q = (...m) => m0.clone().multiply(mat4(...m)), P = { i: home.panes.length, w, h: t, m: q(0, 0, 0), inv: q(0, 0, 0).invert(), gone: [0, 0, 0, 0] }; home.panes.push(P);
+    block(w + .34, .15, .24, q(0, t / 2 + .075, .02), .01); block(w + .3, .11, .3, q(0, -t / 2 - .055, .05), .01); for (const s of [-1, 1]) block(.13, t, .2, q(s * (w / 2 + .065), 0, .01), .01); reveal(m0, w, t, -.284, -.05);
+    for (const s of [-1, 1]) W.push(timber(new THREE.BoxGeometry(.035, t, .05), q(s * (w / 2 - .017), 0, .05)), timber(new THREE.BoxGeometry(w, .035, .05), q(0, s * (t / 2 - .017), .05))); W.push(timber(new THREE.BoxGeometry(.026, t, .04), q(0, 0, .05)), timber(new THREE.BoxGeometry(w, .026, .04), q(0, .06, .05)));
+    { const g = new THREE.PlaneGeometry(w, t).applyMatrix4(q(0, 0, .035)); g.setAttribute('aW', new THREE.Float32BufferAttribute(Array(4).fill(P.i), 1)); panes.push(g); } wall(SHAPE.box(w / 2 + .02, t / 2 + .02, .045, .01), q(0, 0, .045), { mat: 'glass', pane: P }); }
+  // Palanca que enciende la lámpara: en el cuarto de arriba, junto a la salida al balcón
+  { const l = on(FL + 1.25, BALC + .47, 1.1).multiply(mat4(0, 0, 0, Math.PI)), f = (g, ...m) => M.push(prep(g, l.clone().multiply(mat4(...m)))), P = [prep(new THREE.CylinderGeometry(.013, .017, .24, 12), mat4(0, .12, 0)), prep(new THREE.SphereGeometry(.034, 18, 12), mat4(0, .25, 0))];
+    f(new THREE.BoxGeometry(.15, .34, .03), 0, 0, .015); for (const s of [-1, 1]) f(new THREE.BoxGeometry(.018, .2, .06), s * .03, 0, .05); f(new THREE.CylinderGeometry(.022, .022, .09, 14), 0, 0, .06, 0, 0, Math.PI / 2); for (const a of [-1, 1]) for (const b of [-1, 1]) f(new THREE.SphereGeometry(.012, 8, 6), a * .058, b * .15, .03); f(new THREE.CylinderGeometry(.014, .014, .5, 10), 0, .41, .02);
+    light.lever = new THREE.Mesh(merge(P), pbr('bronze')); l.clone().multiply(mat4(0, 0, .06)).decompose(light.lever.position, light.lever.quaternion, light.lever.scale); light.lever.userData.q = light.lever.quaternion.clone(); add(light.lever); light.knob.set(0, 0, .15).applyMatrix4(l); wall(SHAPE.box(.075, .17, .06), l.clone().multiply(mat4(0, 0, .05)), { mat: 'metal' }); }
+  add(new THREE.Mesh(merge(T), pbr('tower'))); add(new THREE.Mesh(merge(I), pbr('limewash'))); add(new THREE.Mesh(merge(S), pbr('dressed'))); add(new THREE.Mesh(merge(M), pbr('bronze'))); add(new THREE.Mesh(merge(W), pbr('plank', { color: new THREE.Color(.34, .72, 1.45) })));
+  // Lo que se ve lo es también para las cuentas. El muro es hueco y con sus vanos; suelos y escalera van aparte, porque a ellos sí se sube
+  { const cut = wins.map(o => ({ ...o, inv: on(o.h, o.a, rad(o.h), 0, -.07).premultiply(mat4(-x, -Y, -z)).invert() })), v = V3(), sD = Math.sin(DOOR), cD = Math.cos(DOOR), sB = Math.sin(BALC), cB = Math.cos(BALC), C = mat4(x, Y + 6, z);
+    wall({ R: 6.6, d(X, y, Z) { y += 6; const r = Math.hypot(X, Z); if (r > 2.9) return r - 2.45; const lx = X * cD - Z * sD, lz = X * sD + Z * cD, i = r < 2.2 ? inr(y) - r : -1;
+      let d = Math.min(Math.max(r - 2.38, y - .82, i), Math.max(r - (y < FL - .2 ? rad(Math.max(y, .7)) : 1.2), i, y - 12.07), Math.max(r - 1.25, CEIL - y, y - 12.07));
+      if (y < 3) { d = Math.min(d, boxD(Math.abs(lx) - .84, y - 2.45, Math.abs(lz - 2.09) - .3)); d = Math.max(d, -boxD(Math.abs(lx) - .5, y - 2.14, Math.abs(lz - 2.2) - 2)); }
+      for (const o of cut) if (Math.abs(y - o.h) < 1) { v.set(X, y, Z).applyMatrix4(o.inv); const a = Math.abs(v.x), b = Math.abs(v.y); d = Math.max(Math.min(d, boxD(a - o.w / 2 - .13, b - o.t / 2 - .13, Math.abs(v.z) - .11)), -boxD(a - o.w / 2, b - o.t / 2, Math.abs(v.z) - .5)); }
+      if (y > FL - .5) d = Math.max(d, -boxD(Math.abs(X * cB - Z * sB) - .4, Math.abs(y - FL - .94) - .94, Math.abs(X * sB + Z * cB - 1.4) - 1.1)); return d; } }, C, { firm: true });
+    /** Trozo de suelo en cuña: del rumbo a al b, con la cara de arriba en top. */
+    const seg = (r, a, y, c, half, top, th, R) => boxD(r * Math.sin(clamp(Math.abs(wrapA(a - c)) - half, -1.57, 1.57)), Math.abs(y - top + th / 2) - th / 2, r - R), turnN = 6.283185 / DA;
+    wall({ R: 6.6, d(X, y, Z) { y += 6; const r = Math.hypot(X, Z); if (r > 2.9) return r - 2.35; let d = Math.max(r - 2.35, y - GF); if (y > FL - 1.5) d = Math.min(d, boxD(1.1 - r, r - 2.2, Math.abs(y - FL + .125) - .125)); if (r > 2.16) return Math.min(d, r - 1.8);   // lejos de los peldaños basta una cota
+      const a = Math.atan2(X, Z), al = ((a - A0) % 6.283185 + 6.283185) % 6.283185, k = Math.floor((y - GF) / (turnN * UP) - al / 6.283185); d = Math.min(d, Math.max(r - .09, y - FL - .95));
+      for (let n = k; n < k + 2; n++) { const j = Math.floor(al / DA + n * turnN); for (let i = Math.max(0, j - 1); i <= Math.min(ST - 1, j + 1); i++) d = Math.min(d, seg(r, a, y, A0 + (i + .5) * DA, DA / 2, GF + (i + 1) * UP, .22, inr(GF + (i + 1) * UP) + .05)); }
+      if (y > FL - 1.5) { d = Math.min(d, seg(r, a, y, A0 + TH + LAND / 2, LAND / 2, FL, .06, 1.12)); const c = A0 + TH + LAND, u = X * Math.cos(c) - Z * Math.sin(c), w = X * Math.sin(c) + Z * Math.cos(c); d = Math.min(d, boxD(Math.abs(u) - .03, Math.abs(y - FL - .45) - .47, Math.abs(w - .6) - .5)); } return d; } }, C);
+    // Barandilla: barrotes y aros de verdad; una cuenta cabe entre ellos y el jugador no
+    const n = LEAN ? 12 : 20, q = 6.283185 / n; wall({ R: 2.3, d(X, y, Z) { const r = Math.hypot(X, Z), a = Math.atan2(X, Z), k = a - Math.round(a / q) * q, e = r - 2.05; let d = Math.hypot(r * Math.sin(k), r * Math.cos(k) - 2.05); d = Math.hypot(d, Math.max(Math.abs(y) - .47, 0)) - .027; for (const h of [.42, .1, -.22]) d = Math.min(d, Math.hypot(e, y - h) - (h > .4 ? .03 : .016)); return d; } }, mat4(x, Y + FL + .48, z), { mat: 'metal', thin: true }); }
+  wall(SHAPE.cyl(.58, () => 1.12), mat4(x, Y + 12.64, z), { mat: 'glass' }); wall(SHAPE.cyl(.52, t => lerp(1.34, .22, (t + 1) / 2)), mat4(x, Y + 13.7, z), { mat: 'metal' });
   solids.push({ x, z, r: 2.42, top: y + 12 }); light.pos = V3(x, y + 12.38, z); light.head.position.copy(light.pos); scene.add(light.head); light.uOn = { value: 1 };
   // Veleta: una ballena que mira de dónde viene el viento
   { const n = [10, 14, 22][fine], ball = (X, Y, Z, ...m) => prep(new THREE.SphereGeometry(1, n, n >> 1), mat4(...m).multiply(new THREE.Matrix4().makeScale(X, Y, Z)));   // cuerpo torneado y aplastado, con la cabeza hacia +z
@@ -6446,10 +6508,16 @@ function buildLighthouse() {
       vec3 g=env*(.55+1.6*f)+vec3(1.,.70,.36)*uOn*(.10+(.22+1.5*core)*pow(abs(dot(n,v)),2.5)+.5*f+14.*hit);
       vec3 b=vec3(.60,.38,.14)*(.10+env*4.)+vec3(1.,.62,.25)*uOn*.35;
       gl_FragColor=vec4(mix(g,b,vK),1.);}`, { uOn: light.uOn, uAx: light.axis = { value: V3(0, 0, 1) } })));
-  // Cristales con luz: ventanas y farolito, apagados hasta que el faro despierta
+  // Ventanas: de lejos brillan, de cerca dejan ver la escalera; rotas, quedan picos en el marco
+  { const g = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[32];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+    `varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;uniform float uOn;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);vec3 lit=mix(vec3(.030,.045,.050),mix(vec3(1.3,.80,.34),vec3(.95,.40,.12),e*1.2),uOn);
+      vec2 k=step(vec2(.5,.575),vQ),lo=mix(vec2(0.),vec2(.5,.575),k),hi=mix(vec2(.5,.575),vec2(1.),k),c=(vQ-lo)/(hi-lo)*2.-1.;float br=mix(mix(vB.x,vB.y,k.x),mix(vB.z,vB.w,k.x),k.y),line=0.;
+      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+vW*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(lit*.6,far);return;}line=smoothstep(.06,.0,m-th);}
+      if(gl_FrontFacing)gl_FragColor=vec4(lit,mix(.20,1.,smoothstep(3.,10.,d)));else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));if(br>.5){gl_FragColor.rgb+=(uMoonCol*.5+vec3(.10,.12,.13))*line*.6;gl_FragColor.a=max(gl_FragColor.a,.30+.5*line);}}`, { uOn: light.uOn }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); g.renderOrder = 4; scene.add(g); }
+  // Faroles, apagados hasta que el faro despierta; los de dentro guardan un rescoldo
   add(new THREE.Mesh(merge(G.map(([g, m, k]) => { const n = g.attributes.position.count, q = new Float32Array(n * 3); for (let i = 0; i < n; i++) q.set([g.attributes.uv.getX(i), g.attributes.uv.getY(i), k], i * 3); prep(g, m); g.setAttribute('aQ', new THREE.BufferAttribute(q, 3)); return g; })), shader(`attribute vec3 aQ;varying vec3 vQ,vN,vP;void main(){vQ=aQ;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
     `varying vec3 vQ,vN,vP;uniform float uOn;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP),r=reflect(-v,n);float f=.05+.95*pow(1.-max(dot(n,v),0.),4.);vec3 env=mix(vec3(.010,.028,.034),vec3(.06,.11,.14),smoothstep(-.1,.8,r.y))+vec3(.9)*pow(max(dot(r,uMoonDir),0.),90.);
-      float gl=mix(1.-.65*length((vQ.xy-vec2(.5,.35))*vec2(1.,1.1)),1.5,vQ.z),st=texture2D(tN,vQ.xy*.35).r;gl_FragColor=vec4(vec3(.012,.014,.014)+env*(.35+2.*f)+vec3(1.,.56,.20)*gl*(.8+.4*st)*(1.5+vQ.z*1.6)*uOn,1.);}`, { uOn: light.uOn })), false);
+      float on=vQ.z>1.5?max(uOn,.5):uOn,gl=1.5,st=texture2D(tN,vQ.xy*.35).r;gl_FragColor=vec4(vec3(.012,.014,.014)+env*(.35+2.*f)+vec3(1.,.56,.20)*gl*(.8+.4*st)*3.1*on,1.);}`, { uOn: light.uOn })), false);
   // Vidrios de la linterna: solo su reflejo, por encima de la lente
   { const g = new THREE.CylinderGeometry(1.06, 1.06, 1.08, 10, 1, true).toNonIndexed(); g.computeVertexNormals(); const m = new THREE.Mesh(prep(g, mat4(x, Y + 12.64, z)), shader(`varying vec3 vN,vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
     `varying vec3 vN,vP;uniform float uOn;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP);if(dot(n,v)<0.)n=-n;vec3 r=reflect(-v,n);float f=.04+.96*pow(1.-max(dot(n,v),0.),4.),s=smoothstep(.47,.5,abs(fract(vP.y*.6+dot(vP.xz,vec2(.5,.3)))-.5));gl_FragColor=vec4((vec3(.05,.11,.13)*smoothstep(-.1,.8,r.y)*(.7+.5*s)+vec3(.9)*pow(max(dot(r,uMoonDir),0.),120.)+vec3(1.,.7,.4)*uOn*.10)*(.25+f)*uFxP,1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 6; scene.add(m); layers.particles.push(m); }
@@ -6460,7 +6528,21 @@ function buildLighthouse() {
       gl_FragColor=vec4(vec3(1.,.82,.55)*e*pow(max(1.-vL,0.),2.2)*(.35+n)*.17*uOn*uFxP*smoothstep(1.,6.,distance(cameraPosition,vP)),1.);}`, { uOn: light.uOn }, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
   light.cones.renderOrder = 6; light.head.add(light.cones); layers.particles.push(light.cones);
 }
-
+/** Alguien en el umbral o donde barre la hoja: así no se cierra encima. */
+light.blocked = function () { const p = player.p, X = p.x - LIGHTHOUSE.x, Z = p.z - LIGHTHOUSE.z, s = Math.sin(TOWER.DOOR), c = Math.cos(TOWER.DOOR), a = X * c - Z * s, b = X * s + Z * c; return p.y < LIGHTHOUSE.y + 1.6 && a > -.85 && a < .85 && b > .5 && b < 2.35; };
+light.use = function () { const d = light.door; if (!story.key && !story.free) { snd.knock(d.at.x, d.at.y, d.at.z, .3, 'wood'); story.nope('key', 'El faro está cerrado. El farero guardó la llave en su cofre.'); return; } if (d.open && light.blocked()) { toast('Aléjate un poco para cerrar la puerta.'); return; } d.open = !d.open; snd.knock(d.at.x, d.at.y, d.at.z, .5, 'wood'); };
+/** Lo que se busca en el faro: desde fuera, la puerta; dentro, la palanca. */
+Object.defineProperty(light, 'goal', { get() { return player.p.y > LIGHTHOUSE.y + 1 && Math.hypot(player.p.x - LIGHTHOUSE.x, player.p.z - LIGHTHOUSE.z) < 2.3 || this.inside ? this.knob : this.door.at; } });
+/** Puerta, faroles de la escalera y si la cámara está dentro. */
+light.update = function (dt) {
+  const D = this.door, c = camera.position, p = player.p, r = Math.hypot(c.x - LIGHTHOUSE.x, c.z - LIGHTHOUSE.z), h = c.y - LIGHTHOUSE.y + .2; this.inside = h > 0 && h < TOWER.TOP && r < inr(h) + .05; if (r > 24) return;
+  if (D.k !== (D.open ? 1 : 0) || !D.set) { if (![.84, 1.42].some(k => probe(D.solid, p.x, p.y + k, p.z, .32, _hv) > .07)) D.k = clamp(D.k + (D.open ? dt : -dt) * 1.5); D.set = true;
+    D.pivot.quaternion.copy(D.base).multiply(_hq.setFromAxisAngle(_hy, smooth(0, 1, D.k) * 1.55)); D.solid.q.copy(D.pivot.quaternion); D.solid.p.set(.5, .98, .035).applyQuaternion(D.pivot.quaternion).add(D.pivot.position); D.leaf.set(.6, 1.2, 0).applyQuaternion(D.pivot.quaternion).add(D.pivot.position); }
+  this.lever.quaternion.copy(this.lever.userData.q).multiply(_hq.setFromAxisAngle(_t.set(1, 0, 0), lerp(2.35, .75, this.power)));
+  const near = r < 6 && (this.inside || D.k > 0 && h < 3); if (!near) return;
+  const L = this.lamps.map(q => [Math.abs(q.y - c.y - .3), q]).sort((a, b) => a[0] - b[0]), t = U.uTime.value; for (let i = 0; i < 2; i++) { const w = i ? smooth(2.3, 1.2, L[1][0]) : 1; U.uLamp.value[Q.lamps - 2 - i].set(L[i][1].x, L[i][1].y, L[i][1].z, 1.9 * w * Math.max(.6, this.power) * (.95 + .05 * Math.sin(t * 7.1 + L[i][1].y * 5))); U.uLampC.value[Q.lamps - 2 - i].set(1, .66, .34); }
+  if (h > TOWER.FL && mode === 'walk') hint('tower', 'Desde el balcón se ve toda la laguna.', 5000);
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    4. Renderizado: ondas en GPU, reflejo plano y posprocesado propio
@@ -7098,13 +7180,26 @@ function openWay({ o, v, T }, target) {
   return true;
 }
 const HANDS = [[.35, -.35, -.6], [-.35, -.35, -.6], [0, -.25, -.5], [0, -.06, -.4]];   // de dónde sale la cuenta: la mano derecha y, si una columna estorba, la izquierda o el centro
-/** Sin `speed`, el tiro compensa la caída y llega justo al objetivo. Con `speed` (m/s) la gravedad hace el resto: de cerca sale recto y, cuanto más lejos se apunta, más se eleva, como lanza un brazo; así la fuerza decide hasta dónde llega. */
+/** Freno del aire: crece con el cuadrado de la velocidad, así lo muy fuerte se frena antes y nada cae a más de 40 m/s. */
+const AIR = .006, airy = (v, dt) => v.multiplyScalar(1 / (1 + AIR * v.length() * dt)), _fp = V3(), _fv = V3();
+/** Velocidad con la que una cuenta sale de o y pasa por el punto a los T segundos, contando la caída y el aire: se vuela en seco y se corrige lo que falte. */
+function lob(o, point, T) {
+  const v = V3().subVectors(point, o).divideScalar(T); v.y += 4.9 * T;
+  for (let i = 0; i < 4; i++) { _fp.copy(o); _fv.copy(v); for (let t = T; t > 1e-6; t -= H) { const h = Math.min(H, t); _fv.y -= 9.81 * h; airy(_fv, h); _fp.addScaledVector(_fv, h); } v.addScaledVector(_fp.sub(point), -1 / T); } return v;
+}
+/** Sin `speed` (un clic) sale con la fuerza justa para llegar a lo apuntado. Con `speed` (m/s) manda la fuerza: si alcanza, da en el punto, más recto y con más golpe cuanto más fuerte; si no alcanza, sale con la elevación de un brazo y se queda corta. */
 function throwStone(target, bell = null, speed = 0) {
   if (!beads.take()) return;
   if (bell) target = bell.now;
-  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); v.y += speed ? speed * .2 * smooth(8, 34, d) * (1 - clamp(v.y / speed / .5)) : 4.9 * T; return { o, v, T }; },
-    way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0]; // de cerca vuela más despacio, para que se vea
-  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = s.wet = o.y < U.uTide.value && !aboard(o); s.bell = bell; s.p.copy(o); s.pp.copy(o); s.v.copy(v); s.w.set(0, 0, 0); s.age = s.calm = 0; s.tick = -1; s.ride = s.lean = null; trail.clear(s); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
+  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => {
+    const d = target.distanceTo(o); if (bell) { const T = Math.max(Math.min(.34, .12 + d * .1), d / 30), v = V3().subVectors(target, o).divideScalar(T); v.y += 4.9 * T; return { o, v, T }; }
+    if (!speed) { const T = Math.max(Math.min(.34, .12 + d * .1), d / 24); return { o, v: lob(o, target, T), T }; }   // de cerca vuela más despacio, para que se vea
+    const z = Math.min(d, .3 * speed * speed / 9.81), T = z / speed; return { o, v: lob(o, _t.copy(target).sub(o).multiplyScalar(z / d).add(o), T).setLength(speed), T };   // z: hasta dónde la fuerza puede compensar la caída
+  }, way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0];
+  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = s.wet = o.y < U.uTide.value && !aboard(o); s.bell = bell; s.p.copy(o); s.pp.copy(o); s.v.copy(v); s.age = s.calm = 0; s.tick = -1; s.ride = s.lean = null; trail.clear(s);
+  const V = v.length(); s.w.set(v.z, 0, -v.x).multiplyScalar(-.35 * (1 - .5 * !speed) / (Math.hypot(v.x, v.z) / V + .2)).clampLength(0, 14);   // los dedos la sueltan con efecto hacia atrás: al caer agarra y rueda menos
+  if (speed) { s.v.x += player.v.x; s.v.z += player.v.z; if (!player.ground && !player.dive) s.v.y += player.v.y * .6; if (player.sit?.row) { s.v.x += Math.sin(boat.yaw) * boat.v; s.v.z += Math.cos(boat.yaw) * boat.v; } }   // lleva el impulso de quien la lanza: carrera, salto o barca
+  if (snd.ctx) snd.burst(420 + V * 38, .8, .015 + .075 * clamp((V - 5) / 33) ** 1.5, .10 + .06 * clamp(V / 38), snd.pan(o.x, o.y, o.z, 2));   // el brazo corta el aire
 }
 /* ── Canicas: bolas de vidrio que rebotan, ruedan, flotan y chocan entre ellas ── */
 const BEAD = { r: .08, m: .5 };
@@ -7169,7 +7264,7 @@ function stepStones(dt) {
     s.m.visible = s.on || s.rest; if (s.on || s.rest) { s.age += dt; kickBead(s); } if (s.rest) { restBead(s, dt); continue; } if (!s.on) continue; s.pp.copy(s.p); s.t += dt; s.up = 0; s.lean = null;
     if (s.bell) { s.v.y -= 9.81 * dt; _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); if (s.t > s.T + 1) s.bell = null; }   // si la campana se balancea, la canica va a donde estará
     else { // peso, empuje del agua y freno
-      const y = beadSea(s.p), sub = clamp((y - s.p.y + BEAD.r) / (2 * BEAD.r)); s.v.y += (sub / .6 - 1) * 9.81 * dt; if (sub) { const l = s.v.length(), k = s.deep ? .3 + .10 * l : 1.6 + 1.3 * l; s.v.multiplyScalar(1 / (1 + k * sub * dt)); s.w.multiplyScalar(1 - 2 * sub * dt); }
+      const y = beadSea(s.p), sub = clamp((y - s.p.y + BEAD.r) / (2 * BEAD.r)); s.v.y += (sub / .6 - 1) * 9.81 * dt; if (!sub) airy(s.v, dt); else { const l = s.v.length(), k = s.deep ? .3 + .10 * l : 1.6 + 1.3 * l; s.v.multiplyScalar(1 / (1 + k * sub * dt)); s.w.multiplyScalar(1 - 2 * sub * dt); }
       if (sub > .9 && !s.deep && isUnder(s.p)) s.v.x += (Math.sign(s.p.x) || 1) * 2.5 * dt;   // bajo el puente, la corriente la saca
     }
     stoneHits(s, dt);
@@ -7544,14 +7639,13 @@ const inMoon = d => d.angleTo(U.uMoonDir.value) < (MOBILE ? .13 : .085);
 function pick(x, y) {
   const d = ray(x, y); if (choir.on) { const b = choir.pick(x, y); return b ? { kind: 'bell', t: 9, d, ref: b } : { kind: null, t: 400, d }; } const mk = MOBILE && story.tap(x, y); if (mk) return { kind: 'bell', mark: true, t: mk.pos.distanceTo(camera.position), d, ref: mk }; let best = { kind: null, t: Math.min(rayGround(d), rayWalls(d)), d }, touch = MOBILE ? 1.35 : 1.08;
   const test = (kind, c, r, ref) => { const t = raySphere(d, c, r); if (t < best.t + .25) best = { kind, t: Math.min(t, best.t), d, ref }; };
-  for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); for (const r of relics) if (!r.got && r.sea.distanceTo(camera.position) < 7) test('relic', r.sea, .6 * touch, r); if (light.pos) test('light', light.pos, 2.2);
+  for (const b of bodies) test('body', b.p, b.radius * touch, b); for (const b of bells) test('bell', b.pos, b.r * touch, b); test('astro', astro.group.position, 2.5); for (const r of relics) if (!r.got && r.sea.distanceTo(camera.position) < 7) test('relic', r.sea, .6 * touch, r);
   if (best.kind === null && best.t < 200) best.kind = 'ground';
   if (best.kind === null || best.kind === 'ground') { const t = autumn.ray(d); if (t < best.t) { best.kind = 'ground'; best.t = t; } }   // una copa por delante: se apunta a sus hojas, no a lo de detrás
-  if (best.kind === 'ground' && light.pos) { const c = camera.position; if (Math.hypot(c.x + d.x * best.t - light.pos.x, c.z + d.z * best.t - light.pos.z) < 2.7) best.kind = 'light'; }   // toda la torre cuenta como faro
   if (best.kind) return best;
   if (inMoon(d)) best.kind = 'moon'; else if ((best.ref = nearStar(d, MOBILE ? .06 : .035)) >= 0) best.kind = 'star'; else if (raySphere(d, whale.obj.position, 7) < 1e9 && awakened && whale.obj.position.y > U.uTide.value) best.kind = 'whale'; return best;
 }
-const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', light: 'Faro', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
+const TIPS = { body: 'Mantén el clic para agarrar', bell: 'Tocar', astro: 'Girar el astrolabio', star: 'Une dos estrellas', whale: 'Llamarla', relic: 'Recoger' };
 
 const REACH = 4;   // metros a los que se llega a agarrar o empujar algo
 const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), off: V3(), id: null };
@@ -7604,11 +7698,13 @@ function edgeTurn(dt) { // junto al borde, el giro continúa solo
 const charge = {
   s: '', wait: p => p.mouse ? 200 : 300, held(p) { return !!p.load && (p.ready ||= p.moved < (p.mouse ? 9 : 14) && performance.now() - p.t > this.wait(p)); },
   k(p) { return clamp((performance.now() - p.t - this.wait(p)) / 1100); },
+  /** m/s para una carga k: como el alcance va con el cuadrado, así media carga llega a la mitad de lejos. */
+  speed: k => Math.sqrt(lerp(25, 1444, k)),
   now() { for (const p of ptrs.values()) if (this.held(p)) return p; return null; },
   drop() { const p = this.now(); if (p) { p.load = false; p.moved = 99; } return !!p; },
   fire(p) {
     const h = lock.on ? pick(innerWidth / 2, innerHeight / 2) : pick(p.x, p.y), c = h.kind === 'bell' ? h.ref.now : h.kind === 'astro' ? astro.group.position : null;
-    const t = c ? Math.min(rayGround(h.d), rayWalls(h.d), _t.subVectors(c, camera.position).dot(h.d)) : h.t; throwStone(V3().copy(camera.position).addScaledVector(h.d, t < 200 ? clamp(t, 1.5, 60) : 60), null, lerp(7, 40, this.k(p))); if (!p.mouse && buzz.on) navigator.vibrate?.(12);
+    const t = c ? Math.min(rayGround(h.d), rayWalls(h.d), _t.subVectors(c, camera.position).dot(h.d)) : h.t; throwStone(V3().copy(camera.position).addScaledVector(h.d, t < 200 ? clamp(t, 1.5, 60) : 60), null, this.speed(this.k(p))); if (!p.mouse && buzz.on) navigator.vibrate?.(12);
   },
   tick() {
     const p = this.now(), k = p ? this.k(p) : 0, s = p ? k.toFixed(2) + (lock.on ? '' : `,${p.x},${p.y}`) : ''; if (s === this.s) return; if (p && buzz.on && !p.mouse && (!this.s || k === 1 && !p.top)) { p.top = k === 1; navigator.vibrate?.(k === 1 ? 22 : 10); } this.s = s; const e = $('power'); e.classList.toggle('on', !!p); e.classList.toggle('full', k === 1); e.style.setProperty('--k', k.toFixed(2));
@@ -7664,7 +7760,6 @@ function act(h) {
   if (choir.on) return h.kind === 'bell' ? choir.hit(h.ref) : undefined;
   if (h.kind === 'bell') { if (U.uTide.value > h.ref.mouth + .3) ringBell(h.ref); h.mark ? throwStone(h.ref.pos, h.ref) : tossAt(h, h.ref.now); } // hundida: avisa de que el mar la ahoga. Solo tocar la marca dorada, con el dedo, lleva la cuenta a la campana
   else if (h.kind === 'astro') { const near = camera.position.distanceTo(astro.group.position) <= 8; if (story.moon || !near) tossAt(h, astro.group.position); if (!story.moon) story.astro(); }
-  else if (h.kind === 'light') { const was = light.on; story.light(); if (light.on === was) toss(h); }   // si no se puede encender o apagar, la cuenta va igual
   else if (h.kind === 'whale') { pulse(whale.obj.position, 1); if (awakened) song.start(); else snd.whale(whale.obj.position); }
   else if (h.kind === 'body' && h.t < REACH) { h.ref.v.addScaledVector(h.d, 5).y += 2.6; h.ref.w.set(h.d.z * 5, 1, -h.d.x * 5); snd.knock(h.ref.p.x, h.ref.p.y, h.ref.p.z, 1, h.ref.mat); }
   else { if (h.kind === 'star' && !story.stars) hint('star0', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.', 4500); toss(h); }
@@ -7799,11 +7894,11 @@ const aid = {
     const no = x => x > 1e6; return [
       ['Objetivo escrito', a.goal ? 'Sí' : ''], ['Brillo sobre lo que buscas', a.glow ? 'Sí' : ''], ['Marca dorada', no(a.mark) ? '' : a.mark ? `Tras ${a.mark} s sin avanzar` : 'Siempre'],
       ['Consejos', no(a.say) ? '' : `Tras ${a.say} s sin avanzar`], ['Melodía de la ballena', no(a.miss) ? (a.slow < 1 ? 'De memoria y más rápida' : 'De memoria') : a.slow > 1 ? 'Lenta y con pistas' : a.miss > 1 ? `Pista a los ${a.miss} fallos` : 'Pista al primer fallo'],
-      ['Astrolabio y faro', a.auto ? 'Se activan al acercarte' : 'Los activas tú'], ['Aire bajo el agua', no(a.air) ? 'Sin límite' : `${a.air} segundos`], ['Cuentas de vidrio', !a.tide ? 'Sin límite' : `Siete; vuelven en ${a.tide} s`],
+      ['Astrolabio y palanca del faro', a.auto ? 'Se activan al llegar' : 'Los activas tú'], ['Aire bajo el agua', no(a.air) ? 'Sin límite' : `${a.air} segundos`], ['Cuentas de vidrio', !a.tide ? 'Sin límite' : `Siete; vuelven en ${a.tide} s`],
     ];
   },
-  keys: MOBILE ? [['Mando izquierdo', 'Caminar, nadar y remar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Lanzar fuerte · Agarrar'], ['Botón del astrolabio', 'Mover la luna']]
-    : [['W A S D', 'Caminar, nadar y remar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Lanzar fuerte · Agarrar'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
+  keys: MOBILE ? [['Mando izquierdo', 'Caminar, nadar y remar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Elegir la fuerza · Agarrar'], ['Botón del astrolabio', 'Mover la luna']]
+    : [['W A S D', 'Caminar, nadar y remar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Elegir la fuerza · Agarrar'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
   /* goal: objetivo escrito · glow: resplandor y burbujas sobre lo que se busca · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
      air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
      want: segundos hasta señalar la campana · miss: fallos hasta señalarla · forgive: fallos que reinician la melodía · slow: ritmo de la ballena */
@@ -9126,7 +9221,7 @@ const story = {
       if (b.boat) return ['Abre la botella de la barca', b.p, 'go', M ? 'Acércate a la barca y toca «Abrir la botella».' : 'Acércate a la barca y pulsa E.'];
       return !b.dais && U.uTide.value > b.p.y + .5 ? moon('Baja la luna: hay una botella bajo el agua') : [s, b.p, 'go', PAGES[b.i][2]];
     }
-    if (!ending.home) return U.uStorm.value > .3 ? ['Espera a que pase la tormenta', null, '', 'La tormenta se irá sola en un momento.'] : !light.on ? ['Enciende el faro para que el farero vuelva', light.pos, 'lamp', 'Apunta a la luz del faro y tócala.'] : !H.includes('Z') ? ['Mira al mar: alguien se acerca', null, '', 'Busca un farol lejos de la orilla.'] : ['Espera al farero en la orilla de la barca', ending.spot, 'go', 'Está al pie de la casa del faro.'];
+    if (!ending.home) return U.uStorm.value > .3 ? ['Espera a que pase la tormenta', null, '', 'La tormenta se irá sola en un momento.'] : !light.on ? ['Enciende el faro para que el farero vuelva', light.goal, 'lamp', 'Entra al faro, sube la escalera y mueve la palanca de arriba.'] : !H.includes('Z') ? ['Mira al mar: alguien se acerca', null, '', 'Busca un farol lejos de la orilla.'] : ['Espera al farero en la orilla de la barca', ending.spot, 'go', 'Está al pie de la casa del faro.'];
     if (carvings.n < 7) {
       const L = CARVED.map((_, i) => i).filter(i => !carvings.got(i)), on = near(L.filter(i => carvings.lit[i] > .5).concat(-1), i => i < 0 ? FAR : carvings.spot(i)); if (on >= 0) return ['Mira el grabado encendido', carvings.spot(on), 'go', 'Acércate y mira la piedra de encima de la campana.'];
       const D = L.map(i => bells.find(b => b.idx === i)), dry = D.filter(b => !b.drowned), b = near(dry.length ? dry : D, b => b.pos);
@@ -9165,7 +9260,7 @@ const story = {
       return [dry.length ? `Despierta las campanas: ${n} de 7` : `Toca las campanas hundidas: ${n} de 7`, near.pos, 'tap', M ? 'Toca la campana marcada con el dedo.' : 'Apunta a la campana marcada y haz clic.'];
     }
     if (!this.key) return ['Bucea hasta el cofre del farero', relics[KEY].sea, 'dive', swim];
-    if (!this.has.includes('l')) return ['Ve al faro y enciéndelo', light.pos, !aid.is.auto && Math.hypot(camera.position.x - light.pos.x, camera.position.z - light.pos.z) < 14 ? 'tap' : 'lamp', aid.is.auto ? 'Llega hasta la puerta de la torre: se enciende al acercarte.' : 'Está en la isla de la torre blanca y roja. Acércate y tócala.'];
+    if (!this.has.includes('l')) return [light.goal === light.knob ? 'Sube y enciende el faro' : 'Ve al faro y enciéndelo', light.goal, 'lamp', light.goal === light.knob ? aid.is.auto ? 'Sube la escalera: la lámpara se enciende al llegar arriba.' : 'Sube la escalera. La palanca está arriba, junto a la salida al balcón.' : 'Está en la torre blanca y roja. Abre la puerta y sube la escalera.'];
     if (!this.stars) return ['Bucea hasta la brújula sin norte', relics[COMPASS].sea, 'dive', swim];
     return [`Une las estrellas de la ballena: ${this.lines} de ${FIGURE.length}`, 'sky', 'drag', M ? 'Pon el dedo en la estrella marcada y llévalo a la siguiente.' : 'Mantén el clic en la estrella marcada y mira hacia la siguiente.'];
   },
@@ -9185,7 +9280,7 @@ const story = {
     else if (A === 'sky') { // va de una estrella a la otra, como tiene que ir el dedo
       const open = ([a, b]) => !sky.links.some(l => l.includes(a) && l.includes(b)), e = (sky.from >= 0 && FIGURE.find(e => open(e) && e.includes(sky.from))) || FIGURE.find(open) || FIGURE[0], from = sky.from >= 0 && e[1] === sky.from ? 1 : 0;
       const k = sky.from >= 0 ? 1 : smooth(.25, .8, U.uTime.value * .55 % 1); v.lerpVectors(starPos[e[from]], starPos[e[1 - from]], k).normalize().multiplyScalar(500).add(camera.position);
-    } else { v.copy(A); if (this.icon === 'dive' && !player.dive) v.y = U.uTide.value + .6; else if (A === light.pos) v.y -= 8.5; far = v.distanceTo(camera.position); }
+    } else { v.copy(A); if (this.icon === 'dive' && !player.dive) v.y = U.uTide.value + .6; far = v.distanceTo(camera.position); }
     if (A === 'moon') { const q = $('bDial').getBoundingClientRect(); if (q.width) { el.classList.remove('out'); el.style.transform = `translate(${(q.left + q.width / 2).toFixed(1)}px,${(q.top - 2).toFixed(1)}px)`; if (this.dist) $('markd').textContent = this.dist = ''; return; } }
     v.applyMatrix4(camera.matrixWorldInverse); const back = v.z > 0, w = innerWidth, h = innerHeight, f = h / 2 / Math.tan(camera.fov * Math.PI / 360), z = Math.max(.1, Math.abs(v.z)); let x = v.x * f / z, y = -v.y * f / z;
     const L = w / 2 - 40, T = h / 2 - (h < 480 ? 76 : 120), D = h / 2 - (h < 480 ? 60 : 110); let out = back || Math.abs(x) > L || y < -T || y > D;
@@ -9208,7 +9303,7 @@ const story = {
   },
   found(r) {
     this.refresh(); this.tell([`${r.name}. ${TALES[r.i]}`, 8500]);
-    if (r.i === KEY && !this.has.includes('l') && aid.is.goal) this.tell(['Ya puedes encender el faro. Está en la isla de la torre blanca y roja.', 5500]);
+    if (r.i === KEY && !this.has.includes('l') && aid.is.goal) this.tell(['Ya puedes entrar al faro y encenderlo. Es la torre blanca y roja: la palanca está arriba.', 5500]);
     if (r.i === COMPASS && !this.has.includes('f') && !this.free && aid.is.goal) this.tell([MOBILE ? 'Mira sobre el faro y une las estrellas de la figura con el dedo.' : 'Mira sobre el faro, mantén el clic en una estrella y llévalo a la siguiente.', 7000]);
     if (hunt.n === 8) this.tell(['Los ocho tesoros. El mar entero se enciende.', 7000]);
   },
@@ -9219,7 +9314,6 @@ const story = {
   },
   light() {
     if (!this.key) { this.nope('key', 'El faro está cerrado. El farero guardó la llave en su cofre.'); return; }
-    if (!this.free && Math.hypot(camera.position.x - light.pos.x, camera.position.z - light.pos.z) > 16) { this.nope('lamp', 'Tienes la llave. Acércate al faro para usarla.'); return; }
     if (performance.now() - (this.lit || -1e4) < 6000) return; light.on = !light.on; if (light.on) this.lit = performance.now(); snd.knock(light.pos.x, light.pos.y, light.pos.z, 1, 'metal'); hunt.draw();
     if (light.on && this.give('l')) this.tell(['El faro vuelve a girar. Su luz llega al fondo y los tesoros brillan bajo el agua.', 7000]); else toast(light.on ? 'El faro vuelve a girar' : 'Faro apagado. Los tesoros ya no brillan.'); hunt.draw();
   },
@@ -9229,7 +9323,7 @@ const story = {
   },
   tips(h) {
     const k = h.kind; if (k === 'body' && h.t >= REACH) return ''; if (this.free) return TIPS[k];
-    return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'light' ? (!this.key ? 'Cerrado con llave' : this.has.includes('l') ? 'Faro' : 'Encender el faro') : k === 'star' && !this.stars ? '' : TIPS[k];
+    return k === 'astro' && !this.moon ? 'Tocar el astrolabio' : k === 'star' && !this.stars ? '' : TIPS[k];
   },
   update(dt) {
     if (duet.on) return;
@@ -9249,7 +9343,7 @@ const story = {
     }
     $('joy').classList.toggle('nudge', aid.n > 1 && this.moved < .6 && !this.busy && mode === 'walk'); $('dive').classList.toggle('nudge', aid.n > 1 && this.icon === 'dive' && !player.dive && this.aim?.isVector3 && Math.hypot(this.aim.x - player.p.x, this.aim.z - player.p.z) < 9);
     if (aid.is.auto && !this.moon && camera.position.distanceTo(astro.group.position) < 6.2) this.astro();
-    if (aid.is.auto && this.key && !this.has.includes('l') && !this.free && !light.on && Math.hypot(player.p.x - light.pos.x, player.p.z - light.pos.z) < 11) this.light();
+    if (aid.is.auto && this.key && !this.has.includes('l') && !this.free && !light.on && player.p.y > LIGHTHOUSE.y + 8.5 && player.p.distanceTo(light.knob) < 2.2) this.light();
   },
   marked(r) { return !!aid.is.glow && !r.got && this.aim === r.sea; },
   /** Diario: lo que puedes hacer, por qué, y lo que cuentan los tesoros. */
@@ -9264,7 +9358,7 @@ const story = {
       li(true, 'Bucear', aid.is.air > 1e6 ? 'El mar te deja respirar.' : `Aguantas ${aid.is.air} segundos. Si te quedas sin aire, el mar te devuelve a la superficie.`),
       li(true, 'Remar en la barca', 'Está en la orilla, bajo la casa. Si se queda en la arena, sube la marea. Es la única forma de llegar al islote del norte: nadando, la corriente te devuelve.'),
       li(this.moon, 'Mover la luna', this.moon ? 'Llevas un astrolabio de bolsillo atado a ella. Gira su anillo y el mar la sigue.' : 'La luna no te escucha. Algo en el templo la tiene atada.'),
-      li(this.key, 'Encender el faro', this.key ? 'Tienes la llave. Con el faro encendido, los tesoros brillan bajo el agua.' : 'Está cerrado. El farero guardó la llave en su cofre, en el fondo del mar.'),
+      li(this.key, 'Encender el faro', this.key ? 'Tienes la llave: entra, sube la escalera y mueve la palanca. Con el faro encendido, los tesoros brillan bajo el agua.' : 'Está cerrado. El farero guardó la llave en su cofre, en el fondo del mar.'),
       li(this.stars, 'Dibujar constelaciones', this.stars ? 'La brújula apunta a las estrellas y te deja unirlas.' : 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'),
       li(awakened, 'Llamar a la ballena', awakened ? 'Oyó las campanas y vio su figura. Llámala cuando la veas y te contestará.' : `Vuelve cuando suenen las siete campanas (${n} de 7) y vea su figura en el cielo.`),
       li(this.free, 'Modo libre', this.free ? 'Has cantado con ella. Todo te obedece, desde cualquier sitio.' : 'Se abre al terminar la melodía de la ballena.')]));
@@ -9794,7 +9888,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=272').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=273').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9835,7 +9929,7 @@ const dev = {
   keys: ['run', 'story', 'bells', 'relics', 'song', 'libre-best', 'aid'],
   /** Momentos de la historia: avance, campanas, tesoros y si ya se cantó. */
   stages: [['Comienzo', '', 0, '', 0], ['Luna suelta', 'a', 0, '', 0], ['Siete campanas', 'a', 1, '', 0], ['Con la llave', 'a', 1, '3', 0], ['Faro encendido', 'al', 1, '3', 0], ['Constelación', 'al', 1, '34', 0], ['Vuelve la ballena', 'alfw', 1, '34', 0], ['Modo libre', 'alfw', 1, '34', 1], ['Vuelve el farero', 'alfwBCDE1234567Z', 1, '34', 1], ['Todo hecho', 'alfwBCDE1234567ZRGhijkomnY', 1, '01234567', 1]],
-  places: [['Playa', 0, 36.5, 0], ['Templo', 0, 9.5, 0], ['Orilla de la barca', 40, 1.5, 1.4], ['Casa del faro', 42.4, -4.5, -1.2], ['Banco', 42.9, -13.5, -1.75], ['Árboles', 15, 52, 0], ['Poniente', -36, 20, -1.6], ['Islote', 12, -178, 0]],
+  places: [['Playa', 0, 36.5, 0], ['Templo', 0, 9.5, 0], ['Orilla de la barca', 40, 1.5, 1.4], ['Casa del faro', 42.4, -4.5, -1.2], ['Puerta del faro', 45.65, -15.2, -2.15], ['Banco', 42.9, -13.5, -1.75], ['Árboles', 15, 52, 0], ['Poniente', -36, 20, -1.6], ['Islote', 12, -178, 0]],
   async check(u) { let y = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); if (u && !y) try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('marea-taller:' + u.uid)); y = cloud.user === u && [...new Uint8Array(b)].map(n => n.toString(16).padStart(2, '0')).join('') === this.mark; } catch { y = false; } this.ok = y; try { y && u ? localStorage.setItem('marea-taller', '1') : localStorage.removeItem('marea-taller'); } catch { /* sin almacenamiento */ } $('bDev').hidden = $('pDev').hidden = !y; if (!y) this.end(); },
   put(o) { for (const k of this.keys) try { o[k] == null ? localStorage.removeItem('marea-' + k) : localStorage.setItem('marea-' + k, o[k]); } catch { /* sin almacenamiento */ } },
   /** Al cargar: si quedó una partida de prueba a medias, vuelve la de verdad. */
@@ -10025,7 +10119,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":272,"nuevo":["Faro nuevo de arriba abajo: puerta azul con su farolito, ventanas que se encienden con él, balcón de piedra con barandilla y una veleta en forma de ballena que mira de dónde viene el viento."],"mejorado":["La lámpara es ahora una lente de cristal como las de los faros de verdad: gira, y destella cuando el haz pasa por encima de ti."],"corregido":["Las cuentas de vidrio ya no atraviesan el balcón ni la cúpula del faro."]}], mine: +'272', ingame: false,
+  list: [{"v":273,"nuevo":["Ya puedes entrar al faro: abre la puerta, sube la escalera de caracol y sal al balcón, desde donde se ve toda la laguna. Hace falta la llave del farero.","Las ventanas del faro se rompen con las cuentas, desde fuera y desde dentro."],"mejorado":["El faro se enciende con una palanca que está arriba, no desde lejos.","La fuerza al lanzar cuentas es más lógica: media carga llega a la mitad de lejos, y si la fuerza alcanza, la cuenta da donde apuntas; cuanto más fuerte, más recta va y más golpea.","El aire frena las cuentas, salen con efecto, llevan tu impulso si corres o saltas, y se oye el brazo al lanzar."],"corregido":["Al hacer clic en la torre ya no se apaga ni se enciende el faro por error: lanzas una cuenta."]}], mine: +'273', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10048,7 +10142,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'272', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'273', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
