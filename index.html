@@ -229,13 +229,24 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
 .seg button{min-height:40px}#gfx{grid-template-columns:repeat(6,1fr)}#gfx button{grid-column:span 2}#gfx button:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 #fpsw,#buzzw{display:flex;align-items:center;justify-content:space-between;min-height:33px;cursor:pointer}
-:is(#fpsw,#buzzw) input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
-:is(#fpsw,#buzzw) input::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
-:is(#fpsw,#buzzw) input:checked{background:#2f9d8c}:is(#fpsw,#buzzw) input:checked::after{transform:translateX(16px)}
+:is(#fpsw,#buzzw,#dev label) input:not([type=range]){appearance:none;-webkit-appearance:none;width:34px;height:18px;border-radius:9px;background:#efe6d22e;position:relative;cursor:pointer;transition:background .2s;flex:none}
+:is(#fpsw,#buzzw,#dev label) input:not([type=range])::after{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:var(--bone);transition:transform .2s}
+:is(#fpsw,#buzzw,#dev label) input:not([type=range]):checked{background:#2f9d8c}:is(#fpsw,#buzzw,#dev label) input:not([type=range]):checked::after{transform:translateX(16px)}
 
 #help{scrollbar-width:thin;scrollbar-color:#efe6d255 transparent}
 
 /* Ayuda y foto */
+/* Modo desarrollador: a un lado y sin velo, con el juego en marcha detrás */
+#dev{position:fixed;z-index:14;top:0;right:0;bottom:0;width:min(360px,100vw);display:flex;flex-direction:column;background:#071920f0;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) 20px}
+#devtop{display:flex;align-items:center;justify-content:space-between;gap:12px}#devtop h2{font:400 28px/1.1 var(--serif);outline:0}#pDev:not([hidden])+#pExit{grid-column:1/-1}#dev .btn{min-height:44px;padding:0 16px;white-space:nowrap}
+#devb{flex:1;min-height:0;overflow:auto;margin:10px 0 12px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent}#devb p{color:var(--dim)}#devb h3{font:400 19px/1.2 var(--serif);margin:20px 0 8px}
+#dev .chips{display:flex;flex-wrap:wrap;gap:6px}#dev .chips+.chips{margin-top:6px}#dev .chips button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:3px;font-size:14.5px;transition:background .15s,border-color .15s}#dev .chips button:hover{border-color:var(--brass)}#dev .chips button:active,#dev .chips [aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+#devb label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;color:var(--dim)}#devb label input[type=range]{flex:0 1 170px;min-width:0}
+#devdata div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-top:1px solid var(--line)}#devdata dt{color:var(--dim);white-space:nowrap}#devdata dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#devcta{display:flex;gap:8px}#devcta .btn{flex:1 1 auto;padding:0 10px}
+#devtag{position:absolute;right:var(--sr);top:calc(var(--st) + 76px);min-height:32px;padding:0 12px;border:1px solid var(--brass);border-radius:3px;background:#071920c0;color:var(--brass);font-size:13.5px;pointer-events:auto}body:has(#dev:not([hidden])) #hud>:is(#tools,#devtag,#bDial){visibility:hidden}
+@media (max-aspect-ratio:1/1){#dev{top:auto;left:0;width:100%;height:52dvh;border-top:1px solid var(--line)}}
+body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #dev{visibility:hidden}
 /* El final: franjas de cine, letreros y despedida */
 #cine{position:fixed;inset:0;z-index:8;overflow:hidden;transition:opacity .9s;touch-action:none}#cine.out{opacity:0;pointer-events:none}body.cine #hud{visibility:hidden}
 #cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#02080b;z-index:1}#cine::before{top:0}#cine::after{bottom:0}
@@ -315,7 +326,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.56<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bDev" hidden>Desarrollador</button><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.57<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -385,6 +396,25 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <button id="cineskip">Saltar</button>
   <section id="cineend" aria-labelledby="cineh" hidden><h2 id="cineh">MAREA</h2><p>El farero ha vuelto a casa.</p><div id="cinel"></div><p>Gracias por jugar.</p><button class="btn go" id="cinego" style="margin-top:14px">Seguir en la isla</button></section>
 </div>
+<aside id="dev" aria-labelledby="devt" hidden>
+  <div id="devtop"><h2 id="devt" tabindex="-1">Desarrollador</h2><button class="btn" id="devx">Cerrar</button></div>
+  <div id="devb">
+    <p>Partida de prueba. Tu avance de verdad está apartado y vuelve al salir.</p>
+    <h3>Historia</h3><div class="chips" id="devstage"></div>
+    <h3>Ir a</h3><div class="chips" id="devgo"></div>
+    <h3>Mundo</h3>
+    <label>Marea<input id="devmoon" type="range" min="6" max="62" step="1"></label>
+    <label>Rumbo de la luna<input id="devaz" type="range" min="-180" max="180" step="1"></label>
+    <div class="chips" id="devsky" role="group" aria-label="Clima"><button data-w="clear">Despejado</button><button data-w="auto">Cambiante</button><button data-w="storm">Tormenta</button></div>
+    <div class="chips" id="devrate" role="group" aria-label="Velocidad del tiempo"><button data-r="0.25">Lento</button><button data-r="1">Normal</button><button data-r="4">Rápido ×4</button></div>
+    <h3>Poderes</h3>
+    <label>Volar y atravesar todo<input id="devfly" type="checkbox" role="switch"></label>
+    <label>Aire y canicas sin límite<input id="devloose" type="checkbox" role="switch"></label>
+    <h3>Provocar</h3><div class="chips" id="devev"></div>
+    <h3>Datos</h3><dl id="devdata"></dl>
+  </div>
+  <div id="devcta"><button class="btn" id="devcopy" aria-live="polite">Copiar datos</button><button class="btn go" id="devout">Volver a mi partida</button></div>
+</aside>
 <div id="pause" hidden>
   <div id="pmenu" role="dialog" aria-labelledby="ptitle">
     <h2 id="ptitle">Pausa</h2>
@@ -398,13 +428,14 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
     <label id="sensw">Sensibilidad del ratón<input id="sens" type="range" min=".2" max="2.5" step=".1" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
-    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pExit">Volver a la portada</button></div>
+    <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pDev" hidden>Desarrollador</button><button class="btn" id="pExit">Volver a la portada</button></div>
     <button class="btn" id="pCheck" aria-live="polite" hidden>Buscar actualizaciones</button>
     <button class="btn" id="pQuit" aria-live="polite" hidden>Salir</button>
   </div>
 </div>
 
 <div id="hud" class="off">
+  <button id="devtag" title="Desarrollador (F2)" hidden>Partida de prueba</button>
   <div id="dark" aria-hidden="true"></div>
   <div id="air" role="img" aria-label="Aire"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><circle cx="17" cy="7" r="2.500"/></svg></div>
   <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="beads" role="img"></span><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="F" hidden>Escuchar <kbd aria-hidden="true">F</kbd></button><span id="fps" hidden></span></div>
@@ -464,7 +495,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.56</p><!--Versión 256<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.57</p><!--Versión 257<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7243,7 +7274,7 @@ function eyes(dt, step) {
   for (let i = 0; i < n; i++) { player.dipv += (-190 * player.dip - 24 * player.dipv) * dt / n; player.dip += player.dipv * dt / n; }
 }
 function updatePlayer(dt) {
-  if (player.sit && seated(dt)) return;
+  if (dev.fly) return dev.move(dt); if (player.sit && seated(dt)) return;
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
   const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), swim = wade > 1.25, fast = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95, afloat = player.afloat = swim && !player.dive && !player.climb && !player.stand && p.y < U.uTide.value - .95,   // flota: ni pisa ni salta
     sp = player.dive ? (fast ? 3.7 : 2.4) : afloat ? (fast ? 3.5 : 2.4) * (1 + .3 * Math.sin(player.stroke)) : (fast ? 7.2 : 4) * (1 - .55 * clamp(wade / 1.25)); player.stroke += dt * (afloat && (f || s) ? (fast ? 5.2 : 3.6) : 0);
@@ -7357,7 +7388,7 @@ const ptrs = new Map(), grab = { body: null, dist: 4, target: V3(), off: V3(), i
    Si el navegador no permite capturarlo, la vista sigue al cursor y continúa girando en los bordes. */
 const lock = {
   on: false, broken: MOBILE || !canvas.requestPointerLock, loose: false, bad: 0, real: false, at: 0,
-  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || duet.on || mode === 'intro' || mode === 'end') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
+  take(again) { if (MOBILE || !canvas.requestPointerLock || (this.broken && !again) || this.on || photo.on || pause.on || duet.on || dev.open || mode === 'intro' || mode === 'end') return; this.at = performance.now(); this.real = navigator.userActivation?.isActive !== false; try { canvas.requestPointerLock()?.catch?.(() => this.fail()); } catch { this.fail(); } },
   /* Sin un gesto reciente (al volver de una actualización) o justo tras Esc, el navegador dice que no: eso no es un fallo.
      Mientras tanto la vista sigue al cursor, y el siguiente clic o tecla lo vuelve a pedir. */
   fail() { if (this.on) return; this.loose = true; if (this.real && ++this.bad > 3) this.broken = true; this.real = false; },
@@ -7366,7 +7397,7 @@ const lock = {
 document.addEventListener('pointerlockerror', () => lock.fail());
 document.addEventListener('pointerlockchange', () => {
   lock.on = document.pointerLockElement === canvas; if (mode === 'end') { if (lock.on) lock.free(); return; } if (lock.on) { lock.broken = lock.loose = false; lock.bad = 0; for (const [id, q] of [...ptrs]) if (q.role === 'look') ptrs.delete(id); } $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
-  if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && $('help').hidden && !photo.on && performance.now() - full.t > 900) pause.toggle(true); } // Esc suelta el ratón: es la pausa
+  if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && $('help').hidden && !photo.on && !dev.open && performance.now() - dev.shut > 700 && performance.now() - full.t > 900) pause.toggle(true); } // Esc suelta el ratón: es la pausa
 });
 document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021 * sens.k); });
 /** Sensibilidad del ratón: se ajusta en la pausa y se recuerda. */
@@ -7622,7 +7653,7 @@ const aid = {
 /* ── Límites del farero: el aire al bucear y las siete cuentas de vidrio ── */
 const lungs = {
   a: 1, out: false, beat: 0, low: false, dark: 0, s: '',
-  get max() { return aid.is.air; },
+  get max() { return dev.loose || dev.fly ? 1e9 : aid.is.air; },
   breathe(k) { if (!this.out) this.a = Math.min(1, this.a + k); },
   reset() { this.a = 1; this.out = false; this.dark = 0; },
   update(dt) {
@@ -7637,7 +7668,7 @@ const lungs = {
 };
 const beads = {
   max: 7, t: 0, s: '',
-  get free() { return !aid.is.tide; },
+  get free() { return dev.loose || !aid.is.tide; },
   get n() { return this.max - stones.filter(s => s.on || s.rest).length; },
   /** ¿Queda alguna para lanzar? */
   take() { if (this.free || this.n > 0) return true; story.nope('beads', 'No te quedan cuentas. Recoge las que flotan o espera: la marea te traerá una.'); return false; },
@@ -9281,7 +9312,7 @@ const cloud = {
     sky.links = []; loadBells(); hunt.load(); story.read(); drawSky(); song.draw(); story.refresh(); story.cover();
   },
   async sync() {
-    if (!this.user || this.busy) return; this.busy = true; this.draw();
+    if (!this.user || this.busy || dev.on) return; this.busy = true; this.draw();
     try {
       const uid = this.user.uid, mem = this.mem, cur = this.snap(), home = mode === 'intro' && !concert.on && !duet.on; let mine = cur;
       if (mem.uid && mem.uid !== uid) { // la partida de aquí es de otra cuenta: se aparta para cuando vuelva
@@ -9303,7 +9334,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=256').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=257').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9332,6 +9363,86 @@ const cloud = {
     if (this.mem.on !== 0 && this.mem.uid) setTimeout(() => this.load(), 1500); this.draw();
   },
 };
+/* ══════════════════════════════════════════════════════════════════════
+   Modo desarrollador: solo para la cuenta de quien hizo MAREA
+   ══════════════════════════════════════════════════════════════════════
+   Se muestra si la cuenta que entró con Google tiene esta huella (del identificador, nunca del correo) o en el servidor de pruebas.
+   Al abrirlo empieza una partida de prueba: lo guardado se aparta en marea-dev y vuelve al salir, al ir a la portada o al recargar. Mientras dura, nada va a la nube.
+   No es una cerradura: el juego corre en el navegador de cada uno. Solo evita que otros lo vean. */
+const dev = {
+  ok: false, on: false, open: false, fly: false, loose: false, rate: 1, t: 0, shut: -1e4, keep: null, at: null,
+  mark: '6d99eaef912e5e2a03aa5c58b67621454746691306f878075ca3b88f0cf7b94a',
+  keys: ['run', 'story', 'bells', 'relics', 'song', 'libre-best', 'aid', 'weather'],
+  /** Momentos de la historia: avance, campanas, tesoros y si ya se cantó. */
+  stages: [['Comienzo', '', 0, '', 0], ['Luna suelta', 'a', 0, '', 0], ['Siete campanas', 'a', 1, '', 0], ['Con la llave', 'a', 1, '3', 0], ['Faro encendido', 'al', 1, '3', 0], ['Constelación', 'al', 1, '34', 0], ['Vuelve la ballena', 'alfw', 1, '34', 0], ['Modo libre', 'alfw', 1, '34', 1], ['Vuelve el farero', 'alfwBCDE1234567Z', 1, '34', 1], ['Todo hecho', 'alfwBCDE1234567ZRGhijkomnY', 1, '01234567', 1]],
+  places: [['Playa', 0, 36.5, 0], ['Templo', 0, 9.5, 0], ['Orilla de la barca', 40, 1.5, 1.4], ['Casa del faro', 42.4, -4.5, -1.2], ['Banco', 42.9, -13.5, -1.75], ['Árboles', 15, 52, 0], ['Poniente', -36, 20, -1.6], ['Islote', 12, -178, 0]],
+  async check(u) { let y = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); if (u && !y) try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('marea-taller:' + u.uid)); y = cloud.user === u && [...new Uint8Array(b)].map(n => n.toString(16).padStart(2, '0')).join('') === this.mark; } catch { y = false; } this.ok = y; $('bDev').hidden = $('pDev').hidden = !y; if (!y) this.end(); },
+  put(o) { for (const k of this.keys) try { o[k] == null ? localStorage.removeItem('marea-' + k) : localStorage.setItem('marea-' + k, o[k]); } catch { /* sin almacenamiento */ } },
+  /** Al cargar: si quedó una partida de prueba a medias, vuelve la de verdad. */
+  recover() { try { const s = localStorage.getItem('marea-dev'); if (!s) return; this.put(JSON.parse(s)); localStorage.removeItem('marea-dev'); } catch { /* almacenamiento bloqueado o copia dañada */ } },
+  /** Vuelve a leer lo guardado y pone la isla de acuerdo. */
+  reload() {
+    if (ending.on) { ending.stop(); setMode('walk'); } if (choir.on) choir.leave(); if (boat.on) boat.leave(); player.sit = null; dial.toggle(false); Object.assign(song, { state: 'off', round: 0, seq: [], bag: [], i: 0, extra: 0, miss: 0, cue: 0 });
+    story.q = []; story.wait = .4; story.said = {}; $('toast').classList.remove('on'); ghost.reset(); isle.reset(); lungs.reset(); beads.reset(); boat.reset(); sky.links = []; sky.from = -1; loadBells(); hunt.load(); story.read(); drawSky(); drawBells(); song.draw(); hunt.draw(); story.refresh(); story.cover();
+  },
+  begin() {
+    if (this.on) return true; if (cloud.busy) { toast('Tu partida se está guardando. Prueba en un momento.'); return false; }
+    const o = {}; try { for (const k of this.keys) o[k] = localStorage.getItem('marea-' + k); localStorage.setItem('marea-dev', JSON.stringify(o)); } catch { toast('El navegador no deja guardar una copia de tu partida.'); return false; }
+    this.keep = o; this.at = { p: player.p.clone(), yaw: player.yaw, pitch: player.pitch, el: moon.tel, az: moon.taz }; this.on = true; $('devtag').hidden = false; return true;
+  },
+  /** Fin de la prueba: vuelve la partida de verdad, donde estaba. */
+  end() {
+    if (!this.on) return; this.show(false); this.on = this.fly = this.loose = false; this.rate = 1; $('devtag').hidden = true; this.put(this.keep); try { localStorage.removeItem('marea-dev'); } catch { /* sin almacenamiento */ } this.keep = null;
+    this.reload(); const a = this.at; player.p.copy(a.p); player.v.set(0, 0, 0); player.yaw = a.yaw; player.pitch = a.pitch; player.dive = false; player.climb = null; setMoon(a.el, a.az); let w = 'auto', n = null; try { w = localStorage.getItem('marea-weather') || w; n = localStorage.getItem('marea-aid'); } catch { /* sin almacenamiento */ } weather.set(w, false); if (/^[0-4]$/.test(n)) aid.set(+n); this.paint();
+  },
+  show(v = !this.open) {
+    if (v && (!this.ok || mode === 'intro' || mode === 'end' || duet.on || photo.on || !this.begin())) return; if (v === this.open) return; this.open = v; $('dev').hidden = !v;
+    if (v) { if (pause.on) pause.toggle(false, false); dial.toggle(false); keys.clear(); lock.free(); lock.loose = false; this.t = 0; this.paint(); $('devt').focus({ preventScroll: true }); } else { this.shut = performance.now(); keys.clear(); canvas.focus({ preventScroll: true }); lock.take(); }
+  },
+  stage(i) { const [, s, b, r, m] = this.stages[i]; this.put({ ...this.keep, run: this.keep.run, story: s || '-', bells: b ? '0123456' : null, relics: r || null, song: m ? '1' : null, 'libre-best': this.keep['libre-best'], aid: String(aid.n), weather: this.keep.weather }); this.reload(); weather.set('clear', false); weather.k = 0; if (!i) this.go(0, 36.5, 0); toast(`Historia: ${this.stages[i][0]}`, 2500); },
+  go(x, z, yaw, y) { if (boat.on) boat.leave(); if (choir.on) choir.leave(); player.sit = null; player.climb = null; player.v.set(0, 0, 0); player.dive = y !== undefined; player.ground = !player.dive; player.p.set(x, y ?? Math.max(groundAt(x, z), U.uTide.value - 1.25), z); if (yaw !== undefined) { player.yaw = yaw; player.pitch = -.05; } player.eye = player.dip = player.ox = player.oz = 0; },
+  /** Delante de lo que pide la historia ahora. */
+  goal() {
+    const a = story.aim; if (!a?.isVector3) return toast(a === 'moon' ? 'Ahora toca mover la luna.' : a === 'sky' ? 'Ahora toca unir las estrellas.' : 'Ahora mismo no hay un sitio al que ir.');
+    const deep = story.icon === 'dive', l = Math.hypot(a.x, a.z) || 1; let x = a.x, z = a.z; if (!deep) for (let i = 0; i < 40; i++) { const t = i * 2.4 + Math.atan2(-a.x, -a.z), r = 2.4 + i * .12, u = a.x + Math.sin(t) * r, v = a.z + Math.cos(t) * r, h = Math.max(groundAt(u, v), U.uTide.value - 1.25); if (!wallsNear(u, v).some(o => [.4, .9, 1.4].some(k => probe(o, u, h + k, v, .36, _n) > 0))) { x = u; z = v; break; } }
+    else { x -= a.x / l * 2.2; z -= a.z / l * 2.2; } this.go(x, z, Math.atan2(x - a.x, z - a.z), deep ? a.y - 1.3 : undefined);
+  },
+  event(k) {
+    if (k === 'ghost') { this.go(12, -178, 0); weather.set('storm', false); weather.k = 1; ghost.reset(); ghost.wait = 2; toast('Bake-kujira saldrá en unos segundos. Mira al mar.', 5000); }
+    if (k === 'end') { this.show(false); ending.start(); }
+    if (k === 'bow') { weather.set('clear', false); weather.k = 0; weather.wet = 90; toast('Arco de luna: sale enfrente de la luna.', 4000); }
+    if (k === 'whale') { snd.whale(whale.obj.position); whale.phi = Math.atan2(player.p.z + 28, player.p.x) - .7; }
+    if (k === 'bells') bells.forEach((b, i) => setTimeout(() => this.on && ringBell(b, .8), i * 260));
+    if (k === 'leaves') autumn.reset();
+  },
+  /** Vuelo libre: sin suelo, sin paredes y sin límites. */
+  move(dt) {
+    const p = player.p, act = mode === 'walk', f = act ? (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y : 0, s = act ? (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x : 0, h = act ? (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') ? 1 : 0) : 0, sp = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95 ? 34 : 10, sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), c = Math.cos(player.pitch);
+    _t.set((-sy * f * c + cy * s) * sp, (Math.sin(player.pitch) * f + h) * sp, (-cy * f * c - sy * s) * sp); player.v.lerp(_t, 1 - Math.exp(-dt * 7)); p.addScaledVector(player.v, dt); p.x = clamp(p.x, -400, 400); p.z = clamp(p.z, -400, 400); p.y = clamp(p.y, -9, 160);
+    player.dive = player.afloat = false; player.climb = null; player.ground = false; player.eye = player.dip = player.dipv = player.ox = player.oz = 0; if (player.swim) { player.swim = false; document.body.classList.remove('swim'); } U.uPlayer.value.set(0, -99, 0);
+  },
+  flying(v) { this.fly = v; if (v) { if (boat.on) boat.leave(); player.sit = null; player.p.y += 1; } else { const p = player.p; player.v.set(0, 0, 0); if (Math.hypot(p.x, p.z) > 88 && isle.far(p.x, p.z) > 20) this.go(0, 36.5, 0); else if (p.y < groundAt(p.x, p.z)) p.y = groundAt(p.x, p.z); } this.paint(); },
+  data() { const p = player.p, c = view; return [['FPS', Math.round(governor.fps)], ['Procesador', `${governor.cpu.toFixed(1)} ms`], ['Dibujos por imagen', c.calls ?? '—'], ['Triángulos', (c.tris || 0).toLocaleString('es')], ['Calidad', `${gfxMenu.names[gfx.name]} · nitidez ${Math.round(c.scale * 100)} %`], ['Versión del equipo', LITE ? 'SOYO' : TOP ? 'celular potente' : LOW ? 'celular' : 'PC'], ['Posición', `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`], ['Marea', `${U.uTide.value.toFixed(1)} m`], ['Historia', story.has || '—'], ['MAREA', verName(update.mine)]]; },
+  paint() {
+    $('devmoon').value = moon.tel; $('devaz').value = Math.round((moon.taz * 180 / Math.PI % 360 + 540) % 360 - 180); for (const [id, v] of [['devfly', this.fly], ['devloose', this.loose]]) $(id).checked = v;
+    document.querySelectorAll('#devrate button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === this.rate)); document.querySelectorAll('#devsky button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === weather.mode));
+    $('devdata').replaceChildren(...this.data().map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), e = document.createElement('dd'); t.textContent = a; e.textContent = b; d.append(t, e); return d; }));
+  },
+  tick(dt) { if (this.open && (this.t -= dt) < 0) { this.t = .5; if (!$('dev').contains(document.activeElement) || document.activeElement.type !== 'range') this.paint(); } },
+  init() {
+    const chips = (id, L, f) => $(id).append(...L.map((q, i) => { const b = document.createElement('button'); b.textContent = q[0]; b.onclick = () => { f(q, i); this.paint(); }; return b; }));
+    chips('devstage', this.stages, (q, i) => this.stage(i)); chips('devgo', [['Siguiente objetivo'], ...this.places], (q, i) => i ? this.go(q[1], q[2], q[3]) : this.goal());
+    chips('devev', [['Bake-kujira', 'ghost'], ['Final del farero', 'end'], ['Arco de luna', 'bow'], ['Traer a la ballena', 'whale'], ['Siete campanas', 'bells'], ['Devolver las hojas', 'leaves']], q => this.event(q[1]));
+    $('devmoon').oninput = e => setMoon(+e.target.value); $('devaz').oninput = e => setMoon(moon.tel, e.target.value * Math.PI / 180); $('devfly').onchange = e => this.flying(e.target.checked); $('devloose').onchange = e => { this.loose = e.target.checked; };
+    $('devrate').onclick = e => { if (e.target.dataset.r) { this.rate = +e.target.dataset.r; this.paint(); } }; $('devsky').onclick = e => { const w = e.target.dataset.w; if (w) { weather.set(w, false); weather.k = w === 'storm' ? 1 : w === 'clear' ? 0 : weather.k; this.paint(); } };
+    $('devcopy').onclick = async () => { const s = this.data().map(q => q.join(': ')).join('\n') + `\nGráfica: ${GPU || 'no la dice'}\nPantalla: ${innerWidth} × ${innerHeight} × ${devicePixelRatio}`; try { await navigator.clipboard.writeText(s); $('devcopy').textContent = 'Copiado'; setTimeout(() => $('devcopy').textContent = 'Copiar datos', 1800); } catch { prompt('Copia los datos:', s); } };
+    $('devx').onclick = $('devtag').onclick = () => this.show(); $('devout').onclick = () => { this.end(); toast('Has vuelto a tu partida.'); }; $('pDev').onclick = () => { pause.toggle(false, false); this.show(true); }; $('bDev').onclick = () => { $('enter').click(); this.show(true); };
+    canvas.addEventListener('pointerdown', e => { if (this.open && e.pointerType === 'mouse') { e.stopImmediatePropagation(); this.show(false); } }, true);
+    $('dev').addEventListener('click', e => { if (this.open && e.detail && e.target.tagName === 'BUTTON') $('devt').focus({ preventScroll: true }); });   // con el ratón o el dedo, Espacio sigue siendo saltar
+    addEventListener('keydown', e => { if (e.code === 'Escape' && this.open && !pause.on && $('help').hidden && !document.querySelector('dialog[open]')) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) this.show(false); } }, true);
+    addEventListener('keydown', e => { if (e.code === 'F2' && this.ok && !e.repeat && !document.querySelector('dialog[open]')) { e.preventDefault(); this.show(); } }); this.check(null);
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    9. Interfaz y modo juez
@@ -9355,7 +9466,7 @@ const pause = {
     const idle = () => !duet.on && !lock.on && !lock.broken && !this.on && !photo.on && $('help').hidden && mode !== 'intro';
     setTimeout(() => idle() && lock.take(), 1400); setTimeout(() => idle() && toast('Haz clic en la escena para mirar con el ratón.'), 2000);
   },
-  exit() { this.toggle(false, false); duet.end(); ending.stop(); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
+  exit() { this.toggle(false, false); duet.end(); ending.stop(); dev.end(); setMode('intro'); $('hud').classList.add('off'); $('intro').hidden = false; story.cover(); requestAnimationFrame(() => $('intro').classList.remove('off')); $('enter').focus({ preventScroll: true }); },
   init() {
     $('bPause').onclick = () => this.toggle(); $('songb').onclick = () => { song.start(); canvas.focus({ preventScroll: true }); }; $('use').onclick = () => { home.use(); canvas.focus({ preventScroll: true }); }; $('pGo').onclick = () => this.toggle(false); $('pHelp').onclick = () => toggleHelp(true); $('pFull').onclick = () => full.toggle(); $('pExit').onclick = () => this.exit();
     $('pQuit').hidden = !MOBILE; $('pQuit').onclick = () => { // cierra la app; si el sistema no lo permite, dice cómo
@@ -9408,7 +9519,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":256,"nuevo":["La historia tiene un final: cuando el farero vuelva con su farol, espéralo en la orilla de la barca.","Después se queda a vivir en la isla. Puedes hablar con él y sentarte a su lado en el banco.","En el diario puedes volver a ver el final cuando quieras."]}], mine: +'256', ingame: false,
+  list: [{"v":257,"mejorado":["Nuevas herramientas internas para probar y pulir el juego más rápido."]}], mine: +'257', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9431,7 +9542,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'256', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'257', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -9473,7 +9584,7 @@ const update = {
     try {
       const r = await fetch(`./?v=${this.next}&t=${Date.now()}`, { cache: 'no-store' }), copy = r.clone(); if (!r.ok || !(await r.text()).includes(`Versión ${this.next}<`)) throw Error('incompleta');
       if (window.caches && await caches.has('marea-1')) await (await caches.open('marea-1')).put(new URL('./', location.href).href, copy);
-      if (mode !== 'intro' && !duet.on) sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
+      if (mode !== 'intro' && !duet.on && !dev.on) sessionStorage.setItem('marea-resume', JSON.stringify({ p: player.p.toArray(), yaw: player.yaw, pitch: player.pitch, dive: player.dive, el: moon.tel, az: moon.taz, tide: U.uTide.value, seen: [...seen], muted: snd.muted }));
       location.reload();
     } catch { this.busy = false; this.paint('No se pudo descargar. Reintentar'); }
   },
@@ -9632,8 +9743,8 @@ function simulate(dt) {
 }
 function frame(ms) {
   requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (bench.idle) return bench.tick(raw, 0); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
-  const c = performance.now(); simulate(dt); sim.step(dt); renderFrame(ms / 1000); { const k = performance.now() - c; governor.cpu = lerp(governor.cpu, k, .1); bench.tick(raw, k); }
-  tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt);
+  const c = performance.now(); for (let i = 0; i < Math.max(1, dev.rate); i++) { const h = dt * Math.min(1, dev.rate); simulate(h); sim.step(h); } renderFrame(ms / 1000); { const k = performance.now() - c; governor.cpu = lerp(governor.cpu, k, .1); bench.tick(raw, k); }
+  tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt); dev.tick(dt);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
 function phase(p) { const k = Math.cos(p * Math.PI) * 46; $('phase').setAttribute('d', `M50 4A46 46 0 0 1 50 96A${Math.abs(k)} 46 0 0 ${k > 0 ? 0 : 1} 50 4Z`); }
@@ -9645,7 +9756,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); isle.build(); boat.build(); buildRim(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); ending.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
+  ['Soltando la luna', () => { dev.recover(); stackHome(); buildBow(); ghost.build(); bottles.build(); carvings.build(); blaze.build(); autumn.build(); isle.build(); boat.build(); buildRim(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); ending.init(); dev.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -9655,7 +9766,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { ending, boat, isle, player, story, carvings, bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge, cloud };   // para curiosos en la consola
+window.MAREA = { dev, ending, boat, isle, player, story, carvings, bottles, home, ghost, breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge, cloud };   // para curiosos en la consola
 
 </script>
 </body>
