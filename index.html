@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.59<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.60<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.59</p><!--Versión 259<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.60</p><!--Versión 260<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6721,7 +6721,7 @@ const snd = {
       if (m === 'glass') { const f = r(); this.tone('sine', 2150 * f, t, .001, .10 * g, .32, p); this.tone('sine', 3700 * f, t, .001, .05 * g, .16, p); this.tone('sine', 5300 * f, t, .001, .02 * g, .08, p); }
       else if (m === 'metal') { const f = r(); for (const [q, w, d] of [[523, .13, 1.1], [1289, .10, .8], [2310, .06, .5], [3570, .035, .3]]) this.tone('sine', q * f, t, .001, w * g, d, p); this.burst(4200, 1, .22 * g, .03, p); }
       else if (m === 'stone') { const f = r(); this.tone('sine', 880 * f, t, .001, .16 * g, .045, p); this.tone('triangle', 230 * f, t, .001, .30 * g, .06, p); this.burst(2400 * f, 1.6, .75 * g, .035, p); }
-      else if (m === 'sand') { this.burst(320, .5, .9 * g, .13, p, 'lowpass'); this.burst(2600, .5, .10 * g, .10, p); }
+      else if (m === 'sand' || m === 'cloth') { this.burst(320, .5, .9 * g, .13, p, 'lowpass'); this.burst(2600, .5, .10 * g, .10, p); }
       else { const f = r(); this.tone('triangle', 155 * f, t, .002, .5 * g, .13, p); this.tone('sine', 410 * f, t, .001, .16 * g, .07, p); this.burst(620, 1.4, .45 * g, .06, p); }
     }
   },
@@ -6942,7 +6942,7 @@ function throwStone(target, bell = null, speed = 0) {
 }
 /* ── Canicas: bolas de vidrio que rebotan, ruedan, flotan y chocan entre ellas ── */
 const BEAD = { r: .08, m: .5 };
-const GRIP = { stone: [.60, .35, .035], wood: [.46, .45, .05], metal: [.56, .25, .025], glass: [.60, .20, .02], sand: [.16, .70, .33] };   // cada material: rebote, roce y freno al rodar
+const GRIP = { stone: [.60, .35, .035], wood: [.46, .45, .05], metal: [.56, .25, .025], glass: [.60, .20, .02], sand: [.16, .70, .33], cloth: [.04, .80, .60] };   // cada material: rebote, roce y freno al rodar
 const _bn = V3(), _bt = V3(), _bs = V3(), _bb = V3(), _ba = V3(), _bq2 = new THREE.Quaternion();
 /** La barca por dentro está hueca: las canicas caen a bordo y se quedan en el fondo. */
 const tub = { mat: 'wood', shape: { R: 3, d: (x, y, z) => Math.max(home.solid.shape.d(x, y, z), -home.solid.shape.cave(x, y, z)) }, get p() { return home.solid.p; }, get q() { return home.solid.q; } };
@@ -6968,10 +6968,10 @@ function stoneHits(s, dt) {
     if (blaze.dry(p) && p.y < HOME.y + .075 + r && p.y > HOME.y - .3) beadHit(s, _bn.set(0, 1, 0), HOME.y + .075 + r - p.y, _zero, 'wood');   // el suelo de tablas
     for (const L of [wallsNear(p.x, p.z), bodies]) for (let o of L) {
       if (s.bell && L !== bodies && !o.astro && bells[o.bell] !== s.bell) continue;   // campana a la vista: que la curva no roce una columna y se pierda el toque
-      if (o === home.solid) o = tub; const pen = probe(o, p.x, p.y, p.z, r, _bn); if (pen <= 0 || o.pane && paneOpen(o, p.x, p.y, p.z, .03)) continue;
+      if (o === home.solid) o = tub; else if (o === ending.solid) o = ending.flesh; const pen = probe(o, p.x, p.y, p.z, r, _bn); if (pen <= 0 || o.pane && paneOpen(o, p.x, p.y, p.z, .03)) continue;
       if (o.pane && s.v.dot(_bn) < -2.5 && shards.hit(o.pane, p, s.v)) { s.v.multiplyScalar(.72); continue; }   // atraviesa el cristal y pierde algo de fuerza
       const b = L === bodies ? o : null, dir = _bs.copy(s.v), base = b ? b.velAt(_ra.subVectors(p, b.p), _vb) : o === tub ? _vb.set(Math.sin(boat.yaw) * boat.v, 0, Math.cos(boat.yaw) * boat.v) : _vb.copy(surface(o, p));
-      s.deep = false; const hit = beadHit(s, _bn, pen, base, b ? b.mat : o.mat || 'stone', b); if (b) s.lean = b; if (!b && o !== tub && hit > 1) { if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, dir); song.hit(s.bell); s.bell = null; } else struck(o, clamp(hit / 14, .35, 1), dir); }   // cuanto más fuerte el golpe, más suena
+      s.deep = false; const hit = beadHit(s, _bn, pen, base, b ? b.mat : o.mat || 'stone', b); if (b) s.lean = b; if (!b && o !== tub && hit > 1) { if (s.bell && s.bell === bells[o.bell]) { ringBell(s.bell, 1, dir); song.hit(s.bell); s.bell = null; } else if (o === ending.flesh) { ending.hit(p.y, hit); s.v.multiplyScalar(Math.min(1, .9 / (s.v.length() || 1))); s.w.multiplyScalar(.3); } else struck(o, clamp(hit / 14, .35, 1), dir); }   // cuanto más fuerte el golpe, más suena
     }
     for (const q of relics) if (!q.got && p.distanceToSquared(q.sea) < .19) { _bn.subVectors(p, q.sea); const l = _bn.length() || 1; beadHit(s, _bn.divideScalar(l), .43 - l, _zero, 'metal'); }
     if (life.manta && p.distanceToSquared(ray3.p) < 9) { const pen = probe(ray3, p.x, p.y, p.z, r, _bn); if (pen > 0) beadHit(s, _bn, Math.min(pen, .2), _zero, 'sand'); }
@@ -6995,7 +6995,7 @@ function kickBead(s) {
 function restBead(s, dt) {
   if (s.ride) { s.p.copy(s.ride).applyQuaternion(home.solid.q).add(home.solid.p); return; }
   const p = s.p, y = beadSea(p); if (s.float) p.y += clamp(y - .016 - p.y, -3 * dt, 3 * dt); if ((s.look -= dt) > 0) return; s.look = .12 + Math.random() * .06;
-  const near = r => [wallsNear(p.x, p.z), bodies].some(L => L.some(o => probe(o === home.solid ? tub : o, p.x, p.y, p.z, r, _bn) > 0)), g = terrainAt(p.x, p.z) + BEAD.r;
+  const near = r => [wallsNear(p.x, p.z), bodies].some(L => L.some(o => probe(o === home.solid ? tub : o === ending.solid ? ending.flesh : o, p.x, p.y, p.z, r, _bn) > 0)), g = terrainAt(p.x, p.z) + BEAD.r;
   if (s.float ? y < -90 || p.y < g - .01 || near(BEAD.r - .01) : y > p.y || s.lean && s.lean.v.lengthSq() > .02 || !(p.y < g + .05 || blaze.dry(p) && p.y < HOME.y + .2 || near(BEAD.r + .04))) wakeBead(s);
 }
 function stepStones(dt) {
@@ -8176,6 +8176,7 @@ const _bq = new THREE.Quaternion();
 const SCENE = { row: 11, face: 16.5, land: 21.5, touch: 25, meet: 31, near: 38.8, home: 43.2, walk: 47.4, bench: 53, end: 69, stay: 92 };
 const SAID = ['«Siéntate. Desde aquí se la ve pasar.»', '«Dejé la barca para quien viniera después. Me alegro de que fueras tú.»', '«La luna está mejor suelta. Pero el mar te hace caso, y eso no se olvida.»', '«Creía que un faro guiaba a los barcos. También me guio a mí.»', '«Siete notas, siete campanas. Ella nunca las ha olvidado.»', '«La blanca del islote no busca pelea. Solo quiere que alguien la recuerde.»'];
 const LINES = [[3, 8.5, 'Una luz se ha apartado de la niebla. Viene hacia la isla.'], [12, 20, 'Siete campanas. Las ha contado todas.'], [34.6, 38.6, '«Encendiste el faro. Yo no me atreví a volver a hacerlo.»'], [39, 43, '«Oí las siete campanas. Y después la oí a ella.»'], [43.5, 48.3, '«Esta casa ya es tuya. ¿Queda sitio en el banco?»'], [57, 64, 'Aquella noche, por primera vez en muchos años, cantaron los tres.']];
+const OUCH = ['«¡Eh! Esas son para las campanas.»', '«Buena puntería. Ahora apunta al mar.»', '«Setenta años, y me ganan a las canicas.»'];
 const ending = {
   on: false, t: 0, gone: 0, n: 0, him: null, you: null, boat: null, solid: null, cask: null, spot: V3(38.5, 0, 3.5), say: '', mark: 0, foot: 0, rang: 0, _p: V3(), _q: V3(), _d: V3(),
   get home() { return story.has.includes('R'); },
@@ -8295,7 +8296,7 @@ const ending = {
     const tail = (drape, sit) => merge([paint(wrap((u, v, p) => { const a = u * TAU + Math.PI; v < .86 ? drape(a, .03 - v / .86 * .735, 0, p) : drape(a, -.705 + (v - .86) / .14 * .09, -.010, p); }, S * 2 + 8, n_(24)), (v, i) => { const q = Math.floor(i / (S * 2 + 9)) / n_(24); return tint(coat, .94 - .22 * G(q - .82, .012)); }, 0), paint(lay(new THREE.BoxGeometry(.058, .66, .009, 4, n_(18), 1), drape, .12, -.325, .25), tint(coat, .86), 0),
       ...[-1, 1].flatMap(s => [paint(lay(new THREE.BoxGeometry(.115, .125, .008, 6, 5, 1), drape, s * .86, -.235, .24), tint(coat, .88), 0), paint(lay(new THREE.BoxGeometry(.127, .044, .014, 6, 3, 1), drape, s * .86, -.170, .24), tint(coat, .76), 0)]),
       ...[-.09, -.20].map(y => { drape(.22, y, .012, cut); if (hood) return merge(toggle(cut, .22, sit ? -1.4 : 0)); return paint(rod(.0125, .0125, .006, 12), brass, 3, mat4(cut.x, cut.y, cut.z, .22, sit ? .1 : Math.PI / 2)); })]);
-    const up_ = tail(drape), sit_ = tail(lap, true), skirt = new THREE.Mesh(up_, mt); skirt.castShadow = skirt.receiveShadow = true; skirt.position.y = .95; o.add(skirt); skirt.forms = [up_, sit_].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]); skirt.at = 0; up_.boundingSphere = new THREE.Sphere(V3(0, -.2, .1), 1.1);
+    const up_ = tail(drape), sit_ = tail(lap, true), skirt = new THREE.Mesh(up_, mt); skirt.castShadow = skirt.receiveShadow = true; skirt.position.y = .95; o.add(skirt); skirt.forms = [up_, sit_].map(g => [g.attributes.position.array.slice(), g.attributes.normal.array.slice()]); skirt.at = 0; skirt.extra = Float32Array.from({ length: up_.attributes.position.count }, (_, i) => { const x = skirt.forms[0][0][i * 3], y = skirt.forms[0][0][i * 3 + 1], z = skirt.forms[0][0][i * 3 + 2]; drape(Math.atan2(x, z / .77), y, 0, cut); return clamp(Math.hypot(x, z) - Math.hypot(cut.x, cut.z), -.012, .03); }); up_.boundingSphere = new THREE.Sphere(V3(0, -.2, .1), 1.1);
     // ── Botas de goma: caña con arrugas en el tobillo, puntera, suela y tacón
     const shaft = curve([[.076, .415], [.071, .30], [.066, .18], [.064, .10], [.066, .03]]), wool = [.050, .058, .078], knit = hood ? tint(cream, .75) : [.060, .075, .115], boots = [-1, 1].map(s => part([
       paint(bend(ball(.070), v => { const t = clamp(v.z / .07); v.z *= v.z > 0 ? 2.05 : 1.05; v.x *= 1 + .10 * G(t - .55, .3); v.y *= lerp(1.12, .80, t); if (v.y < -.030) v.y = -.030; }), boot, 5, mat4(0, .052, .012)), paint(ball(.0655), boot, 5, mat4(0, .085, 0)), paint(rod(.073, .073, .017, S), [.10, .085, .065], 5, mat4(0, .0125, .046, 0, 0, 0, V3(1.02, 1, 1.68))), paint(rod(.060, .062, .026, S), [.085, .07, .055], 5, mat4(0, .013, -.018))], [s * .1, 0, 0]));
@@ -8331,9 +8332,23 @@ const ending = {
     const s = i ? 1 : -1, L = F.legs[i], b = F.boots[i], h = this._p.set(F.top.position.x + s * .092, F.top.position.y - .036 + .051 * F.sit, -.012 * (1 - F.sit)), a = _v.set(0, .08, 0).applyQuaternion(b.quaternion).add(b.position), d = this._q.subVectors(a, h), l = clamp(d.length(), .1, .838), u = .42; d.normalize();
     const c = l / 2 / u, k = this._d.set(s * .10, .25, 1); k.addScaledVector(d, -k.dot(d)).normalize().multiplyScalar(Math.sqrt(Math.max(0, 1 - c * c)) * u).addScaledVector(d, c * u); L.up.position.copy(h); L.up.quaternion.setFromUnitVectors(_dn, _t.copy(k).normalize()); L.low.position.copy(h).add(k); L.low.quaternion.setFromUnitVectors(_dn, _t.subVectors(a, L.low.position).normalize());
   },
-  /** El faldón pasa de colgar a cubrir las piernas; solo se recalcula mientras cambia. */
+  /** El faldón pasa de colgar a cubrir las piernas y, de pie, se aparta de ellas: ninguna lo atraviesa. Sentado y quieto no se recalcula. */
   drape(F) {
-    const m = F.skirt, k = Math.round(F.sit * 200) / 200; if (m.at === k) return; m.at = k; const g = m.geometry; ['position', 'normal'].forEach((n, j) => { const A = g.attributes[n], a = m.forms[0][j], b = m.forms[1][j], q = A.array; for (let i = 0; i < q.length; i++) q[i] = a[i] + (b[i] - a[i]) * k; A.needsUpdate = true; });
+    const m = F.skirt, k = Math.round(F.sit * 200) / 200, w = smooth(.98, .74, k); if (m.at === k && !w) return; const g = m.geometry, P = g.attributes.position, q = P.array, a = m.forms[0][0], b = m.forms[1][0];
+    if (m.at !== k) { const N = g.attributes.normal, c = m.forms[0][1], d = m.forms[1][1]; for (let i = 0; i < c.length; i++) N.array[i] = c[i] + (d[i] - c[i]) * k; N.needsUpdate = true; m.at = k; }
+    for (let i = 0; i < q.length; i++) q[i] = a[i] + (b[i] - a[i]) * k; P.needsUpdate = true; if (!w) return;
+    // cada pierna, vista desde el faldón: cadera, rodilla, tobillo y puntera
+    const L = this._lg ||= Array.from({ length: 6 }, () => ({ a: V3(), b: V3(), r: 0 })), inv = _hq.copy(m.quaternion).invert(), put = (v, x) => v.copy(x).sub(m.position).applyQuaternion(inv).divide(m.scale);
+    F.legs.forEach((l, i) => { const B = F.boots[i], [h, s, t] = [L[i * 3], L[i * 3 + 1], L[i * 3 + 2]]; put(h.a, l.up.position); put(h.b, l.low.position); h.r = .098; s.a.copy(h.b); put(s.b, _v.set(0, .06, -.01).applyQuaternion(B.quaternion).add(B.position)); s.r = .088; t.a.copy(s.b); t.a.y += .04; put(t.b, _v.set(0, .05, .13).applyQuaternion(B.quaternion).add(B.position)); t.r = .066; });
+    const E = m.extra; for (let i = 0, n = 0; i < q.length; i += 3, n++) {
+      const x = q[i], y = q[i + 1], z = q[i + 2], r = Math.hypot(x, z); if (y > -.06 || r < 1e-4) continue; const ux = x / r, uz = z / r; let far = r;
+      for (const s of L) {
+        const dy = s.b.y - s.a.y, pad = s.r > .07 ? .06 : .045, lo = Math.min(s.a.y, s.b.y) - pad, hi = Math.max(s.a.y, s.b.y) + pad; if (y < lo || y > hi) continue; const e = Math.abs(dy) < .02 ? 1 : clamp((y - s.a.y) / dy), cx = s.a.x + (s.b.x - s.a.x) * e, cz = s.a.z + (s.b.z - s.a.z) * e, tilt = Math.abs(dy) / (s.a.distanceTo(s.b) || 1), R = s.r / Math.max(.6, tilt), c = Math.hypot(cx, cz), along = cx * ux + cz * uz, off2 = c * c - along * along; if (along <= 0 && c > R) continue;
+        let out = off2 < R * R ? along + Math.sqrt(R * R - off2) : 0; if (c > R) { const side = Math.acos(clamp(along / c, -1, 1)), edge = Math.asin(R / c); if (side > edge * .8) { const top = Math.sqrt(c * c - R * R * .64) , f = smooth(edge * .8 + 1.35, edge * .8, side); out = Math.max(out, r + (Math.max(top, r) - r) * f); } }   // a los lados de la pierna la tela baja tirante, sin escalón
+        if (out > 0) far = Math.max(far, out + (out > r ? .016 : -1) + E[n]);
+      }
+      if (far > r) { const f = (r + (far - r) * w) / r; q[i] = x * f; q[i + 2] = z * f; }
+    }
   },
   /** Mueve la boca con las letras de lo que dice: vocal abierta, consonante a medias, pausa cerrada. */
   speak(F, text, at) { const i = Math.floor(at * 14.5), c = text && at >= 0 ? text[i] : ''; F.says = !!c; F.talk = !c ? 0 : /[aeiouáéíóú]/i.test(c) ? 1 : /[a-zñ]/i.test(c) ? .4 : 0; },
@@ -8345,19 +8360,19 @@ const ending = {
     const g = to('gait', F.walk ? 1 : 0, 7), ges = to('ges', F.says ? 1 : 0, 2.6), ln = F.grip ? F.ln = F.lean || 0 : to('ln', F.lean || 0, 7), ph = F.step, C = Math.cos(ph), breath = Math.sin(t * 1.5), nod = ges * (.035 * Math.sin(t * 3.3) + .02 * Math.sin(t * 5.1)), lx = to('lx', F.look[0], 5), ly = to('ly', F.look[1], 4), shift = k * Math.sin(t * .23) * .02;
     // tronco: sube al pasar sobre la pierna de apoyo, se carga a ese lado y gira al revés que la cadera
     F.top.position.set(-.020 * g * Math.cos(ph - 1.9), .95 - .45 * k - .015 * g * (1 + Math.cos(2 * (ph - .3))) + breath * .003, 0); F.top.rotation.set(ln + .045 * g + breath * .006, -.075 * g * C + ly * .16 * (1 - g), Math.sin(t * .7) * .008 + shift + .018 * g * Math.cos(ph - 1.9)); F.top.scale.set(1 + breath * .004, 1, 1 + breath * .008);
-    F.face.rotation.set(lx - F.top.rotation.x * .75 + nod, ly * .84 + .06 * g * C, -shift * .8 + ges * .03 * Math.sin(t * 1.7));
+    const sore = F.ouch = Math.max(0, (F.ouch || 0) - dt * 1.6), flinch = sore * sore * (3 - 2 * sore); F.face.rotation.set(lx - F.top.rotation.x * .75 + nod - flinch * .22, ly * .84 + .06 * g * C, -shift * .8 + ges * .03 * Math.sin(t * 1.7));
     if (F.lids) { // parpadeo: cierra deprisa, abre despacio, a ratos doble y sin compás fijo
-      const n = Math.floor(t / 3.7), h = Math.sin(n * 91.7) * .5 + .5, one = q => q < 0 || q > .24 ? 0 : q < .07 ? q / .07 : 1 - (q - .07) / .17, q = t - n * 3.7 - h * 2.6, b = Math.max(one(q), h > .62 ? one(q - .34) : 0); F.lids.rotation.x = lerp(.47 + .05 * Math.sin(t * .4) + lx * .25, .86, b * b * (3 - 2 * b)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260;
+      const n = Math.floor(t / 3.7), h = Math.sin(n * 91.7) * .5 + .5, one = q => q < 0 || q > .24 ? 0 : q < .07 ? q / .07 : 1 - (q - .07) / .17, q = t - n * 3.7 - h * 2.6, b = Math.max(one(q), h > .62 ? one(q - .34) : 0, smooth(0, .25, flinch)); F.lids.rotation.x = lerp(.47 + .05 * Math.sin(t * .4) + lx * .25, .86, b * b * (3 - 2 * b)); F.lids.visible = F.lids.getWorldPosition(_t).distanceToSquared(camera.position) < 260;
       if (F.jaw) F.jaw.rotation.x = to('mouth', F.talk, 17) * .115, F.jaw.rotation.z = Math.sin(t * 2.3) * .012 * ges;
     }
     // faldón: la cadera lo gira, las rodillas lo empujan y el viento lo mueve
-    const o = 1 - k; this.drape(F); F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1, lerp(Math.max(1 + .13 * Math.abs(C) * g, (Math.max(F.legs[0].low.position.z, F.legs[1].low.position.z) + .105) / .182), 1, smooth(0, .5, k)));   // la rodilla empuja la tela
+    const o = 1 - k; F.skirt.position.set(F.top.position.x, F.top.position.y, 0); F.skirt.rotation.set((to('sway', g * .05 * Math.sin(2 * ph - .6), 9) + Math.sin(t * .9) * .010) * o + ln * .25 * o, .07 * g * C, (-.02 * g * Math.cos(ph - 2.4) + Math.sin(t * 1.3) * .006) * o); F.skirt.scale.set(1, 1, 1 + .06 * Math.abs(C) * g);   // de las piernas se aparta en drape
     // pies: apoyo quieto en el suelo, talón primero, y despega de puntera
     F.boots.forEach((b, i) => {
-      const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = (.075 + .24 * (F.high || 0)) * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
+      const q = (((ph / 6.28318 + i * .5) % 1) + 1) % 1, u = (q - .6) / .4; let z, y = 0, a; if (q < .6) { z = .276 * (1 - q / .3); a = q < .12 ? -.30 * (1 - q / .12) : .55 * smooth(.40, .6, q); } else { z = .276 * (2 * u * u * (3 - 2 * u) - 1); y = (.075 + .10 * (F.high || 0)) * Math.sin(Math.PI * u) ** 1.3; a = lerp(.55, -.30, smooth(0, .8, u)); }
       a *= g; y = y * g + (a > 0 ? .15 : .06) * Math.sin(Math.abs(a)); b.position.set((i ? 1 : -1) * lerp(.095, .115, k), y, lerp(z * g, .44, k) + k * i * .03); b.rotation.set(a, (i ? 1 : -1) * .10, 0);
     });
-    this.leg(F, 0); this.leg(F, 1);
+    this.leg(F, 0); this.leg(F, 1); this.drape(F);
     // manos; al soltar algo empiezan despacio
     F.free = F.grip ? 0 : Math.min(1, (F.free ?? 1) + dt * .9); const near = to('nr', F.near || 0, F.near ? 14 : 3.2);
     const muse = to('muse', F.idle && !F.says && t % 27 < 5.5 ? 1 : 0, 2.2);   // sentado y a solas, de vez en cuando se acaricia la barba
@@ -8393,12 +8408,21 @@ const ending = {
       for (const d of [-.5, -.3, .3, .5]) { const a = up + d; let gap = 0; for (const k of [-1.9, -1.3, -.7, .7, 1.3, 1.9]) { q.set(Math.sin(a) * k, 0, Math.cos(a) * k); gap = Math.max(gap, Math.abs(terrainAt(x + q.x, z + q.z) - g + (n.x * q.x + n.z * q.z) / n.y)); } const v = gap * 2 + (g - need) * 1.2 + Math.abs(z - 7) * .06; if (v < best) { best = v; this.berth = V3(x, g, z); this.lie = a; } }
     }
   },
+  /** Su cuerpo para las canicas, con su forma: sombrero, cabeza, pecho y brazos, regazo y piernas. Blando: la canica cae en vez de volver. */
+  flesh: { mat: 'cloth', q: null, p: V3(), shape: { R: 1.05, d(x, y, z) {
+    y += .7; const el = (cx, cy, cz, a, b, c) => { const X = (x - cx) / a, Y = (y - cy) / b, Z = (z - cz) / c, l = Math.hypot(X, Y, Z); return (l - 1) * Math.min(a, b, c); }, bx = (cy, cz, a, b, c, e) => { const X = Math.abs(x) - a + e, Y = Math.abs(y - cy) - b + e, Z = Math.abs(z - cz) - c + e; return Math.hypot(Math.max(X, 0), Math.max(Y, 0), Math.max(Z, 0)) + Math.min(Math.max(X, Y, Z), 0) - e; }, brim = Math.max(Math.hypot(x, z + .01) - .165, Math.abs(y - 1.243) - .014);
+    return Math.min(el(0, 1.185, .012, .088, .130, .105), el(0, 1.10, .05, .075, .09, .07), el(0, 1.262, .006, .112, .125, .122), brim, el(0, .76, .01, .285, .285, .205), bx(.53, .24, .19, .085, .30, .06), bx(.27, .50, .175, .27, .075, .05));
+  } } },
+  /** Una canica le da: aparta la cara, cierra los ojos y, de vez en cuando, protesta. */
+  hit(y, v) {
+    const F = this.him, t = U.uTime.value; F.ouch = Math.min(1, .35 + v / 12); if (y > F.o.position.y + 1.02 && t - (this.sore ?? -99) > 9) { this.sore = t; this.words = OUCH[this.o_ = ((this.o_ ?? -1) + 1) % OUCH.length]; toast(this.words, 4000); this.said = 0; }
+  },
   /** Lo que queda en la isla cuando ya ha vuelto: él en el banco, sitio para ti y su bote en lo alto de la arena. */
   settle() {
     const in_ = this.home || this.on; if (in_) this.build(); if (!this.him) return; const live = this.home && !this.on, s = home.seats[0]; if (this.live === live) return; this.live = live;
     const z = HOME.bench.z - (live ? .36 : 0); s.p.z = s.out.z = s.look.z = z; this.him.o.visible = this.boat.visible = live; this.you.o.visible = false;
     const put = (w, p, y) => { w.p.set(p.x, live ? p.y + y : -90, p.z); rewall(w, live ? p.x : 900, live ? p.z : 900); }; put(this.solid, this.seat, .62);
-    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion);
+    if (live) { this.moor(); this.bench(this.him, .36); this.him.look = [0, 0]; this.flesh.p.copy(this.him.o.position).y += .7; this.flesh.q = this.him.o.quaternion; } put(this.cask, this.berth, .28); this.cask.q.copy(this.boat.quaternion);
   },
   /** Varado donde no llega la marea alta, con los remos recogidos. */
   moor() { const b = this.boat; b.position.copy(this.berth); b.position.y -= .03; b.quaternion.setFromUnitVectors(_hy, slopeAt(this.berth.x, this.berth.z, V3())).multiply(_hq.setFromAxisAngle(_hy, this.lie)); b.oars.forEach((m, i) => { const s = i ? 1 : -1; m.position.set(s * .2, .48, -.5); m.rotation.set(0, -Math.PI / 2, s * .02); }); },
@@ -9497,7 +9521,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=259').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=260').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9706,7 +9730,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":259,"corregido":["El farero ya tiene piernas y brazos bajo la ropa: antes, de cerca, el abrigo se veía hueco. Al sentarse, el abrigo le cae sobre las rodillas.","La barca del farero queda varada en la arena de la orilla, no en medio de la hierba."],"mejorado":["El farero se mueve con naturalidad: pisa sin patinar, se levanta echando el cuerpo adelante, coge el farol de la proa y pasa por encima de la borda.","Habla moviendo la boca con las palabras y las manos con el gesto. En el banco os miráis un momento, y a ratos se acaricia la barba.","Tu personaje, al que ves en el banco del final, es nuevo: tiene cara, pelo revuelto, abrigo marinero, bufanda y mochila.","El final del farero tiene más planos: el desembarco más cerca, su cara mientras habla, y al terminar echa a andar hacia la casa del faro.","El farol se mece con cada paso, el abrigo acompaña a las piernas y los tesoros suben con más gracia al encontrarlos."]}], mine: +'259', ingame: false,
+  list: [{"v":260,"corregido":["Las piernas del farero ya no atraviesan su abrigo al andar ni al bajar de la barca: la tela se aparta con ellas.","Las canicas chocan con el farero donde lo ves (cara, sombrero, pecho o regazo). Antes rebotaban en el aire y volvían hacia ti, y parecía que crecían."],"nuevo":["Si le das en la cara, el farero lo nota."]}], mine: +'260', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9729,7 +9753,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'259', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'260', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
