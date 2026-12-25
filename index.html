@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.31<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.32<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -357,11 +357,11 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
     <button id="bPhoto" aria-keyshortcuts="N" title="Modo foto (N)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">N</kbd></button>
     <button id="bFull" aria-keyshortcuts="F11" aria-pressed="false" title="Pantalla completa (F11)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><kbd aria-hidden="true">F11</kbd></button>
     <button id="bMute" aria-keyshortcuts="M" aria-pressed="false" title="Silenciar (M)" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path id="waves" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path id="cross" d="M16 9.500l5 5M21 9.500l-5 5" hidden/></svg><kbd aria-hidden="true">M</kbd></button>
-    <button id="bHelp" aria-keyshortcuts="H" title="Ayuda (H)" aria-label="Ayuda"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 117 0c0 2.300-3.500 2.700-3.500 5.200M12 18.500v.01"/></svg><kbd aria-hidden="true">H</kbd></button>
+    <button id="bHelp" aria-keyshortcuts="F1" title="Ayuda (F1)" aria-label="Ayuda"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 117 0c0 2.300-3.500 2.700-3.500 5.200M12 18.500v.01"/></svg><kbd aria-hidden="true">F1</kbd></button>
   </div>
   <div id="joy" aria-hidden="true"><i></i></div>
   <button id="dive" aria-label="Bucear"><svg viewBox="0 0 24 24"><path d="M3 6c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M12 10v9M7.500 14.500L12 19l4.500-4.500"/></svg></button>
-  <button id="bDial" aria-label="Astrolabio de bolsillo: mover la luna" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21"/><path d="M14.500 8.200a4.200 4.200 0 100 7.600 5 5 0 010-7.600z"/></svg><kbd>R</kbd></button>
+  <button id="bDial" aria-label="Astrolabio de bolsillo: mover la luna" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21"/><path d="M14.500 8.200a4.200 4.200 0 100 7.600 5 5 0 010-7.600z"/></svg><kbd>Clic der.</kbd></button>
   <div id="dial" aria-hidden="true"><svg viewBox="0 0 200 200">
     <defs><clipPath id="dclip"><circle cx="100" cy="100" r="66"/></clipPath><linearGradient id="dbr" x2="0" y2="1"><stop stop-color="#ffd99a"/><stop offset=".5" stop-color="#b97f3a"/><stop offset="1" stop-color="#6e4520"/></linearGradient></defs>
     <circle cx="100" cy="100" r="66" fill="#071920e8"/>
@@ -391,10 +391,10 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<kbd>J</kbd> o en la pausa) ves qué puedes hacer, por qué y qué te falta.</dd>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. Si estás cantando con la ballena, camina para volver. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
       <dt>Usar</dt><dd><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina. En el móvil sale un botón. Tu casa está al pie del faro.</dd>
-      <dt>Bucear</dt><dd>Nadando, mantén <kbd>C</kbd> (o <kbd>Q</kbd>) para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
+      <dt>Bucear</dt><dd>Nadando, mantén <kbd>C</kbd> para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
-      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho (o <kbd>R</kbd>) y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
+      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
       <dt>Lanzar cuentas</dt><dd>Haz clic en una campana para despertarla, o en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
@@ -404,10 +404,10 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Cuentas de vidrio</dt><dd>Llevas siete. Las que lanzas quedan flotando: pasa cerca para recogerlas. Si te quedas sin ninguna, la marea te trae una.</dd>
       <dt>Niveles de ayuda</dt><dd>En la portada y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
-      <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
+      <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.31</p><!--Versión 231<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.32</p><!--Versión 232<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7187,11 +7187,11 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.knock(); stepStones(dt); poseRings(1);
 }
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyP', 'KeyO', 'KeyM'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
-  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code === 'KeyQ' ? 'KeyC' : e.code); if (['Space', 'F1', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyN', 'KeyH', 'F1', 'KeyE', 'KeyJ'].includes(e.code)) return;
-  ({ KeyM: () => $('bMute').click(), KeyN: () => photo.toggle(), KeyH: () => toggleHelp(), F1: () => toggleHelp(), KeyP: () => pause.toggle(), KeyO: () => pause.toggle(), KeyE: () => home.use(), KeyF: () => !choir.on ? song.start() : duet.on || choir.leave(true), KeyC: () => choir.on && choir.leave(true), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
+  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyP', 'KeyM'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'F1', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyN', 'F1', 'KeyE', 'KeyJ'].includes(e.code)) return;
+  ({ KeyM: () => $('bMute').click(), KeyN: () => photo.toggle(), F1: () => toggleHelp(), KeyP: () => pause.toggle(), KeyE: () => home.use(), KeyF: () => choir.on || song.start(), KeyC: () => choir.on && choir.leave(true), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
-addEventListener('keyup', e => keys.delete(e.code === 'KeyQ' ? 'KeyC' : e.code)); addEventListener('blur', () => keys.clear());
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 /* En muchos juegos Ctrl es agacharse; aquí, con W, cerraría la pestaña: si pasa jugando, el navegador pregunta antes. */
 { let ctrl = false; for (const n of ['keydown', 'keyup']) addEventListener(n, e => { ctrl = e.ctrlKey; }, true); addEventListener('blur', () => { ctrl = false; }); addEventListener('beforeunload', e => { if (ctrl && lock.on) { e.preventDefault(); e.returnValue = ''; } }); }
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
@@ -7738,7 +7738,7 @@ const dial = {
     const k = (moon.tel - 6) / 56, y = v => 118 - (v - TIDE_LOW) / (TIDE_HIGH - TIDE_LOW) * 36, m = (moon.el - 6) / 56, s = `${k.toFixed(3)} ${U.uTide.value.toFixed(2)} ${m.toFixed(3)}`; if (s === this.s) return; this.s = s;
     $('dring').setAttribute('transform', `rotate(${(k * 270 - 135).toFixed(1)} 100 100)`); $('dsea').setAttribute('transform', `translate(0 ${y(U.uTide.value).toFixed(1)})`); $('dgoal').setAttribute('transform', `translate(0 ${y(tideFor(moon.tel)).toFixed(1)})`); $('dmoon').setAttribute('cy', (76 - m * 26).toFixed(1));
   },
-  /** R o clic derecho: mantenerlo lo saca mientras dura; un toque corto lo deja abierto. */
+  /** Clic derecho: mantenerlo lo saca mientras dura; un toque corto lo deja abierto. */
   press() { if (mode === 'intro' || pause.on) return; if (this.open) { this.toggle(false); return; } this.down = performance.now(); this.toggle(true, false); },
   lift() { if (!this.open || this.keep) return; if (performance.now() - this.down < 260) { this.keep = true; this.idle = 0; } else this.toggle(false); },
   init() {
@@ -7748,8 +7748,6 @@ const dial = {
     for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, e => { if (e.pointerId === this.id) this.id = null; });
     for (const o of [el, canvas]) o.addEventListener('wheel', e => { if (this.open) { e.preventDefault(); this.turn(clamp(-e.deltaY, -100, 100) * .14); } }, { passive: false });
     $('bDial').addEventListener('click', () => this.toggle());
-    addEventListener('keydown', e => { if (e.code !== 'KeyR' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return; this.press(); });
-    addEventListener('keyup', e => { if (e.code === 'KeyR') this.lift(); });
     addEventListener('blur', () => { if (!this.keep) this.toggle(false); });
   },
 };
@@ -8177,7 +8175,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":231,"nuevo":["El clic derecho saca el astrolabio: mantenlo y mueve el ratón para mover la luna.","Sensibilidad del ratón, en la pausa."],"mejorado":["Teclas de PC como en la mayoría de los juegos: C bucea, F canta con la ballena, P pausa, N abre el modo foto, F11 es pantalla completa y F1 la ayuda.","Q, R y O siguen haciendo lo mismo que antes, y C también sirve para dejar de cantar."],"corregido":["El clic derecho y el de la rueda ya no lanzan cuentas sin querer."]}], mine: +'231', ingame: false,
+  list: [{"v":232,"mejorado":["Una sola tecla para cada cosa en PC: C bucea, clic derecho mueve la luna, F canta con la ballena, N abre el modo foto y F1 la ayuda. La pausa es P o Esc.","Las teclas antiguas Q, R, O y H ya no hacen nada."]}], mine: +'232', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8200,7 +8198,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'231', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'232', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
