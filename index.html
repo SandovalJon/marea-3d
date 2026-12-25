@@ -326,7 +326,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.61<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.62<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -496,7 +496,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.61</p><!--Versión 261<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.62</p><!--Versión 262<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7035,7 +7035,7 @@ const trail = {
     const N = this.n, Q = stones.length, g = new THREE.BufferGeometry(), at = (k, n) => { const a = new THREE.BufferAttribute(new Float32Array(Q * N * 2 * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); }, ix = [];
     at('position', 3); at('aDir', 3); at('aK', 3); for (let q = 0; q < Q; q++) for (let i = 0; i < N - 1; i++) { const a = (q * N + i) * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(ix); g.setDrawRange(0, 0);
     const m = this.mesh = new THREE.Mesh(g, shader(`attribute vec3 aDir,aK;varying vec2 vK;uniform float uPx;void main(){vec4 m=viewMatrix*vec4(position,1.);float l=max(-m.z,.1);vec3 s=cross(mat3(viewMatrix)*aDir,m.xyz);s/=max(length(s),1e-5);
-      m.xyz+=s*aK.x*max(.05*(1.-aK.y),l/uPx*(2.2-1.2*aK.y));vK=vec2(aK.x,aK.z*(1.-aK.y)*(1.-aK.y)*smoothstep(1.,4.,l));gl_Position=projectionMatrix*m;}`,
+      m.xyz+=s*aK.x*max(.05*(1.-aK.y),min(l/uPx*(2.2-1.2*aK.y),max(.07,l/uPx*.7)));vK=vec2(aK.x,aK.z*(1.-aK.y)*(1.-aK.y)*smoothstep(1.,4.,l));gl_Position=projectionMatrix*m;}`,
       `varying vec2 vK;void main(){float x=1.-abs(vK.x);gl_FragColor=vec4(vec3(.30,1.25,1.05)*vK.y*x*x*1.5,1.);}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); layers.particles.push(m);
     for (const s of stones) { s.tr = Array.from({ length: N - 1 }, () => V3()); s.tn = 0; }
   },
@@ -7697,7 +7697,7 @@ const beads = {
         const near = mode === 'walk' && !this.free && !(s.ride && player.sit?.row) && s.age > 1.1 && (s.rest ? s.t > .3 : s.v.length() < 1.3) && Math.hypot(s.p.x - p.x, s.p.z - p.z) < (player.sit?.row ? 3.2 : 2.4) && Math.abs(s.p.y - p.y - .8) < 2.6;
         if (near || s.rest && (s.age > aid.is.stay || s.age > 14 && this.free)) this.back(s); else if (s.rest && (!old || s.age > old.age)) old = s;
       }
-      a.position.setXYZ(i, s.p.x, s.p.y, s.p.z); a.aOn.setX(i, s.rest ? 1 : 0);
+      a.position.setXYZ(i, s.p.x, s.p.y, s.p.z); a.aOn.setX(i, s.rest || s.on ? 1 : 0);
     });
     a.position.needsUpdate = a.aOn.needsUpdate = true;
     const n = this.n; if (n > 0 || !old) this.t = 0; else if ((this.t += dt) > aid.is.tide) { this.t = 0; this.back(old); }   // sin ninguna, la marea devuelve la más antigua
@@ -7706,7 +7706,8 @@ const beads = {
   init() {
     for (let i = 0; i < this.max; i++) $('beads').append(document.createElement('i'));
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(stones.length * 3), 3)); g.setAttribute('aOn', new THREE.BufferAttribute(new Float32Array(stones.length), 1));
-    const h = this.halo = new THREE.Points(g, shader(`attribute float aOn;varying float vA;uniform float uPx;void main(){vec4 m=viewMatrix*vec4(position,1.);vA=aOn*(.75+.25*sin(uTime*3.+position.x*5.))*smoothstep(60.,35.,-m.z);gl_Position=projectionMatrix*m;gl_PointSize=vA>0.?min(uPx*.62/max(-m.z,.1)+uPx*.006,160.):0.;}`,
+    // el brillo mide siempre lo mismo respecto a la canica, vuele o esté quieta, de cerca o de lejos: así no parece crecer
+    const h = this.halo = new THREE.Points(g, shader(`attribute float aOn;varying float vA;uniform float uPx;void main(){vec4 m=viewMatrix*vec4(position,1.);vA=aOn*.55*smoothstep(60.,35.,-m.z);gl_Position=projectionMatrix*m;gl_PointSize=vA>0.?uPx*projectionMatrix[1][1]/1.8*.26/max(-m.z,.1):0.;}`,
       `varying float vA;void main(){float r=length(gl_PointCoord*2.-1.);gl_FragColor=vec4(vec3(.35,1.5,1.25)*vA*exp(-r*r*5.)*max(1.-r,0.),1.);}`, {}, { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); h.frustumCulled = false; h.renderOrder = 5; scene.add(h); layers.noReflect.push(h);
   },
 };
@@ -9558,7 +9559,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=261').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=262').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9767,7 +9768,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":261,"corregido":["En el final, el farero agarra los remos con las dos manos y rema con ellas.","Ya no atraviesa la barca: pisa las tablas y el banco, se recoge el abrigo y pasa las piernas por encima de la borda.","El farol va colgado de un palo a proa; lo descuelga y lo lleva con los dedos cerrados en el asa.","Al subir por la arena, cada pie pisa a la altura del suelo."]}], mine: +'261', ingame: false,
+  list: [{"v":262,"corregido":["Las canicas se ven siempre del mismo tamaño: ya no parecen crecer al pararse ni al alejarse, porque su brillo y su estela siguen el tamaño real de la bola."]}], mine: +'262', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9790,7 +9791,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'261', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'262', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
