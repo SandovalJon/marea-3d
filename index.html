@@ -55,11 +55,11 @@ kbd{font:inherit;color:var(--brass)}
   padding:calc(var(--st) + 48px) var(--sr) calc(var(--sb) + 5vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freeb,#gfxo{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h4.corregido{color:var(--brass)}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd) h2{font-size:26px}#newslist,#diaryl,#aidb,#freeb,#gfxo{margin:8px 0 10px}}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd)[open]{display:flex;flex-direction:column}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h4.corregido{color:var(--brass)}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd) h2{font-size:26px}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
@@ -67,12 +67,18 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 #intro .lead{font:400 clamp(18px,1.7vw,28px)/1.4 var(--serif);max-width:22em;margin:20px 0 0;text-wrap:pretty;text-shadow:0 1px 8px #021016}
 #prog{display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--dim);text-shadow:0 1px 6px #021016}#prog[hidden]{display:none}#prog ol{list-style:none;padding:0;display:flex;gap:8px;align-items:flex-end}#prog li{width:14px;height:18px;opacity:.4}#prog li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}#prog svg{display:block}
 /* Gráficos desde la portada: a un lado y sin velo, para ver el cambio detrás */
-:is(#gfxd,#aidd.side,#free.side){background:#071920ee;margin-left:max(var(--sl),6vw)}:is(#gfxd,#aidd.side,#free.side)::backdrop{background:none}#intro{transition:opacity .35s}body:has(:is(#gfxd,#aidd.side,#free.side)[open]) #intro{opacity:0}
+:is(#gfxd,#benchd,#aidd.side,#free.side){background:#071920ee;margin-left:max(var(--sl),6vw)}:is(#gfxd,#benchd,#aidd.side,#free.side)::backdrop{background:none}#intro{transition:opacity .35s}body:has(:is(#gfxd,#benchd,#aidd.side,#free.side)[open]) #intro{opacity:0}
 #gfxd p{display:flex;justify-content:space-between;gap:16px;margin-top:8px;color:var(--dim)}#gfxfps{color:var(--glow);font-variant-numeric:tabular-nums;white-space:nowrap}#gfxo i{font:400 13px/1 var(--sans);color:var(--glow);margin-left:10px}#gfxx{flex:none}
-@media (max-aspect-ratio:1/1){:is(#gfxd,#aidd.side,#free.side){margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
+@media (max-aspect-ratio:1/1){:is(#gfxd,#benchd,#aidd.side,#free.side){margin:auto auto 0;width:100%;max-width:none;max-height:64dvh;border-radius:12px 12px 0 0;padding:18px max(var(--sl),6vw) var(--sb)}}
 @media (max-aspect-ratio:1/1){#gfxd #gfxo button:not([aria-checked=true]) span{display:none}}
-@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#gfxd,#aidd.side,#free.side){max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
+@media (max-aspect-ratio:1/1) and (max-height:720px){:is(#gfxd,#benchd,#aidd.side,#free.side){max-height:72dvh;padding-top:12px}#gfxd #gfxo{gap:6px;margin:10px 0}#gfxd #gfxo button{padding:6px 14px}}
 @media (max-height:480px){#gfxd{width:min(430px,calc(100vw - 32px));padding:12px 18px}#gfxd p{margin-top:2px}#gfxd #gfxo{margin:8px 0;grid-template-columns:1fr 1fr}#gfxd #gfxo span{display:none}#gfxd #gfxo button{padding:6px 12px}#gfxd #gfxo button:last-child{grid-column:span 2}#gfxx{min-height:44px}}
+/* Optimizar rendimiento */
+#benchd #benchm{flex:none;margin-top:10px;line-height:1.4;min-height:2.8em}#benchl{list-style:none;margin:0;padding:0;display:grid;gap:2px}#benchl li{position:relative;display:flex;align-items:baseline;gap:12px;padding:9px 0 11px;transition:color .2s}#benchl li::before,#benchl li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}#benchl li::after{background:var(--glow);transform:scaleX(var(--k,0));transform-origin:0}
+#benchl b{flex:1;font:400 18px/1.25 var(--serif)}#benchl span{min-width:76px;text-align:right;font-variant-numeric:tabular-nums}#benchl small{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}#benchl li.now :is(b,span){color:var(--glow)}#benchl li.best :is(b,span){color:var(--brass)}#benchl li.best::after{background:var(--brass)}
+#benchd h3{margin:18px 0 4px}#benchhw{display:grid;margin:0}#benchhw div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}#benchhw dt{color:var(--dim)}#benchhw dd{margin:0;text-align:right}#benchn{margin-top:10px;color:var(--dim);font-size:13px;line-height:1.4}
+#benchd .cta{flex:none;margin:0;display:flex;flex-wrap:wrap;gap:8px}#benchd .cta .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}#benchd.done #benchgo{flex-basis:100%}
+@media (max-height:480px){#benchd #benchm{margin-top:4px;min-height:0;font-size:14px}#benchl{grid-template-columns:1fr 1fr;column-gap:24px}#benchl li{padding:4px 0 6px}#benchd.done #benchgo{flex-basis:auto}#benchd .cta .btn{min-height:42px}}
 /* Ayuda (y Canto libre, con el mismo formato): cuánto guía el juego y con qué se maneja. Las dos hojas ocupan el mismo hueco para que el panel no salte */
 #aidtop{display:flex;align-items:center;justify-content:space-between;gap:16px}#aidtop .seg{flex:0 1 230px;grid-template-columns:1fr 1fr;margin:0}:is(#aidd,#free) .seg button{min-height:44px;padding:0 4px}
 #aidd #aidb{display:grid;padding-right:0}#aidb>div{grid-area:1/1;transition:opacity .2s}#aidb>div[inert]{opacity:0;visibility:hidden}:is(#aidl,#freel){grid-template-columns:repeat(5,1fr);margin:0}:is(#aidl,#freel) button+button{border-left:1px solid var(--line)}:is(#aidl,#freel) button[aria-checked=true]{background:var(--brass);color:var(--ink)}
@@ -212,7 +218,8 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 @media (pointer:coarse) and (max-width:640px) and (min-height:481px) and (max-height:700px){#toast{font-size:15px;line-height:1.25}#hud:has(#use.on){--tb:calc(var(--sb) + 222px)}#hud:has(#use.on) #toast{left:var(--sl);transform:none;text-align:left;max-width:calc(100vw - var(--sl)*2 - 104px)}}@media (max-height:480px){#hud.singing #toast{max-width:340px}} /* por encima del astrolabio de bolsillo */
 
 #aim{left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 1px #0008;opacity:0;transition:transform .15s,background .15s;pointer-events:none!important}
-#power{left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;opacity:0;transition:opacity .12s;pointer-events:none!important;background:conic-gradient(var(--glow) calc(var(--k,0)*360deg),#efe6d238 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 2px #000a)}#power.on{opacity:1}#power.full{background:var(--brass)}
+#power{left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;opacity:0;transition:opacity .12s;pointer-events:none!important;background:conic-gradient(var(--glow) calc(var(--k,0)*360deg),#efe6d238 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,#0000 calc(100% - 5px),#000 calc(100% - 4px));filter:drop-shadow(0 0 2px #000a)}#power.on{opacity:1}#power.full{background:var(--brass)}#power.touch{width:136px;height:136px;margin:-68px;-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px));mask:radial-gradient(closest-side,#0000 calc(100% - 11px),#000 calc(100% - 10px))}
+#powern{position:absolute;transform:translate(-50%,-50%);padding:5px 12px;border-radius:16px;background:#071920d9;color:var(--glow);font:600 18px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transition:opacity .12s;pointer-events:none!important}#powern.on{opacity:1}#powern.full{color:var(--brass)}
 #hud.locked #aim{opacity:.85}#aim.hot{transform:scale(2);background:var(--glow)}
 
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
@@ -276,8 +283,8 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
-  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.37<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.38<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -315,6 +322,12 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p><span id="gfxwho"></span><span id="gfxfps"></span></p>
   <div id="gfxo" role="radiogroup" aria-labelledby="gfxt"></div>
   <button class="btn go" id="gfxx">Listo</button>
+</dialog>
+<dialog id="benchd" aria-labelledby="bencht">
+  <h2 id="bencht">Optimizar rendimiento</h2>
+  <p id="benchm" role="status"></p>
+  <div id="benchb"><ol id="benchl" aria-label="Resultado de cada calidad"></ol><h3>Tu equipo</h3><dl id="benchhw"></dl><p id="benchn">Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.</p></div>
+  <div class="cta"><button class="btn go" id="benchgo"></button><button class="btn" id="benchc" aria-live="polite" hidden>Copiar informe</button><button class="btn" id="benchr" hidden>Repetir</button><button class="btn" id="benchx">Cerrar</button></div>
 </dialog>
 <dialog id="aidd" aria-labelledby="aidt">
   <div id="aidtop"><h2 id="aidt">Ayuda</h2><div class="seg" role="group" aria-label="Qué ver"><button id="aidA" aria-pressed="true">Niveles</button><button id="aidB" aria-pressed="false">Controles</button></div></div>
@@ -373,7 +386,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <button id="jump" aria-label="Saltar"><svg viewBox="0 0 24 24"><path d="M12 17V5M6.500 10.500L12 5l5.500 5.500M6 20.500h12"/></svg></button>
   <div id="toast" role="status"></div>
   <div id="aim" aria-hidden="true"></div>
-  <div id="power" aria-hidden="true"></div>
+  <div id="power" aria-hidden="true"></div><b id="powern" aria-hidden="true"></b>
   <div id="tip"></div>
   <button id="use" aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span id="uset"></span></button>
   <div id="duet"><b id="dueln"></b><span id="duelr"></span><span id="duelv" role="img"></span><p id="duets" role="status"></p><button id="duela" aria-keyshortcuts="Space">Escuchar otra vez <kbd aria-hidden="true">Espacio</kbd></button></div>
@@ -397,7 +410,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
       <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
       <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
-      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran. En PC, mantén el clic para elegir la fuerza y suelta: floja cae pronto y fuerte llega lejos. El clic derecho cancela el tiro.</dd>
+      <dt>Lanzar cuentas</dt><dd>Haz clic hacia donde quieras: una campana, el agua, un árbol o el cielo. En el agua rebotan si llegan rasantes, y en los árboles chocan con las hojas y las tiran. Mantén el clic o el dedo para elegir la fuerza, apunta y suelta: floja cae pronto y fuerte llega lejos. Para cancelar el tiro, clic derecho o toca con otro dedo.</dd>
       <dt>Agarrar</dt><dd>Acércate a menos de cuatro metros y mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
@@ -409,7 +422,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.37</p><!--Versión 237<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.38</p><!--Versión 238<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6355,7 +6368,10 @@ function applyGfx() {
   P.dof.uniforms.uCount.value = Q.dof; layers.thicken(p.grass || 1); { const t = U.tN.value, a = p.rich ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 8; if (t && t.anisotropy !== a) { t.anisotropy = a; t.needsUpdate = true; } } sun.shadow.radius = 2.5 * Math.sqrt(Q.shadow / 2048);
   if (sun.shadow.mapSize.x !== Q.shadow) { sun.shadow.mapSize.setScalar(Q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
 }
-const gfx = { best: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', get p() { return GFX[this.name]; } };
+const gfx = { best: LITE ? 'smooth' : LOW ? 'balanced' : STRONG ? 'high' : 'smooth', name: '', fit: {}, get p() { return GFX[this.name]; },
+  /** Escalón de nitidez con el que empieza: el que midió la prueba de rendimiento o el del perfil. */
+  get first() { return this.fit[this.name] ?? this.p.start ?? (LOW ? 3 : 0); } };
+try { const b = JSON.parse(localStorage.getItem('marea-bench')); if (b && b.low === LOW && GFX[b.best]) { gfx.best = b.best; for (const r of b.R) if (GFX[r.g] && r.i >= 0 && r.i < 6) gfx.fit[r.g] = r.i | 0; } } catch { /* nunca se hizo la prueba */ }
 gfx.name = gfx.best; try { const g = localStorage.getItem('marea-gfx'); if (GFX[g]) gfx.name = g; } catch { /* almacenamiento bloqueado */ }
 Q.msaa = gfx.p.msaa;
 const view = { w: 0, h: 0, ow: 0, oh: 0, n: 0, scale: 1, shot: 0, focus: 14, aperture: .10, tris: 0, calls: 0 };
@@ -6721,11 +6737,11 @@ function openWay({ o, v, T }, target) {
   return true;
 }
 const HANDS = [[.35, -.35, -.6], [-.35, -.35, -.6], [0, -.25, -.5], [0, -.06, -.4]];   // de dónde sale la cuenta: la mano derecha y, si una columna estorba, la izquierda o el centro
-/** Sin `speed`, el tiro compensa la caída y llega justo al objetivo. Con `speed` (m/s) sale recto hacia él y la gravedad hace el resto: flojo cae antes, fuerte llega casi recto. */
+/** Sin `speed`, el tiro compensa la caída y llega justo al objetivo. Con `speed` (m/s) la gravedad hace el resto: de cerca sale recto y, cuanto más lejos se apunta, más se eleva, como lanza un brazo; así la fuerza decide hasta dónde llega. */
 function throwStone(target, bell = null, speed = 0) {
   if (!beads.take()) return;
   if (bell) target = bell.now;
-  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); if (!speed) v.y += 4.9 * T; return { o, v, T }; },
+  const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); v.y += speed ? speed * .2 * smooth(8, 34, d) * (1 - clamp(v.y / speed / .5)) : 4.9 * T; return { o, v, T }; },
     way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0]; // de cerca vuela más despacio, para que se vea
   s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = o.y < U.uTide.value; s.bell = bell; s.p.copy(o); s.v.copy(v); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
 }
@@ -6748,16 +6764,16 @@ function stoneHits(s, dt) {
 function stepStones(dt) {
   for (const s of stones) {
     s.m.visible = s.on || s.rest; if (!s.on) continue; s.t += dt; s.v.y -= 9.81 * dt; if (s.bell) { _t.subVectors(s.bell.now, s.aim).multiplyScalar(clamp(s.t / s.T)); s.p.add(_t).sub(s.off); s.off.copy(_t); } stoneHits(s, dt);   // si la campana se balancea, la piedra va a donde estará
-    s.m.position.copy(s.p); s.m.rotation.y += dt * 22;
+    s.m.position.copy(s.p); s.m.rotation.y += dt * 22; const far = s.p.distanceTo(camera.position); s.m.scale.setScalar(clamp(far / 14, 1, 7));   // de lejos se dibuja mayor, para poder seguirla
     const y = seaY(s.p.x, s.p.z), g = terrainAt(s.p.x, s.p.z), hs = Math.hypot(s.v.x, s.v.z);
     if (s.bell && s.p.distanceTo(s.bell.now) < s.bell.len * .3) { ringBell(s.bell, 1, s.v); song.hit(s.bell); s.v.multiplyScalar(-.25); s.bell = null; }
     if (s.deep) { if (s.p.y > y) { s.deep = false; splash(s.p.x, y, s.p.z, 10, 2); } else if (s.p.y < g + .05) { if (s.t < 5) snd.knock(s.p.x, s.p.y, s.p.z, .3, 'stone', 'sand'); s.on = false; } }   // lanzada bajo el agua
     else if (g > y && s.p.y < g + .05) { if (s.v.y < -2) autumn.kick(s.p, s.v); s.v.y = Math.abs(s.v.y) * .35; s.v.x *= .55; s.v.z *= .55; s.p.y = g + .05; if (s.v.length() < .7) s.t += .3; }
     else if (s.p.y < y && s.v.y < 0) {
-      ripple(s.p.x, s.p.z, .38, -.24, true); splash(s.p.x, y, s.p.z, 16, 2.6); snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
-      if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = -s.v.y * .72 + .5; s.v.x *= .84; s.v.z *= .84; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
+      ripple(s.p.x, s.p.z, .38, -.24, true); { const f = clamp(far / 22, 1, 3); splash(s.p.x, y, s.p.z, 16 * f, 2.6 * Math.sqrt(f) * clamp(s.v.length() / 16, .8, 1.5)); } snd.plink(s.p.x, s.p.z, y, 1 + s.hops * .13);
+      if (-s.v.y < hs * .42 && s.hops < 7 && hs > 4) { s.v.y = Math.min(-s.v.y * .72 + .5, 3); s.v.x *= .8; s.v.z *= .8; s.p.y = y + .02; s.hops++; if (s.hops === 4) toast('Cuatro rebotes. Buen brazo.'); } else s.on = false;
     }
-    if (s.t > 10) s.on = false; if (!s.on) beads.drop(s);
+    if (s.t > 10) s.on = false; if (!s.on) { s.m.scale.setScalar(1); beads.drop(s); }
   }
 }
 
@@ -7052,7 +7068,7 @@ function updatePlayer(dt) {
   U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0));
 }
 function updateCamera(dt, time) {
-  if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
+  if (bench.on) bench.view(_look); else if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
     let yaw, pitch, dist, ty = 2.7, aim = 0, side = 0;
     if (mode === 'intro' && !concert.on) { const s = CALM ? 0 : time * .07; const tall = camera.aspect < 1, h = Math.tan(camera.fov * Math.PI / 360); pitch = .085; yaw = (tall ? -.02 : .02) + Math.sin(s) * (tall ? .10 : .14); dist = tall ? 33 : 26; ty = tall ? 1.8 : 3.3; aim = dist * h * (tall ? -.19 - .15 * smooth(.46, .56, camera.aspect) : .17); if (!tall) side = Math.atan(.36 * h * camera.aspect); }   // el templo queda a la derecha del título o, en vertical, encima
@@ -7138,19 +7154,22 @@ const free = { x: 0, y: 0, over: false, get on() { return (lock.broken || lock.l
 function edgeTurn(dt) { // junto al borde, el giro continúa solo
   if (!free.on || dial.open) return; const e = v => Math.sign(v) * smooth(.8, 1, Math.abs(v)); turn(e(free.x / innerWidth * 2 - 1) * dt * 520, e(free.y / innerHeight * 2 - 1) * dt * 260, -.0021);
 }
-/** Fuerza del tiro con ratón: un clic lanza a donde se apunta; mantenerlo carga, y al soltar sale con esa fuerza. El clic derecho lo cancela. */
+/** Fuerza del tiro: un clic o un toque lanza a donde se apunta; mantenerlo carga, y al soltar sale con esa fuerza. Una vez cargando se puede seguir apuntando. Cancela el clic derecho u otro dedo.
+    Con el dedo, el aro lo rodea y el número va aparte, encima o al lado, para que la mano no los tape. */
 const charge = {
-  s: '', held: p => !!p.load && p.moved < 9 && performance.now() - p.t > 200,
-  k: p => clamp((performance.now() - p.t - 200) / 1100),
+  s: '', wait: p => p.mouse ? 200 : 300, held(p) { return !!p.load && (p.ready ||= p.moved < (p.mouse ? 9 : 14) && performance.now() - p.t > this.wait(p)); },
+  k(p) { return clamp((performance.now() - p.t - this.wait(p)) / 1100); },
   now() { for (const p of ptrs.values()) if (this.held(p)) return p; return null; },
   drop() { const p = this.now(); if (p) { p.load = false; p.moved = 99; } return !!p; },
   fire(p) {
     const h = lock.on ? pick(innerWidth / 2, innerHeight / 2) : pick(p.x, p.y), c = h.kind === 'bell' ? h.ref.now : h.kind === 'astro' ? astro.group.position : null;
-    const t = c ? Math.min(rayGround(h.d), rayWalls(h.d), _t.subVectors(c, camera.position).dot(h.d)) : h.t; throwStone(V3().copy(camera.position).addScaledVector(h.d, t < 200 ? clamp(t, 1.5, 60) : 30), null, lerp(7, 40, this.k(p)));
+    const t = c ? Math.min(rayGround(h.d), rayWalls(h.d), _t.subVectors(c, camera.position).dot(h.d)) : h.t; throwStone(V3().copy(camera.position).addScaledVector(h.d, t < 200 ? clamp(t, 1.5, 60) : 60), null, lerp(7, 40, this.k(p))); if (!p.mouse && buzz.on) navigator.vibrate?.(12);
   },
   tick() {
-    const p = this.now(), k = p ? this.k(p) : 0, s = p ? k.toFixed(2) : ''; if (s === this.s) return; this.s = s; const e = $('power'); e.classList.toggle('on', !!p); e.classList.toggle('full', k === 1); e.style.setProperty('--k', k.toFixed(2));
+    const p = this.now(), k = p ? this.k(p) : 0, s = p ? k.toFixed(2) + (lock.on ? '' : `,${p.x},${p.y}`) : ''; if (s === this.s) return; if (p && buzz.on && !p.mouse && (!this.s || k === 1 && !p.top)) { p.top = k === 1; navigator.vibrate?.(k === 1 ? 22 : 10); } this.s = s; const e = $('power'); e.classList.toggle('on', !!p); e.classList.toggle('full', k === 1); e.style.setProperty('--k', k.toFixed(2));
     if (p) { e.style.left = lock.on ? '50%' : `${p.x}px`; e.style.top = lock.on ? '50%' : `${p.y}px`; }
+    const n = $('powern'), T = p && !p.mouse; n.classList.toggle('on', !!T); if (!T) { if (p) e.classList.remove('touch'); return; }
+    const up = p.y > 128, l = p.x > innerWidth / 2 ? -1 : 1; e.classList.add('touch'); n.textContent = `${Math.round(k * 100)} %`; n.classList.toggle('full', k === 1); n.style.left = `${up ? clamp(p.x, 50, innerWidth - 50) : p.x + l * 112}px`; n.style.top = `${up ? p.y - 96 : Math.max(p.y, 30)}px`;
   },
 };
 function updateAim() {
@@ -7163,7 +7182,7 @@ canvas.addEventListener('pointerdown', e => {
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && story.stars) { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
   else if (h.kind === 'body' && h.t < REACH && !grab.body) P0.role = 'grab';
-  P0.load = P0.mouse && !MOBILE && P0.role === 'look' && mode === 'walk' && !photo.on;
+  P0.load = P0.role === 'look' && mode === 'walk' && !photo.on && !h.mark; if (!P0.mouse && charge.drop()) P0.load = false, P0.moved = 99;   // un segundo dedo cancela el tiro
   ptrs.set(e.pointerId, P0); canvas.style.cursor = 'grabbing'; $('tip').classList.remove('on');
 });
 canvas.addEventListener('pointermove', e => {
@@ -7181,7 +7200,7 @@ function release(e) {
   if (p.got && grab.body) { grab.body.held = false; const v = grab.body.v; if (v.length() > 16) v.setLength(16); grab.body = null; }
   if (lock.broken && !lock.on && e.type === 'pointerup' && e.pointerType === 'mouse' && p.role === 'look') lock.take(true);
   if (p.role === 'star') { if (sky.live.angleTo(p.hit.d) > .02) p.moved = 99; sky.from = -1; drawSky(); if (p.moved > 30 && sky.links.length && story.free) hint('star', 'Tu constelación va en el enlace. Cópialo desde Ayuda.'); }
-  if (e.type === 'pointerup' && charge.held(p)) { charge.fire(p); return; }
+  if (charge.held(p)) { if (e.type === 'pointerup' && !pause.on) charge.fire(p); return; }
   if (e.type === 'pointerup' && !p.got && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
@@ -7319,7 +7338,7 @@ const aid = {
       ['Aire bajo el agua', no(a.air) ? 'Sin límite' : `${a.air} segundos`], ['Cuentas de vidrio', a.tide ? 'Siete' : 'Sin límite'],
     ];
   },
-  keys: MOBILE ? [['Mando izquierdo', 'Caminar y nadar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Agarrar cosas'], ['Botón del astrolabio', 'Mover la luna']]
+  keys: MOBILE ? [['Mando izquierdo', 'Caminar y nadar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Lanzar fuerte · Agarrar'], ['Botón del astrolabio', 'Mover la luna']]
     : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Lanzar fuerte · Agarrar'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
   /* goal: objetivo escrito y resplandor · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
      air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
@@ -8151,6 +8170,59 @@ const duet = {
     for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); this.pick(clamp(this.lv + m, 0, 4)); $('freel').children[this.lv].focus(); } });
   },
 };
+/* ── Optimizar rendimiento: mide las cinco calidades con el mismo recorrido, propone una y resume el equipo. Nada sale del aparato: el informe se copia a mano ── */
+const bench = {
+  on: false, i: 0, t: 0, L: [], ms: [], cpu: [], last: null, cur: null, was: '', lock: null, more: {}, WARM: 4.2, MEAS: 3.5,
+  get open() { return $('benchd').open; },
+  /** Paseo de cámara a la altura de los ojos, desde la orilla: hierba, agua, templo y cielo, igual en cada calidad. */
+  view(q) { const x = 0, z = 36.5; q.position.set(x, Math.max(groundAt(x, z), U.uTide.value) + 1.68, z); q.quaternion.setFromEuler(_e.set(-.02, Math.sin(this.t / this.MEAS * 6.283) * (CALM ? .25 : .8), 0)); },
+  gpu() { const p = GPU.replace(/^ANGLE \(/, '').split(', '); return ((GPU.startsWith('ANGLE') ? p[1] : GPU) || 'el navegador no la dice').replace(/ \(0x.*| Direct3D.*|\)$/g, '').trim(); },
+  /** Lo que el navegador cuenta del equipo; algunos, como Brave, cambian hilos y memoria por privacidad. */
+  hw() {
+    const n = navigator, u = n.userAgent, b = n.brave ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Otro', v = (u.match(/(?:Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/) || [])[1];
+    const os = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', r = devicePixelRatio || 1, m = this.more.model;
+    return [['Equipo', [m, os + (os === 'Android' && this.more.platformVersion ? ` ${parseInt(this.more.platformVersion)}` : '')].filter(Boolean).join(' · ')], ['Gráfica', this.gpu()], ['Procesador', n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], ['Memoria', n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
+      ['Pantalla', `${Math.round(screen.width * r)} × ${Math.round(screen.height * r)}${this.last?.hz ? ` a ${this.last.hz} Hz` : ''}`], ['Navegador', `${b}${v ? ` ${v}` : ''}`]].filter(x => x[1]);
+  },
+  /** La mejor calidad que se mantiene fluida; si ninguna llega, la más bonita entre las que van igual de rápido que la mejor. */
+  choose(R) { const ok = R.filter(r => r.fps >= 55 && r.low >= 40), top = Math.max(...R.map(r => r.fps)); return (ok.at(-1) || R.filter(r => r.fps >= top * .95).at(-1)).g; },
+  start() {
+    this.on = true; this.was = gfx.name; this.L = Object.keys(gfxMenu.names); this.cur = []; this.i = -1; this.fast = 1e9; navigator.wakeLock?.request('screen').then(l => { if (this.on) this.lock = l; else l.release(); }, () => { /* la pantalla puede apagarse */ }); this.next(); $('benchx').focus({ preventScroll: true });
+  },
+  next() { this.i++; this.t = 0; this.ms = []; this.cpu = []; if (this.i >= this.L.length) return this.end(); setGfx(this.L[this.i], false); governor.hold = .6; this.draw(); },
+  stop() { if (!this.on) return; this.on = false; this.lock?.release(); this.lock = null; taa.reset = true; setGfx(this.was, false); },
+  end() {
+    const R = this.cur, hz = [60, 75, 90, 100, 120, 144, 165, 180, 240, 360].reduce((a, b) => Math.abs(b - this.fast) < Math.abs(a - this.fast) ? b : a), best = this.choose(R);
+    this.last = { low: LOW, best, hz: Math.abs(hz - this.fast) < hz * .06 ? hz : 0, R }; gfx.fit = Object.fromEntries(R.map(r => [r.g, r.i])); gfx.best = best; this.stop(); try { localStorage.setItem('marea-bench', JSON.stringify(this.last)); } catch { /* sin almacenamiento */ }
+    this.draw(); $('benchgo').focus({ preventScroll: true });
+  },
+  /** ms: tiempo entre imágenes · cpu: lo que tardó el procesador en prepararla. */
+  tick(ms, cpu) {
+    if (!this.on) return; if (ms > 1000) { this.t = 0; this.ms = []; this.cpu = []; governor.hold = .6; return; }   // la pestaña estuvo oculta: esta calidad se repite
+    this.t += ms / 1000; const k = clamp(this.t / (this.WARM + this.MEAS)), li = $('benchl').children[this.i]; li.style.setProperty('--k', k.toFixed(3)); if (this.t < this.WARM) return;
+    governor.hold = 1e9; this.ms.push(ms); this.cpu.push(cpu); if (this.t < this.WARM + this.MEAS) return;
+    const S = [...this.ms].sort((a, b) => a - b), sum = a => a.reduce((x, y) => x + y, 0), W = S.slice(-Math.max(1, Math.round(S.length * .05))), mid = S[S.length >> 1];
+    this.fast = this.i ? Math.max(this.fast, 1000 / mid) : 1000 / mid; this.cur.push({ g: this.L[this.i], fps: Math.round(S.length * 1000 / sum(S)), low: Math.round(W.length * 1000 / sum(W)), cpu: +(sum(this.cpu) / S.length).toFixed(1), i: governor.i, w: view.w, h: view.h }); this.next();
+  },
+  report() {
+    return [`MAREA · ${$('bNews').firstChild.textContent} · prueba de rendimiento`, ...this.hw().map(([a, b]) => `${a}: ${b}`), `Isla: ${LITE ? 'ligera de PC' : LOW ? 'ligera de celular' : 'completa'} · ventana ${innerWidth} × ${innerHeight}`, '',
+      ...this.last.R.map(r => `${gfxMenu.names[r.g]}: ${r.fps} FPS, baja a ${r.low} · dibuja ${r.w} × ${r.h} · procesador ${String(r.cpu).replace('.', ',')} ms`), '', `Recomendado: ${gfxMenu.names[this.last.best]}`].join('\n');
+  },
+  draw() {
+    const R = this.on ? this.cur : this.last?.R, done = !this.on && !!R, N = gfxMenu.names, b = this.last?.best; $('benchd').classList.toggle('done', done); $('benchd').classList.toggle('run', this.on);
+    $('benchm').textContent = this.on ? `Probando ${N[this.L[this.i]]}, ${this.i + 1} de 5. No toques nada.` : done ? (R.some(r => r.fps >= 55 && r.low >= 40) ? `Para este equipo te conviene ${N[b]}: es la calidad más alta que se mantiene fluida.` : `A este equipo le cuesta. ${N[b]} es la que mejor va.`) : 'Prueba las cinco calidades en este equipo y te dice con cuál va fluido sin perder imagen. Tarda unos 40 segundos.';
+    $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
+    aid.list($('benchhw'), this.hw()); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b ? `Seguir con ${N[b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
+  },
+  init() {
+    const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === LOW && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
+    navigator.userAgentData?.getHighEntropyValues?.(['model', 'platformVersion']).then(v => { this.more = v; if (this.open && !this.on) this.draw(); }, () => { /* el navegador no lo cuenta */ });
+    $('bBench').onclick = () => { this.draw(); $('benchb').scrollTop = 0; d.showModal(); $('benchgo').focus({ preventScroll: true }); };
+    $('benchgo').onclick = () => { if (!d.classList.contains('done')) return this.start(); if (gfx.name !== this.last.best) setGfx(this.last.best); d.close(); }; $('benchr').onclick = () => this.start(); $('benchx').onclick = () => { if (this.on) { this.stop(); this.draw(); } else d.close(); };
+    $('benchc').onclick = async () => { const t = this.report(); try { await navigator.clipboard.writeText(t); $('benchc').textContent = 'Copiado'; } catch { prompt('Copia el informe:', t); } };
+    d.addEventListener('close', () => { this.stop(); $('bBench').focus({ preventScroll: true }); }); d.addEventListener('click', e => e.target === d && !this.on && d.close()); for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => e.stopPropagation());
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    9. Interfaz y modo juez
@@ -8227,7 +8299,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":237,"nuevo":["En PC, mantén el clic para cargar la canica: un aro muestra la fuerza y, al soltar, sale floja o fuerte y cae según su impulso. Un clic rápido va justo a donde apuntas; el clic derecho cancela."],"mejorado":["Las canicas van justo a donde apuntas también con las campanas: ahora suenan solo si les das.","En el celular, tocar la marca dorada de una campana sigue llevando la canica hasta ella."]}], mine: +'237', ingame: false,
+  list: [{"v":238,"nuevo":["Optimizar rendimiento, en el menú principal: prueba las cinco calidades en tu equipo, mide los FPS y te propone la mejor. El informe se puede copiar.","En el celular también se elige la fuerza: mantén el dedo, apunta y suelta. El aro rodea el dedo y el número sale aparte, para que no los tapes. Otro dedo cancela el tiro."],"mejorado":["La fuerza se nota también al apuntar lejos: floja cae cerca y fuerte cruza la laguna.","Las canicas y sus salpicaduras se ven de lejos.","Mientras cargas el tiro puedes seguir apuntando."]}], mine: +'238', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8250,7 +8322,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'237', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'238', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8345,23 +8417,23 @@ const gfxMenu = {
     high: 'Bordes más limpios, el doble de hierba y mejores sombras.', sharp: 'Todo al máximo: hierba muy tupida, reflejos completos y sombras suaves entre las cosas. Para una PC potente.',
   },
   get open() { return $('gfxd').open; },
-  draw() { document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name)); for (const b of $('gfxo').children) b.setAttribute('aria-checked', b.dataset.g === gfx.name); $('bGfx').innerHTML = `Gráficos<span>: ${this.names[gfx.name]}</span>`; $('gfxfps').textContent = '… FPS'; fpsView.t = fpsView.n = 0; },
+  draw() { document.querySelectorAll('#gfx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gfx.name)); for (const b of $('gfxo').children) { b.setAttribute('aria-checked', b.dataset.g === gfx.name); const n = b.firstChild; n.textContent = this.names[b.dataset.g]; if (b.dataset.g === gfx.best) { const i = document.createElement('i'); i.textContent = 'Recomendado'; n.append(i); } } $('bGfx').innerHTML = `Gráficos<span>: ${this.names[gfx.name]}</span>`; $('gfxfps').textContent = '… FPS'; fpsView.t = fpsView.n = 0; },
   init() {
     const d = $('gfxd'), L = Object.keys(this.names), who = LITE ? 'versión ligera' : MOBILE ? 'celular' : STRONG ? 'PC potente' : 'PC'; $('gfxl').textContent = `Gráficos · ${who}`; $('gfxwho').textContent = `Tu equipo: ${who}`;
-    for (const g of L) { const b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('span'); b.dataset.g = g; b.setAttribute('role', 'radio'); n.textContent = this.names[g]; if (g === gfx.best) { const i = document.createElement('i'); i.textContent = 'Recomendado'; n.append(i); } s.textContent = this.about[g]; b.append(n, s); b.onclick = () => g === gfx.name || setGfx(g); $('gfxo').append(b); }
+    for (const g of L) { const b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('span'); b.dataset.g = g; b.setAttribute('role', 'radio'); n.textContent = this.names[g]; s.textContent = this.about[g]; b.append(n, s); b.onclick = () => g === gfx.name || setGfx(g); $('gfxo').append(b); }
     $('gfx').addEventListener('click', e => { if (e.target.dataset.g) setGfx(e.target.dataset.g); }); $('gfxx').onclick = () => d.close(); d.addEventListener('close', () => $('bGfx').focus({ preventScroll: true })); d.addEventListener('click', e => e.target === d && d.close());
     $('bGfx').onclick = () => { this.draw(); d.showModal(); const b = $('gfxo').children[L.indexOf(gfx.name)]; b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); };
     for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m) { e.preventDefault(); const i = clamp(L.indexOf(gfx.name) + m, 0, 4); if (L[i] !== gfx.name) setGfx(L[i]); $('gfxo').children[i].focus(); } });
     this.draw();
   },
 };
-function setGfx(name) {
-  gfx.name = name; applyGfx(); try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
-  gfxMenu.draw(); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.p.start ?? (LOW ? 3 : 0)); governor.hold = 2;
+function setGfx(name, save = true) {
+  gfx.name = name; applyGfx(); if (save) try { localStorage.setItem('marea-gfx', name); } catch { /* sin almacenamiento */ }
+  gfxMenu.draw(); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.first); governor.hold = 2;
 }
 function wireUI() {
   fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init(); sens.init();
-  gfxMenu.init();
+  bench.init(); gfxMenu.init();
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
   $('bHelp').onclick = () => toggleHelp(); $('helpClose').onclick = () => toggleHelp(false);
@@ -8396,7 +8468,7 @@ const governor = {
   },
   /** Un PC sin gráfica reconocida que pasa 10 s por debajo de 20 FPS abrirá la próxima vez la versión ligera. */
   weak(ms) {
-    if (LOW || STRONG || params.get('q') || !gfx.name.startsWith('smooth') || this.slow < 0) return; this.slow = this.fps < 20 ? this.slow + ms : 0; if (this.slow < 10000) return; this.slow = -1;
+    if (bench.on || LOW || STRONG || params.get('q') || !gfx.name.startsWith('smooth') || this.slow < 0) return; this.slow = this.fps < 20 ? this.slow + ms : 0; if (this.slow < 10000) return; this.slow = -1;
     try { localStorage.setItem('marea-lite', '1'); toast('A este equipo le cuesta. La próxima vez que abras MAREA cargará la versión ligera.', 7000); } catch { /* sin almacenamiento */ }
   },
   set(i) { this.i = Math.min(i, this.steps.length - 1); this.good = this.bad = 0; this.hold = 1.2; view.scale = this.steps[this.i]; resize(); },
@@ -8434,7 +8506,7 @@ let last = 0, phys = 0; const H = 1 / 60;
 /** Enfoque automático: distancia a lo que hay en el centro de la imagen. */
 function autofocus(dt) {
   const d = V3(0, 0, -1).applyQuaternion(camera.quaternion); let t = view.focusLock || Math.min(rayGround(d, 90), rayWalls(d, 90), raySphere(d, astro.group.position, 2.6)); if (!view.focusLock) for (const b of bells) t = Math.min(t, raySphere(d, b.pos, b.r)); if (grab.body) t = grab.body.mesh.position.distanceTo(camera.position);
-  view.focus += (clamp(t, 1.2, 400) - view.focus) * (1 - Math.exp(-dt * (grab.body ? 14 : 5))); const a = photo.on ? $('aper').value * 1.3 : mode === 'intro' ? .13 : .065; view.aperture += (a - view.aperture) * (1 - Math.exp(-dt * 5));
+  view.focus += (clamp(t, 1.2, 400) - view.focus) * (1 - Math.exp(-dt * (grab.body ? 14 : 5))); const a = photo.on ? $('aper').value * 1.3 : mode === 'intro' && !bench.on ? .13 : .065; view.aperture += (a - view.aperture) * (1 - Math.exp(-dt * 5));
 }
 function simulate(dt) {
   U.uTime.value += dt; const time = U.uTime.value; weather.update(dt); breeze.update(dt); updateMoon(dt); edgeTurn(dt); updatePlayer(dt); updateCamera(dt, time); camera.updateMatrixWorld(); updateAim();
@@ -8444,7 +8516,7 @@ function simulate(dt) {
 }
 function frame(ms) {
   requestAnimationFrame(frame); if (photo.busy) { last = ms; return; } const raw = ms - last; last = ms; if (pause.on) { if (ms - pause.drawn > 250) { pause.drawn = ms; renderFrame(ms / 1000); } return; } const dt = clamp(raw / 1000, .0001, .05); if (raw < 1000) governor.tick(raw); fpsView.tick(raw);
-  simulate(dt); sim.step(dt); renderFrame(ms / 1000);
+  const c = performance.now(); simulate(dt); sim.step(dt); renderFrame(ms / 1000); bench.tick(raw, performance.now() - c);
   tide.tick(dt); dial.tick(dt); choir.tick(); concert.tick(dt);
 }
 /** Dibuja la fase lunar correspondiente al progreso de carga (0 nueva → 1 llena). */
@@ -8457,7 +8529,7 @@ const steps = [
   ['Subiendo la isla', buildTerrain], ['Colgando siete campanas', buildTemple], ['Plantando hierba al viento', () => { buildGrass(); buildTrees(); }],
   ['Dando cuerda al faro', () => { buildLighthouse(); buildDrift(); buildHome(); }], ['Llamando a la ballena', () => { buildWhale(); buildTraces(); }],
   ['Llenando la laguna', () => { U.tH.value = makeHeightTexture(); updateMoon(0, true); buildWater(); buildBodies(); shards.build(); buildStones(); buildLife(); player.p.y = groundAt(player.p.x, player.p.z); }],
-  ['Soltando la luna', () => { stackHome(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); if (LOW) { governor.i = gfx.p.start ?? 3; view.scale = governor.steps[governor.i]; } resize();
+  ['Soltando la luna', () => { stackHome(); blaze.build(); autumn.build(); wireUI(); weather.init(); loadBells(); hunt.load(); story.load(); story.init(); aid.init(); beads.init(); liftGlow(); drawBells(); applyGfx(); governor.i = gfx.first; view.scale = governor.steps[governor.i]; resize();
     renderer.setRenderTarget(sim.a); renderer.clear(); renderer.setRenderTarget(sim.b); renderer.clear(); simulate(H); sim.step(H); renderFrame(1); }], // calienta todos los shaders
 ];
 phase(.03);
@@ -8467,7 +8539,7 @@ $('load').classList.add('off'); setTimeout(() => $('load').hidden = true, 1200);
 requestAnimationFrame(t => { last = t; frame(t); }); update.init();
 /** Avanza la simulación sin depender del refresco de pantalla (útil para pruebas y capturas). */
 const advance = s => { for (let t = 0; t < s; t += H) { simulate(H); sim.step(H); } renderFrame(performance.now() / 1000); };
-window.MAREA = { breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet };   // para curiosos en la consola
+window.MAREA = { breeze, autumn, foliage, advance, pause, snd, lock, astro, act, pick, walls, stones, throwStone, rayWalls, probe, support, groundAt, terrainAt, slopeAt, keys, stepWorld, THREE, renderFrame, setGfx, gfx, scene, camera, renderer, fx, moon, setMoon, bells, ringBell, concert, listen, bodies, player, choir, setMode, view, U, governor, sim, ripple, song, whale, weather, update, news, hunt, story, aid, lungs, beads, dial, light, sky, home, HOME, get stars() { return starPos; }, relics, life, layers, blaze, shards, duet, bench, charge };   // para curiosos en la consola
 
 </script>
 </body>
