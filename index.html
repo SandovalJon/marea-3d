@@ -236,7 +236,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 #pUpdate[hidden],#pCheck[hidden],#bUpdate[hidden]{display:none}#pCheck,#pQuit{margin-top:8px}#pQuit[hidden]{display:none}#pQuit{height:auto;padding-block:10px}#bUpdate.news{border-color:var(--glow);color:var(--glow)}
 #skyw{display:flex;align-items:center;gap:14px;color:var(--dim);margin:10px 0 4px}#skyw .seg{flex:1;margin:0}
 #gfxl{color:var(--dim);margin:18px 0 6px}
-#volw{display:flex;align-items:center;gap:20px;min-height:44px}#volw input{flex:1}#pmenu label{color:var(--dim)}
+#volw,#sensw{display:flex;align-items:center;gap:20px;min-height:44px}#sensw{min-height:40px}#sensw[hidden]{display:none}:is(#volw,#sensw) input{flex:1;min-width:0}#pmenu label{color:var(--dim)}
 #fpsw,#buzzw{min-height:40px}#buzzw[hidden]{display:none}
 .paused #hud>:not(#help,#tools,#bells,#toast),body:has(#help:not([hidden]),#news[open],#upd[open],#diary[open],#aidd[open]) #pmenu{visibility:hidden;transition:none}
 .paused #hud #toast{top:auto;bottom:var(--sb);background:var(--ink);padding:8px 16px;border-radius:4px;font-size:17px}
@@ -276,7 +276,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.30<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.31<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -334,11 +334,12 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
     <h2 id="ptitle">Pausa</h2>
     <button class="btn go" id="pGo">Continuar</button>
     <button class="btn" id="pUpdate" hidden>Actualizar</button>
-    <p id="pNote" hidden>Tu navegador usa Esc para salir de pantalla completa. Con <kbd>O</kbd> pausas sin salir.</p>
+    <p id="pNote" hidden>Tu navegador usa Esc para salir de pantalla completa. Con <kbd>P</kbd> pausas sin salir.</p>
     <p id="gfxl">Gráficos</p>
     <div class="seg" id="gfx" role="group" aria-labelledby="gfxl"><button data-g="smooth">Fluido</button><button data-g="smoothplus" aria-label="Fluido más">Fluido +</button><button data-g="balanced">Equilibrado</button><button data-g="high">Alto</button><button data-g="sharp">Nítido</button></div>
     <div id="skyw"><span id="skyl">Clima</span><div class="seg" id="sky" role="group" aria-labelledby="skyl"><button data-w="clear">Despejado</button><button data-w="auto">Cambiante</button><button data-w="storm">Tormenta</button></div></div>
     <label id="volw">Volumen<input id="vol" type="range" min="0" max="1" step=".05" value="1"></label>
+    <label id="sensw">Sensibilidad del ratón<input id="sens" type="range" min=".2" max="2.5" step=".1" value="1"></label>
     <label id="fpsw">Mostrar FPS<input id="fpson" type="checkbox" role="switch"></label>
     <label id="buzzw" hidden>Vibración<input id="buzzon" type="checkbox" role="switch"></label>
     <div class="cta"><button class="btn" id="pAid">Ayuda</button><button class="btn" id="pDiary">Diario del farero</button><button class="btn" id="pHelp">Cómo se juega</button><button class="btn" id="pFull">Pantalla completa</button><button class="btn" id="pNew" aria-live="polite">Nueva partida</button><button class="btn" id="pExit">Volver a la portada</button></div>
@@ -350,11 +351,11 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 <div id="hud" class="off">
   <div id="dark" aria-hidden="true"></div>
   <div id="air" role="img" aria-label="Aire"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><circle cx="17" cy="7" r="2.500"/></svg></div>
-  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="beads" role="img"></span><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="C" hidden>Escuchar <kbd aria-hidden="true">C</kbd></button><span id="fps" hidden></span></div>
+  <div id="bells"><b>MAREA</b><ol id="belldots" aria-label="Campanas despiertas"></ol><span id="beads" role="img"></span><span id="goal"><span id="goalt" role="status"></span></span><span id="relict"></span><span id="songt"></span><button id="songb" aria-keyshortcuts="F" hidden>Escuchar <kbd aria-hidden="true">F</kbd></button><span id="fps" hidden></span></div>
   <div id="tools">
-    <button id="bPause" aria-keyshortcuts="Escape O" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
-    <button id="bPhoto" aria-keyshortcuts="P" title="Modo foto (P)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">P</kbd></button>
-    <button id="bFull" aria-keyshortcuts="F" aria-pressed="false" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><kbd aria-hidden="true">F</kbd></button>
+    <button id="bPause" aria-keyshortcuts="Escape P" title="Pausa (Esc)" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg><kbd aria-hidden="true">Esc</kbd></button>
+    <button id="bPhoto" aria-keyshortcuts="N" title="Modo foto (N)" aria-label="Modo foto"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><kbd aria-hidden="true">N</kbd></button>
+    <button id="bFull" aria-keyshortcuts="F11" aria-pressed="false" title="Pantalla completa (F11)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><kbd aria-hidden="true">F11</kbd></button>
     <button id="bMute" aria-keyshortcuts="M" aria-pressed="false" title="Silenciar (M)" aria-label="Silenciar sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path id="waves" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path id="cross" d="M16 9.500l5 5M21 9.500l-5 5" hidden/></svg><kbd aria-hidden="true">M</kbd></button>
     <button id="bHelp" aria-keyshortcuts="H" title="Ayuda (H)" aria-label="Ayuda"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 117 0c0 2.300-3.500 2.700-3.500 5.200M12 18.500v.01"/></svg><kbd aria-hidden="true">H</kbd></button>
   </div>
@@ -390,23 +391,23 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Tu objetivo</dt><dd>Está arriba a la izquierda, y la marca dorada señala dónde es y a cuántos metros. En el diario (<kbd>J</kbd> o en la pausa) ves qué puedes hacer, por qué y qué te falta.</dd>
       <dt>Moverse</dt><dd><kbd>WASD</kbd> o flechas, <kbd>Mayús</kbd> para correr, <kbd>Espacio</kbd> para saltar. Si estás cantando con la ballena, camina para volver. En el móvil, el mando de la izquierda y el botón de la flecha.</dd>
       <dt>Usar</dt><dd><kbd>E</kbd> delante de una puerta, un asiento o un libro: abrir, sentarte o leer. Para levantarte, pulsa <kbd>E</kbd> otra vez o camina. En el móvil sale un botón. Tu casa está al pie del faro.</dd>
-      <dt>Bucear</dt><dd>Nadando, mantén <kbd>Q</kbd> para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
+      <dt>Bucear</dt><dd>Nadando, mantén <kbd>C</kbd> (o <kbd>Q</kbd>) para bajar y <kbd>Espacio</kbd> para subir; avanzas hacia donde miras. En el móvil, el botón de la ola y el de la flecha.</dd>
       <dt>Mirar</dt><dd>Mueve el ratón. En el móvil, desliza el dedo.</dd>
-      <dt>Pausa</dt><dd><kbd>Esc</kbd>, <kbd>O</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>O</kbd>. En la pausa cambias los gráficos y el volumen, y el ratón queda libre para usar los botones de arriba.</dd>
-      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén <kbd>R</kbd> y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
+      <dt>Pausa</dt><dd><kbd>P</kbd>, <kbd>Esc</kbd> o el botón de pausa. En pantalla completa, mantén <kbd>Esc</kbd> para salir de ella; en Brave, Firefox y Safari sale con solo pulsarla, así que ahí pausa con <kbd>P</kbd>. En la pausa cambias los gráficos, el volumen y la sensibilidad del ratón, y el ratón queda libre para usar los botones de arriba.</dd>
+      <dt>Mover la luna</dt><dd>Acércate al astrolabio del templo y te llevarás uno de bolsillo. Mantén el clic derecho (o <kbd>R</kbd>) y mueve el ratón (o la rueda) para girar su anillo; en el móvil, toca su botón y gíralo con el dedo. A la derecha sube la marea; a la izquierda se retira.</dd>
       <dt>Lanzar cuentas</dt><dd>Haz clic en una campana para despertarla, o en el agua. Si el ángulo es rasante, rebotan.</dd>
       <dt>Agarrar</dt><dd>Mantén el clic sobre boyas, cajas y barriles; suelta en movimiento para lanzarlos.</dd>
       <dt>Tesoros</dt><dd>Hay ocho en el fondo del mar. Bucea y sigue el tintineo (el anillo muestra tu aire; si se acaba, el mar te sube): se acelera cuanto más cerca estás. Los que encuentres aparecen en el templo. Con el faro encendido, brillan bajo el agua.</dd>
       <dt>Clima</dt><dd>De vez en cuando llega una tormenta. En la pausa puedes llamarla o dejar el cielo despejado.</dd>
-      <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. Pulsa <kbd>C</kbd> o «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden (en PC también con las teclas <kbd>1</kbd> a <kbd>7</kbd>). Para oírla otra vez, pulsa <kbd>Espacio</kbd> o «Escuchar otra vez». Para volver a caminar, pulsa <kbd>C</kbd> o muévete.</dd>
+      <dt>La melodía</dt><dd>La ballena vuelve cuando suenan las siete campanas y ve su figura en el cielo. Pulsa <kbd>F</kbd> o «Escuchar», la vista se eleva y ves las siete campanas. Mira cuáles brillan y tócalas en el mismo orden (en PC también con las teclas <kbd>1</kbd> a <kbd>7</kbd>). Para oírla otra vez, pulsa <kbd>Espacio</kbd> o «Escuchar otra vez». Para volver a caminar, pulsa <kbd>C</kbd> o muévete.</dd>
       <dt>Escribir en el cielo</dt><dd>Hace falta la brújula sin norte. Mantén el clic en una estrella brillante y llévalo hasta otra. Tu constelación suena y viaja en el enlace.</dd>
       <dt>Instalar</dt><dd>Usa el botón Instalar de la portada o el menú de tu navegador («Instalar app» o «Añadir a pantalla de inicio»). En iPhone: Compartir, Añadir a pantalla de inicio. Después funciona sin internet.</dd>
       <dt>Cuentas de vidrio</dt><dd>Llevas siete. Las que lanzas quedan flotando: pasa cerca para recogerlas. Si te quedas sin ninguna, la marea te trae una.</dd>
       <dt>Niveles de ayuda</dt><dd>En la portada y en la pausa eliges cuánto te guía el juego: Nada, Poca, Media, Mucha o Toda. Puedes cambiarlo a mitad de partida.</dd>
-      <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
+      <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.30</p><!--Versión 230<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.31</p><!--Versión 231<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6807,7 +6808,7 @@ const song = {
   show(b, d) { this.cue = 1; layers.cue.position.set(b.pos.x, Math.max(b.pos.y - .6, U.uTide.value - .3), b.pos.z); pulse(b.pos, .8); snd.sing(whale.obj.position, b.freq, d); choir.flash(b, 'cue', d * 900); const li = $('belldots').children[b.idx]; if (li) { li.classList.add('cue'); setTimeout(() => li.classList.remove('cue'), d * 900); } },
   update(dt) {
     if (duet.on) return; this.cue = Math.max(0, this.cue - dt * 1.5); U.uMeteor.value += ((this.done ? 1 : 0) - U.uMeteor.value) * (1 - Math.exp(-dt * .8));
-    if (this.state === 'off') { if (awakened && !this.done && mode === 'walk') hint('song', MOBILE ? 'La ballena quiere cantar contigo. Toca «Escuchar».' : 'La ballena quiere cantar contigo. Pulsa C.', 6000); return; }
+    if (this.state === 'off') { if (awakened && !this.done && mode === 'walk') hint('song', MOBILE ? 'La ballena quiere cantar contigo. Toca «Escuchar».' : 'La ballena quiere cantar contigo. Pulsa F.', 6000); return; }
     if (this.state === 'repeat') return; this.t -= dt; if (this.t > 0) return;
     if (this.state === 'soon' || this.state === 'wait') { if (!this.seq.length) this.compose(); if (this.sunk(this.seq) && aid.is.goal) toast('Esta vez cantan también las hundidas. Baja la luna con el astrolabio.', 6000); else if (this.state === 'soon' && aid.is.goal) toast('La ballena canta. Escucha, mira qué campanas brillan y repítelas.', 6000); return this.listen(this.state === 'soon' ? 2 : 1); }
     const L = this.state === 'finale' ? [...bells, ...bells.slice(0, -1).reverse()] : this.seq, step = this.state === 'finale' ? .24 : this.done ? .62 : (.86 - this.round * .07) * aid.is.slow;
@@ -6826,7 +6827,7 @@ const song = {
   },
   reset() { Object.assign(this, { state: 'off', round: 0, seq: [], bag: [], i: 0, done: false, extra: 0, cue: 0 }); try { localStorage.removeItem('marea-song'); } catch { /* sin almacenamiento */ } this.draw(); },
   draw() {
-    const b = $('songb'), n = this.seq.length, on = this.state === 'repeat'; b.hidden = !awakened; b.firstChild.textContent = this.state === 'listen' || this.state === 'finale' ? 'La ballena canta… ' : on || n ? 'Escuchar otra vez ' : this.done ? 'Otra melodía ' : 'Escuchar '; b.lastChild.textContent = !choir.on ? 'C' : this.state === 'listen' || this.state === 'finale' ? '' : 'Espacio'; b.setAttribute('aria-keyshortcuts', choir.on ? 'Space' : 'C');
+    const b = $('songb'), n = this.seq.length, on = this.state === 'repeat'; b.hidden = !awakened; b.firstChild.textContent = this.state === 'listen' || this.state === 'finale' ? 'La ballena canta… ' : on || n ? 'Escuchar otra vez ' : this.done ? 'Otra melodía ' : 'Escuchar '; b.lastChild.textContent = !choir.on ? 'F' : this.state === 'listen' || this.state === 'finale' ? '' : 'Espacio'; b.setAttribute('aria-keyshortcuts', choir.on ? 'Space' : 'C');
     $('songt').textContent = !awakened || this.state === 'off' || this.state === 'soon' ? '' : on ? `Tu turno: ${this.i} de ${n}` : this.done ? '' : `Melodía ${Math.min(4, this.round + 1)} de 4`;
   },
 };
@@ -6977,8 +6978,8 @@ function updatePlayer(dt) {
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + joy.x;
   const p = player.p, v = player.v, L = Math.max(1, Math.hypot(f, s)), wade = U.uTide.value - (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), swim = wade > 1.25, fast = keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(joy.x, joy.y) > .95, afloat = player.afloat = swim && !player.dive && !player.climb && !player.stand && p.y < U.uTide.value - .95,   // flota: ni pisa ni salta
     sp = player.dive ? (fast ? 3.7 : 2.4) : afloat ? (fast ? 3.5 : 2.4) * (1 + .3 * Math.sin(player.stroke)) : (fast ? 7.2 : 4) * (1 - .55 * clamp(wade / 1.25)); player.stroke += dt * (afloat && (f || s) ? (fast ? 5.2 : 3.6) : 0);
-  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyQ') && !lungs.out && !(!player.dive && lungs.a < .35), up = active && (keys.has('Space') || performance.now() < joy.jump);
-  if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén Q para bucear y Espacio para subir.', 5000); }
+  const sy = Math.sin(player.yaw), cy = Math.cos(player.yaw), k = 1 - Math.exp(-dt * (player.ground ? 10 : swim ? 3 : 2)), active = mode === 'walk' ? 1 : 0, down = active && keys.has('KeyC') && !lungs.out && !(!player.dive && lungs.a < .35), up = active && (keys.has('Space') || performance.now() < joy.jump);
+  if (swim !== player.swim) { player.swim = swim; document.body.classList.toggle('swim', swim); if (swim && active) hint('dive', MOBILE ? 'Mantén el botón de la ola para bucear.' : 'Mantén C para bucear y Espacio para subir.', 5000); }
   if (down && swim && !player.dive && p.y < U.uTide.value - 1.05) { player.dive = true; player.ground = false; v.y = -1.4; ripple(p.x, p.z, .6, -.14, true); splash(p.x, U.uTide.value, p.z, 14, 1.8); snd.splash(p.x, U.uTide.value, p.z, .5); }
   const flat = player.dive ? Math.cos(player.pitch) : 1;   // buceando se nada hacia donde se mira
   let tx = (-sy * f * flat + cy * s) / L * sp * active, tz = (-cy * f * flat - sy * s) / L * sp * active, grip = k;
@@ -7095,7 +7096,15 @@ document.addEventListener('pointerlockchange', () => {
   lock.on = document.pointerLockElement === canvas; if (lock.on) { lock.broken = lock.loose = false; lock.bad = 0; for (const [id, q] of [...ptrs]) if (q.role === 'look') ptrs.delete(id); } $('hud').classList.toggle('locked', lock.on); $('tip').classList.remove('on');
   if (!lock.on) { for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); if (mode !== 'intro' && $('help').hidden && !photo.on && performance.now() - full.t > 900) pause.toggle(true); } // Esc suelta el ratón: es la pausa
 });
-document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021); });
+document.addEventListener('mousemove', e => { if (lock.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021 * sens.k); });
+/** Sensibilidad del ratón: se ajusta en la pausa y se recuerda. */
+const sens = {
+  k: 1,
+  init() {
+    try { const v = parseFloat(localStorage.getItem('marea-sens')); if (v >= .2 && v <= 2.5) this.k = v; } catch { /* almacenamiento bloqueado */ }
+    $('sensw').hidden = MOBILE; $('sens').value = this.k; $('sens').oninput = e => { this.k = +e.target.value; try { localStorage.setItem('marea-sens', this.k); } catch { /* sin almacenamiento */ } };
+  },
+};
 /** Gira la cámara. Con arrastre, el mundo sigue a la mano (signo contrario). */
 function turn(dx, dy, s) {
   if (dial.open && !MOBILE) return dial.turn((dx - dy) * .45);   // con el astrolabio en la mano, el ratón gira su anillo
@@ -7115,8 +7124,9 @@ function updateAim() {
   if (!lock.on) { ptrs.forEach(p => { if (p.role === 'grab') dragTo(p, ray(p.x, p.y)); }); return; } // con el dedo o el cursor quieto, lo agarrado también sigue a la cámara
   const C = choir.on, x = C ? choir.x : innerWidth / 2, y = C ? choir.y : innerHeight / 2; if (ptrs.size) { const d = ray(x, y); ptrs.forEach(p => dragTo(p, d)); } else hover(x, y); }
 canvas.addEventListener('pointerdown', e => {
-  if (mode === 'intro') return; if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on && !duet.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
-  const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0 };
+  if (mode === 'intro') return; if (e.pointerType === 'mouse' && e.button) { if (!lock.on && !lock.broken && !photo.on && !duet.on) lock.take(); return; }   // solo el botón izquierdo toca, lanza y agarra
+  if (dial.open && !MOBILE) { dial.toggle(false); if (lock.on || lock.broken) return; } if (e.pointerType === 'mouse' && !lock.on && !lock.broken && !photo.on && !duet.on) { canvas.focus({ preventScroll: true }); lock.take(); return; } try { canvas.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ } canvas.focus({ preventScroll: true });
+  const h = lock.on ? (choir.on ? pick(choir.x, choir.y) : pick(innerWidth / 2, innerHeight / 2)) : pick(e.clientX, e.clientY), P0 = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), hit: h, role: 'look', moved: 0, mouse: e.pointerType === 'mouse' };
   if (photo.on) { view.focusLock = h.t < 1e9 ? h.t : 400; }
   else if (h.kind === 'star' && !story.stars) { if (lock.on) story.nope('star', 'Las estrellas no responden. Hace falta algo que apunte hacia ellas.'); } else if (h.kind === 'star') { P0.role = 'star'; sky.from = h.ref; sky.live.copy(h.d); snd.star(h.ref); drawSky(); }
   else if (h.kind === 'body' && h.t < 16 && !grab.body) { P0.role = 'grab'; grab.body = grab.last = h.ref; grab.stuck = false; grab.dist = Math.max(2.2, h.t); grab.target.copy(h.ref.p); h.ref.held = true; }
@@ -7125,7 +7135,7 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   if (lock.on && e.pointerType === 'mouse') return;
   const p = ptrs.get(e.pointerId);
-  if (e.pointerType === 'mouse') { free.x = e.clientX; free.y = e.clientY; free.over = true; if (free.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021); }
+  if (e.pointerType === 'mouse') { free.x = e.clientX; free.y = e.clientY; free.over = true; if (free.on) turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), -.0021 * sens.k); }
   if (!p) { if (e.pointerType === 'mouse' && mode !== 'intro' && !photo.on) hover(e.clientX, e.clientY); return; }
   const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy); const d = p.role === 'look' ? null : ray(p.x, p.y);
   if (p.role === 'look') {
@@ -7140,6 +7150,10 @@ function release(e) {
   if (e.type === 'pointerup' && p.moved < 9 && performance.now() - p.t < 420 && !photo.on) act(p.hit);
 }
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+/* Clic derecho: el astrolabio mientras se mantiene. El navegador solo avisa del primer botón con pointerdown y del último con pointerup; los demás llegan por aquí. */
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('mousedown', e => { if (e.button === 2 && !MOBILE && !duet.on && (lock.on || lock.broken)) dial.press(); });
+addEventListener('mouseup', e => { if (e.button === 2) dial.lift(); if (e.button === 0) for (const [id, p] of [...ptrs]) if (p.mouse) release({ pointerId: id, type: 'pointerup', pointerType: 'mouse' }); });
 canvas.addEventListener('pointerleave', () => { free.over = false; $('tip').classList.remove('on'); });
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (dial.open) return; if (grab.body) grab.dist = clamp(grab.dist * Math.exp(-e.deltaY * .001), 1.6, 14); }, { passive: false });
 function act(h) {
@@ -7173,16 +7187,18 @@ function stepWorld(dt) { // paso fijo de física
   for (const b of bodies) b.knock(); stepStones(dt); poseRings(1);
 }
 addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyO', 'KeyM', 'KeyF'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
-  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyP', 'KeyH', 'KeyE', 'KeyJ'].includes(e.code)) return;
-  ({ KeyM: () => $('bMute').click(), KeyP: () => photo.toggle(), KeyF: () => full.toggle(), KeyH: () => toggleHelp(), KeyO: () => pause.toggle(), KeyE: () => home.use(), KeyC: () => choir.on ? choir.leave(true) : song.start(), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
+  if (e.target.tagName === 'INPUT' && e.code.startsWith('Arrow')) return; if (mode === 'intro' || (pause.on && !['Escape', 'KeyP', 'KeyO', 'KeyM'].includes(e.code))) return; const typing = e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter');
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code === 'KeyQ' ? 'KeyC' : e.code); if (['Space', 'F1', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.repeat || duet.on && ['KeyN', 'KeyH', 'F1', 'KeyE', 'KeyJ'].includes(e.code)) return;
+  ({ KeyM: () => $('bMute').click(), KeyN: () => photo.toggle(), KeyH: () => toggleHelp(), F1: () => toggleHelp(), KeyP: () => pause.toggle(), KeyO: () => pause.toggle(), KeyE: () => home.use(), KeyF: () => !choir.on ? song.start() : duet.on || choir.leave(true), KeyC: () => choir.on && choir.leave(true), Space: () => { if (duet.on) duet.again(); else if (choir.on) song.start(); }, KeyJ: () => story.open(), KeyV: () => fpsView.toggle(), Escape: () => { photo.on ? photo.toggle(false) : !$('help').hidden ? toggleHelp(false) : pause.toggle(); } })[e.code]?.();
 });
-addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
+addEventListener('keyup', e => keys.delete(e.code === 'KeyQ' ? 'KeyC' : e.code)); addEventListener('blur', () => keys.clear());
+/* En muchos juegos Ctrl es agacharse; aquí, con W, cerraría la pestaña: si pasa jugando, el navegador pregunta antes. */
+{ let ctrl = false; for (const n of ['keydown', 'keyup']) addEventListener(n, e => { ctrl = e.ctrlKey; }, true); addEventListener('blur', () => { ctrl = false; }); addEventListener('beforeunload', e => { if (ctrl && lock.on) { e.preventDefault(); e.returnValue = ''; } }); }
 { const el = $('joy'), k = el.firstElementChild, mv = e => { const r = el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; k.style.transform = `translate(${x * 36}px,${y * 36}px)`; };
   el.addEventListener('pointerdown', e => { joy.id = e.pointerId; el.setPointerCapture(e.pointerId); mv(e); }); el.addEventListener('pointermove', e => e.pointerId === joy.id && mv(e));
   const up = () => { joy.id = null; joy.x = joy.y = 0; k.style.transform = ''; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
-{ const el = $('dive'), up = () => { keys.delete('KeyQ'); el.classList.remove('on'); };
-  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('KeyQ'); el.classList.add('on'); });
+{ const el = $('dive'), up = () => { keys.delete('KeyC'); el.classList.remove('on'); };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('KeyC'); el.classList.add('on'); });
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, up); el.addEventListener('contextmenu', e => e.preventDefault()); }
 { const el = $('jump'), up = () => { keys.delete('Space'); el.classList.remove('on'); }; // mantenerlo pulsado sigue saltando
   el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); keys.add('Space'); joy.jump = performance.now() + 180; el.classList.add('on'); });
@@ -7266,7 +7282,7 @@ const aid = {
     ];
   },
   keys: MOBILE ? [['Mando izquierdo', 'Caminar y nadar'], ['Deslizar el dedo', 'Mirar'], ['Botón de la flecha', 'Saltar o subir'], ['Botón de la ola', 'Bucear'], ['Tocar', 'Lanzar una cuenta'], ['Mantener el dedo', 'Agarrar cosas'], ['Botón del astrolabio', 'Mover la luna']]
-    : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['Q · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Agarrar cosas'], ['E', 'Usar lo que tienes delante'], ['R y ratón', 'Mover la luna'], ['O o Esc', 'Pausa']],
+    : [['W A S D', 'Caminar y nadar'], ['Ratón', 'Mirar'], ['Espacio · Mayús', 'Saltar · Correr'], ['C · Espacio', 'Bucear · Subir'], ['Clic', 'Lanzar una cuenta'], ['Mantener clic', 'Agarrar cosas'], ['Mantener clic derecho', 'Mover la luna'], ['E', 'Usar lo que tienes delante'], ['F', 'Cantar con la ballena'], ['P o Esc', 'Pausa']],
   /* goal: objetivo escrito y resplandor · mark: segundos sin avanzar hasta mostrar la marca · say: segundos hasta el consejo · auto: se activa al acercarse
      air: segundos de aire · tide: segundos que tarda la marea en devolver una cuenta (0: no se acaban) · stay: segundos hasta que vuelve sola
      want: segundos hasta señalar la campana · miss: fallos hasta señalarla · forgive: fallos que reinician la melodía · slow: ritmo de la ballena */
@@ -7305,7 +7321,7 @@ const lungs = {
   reset() { this.a = 1; this.out = false; this.dark = 0; },
   update(dt) {
     const wet = mode === 'walk' && player.dive && camera.position.y < U.uTide.value - .02;
-    if (wet && this.max < 1e6) { if (!this.out) { this.a = Math.max(0, this.a - dt / this.max); if (!this.a) { this.out = true; keys.delete('KeyQ'); toast('El mar no quiere perder a otro farero. Te devuelve a la superficie.', 5500); } } }
+    if (wet && this.max < 1e6) { if (!this.out) { this.a = Math.max(0, this.a - dt / this.max); if (!this.a) { this.out = true; keys.delete('KeyC'); toast('El mar no quiere perder a otro farero. Te devuelve a la superficie.', 5500); } } }
     else { if (this.out && !player.dive) this.out = false; this.a = Math.min(1, this.a + dt / 1.8); }
     if (wet && this.a < .3 && (this.beat -= dt) < 0) { this.beat = this.out ? .5 : .55 + this.a * 1.6; snd.knock(camera.position.x, camera.position.y, camera.position.z, .16, 'wood'); }
     const want = this.out ? .96 : wet && this.a < .3 ? (.3 - this.a) * 2 : 0; this.dark += (want - this.dark) * (1 - Math.exp(-dt * (this.out ? 3 : 5)));
@@ -7584,20 +7600,20 @@ const story = {
   },
   /** Objetivo actual: texto, dónde está, dibujo de la marca y cómo se hace (se recuerda a quien se queda parado). */
   plan() {
-    const n = bells.filter(b => b.rung).length, left = 8 - hunt.n, M = MOBILE, swim = M ? 'Nada hasta la luz y mantén el botón de la ola para bajar.' : 'Nada hasta la luz y mantén Q para bajar.';
+    const n = bells.filter(b => b.rung).length, left = 8 - hunt.n, M = MOBILE, swim = M ? 'Nada hasta la luz y mantén el botón de la ola para bajar.' : 'Nada hasta la luz y mantén C para bajar.';
     if (this.free && left && aid.n === 4) return [`Tesoros por hallar: ${left}`, relics.filter(r => !r.got).reduce((a, b) => a.sea.distanceTo(camera.position) < b.sea.distanceTo(camera.position) ? a : b).sea, 'dive', swim];
     if (this.free) return [left ? `Modo libre. Tesoros por hallar: ${left}` : 'La isla está en paz', null];
     if (!this.moon && !aid.is.auto) return ['Toca el astrolabio del templo', astro.group.position, camera.position.distanceTo(astro.group.position) < 7.5 ? 'tap' : 'go', 'Entra al templo, acércate al astrolabio y tócalo.'];
     if (!this.moon) return ['Ve al astrolabio del templo', astro.group.position, 'go', M ? 'Usa el mando de la izquierda para ir hacia la marca dorada.' : 'Camina con W hacia la marca dorada.'];
     if (awakened) {
       if (song.state === 'off' && !song.done) return ['Vuelve al templo a cantar con la ballena', astro.group.position, 'go', 'La ballena te espera en el templo.'];
-      if (song.state === 'repeat' && song.sunk(song.seq.slice(song.i))) return ['Baja la luna: cantan las hundidas', 'moon', 'down', M ? 'Toca el astrolabio de bolsillo y gira el anillo hacia la izquierda.' : 'Mantén R y mueve el ratón hacia la izquierda.'];
+      if (song.state === 'repeat' && song.sunk(song.seq.slice(song.i))) return ['Baja la luna: cantan las hundidas', 'moon', 'down', M ? 'Toca el astrolabio de bolsillo y gira el anillo hacia la izquierda.' : 'Mantén el clic derecho y mueve el ratón hacia la izquierda.'];
       if (aid.cue) return ['Canta con la ballena', song.seq[song.i].pos, 'tap', 'Toca la campana marcada.'];
       return ['Canta con la ballena', null, '', song.state === 'repeat' ? 'Toca las campanas en el orden en que brillaron.' : ''];
     }
     if (n < 7) {
       const L = bells.filter(b => !b.rung), dry = L.filter(b => !b.drowned), near = (dry.length ? dry : L).reduce((a, b) => a.pos.distanceTo(camera.position) < b.pos.distanceTo(camera.position) ? a : b);
-      if (U.uTide.value > near.mouth + .25) return [`Baja la luna: quedan campanas hundidas`, 'moon', 'down', M ? 'Toca el astrolabio de bolsillo y gira el anillo hacia la izquierda.' : 'Mantén R y mueve el ratón hacia la izquierda.'];
+      if (U.uTide.value > near.mouth + .25) return [`Baja la luna: quedan campanas hundidas`, 'moon', 'down', M ? 'Toca el astrolabio de bolsillo y gira el anillo hacia la izquierda.' : 'Mantén el clic derecho y mueve el ratón hacia la izquierda.'];
       return [dry.length ? `Despierta las campanas: ${n} de 7` : `Toca las campanas hundidas: ${n} de 7`, near.pos, 'tap', M ? 'Toca la campana marcada con el dedo.' : 'Apunta a la campana marcada y haz clic.'];
     }
     if (!this.key) return ['Bucea hasta el cofre del farero', relics[KEY].sea, 'dive', swim];
@@ -7642,7 +7658,7 @@ const story = {
   astro() {
     if (this.moon) return false; if (camera.position.distanceTo(astro.group.position) > 8) { this.nope('far', 'Acércate más para tocar el astrolabio.'); return true; }
     astro.spin = 1; pulse(astro.group.position, 1); snd.chime(); this.give('a'); setMoon(moon.tel + 5);
-    this.tell(['El astrolabio tiene atada a la luna. Ahora te escucha, y el mar la sigue.', 6000], [MOBILE ? 'Te llevas uno de bolsillo. Tócalo y gira su anillo: el mar lo sigue.' : 'Te llevas uno de bolsillo. Mantén R y mueve el ratón: el mar lo sigue.', 7000], ...(aid.is.goal ? [['Despierta las siete campanas con tus cuentas de vidrio.', 5000]] : [])); return true;
+    this.tell(['El astrolabio tiene atada a la luna. Ahora te escucha, y el mar la sigue.', 6000], [MOBILE ? 'Te llevas uno de bolsillo. Tócalo y gira su anillo: el mar lo sigue.' : 'Te llevas uno de bolsillo. Mantén el clic derecho y mueve el ratón: el mar lo sigue.', 7000], ...(aid.is.goal ? [['Despierta las siete campanas con tus cuentas de vidrio.', 5000]] : [])); return true;
   },
   light() {
     if (!this.key) { this.nope('key', 'El faro está cerrado. El farero guardó la llave en su cofre.'); return; }
@@ -7722,6 +7738,9 @@ const dial = {
     const k = (moon.tel - 6) / 56, y = v => 118 - (v - TIDE_LOW) / (TIDE_HIGH - TIDE_LOW) * 36, m = (moon.el - 6) / 56, s = `${k.toFixed(3)} ${U.uTide.value.toFixed(2)} ${m.toFixed(3)}`; if (s === this.s) return; this.s = s;
     $('dring').setAttribute('transform', `rotate(${(k * 270 - 135).toFixed(1)} 100 100)`); $('dsea').setAttribute('transform', `translate(0 ${y(U.uTide.value).toFixed(1)})`); $('dgoal').setAttribute('transform', `translate(0 ${y(tideFor(moon.tel)).toFixed(1)})`); $('dmoon').setAttribute('cy', (76 - m * 26).toFixed(1));
   },
+  /** R o clic derecho: mantenerlo lo saca mientras dura; un toque corto lo deja abierto. */
+  press() { if (mode === 'intro' || pause.on) return; if (this.open) { this.toggle(false); return; } this.down = performance.now(); this.toggle(true, false); },
+  lift() { if (!this.open || this.keep) return; if (performance.now() - this.down < 260) { this.keep = true; this.idle = 0; } else this.toggle(false); },
   init() {
     const el = $('dial'), at = e => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 57.2958; };
     el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); this.id = e.pointerId; this.a = at(e); this.idle = 0; });
@@ -7729,9 +7748,8 @@ const dial = {
     for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, e => { if (e.pointerId === this.id) this.id = null; });
     for (const o of [el, canvas]) o.addEventListener('wheel', e => { if (this.open) { e.preventDefault(); this.turn(clamp(-e.deltaY, -100, 100) * .14); } }, { passive: false });
     $('bDial').addEventListener('click', () => this.toggle());
-    // R: mantenerla lo saca mientras dura; un toque corto lo deja abierto
-    addEventListener('keydown', e => { if (e.code !== 'KeyR' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || mode === 'intro' || pause.on || e.target.tagName === 'INPUT') return; if (this.open) { this.toggle(false); return; } this.down = performance.now(); this.toggle(true, false); });
-    addEventListener('keyup', e => { if (e.code !== 'KeyR' || !this.open || this.keep) return; if (performance.now() - this.down < 260) { this.keep = true; this.idle = 0; } else this.toggle(false); });
+    addEventListener('keydown', e => { if (e.code !== 'KeyR' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return; this.press(); });
+    addEventListener('keyup', e => { if (e.code === 'KeyR') this.lift(); });
     addEventListener('blur', () => { if (!this.keep) this.toggle(false); });
   },
 };
@@ -7740,7 +7758,7 @@ const choir = {
   x: 0, y: 0, walked: false, el: [], shown: false, hues: ['#ff7f73', '#ffa95c', '#f6dc62', '#86e38a', '#58dfe6', '#8fb2ff', '#e59bff'],   // brillo parejo: ninguna resalta más que otra
   get on() { return mode === 'choir'; },
   enter() { if (mode !== 'walk' || photo.on) return; dial.toggle(false); for (const id of [...ptrs.keys()]) release({ pointerId: id, type: 'pointercancel' }); this.x = innerWidth / 2; this.y = innerHeight / 2; setMode('choir'); },
-  leave(own) { if (duet.on) return pause.exit(); if (!this.on) return; if (own) this.walked = true; keys.delete('KeyQ'); $('aim').style.translate = ''; setMode('walk'); song.draw(); },
+  leave(own) { if (duet.on) return pause.exit(); if (!this.on) return; if (own) this.walked = true; keys.delete('KeyC'); $('aim').style.translate = ''; setMode('walk'); song.draw(); },
   /** Distancia justa para que quepan todas, también con la pantalla en vertical. */
   frame() { return [.98, Math.max(27.5, 13.2 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect))]; },
   move(dx, dy) { this.x = clamp(this.x + dx, 0, innerWidth); this.y = clamp(this.y + dy, 0, innerHeight); $('aim').style.translate = `${this.x - innerWidth / 2}px ${this.y - innerHeight / 2}px`; },
@@ -8159,7 +8177,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":230,"mejorado":["Canto libre tiene el mismo aspecto que Ayuda y Gráficos: a un lado en PC y abajo en el celular, con la isla a la vista.","Cada dificultad muestra qué cambia: notas, ritmo, vidas, tiempo y pistas, junto a tu récord."]}], mine: +'230', ingame: false,
+  list: [{"v":231,"nuevo":["El clic derecho saca el astrolabio: mantenlo y mueve el ratón para mover la luna.","Sensibilidad del ratón, en la pausa."],"mejorado":["Teclas de PC como en la mayoría de los juegos: C bucea, F canta con la ballena, P pausa, N abre el modo foto, F11 es pantalla completa y F1 la ayuda.","Q, R y O siguen haciendo lo mismo que antes, y C también sirve para dejar de cantar."],"corregido":["El clic derecho y el de la rueda ya no lanzan cuentas sin querer."]}], mine: +'231', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8182,7 +8200,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'230', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'231', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8260,7 +8278,7 @@ const full = {
     if (full.on) {
       full.goBack(false);
       (kb?.lock ? kb.lock(['Escape']) : Promise.reject()).then(() => full.hint('Esc'), () => { // Brave, Firefox y Safari no dejan reservarla
-        if (!full.on || MOBILE) return; full.hint('O'); if (!full.told) { full.told = true; toast('En este navegador, Esc sale de pantalla completa. Para pausar sin salir, pulsa O.', 6000); }
+        if (!full.on || MOBILE) return; full.hint('P'); if (!full.told) { full.told = true; toast('En este navegador, Esc sale de pantalla completa. Para pausar sin salir, pulsa P.', 6000); }
       });
     } else { kb?.unlock?.(); full.hint('Esc'); if (full.was && performance.now() - full.t > 900 && $('help').hidden) { if (mode !== 'intro' && !photo.on) full.goBack(true); pause.toggle(true); } }
     full.was = full.on; $('pFull').textContent = full.on ? 'Salir de pantalla completa' : 'Pantalla completa'; $('bFull').setAttribute('aria-pressed', full.on); $('bFull').setAttribute('aria-label', full.on ? 'Salir de pantalla completa' : 'Pantalla completa'); resize(); },
@@ -8292,7 +8310,7 @@ function setGfx(name) {
   gfxMenu.draw(); governor.failed = -1; governor.from = -1; view.w = 0; governor.set(gfx.p.start ?? (LOW ? 3 : 0)); governor.hold = 2;
 }
 function wireUI() {
-  fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init();
+  fpsView.init(); buzz.init(); dial.init(); choir.init(); pause.init(); sens.init();
   gfxMenu.init();
   $('bFull').onclick = () => full.toggle(); for (const n of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(n, full.sync);
   $('bPhoto').onclick = () => { photo.toggle(true); }; $('photoX').onclick = () => photo.toggle(false); $('snap').onclick = () => photo.save();
