@@ -52,19 +52,29 @@ kbd{font:inherit;color:var(--brass)}
 
 /* Portada */
 #intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
-  padding:0 var(--sr) calc(var(--sb) + 4vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
+  padding:calc(var(--st) + 48px) var(--sr) calc(var(--sb) + 5vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
-.ver{font-size:14px;color:var(--bone);opacity:.8}#intro .ver{position:absolute;top:calc(var(--st) + 4px);right:calc(var(--sb) + 4px);text-shadow:0 1px 4px #000a}#help .ver{margin-top:16px}#bNews{min-height:44px;margin-top:-12px}
+.ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
 :is(#news,#upd,#diary,#aidd,#tune,#free){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free)[open]{display:flex;flex-direction:column}
 :is(#news,#upd,#diary,#aidd,#tune,#free)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidl,#freel{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
 :is(#news,#upd,#diary,#aidd,#tune,#free) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free) h4.corregido{color:var(--brass)}
 :is(#news,#upd,#diary,#aidd,#tune,#free) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
 @media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free) h2{font-size:26px}#newslist,#diaryl,#aidl,#freel{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
-#intro::before{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#041016d0);pointer-events:none;z-index:-1}
-h1{font:400 clamp(64px,13vw,176px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
+#intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
+h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
 .by{margin:14px 0 0;font:400 clamp(16px,1.6vw,21px)/1.2 var(--serif);font-style:italic;color:var(--brass);text-shadow:0 1px 6px #021016}
-#intro .lead{font:400 clamp(18px,2.1vw,25px)/1.35 var(--serif);max-width:29em;margin:18px 0 24px;text-wrap:balance}
+#intro .lead{font:400 clamp(18px,1.7vw,28px)/1.4 var(--serif);max-width:22em;margin:20px 0 0;text-wrap:pretty;text-shadow:0 1px 8px #021016}
+#prog{display:flex;align-items:center;gap:18px;margin-top:14px;color:var(--dim);text-shadow:0 1px 6px #021016}#prog[hidden]{display:none}#prog ol{list-style:none;padding:0;display:flex;gap:8px;align-items:flex-end}#prog li{width:14px;height:18px;opacity:.4}#prog li.on{opacity:1;color:var(--brass);filter:drop-shadow(0 0 6px var(--brass))}#prog svg{display:block}
+/* Menú de la portada: jugar manda; lo demás, en lista. Lo del programa (instalar, versión) va aparte, pequeño */
+#menu{display:flex;flex-direction:column;align-items:stretch;width:min(max(320px,21vw),100%);margin-top:26px}
+#menu .btn{text-align:left;font-size:clamp(17px,1.1vw,21px);min-height:max(46px,4.8vh);padding:0 20px;border:0;border-radius:3px;background:none;color:var(--bone);text-shadow:0 1px 6px #021016;transition:background .2s,color .2s,padding .25s}
+#menu .btn.go{min-height:max(58px,6.4vh);margin-bottom:8px;font:400 clamp(23px,1.5vw,29px)/1 var(--serif);background:var(--bone);color:var(--ink);text-shadow:none}
+#menu .btn:not(.go){border-radius:0}#menu .btn:not(.go)+.btn:not(.go){border-top:1px solid var(--line)}
+@media (hover:hover){#menu .btn:hover{padding-left:28px;background:#efe6d21c}#menu .btn.go:hover{background:var(--brass)}}#menu .btn:focus-visible{outline-offset:-2px;background:#efe6d21c}#menu .btn.go:focus-visible{outline-offset:3px;background:var(--bone)}
+#foot{position:absolute;top:var(--st);right:var(--sr);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 22px}#foot button{min-height:44px;margin:0;font-size:clamp(14px,.9vw,17px);color:var(--bone);opacity:.85;text-shadow:0 1px 4px #000a;padding:0;border:0;background:none}#bNews i{font-style:normal;margin:0 .5em}#foot button:hover{opacity:1;color:var(--brass)}#foot #bUpdate.news{opacity:1;color:var(--glow)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#intro>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}#intro>.by{animation-delay:.12s}#intro>.lead,#prog{animation-delay:.24s}#menu{animation-delay:.38s}#foot{animation-delay:.6s}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 #tune p{margin:12px 0 0;line-height:1.45}#tune .dim{color:var(--dim)}#tune .cta{margin-top:18px}#tunemsg{color:var(--glow)}#tunemsg:empty{display:none}#tunemsg.bad{color:var(--brass)}#tunebar{width:100%;height:6px;margin-top:18px;appearance:none;border:0;background:var(--line);border-radius:3px;overflow:hidden}#tunebar::-webkit-progress-bar{background:var(--line)}#tunebar::-webkit-progress-value{background:var(--glow)}#tunebar::-moz-progress-bar{background:var(--glow)}#tunepick:disabled{opacity:.5}
 #gig{position:fixed;z-index:21;left:50%;bottom:var(--sb);transform:translateX(-50%);width:min(920px,calc(100vw - var(--sl) - var(--sr)));box-sizing:border-box;padding:12px 18px 14px;border-radius:4px;background:#071920d9;opacity:0;transition:opacity .6s}#gig[hidden]{display:none}#gig.on{opacity:1}#gig.on.rest{opacity:0}
@@ -225,8 +235,11 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   #bells{top:calc(var(--st) + 76px)}#bFull{display:none!important}#tools{left:var(--sl);justify-content:space-between}
   #help{padding:20px}#help dl{grid-template-columns:1fr;gap:2px}#help dd{margin-bottom:9px}
 }
-@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:64px}.by{margin-top:6px}#intro .lead{margin:8px 0 12px}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+@media (max-height:480px){#joy{bottom:var(--sb)}#jump,#dive{bottom:calc(var(--sb) + 20px)}#toast{bottom:calc(var(--sb) + 50px)}h1{font-size:58px}.by{margin-top:4px}#intro{padding-top:var(--st);padding-bottom:var(--sb)}#intro .lead{margin-top:8px;font-size:17px;line-height:1.3}#prog{margin-top:8px}
+  #menu{flex-flow:row wrap;width:auto;max-width:100%;margin-top:12px;gap:8px}#menu .btn{min-height:46px;padding:0 16px;background:#071920a6;font-size:16px}#menu .btn.go{min-height:46px;margin:0;padding:0 24px;font-size:20px;background:var(--bone)}#menu .btn:not(.go){border-radius:3px}#menu .btn:not(.go)+.btn:not(.go){border-top:0}#menu .btn:hover{padding-left:16px}#foot{right:auto;left:max(var(--sl),6vw);justify-content:flex-start}#menu .btn.go:hover{padding-left:24px}}
+@media (max-aspect-ratio:1/1){#intro::before{background:linear-gradient(transparent 38%,#041016b8 58%,#041016eb)}#menu{width:min(420px,100%);margin-top:20px}#menu .btn{min-height:46px}#menu .btn.go{min-height:58px}#intro{padding-bottom:var(--sb)}#foot{position:static;width:min(420px,100%);margin-top:6px;gap:0 10px;justify-content:space-between}#foot button{font-size:13px;opacity:.75}}
+@media (max-aspect-ratio:1/1) and (max-height:820px){h1{font-size:56px}.by{margin-top:8px}#intro .lead{margin-top:12px;font-size:17px;line-height:1.32}#prog{margin-top:10px}#menu{margin-top:14px}#menu .btn{min-height:44px}#menu .btn.go{min-height:52px;margin-bottom:4px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}#intro>*{animation:none}}
 </style>
 </head>
 <body>
@@ -241,9 +254,10 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
 <section id="intro" hidden>
   <h1>MAREA</h1>
   <p class="by">by SandovalJon × Opus 5.6 (Medio)</p>
-  <p class="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
-  <div class="cta"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bInstall" hidden>Instalar</button><button class="btn" id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button></div>
-  <button class="ver" id="bNews">Versión 2.26 · <u>Novedades</u></button>
+  <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
+  <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
+  <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.27<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -365,7 +379,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt>Teclas</dt><dd><kbd>J</kbd> diario, <kbd>R</kbd> astrolabio, <kbd>P</kbd> foto, <kbd>F</kbd> pantalla completa, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.26</p><!--Versión 226<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.27</p><!--Versión 227<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7001,13 +7015,13 @@ function updatePlayer(dt) {
 function updateCamera(dt, time) {
   if (mode === 'walk') { player.sink += ((player.sit && !player.sit.up ? player.sit.q.low : player.afloat ? .15 : 0) - player.sink) * (1 - Math.exp(-dt * 5)); const bob = CALM || player.dive ? 0 : player.afloat ? Math.sin(player.stroke) * .03 * clamp(Math.hypot(player.v.x, player.v.z) / 2) : (1 - Math.cos(player.walk / .82 * 2 * Math.PI)) * .0175 * clamp(Math.hypot(player.v.x, player.v.z) / 4); _look.position.copy(player.p); _look.position.x += player.ox; _look.position.z += player.oz; _look.position.y += 1.68 + bob - player.sink + (player.dive ? 0 : player.eye + (CALM ? 0 : player.dip)); _look.quaternion.setFromEuler(_e.set(player.pitch, player.yaw, 0)); }
   else {
-    let yaw, pitch, dist, ty = 2.7, aim = 0;
-    if (mode === 'intro' && !concert.on) { const s = CALM ? 0 : time * .07; yaw = .20 + Math.sin(s) * .42; pitch = .085; dist = camera.aspect < 1 ? 33 : 25; ty = camera.aspect < 1 ? 1.8 : 3.3; }
+    let yaw, pitch, dist, ty = 2.7, aim = 0, side = 0;
+    if (mode === 'intro' && !concert.on) { const s = CALM ? 0 : time * .07; const tall = camera.aspect < 1, h = Math.tan(camera.fov * Math.PI / 360); pitch = .085; yaw = (tall ? -.02 : .02) + Math.sin(s) * (tall ? .10 : .14); dist = tall ? 33 : 26; ty = tall ? 1.8 : 3.3; aim = dist * h * (tall ? -.19 - .15 * smooth(.46, .56, camera.aspect) : .17); if (!tall) side = Math.atan(.36 * h * camera.aspect); }   // el templo queda a la derecha del título o, en vertical, encima
     else if (concert.on) { yaw = CALM ? 0 : Math.sin(time * .05) * .3; pitch = .52; const w = Math.tan(camera.fov * Math.PI / 360); ty = .6; dist = Math.max(24, 13 / (w * camera.aspect)); aim = -dist * w * (camera.aspect < 1 ? .2 : innerHeight < 480 ? .3 : .12); }   // desde arriba, para que las columnas no tapen las campanas
     else { yaw = 0; ty = 2; [pitch, dist] = choir.frame(); }
     _look.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); _look.position.y = Math.max(_look.position.y, groundAt(_look.position.x, _look.position.z) + 1, U.uTide.value + .7 * U.uSwell.value);
     for (const o of wallsNear(_look.position.x, _look.position.z)) { const k = probe(o, _look.position.x, _look.position.y, _look.position.z, .6, _n); if (k > 0) _look.position.addScaledVector(_n, k); } // la cámara no se mete en las piedras
-    _look.up.set(0, 1, 0); _look.lookAt(0, ty + aim, 0); _look.quaternion.multiply(_dq.set(0, 1, 0, 0)); // la cámara mira hacia −Z
+    _look.up.set(0, 1, 0); _look.lookAt(0, ty + aim, 0); _look.quaternion.multiply(_dq.set(0, 1, 0, 0)); if (side) _look.quaternion.premultiply(_dq.set(0, Math.sin(side / 2), 0, Math.cos(side / 2))); // la cámara mira hacia −Z
   }
   if (trans.t < 1) { trans.t = Math.min(1, trans.t + dt / 2.1); const k = trans.t * trans.t * (3 - 2 * trans.t); camera.position.lerpVectors(trans.p, _look.position, k); camera.position.y += Math.sin(k * Math.PI) * 1.6; camera.quaternion.slerpQuaternions(trans.q, _look.quaternion, k); }
   else { camera.position.copy(_look.position); camera.quaternion.copy(_look.quaternion); }
@@ -7512,7 +7526,11 @@ const story = {
   },
   get begun() { return !!this.has || bells.some(b => b.rung) || hunt.n > 0; },
   /** La portada ofrece seguir o empezar de nuevo, según haya avance. */
-  cover() { $('enter').textContent = this.begun ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = !this.begun; },
+  cover() {
+    const on = this.begun, n = bells.filter(b => b.rung).length, t = hunt.n; $('enter').textContent = on ? 'Continuar' : 'Entrar en la isla'; $('bNew').hidden = $('prog').hidden = !on; this.first ??= $('lead').textContent; drawBells();
+    $('progt').textContent = t ? `Tesoros: ${t} de 8` : '';
+    $('lead').textContent = !on ? this.first : song.done ? t < 8 ? 'La ballena ha vuelto y la isla es tuya. Aún quedan tesoros bajo el agua.' : 'La ballena ha vuelto, la isla es tuya y no queda ningún tesoro por encontrar.' : awakened ? 'Las siete campanas están despiertas. La ballena te espera para cantar.' : n ? `Has despertado ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'][n]} de las siete campanas. ${n < 6 ? 'Las demás siguen dormidas.' : 'Solo falta una.'}` : 'La isla sigue en silencio. Las siete campanas esperan que alguien las despierte.';
+  },
   /** Partida nueva: borra el avance (no los ajustes) y te devuelve a la orilla. */
   fresh() {
     sleepBells(); hunt.reset(); lungs.reset(); beads.reset(); blaze.reset(); shards.reset(); autumn.reset(); this.has = ''; this.q = []; this.wait = 1.2; this.said = {}; this.idle = this.moved = 0; song.miss = 0; seen.clear(); light.on = false; this.lit = 0; sky.links = []; sky.from = -1; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* file:// */ } drawSky();
@@ -8027,7 +8045,7 @@ let toastT = 0; const seen = new Set();
 function toast(s, ms = 3600) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
 function hint(id, s, ms) { if (pause.on || duet.on || story.busy || !aid.is.goal) return; if (!seen.has(id)) { seen.add(id); toast(s, ms); } }
 function drawBells() {
-  $('belldots').innerHTML = bells.map(b => `<li class="${b.rung ? 'on' : ''}"><svg viewBox="0 0 11 14"><path fill="currentColor" d="M5.500 0c3 1 3 4 3.300 6.500L11 11H0l2.200-4.500C2.500 4 2.500 1 5.500 0zM4 12h3a1.500 1.500 0 01-3 0z"/></svg></li>`).join('');
+  $('belldots').innerHTML = $('menubells').innerHTML = bells.map(b => `<li class="${b.rung ? 'on' : ''}"><svg viewBox="0 0 11 14"><path fill="currentColor" d="M5.500 0c3 1 3 4 3.300 6.500L11 11H0l2.200-4.500C2.500 4 2.500 1 5.500 0zM4 12h3a1.500 1.500 0 01-3 0z"/></svg></li>`).join('');
 }
 function toggleHelp(v = $('help').hidden) { $('help').hidden = !v; v ? lock.free() : lock.take(); if (v) { $('helpClose').focus({ preventScroll: true }); $('help').scrollTop = 0; } else (pause.on ? $('pGo') : canvas).focus({ preventScroll: true }); }
 /** Menú de pausa: congela el mundo, la física y el sonido; la imagen solo se refresca cuatro veces por segundo. */
@@ -8079,7 +8097,7 @@ const photo = {
 const app = {
   ask: null,
   init() {
-    const inside = !document.fullscreenElement && ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true, btn = $('bInstall'), say = t => { if (mode === 'intro') document.querySelector('#intro .lead').textContent = t; else toast(t, 7000); };
+    const inside = !document.fullscreenElement && ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true, btn = $('bInstall'), say = t => { if (mode === 'intro') $('lead').textContent = t; else toast(t, 7000); };
     if (inside && MOBILE) document.body.classList.add('app');   // instalada ya abre a pantalla completa
     const show = () => { btn.hidden = inside || !(this.ask || MOBILE); }; show();   // Android avisa tarde de que se puede instalar: en el móvil el botón está siempre
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; show(); });
@@ -8095,7 +8113,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":226,"nuevo":["El viento cambia de dirección: gira poco a poco, y la hierba, las hojas, el humo, las llamas, la lluvia, la niebla y las nubes van con él.","En las tormentas sopla a ráfagas, que se ven y se oyen, y cada una llega de un lado distinto."]}], mine: +'226', ingame: false,
+  list: [{"v":227,"mejorado":["La portada, más clara: el templo ya no queda tapado por el título, jugar destaca sobre lo demás, e instalar y actualizar quedan aparte.","Si ya tienes una partida, la portada te cuenta cómo vas: campanas despiertas y tesoros.","En PC puedes recorrer el menú con las flechas del teclado."]}], mine: +'227', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -8118,7 +8136,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'226', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'227', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
@@ -8222,6 +8240,10 @@ function wireUI() {
   $('bShare').onclick = async () => { if (!sky.links.length) { toggleHelp(false); toast(story.stars ? 'Primero une dos estrellas arrastrando de una a otra.' : 'Las estrellas no responden todavía. Hace falta algo que apunte hacia ellas.'); return; } try { await navigator.clipboard.writeText(location.href); toggleHelp(false); toast('Enlace copiado. Quien lo abra verá tu constelación.'); } catch { prompt('Copia tu enlace:', location.href); } };
   const enter = () => { if (mode !== 'intro') return; story.wait = 1.7; snd.start(); setMode('walk'); $('intro').classList.add('off'); setTimeout(() => $('intro').hidden = mode !== 'intro', 700); $('hud').classList.remove('off'); canvas.focus(); lock.take(); setTimeout(() => { if (!seen.has('hi')) { seen.add('hi'); story.begin(); } }, 1600); };
   concert.init(); duet.init(); $('enter').onclick = enter; addEventListener('resize', resize);
+  addEventListener('keydown', e => { // la portada también se recorre con las flechas
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (!d || mode !== 'intro' || concert.on || document.querySelector('dialog[open]')) return; e.preventDefault();
+    const L = [...document.querySelectorAll('#menu button,#foot button')].filter(b => !b.hidden), i = L.indexOf(document.activeElement); L[i < 0 ? 0 : (i + d + L.length) % L.length].focus({ preventScroll: true });
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden && $('help').hidden) pause.toggle(true); if (snd.ctx) document.hidden || pause.on ? snd.ctx.suspend() : snd.ctx.resume(); keys.clear(); });
   addEventListener('pointerdown', () => { if (!pause.on && snd.ctx?.state === 'suspended') snd.ctx.resume(); });
 }
