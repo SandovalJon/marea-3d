@@ -306,7 +306,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.53<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.54<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="upd" aria-labelledby="updt">
   <h2 id="updt">Hay una versión nueva</h2>
@@ -449,7 +449,7 @@ body.duet :is(#pAid,#pDiary,#pHelp,#pNew,#skyw){display:none}#choirx kbd{color:v
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.53</p><!--Versión 253<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.54</p><!--Versión 254<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6825,6 +6825,7 @@ const stones = [];
 function buildStones() {
   const g = new THREE.SphereGeometry(.08, 18, 12), m = shader(`varying vec3 vO;void main(){vO=position/.08;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, `varying vec3 vO;void main(){float a=sin(vO.x*3.+vO.y*5.+sin(vO.z*4.)*1.6);gl_FragColor=vec4(mix(vec3(.02,.34,.36),vec3(.42,1.,.84),smoothstep(-.15,.35,a))*1.9,1.);}`);   // la veta deja ver cómo gira
   for (let i = 0; i < 14; i++) { const s = new THREE.Mesh(g, m); s.visible = false; scene.add(s); stones.push({ m: s, p: V3(), v: V3(), w: V3(), pp: V3(), nm: V3(), up: 0, age: 0, calm: 0, look: 0, wet: false, float: false, ride: null, lean: null, on: false, rest: false, bell: null, hops: 0, t: 0 }); }
+  trail.build();
 }
 /** ¿Llega la curva de o hasta el objetivo sin rozar un muro? El último tramo no cuenta: ahí está lo apuntado. */
 function openWay({ o, v, T }, target) {
@@ -6839,7 +6840,7 @@ function throwStone(target, bell = null, speed = 0) {
   if (bell) target = bell.now;
   const L = stones.filter(s => !s.rest), s = L.reduce((a, b) => (!a.on ? a : !b.on ? b : a.t > b.t ? a : b)), from = h => V3(...h).applyQuaternion(camera.quaternion).add(camera.position), shot = o => { const d = target.distanceTo(o), T = speed ? d / speed : Math.max(Math.min(.34, .12 + d * .1), d / (bell ? 30 : 24)), v = V3().subVectors(target, o).divideScalar(T); v.y += speed ? speed * .2 * smooth(8, 34, d) * (1 - clamp(v.y / speed / .5)) : 4.9 * T; return { o, v, T }; },
     way = HANDS.map(h => shot(from(h))), { o, v, T } = way.find(w => openWay(w, target)) || way[0]; // de cerca vuela más despacio, para que se vea
-  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = s.wet = o.y < U.uTide.value && !aboard(o); s.bell = bell; s.p.copy(o); s.pp.copy(o); s.v.copy(v); s.w.set(0, 0, 0); s.age = s.calm = 0; s.tick = -1; s.ride = s.lean = null; s.m.scale.setScalar(1); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
+  s.T = T; s.off = V3(); if (bell) s.aim = bell.now.clone(); s.on = true; s.t = 0; s.hops = 0; s.deep = s.wet = o.y < U.uTide.value && !aboard(o); s.bell = bell; s.p.copy(o); s.pp.copy(o); s.v.copy(v); s.w.set(0, 0, 0); s.age = s.calm = 0; s.tick = -1; s.ride = s.lean = null; trail.clear(s); if (speed) s.v.addScaledVector(v, Math.max(0, player.v.dot(v)) / v.lengthSq());   // corriendo hacia delante, suma tu carrera
 }
 /* ── Canicas: bolas de vidrio que rebotan, ruedan, flotan y chocan entre ellas ── */
 const BEAD = { r: .08, m: .5 };
@@ -6922,12 +6923,38 @@ function stepStones(dt) {
     if (s.calm > .35 || s.t > 25) { s.float = s.wet; s.on = false; s.rest = true; s.t = 0; s.look = .2; s.bell = null; s.v.set(0, 0, 0); s.ride = !s.wet && aboard(p) ? p.clone().sub(home.solid.p).applyQuaternion(_bq2.copy(home.solid.q).conjugate()) : null; }
     if (p.y < -30 || !isFinite(p.x + p.y + p.z)) { s.on = s.rest = false; }
   }
-  beadPairs();
+  beadPairs(); for (const s of stones) trail.mark(s);
 }
-/** Dibuja cada canica entre su paso anterior y el actual; de lejos, y solo mientras vuela, algo mayor para poder seguirla. */
+/** Dibuja cada canica entre su paso anterior y el actual, siempre a su tamaño real. */
 function syncStones(k) {
-  for (const s of stones) if (s.on || s.rest) { s.on ? s.m.position.lerpVectors(s.pp, s.p, clamp(k)) : s.m.position.copy(s.p); const f = clamp(s.p.distanceTo(camera.position) / 14, 1, 7), v = s.on ? smooth(1.5, 8, s.v.length()) : 0, q = 1 + (f - 1) * v; s.m.scale.setScalar(s.m.scale.x + (q - s.m.scale.x) * .2); s.m.visible = true; }
+  for (const s of stones) if (s.on || s.rest) { s.on ? s.m.position.lerpVectors(s.pp, s.p, clamp(k)) : s.m.position.copy(s.p); s.m.visible = true; }
+  trail.draw();
 }
+/** Estela de luz: una cinta fina por donde acaba de pasar cada canica. Todas van en una sola pieza y, si nada vuela, no se dibuja. */
+const trail = {
+  n: 22, mesh: null, _d: V3(),
+  build() {
+    const N = this.n, Q = stones.length, g = new THREE.BufferGeometry(), at = (k, n) => { const a = new THREE.BufferAttribute(new Float32Array(Q * N * 2 * n), n); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); }, ix = [];
+    at('position', 3); at('aDir', 3); at('aK', 3); for (let q = 0; q < Q; q++) for (let i = 0; i < N - 1; i++) { const a = (q * N + i) * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } g.setIndex(ix); g.setDrawRange(0, 0);
+    const m = this.mesh = new THREE.Mesh(g, shader(`attribute vec3 aDir,aK;varying vec2 vK;uniform float uPx;void main(){vec4 m=viewMatrix*vec4(position,1.);float l=max(-m.z,.1);vec3 s=cross(mat3(viewMatrix)*aDir,m.xyz);s/=max(length(s),1e-5);
+      m.xyz+=s*aK.x*max(.05*(1.-aK.y),l/uPx*(2.2-1.2*aK.y));vK=vec2(aK.x,aK.z*(1.-aK.y)*(1.-aK.y)*smoothstep(1.,4.,l));gl_Position=projectionMatrix*m;}`,
+      `varying vec2 vK;void main(){float x=1.-abs(vK.x);gl_FragColor=vec4(vec3(.30,1.25,1.05)*vK.y*x*x*1.5,1.);}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); layers.particles.push(m);
+    for (const s of stones) { s.tr = Array.from({ length: N - 1 }, () => V3()); s.tn = 0; }
+  },
+  /** Apunta por dónde ha pasado; al pararse, la estela se recoge sola. */
+  mark(s) {
+    if (s.on) s.tn = this.n; else if (!s.rest || s.tn < 1) { s.tn = 0; return; } else s.tn--;
+    const last = s.tr.pop(); last.copy(s.on ? s.pp : s.p); s.tr.unshift(last);
+  },
+  clear(s) { for (const q of s.tr) q.copy(s.p); s.tn = 0; },
+  draw() {
+    const g = this.mesh.geometry, P = g.attributes.position, D = g.attributes.aDir, K = g.attributes.aK, N = this.n, d = this._d; let k = 0;
+    for (const s of stones) { if (!s.tn || !s.on && !s.rest) continue;
+      for (let i = 0; i < N; i++) { const a = i ? s.tr[i - 1] : s.m.position, b = i ? i > 1 ? s.tr[i - 2] : s.m.position : s.tr[0], c = i < N - 1 ? s.tr[i] : a; d.subVectors(i ? b : a, i ? c : b); const v = d.length() * 60 / (i && i < N - 1 ? 2 : 1), f = smooth(2, 9, v);
+        for (const e of [-1, 1]) { P.setXYZ(k, a.x, a.y, a.z); D.setXYZ(k, d.x, d.y, d.z); K.setXYZ(k++, e, i / (N - 1), f); } } }
+    g.setDrawRange(0, k / 2 / N * (N - 1) * 6); if (k) P.needsUpdate = D.needsUpdate = K.needsUpdate = true;
+  },
+};
 
 /* ══════════════════════════════════════════════════════════════════════
    7. Reglas del mundo: luna, marea, campanas, ballena y constelaciones
@@ -9021,7 +9048,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=253').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=254').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -9126,7 +9153,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":253,"nuevo":["Entrar con Google, si quieres, desde el menú principal: tu partida se guarda en la nube y la sigues en otro equipo."],"mejorado":["El islote de los huesos está mucho más lejos, mar adentro. Rema hacia la luz verde que brilla detrás del templo.","Las canicas, con física nueva: ruedan cuesta abajo, giran, rebotan distinto en piedra, madera, metal, cristal y arena, y chocan entre ellas.","En el agua se hunden con el golpe y vuelven a flote. Si caen en la barca, se quedan dentro y viajan contigo."]}], mine: +'253', ingame: false,
+  list: [{"v":254,"mejorado":["Las canicas tienen siempre su tamaño real: ya no crecen al alejarse. Una estela de luz fina las sigue para que no las pierdas de vista."]}], mine: +'254', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -9149,7 +9176,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'253', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'254', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
