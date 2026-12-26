@@ -341,7 +341,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.84<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.85<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -527,7 +527,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.84</p><!--Versión 284<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.85</p><!--Versión 285<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -9997,7 +9997,7 @@ const bench = {
       const e = document.createElement('input'), dd = $('benchhw').firstChild.lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = APPLE ? 'Ej.: Apple M1' : MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti'; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a);
       e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } $('benchn').textContent = 'Guardado. Recarga la página para que el juego lo tenga en cuenta.'; }; dd.className = ''; dd.replaceChildren(e);
     }
-    $('benchn').textContent = FRESH ? 'Tu equipo ya se reconoce por su pantalla: no hace falta escribir nada.' : k ? `${navigator.brave ? 'Brave la oculta' : 'Tu navegador la oculta'} por privacidad. Si la escribes, el juego se ajusta mejor a tu equipo.${MOBILE ? ' Si no la sabes, pon el procesador.' : ''} No se envía a nadie.` : 'La dice tu navegador. No se envía a nadie.';
+    $('benchn').textContent = FRESH ? 'Tu equipo ya se reconoce por su pantalla: no hace falta escribir nada.' : k ? `${navigator.brave ? 'Brave la oculta' : 'Tu navegador la oculta'} por privacidad. Si la escribes, el juego se ajusta mejor a tu equipo.${MOBILE ? ' Si no la sabes, pon el procesador.' : ''} No se envía a nadie.` : 'Detectada automáticamente. No se envía a nadie.';
   },
   init() {
     const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === TIER && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
@@ -10063,7 +10063,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=284').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=285').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10307,7 +10307,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":284,"mejorado":["En «Optimizar rendimiento», «Tu equipo» ahora solo muestra la gráfica."]}], mine: +'284', ingame: false,
+  list: [{"v":285,"mejorado":["En «Optimizar rendimiento» se explica mejor que tu gráfica se detecta sola."]}], mine: +'285', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10330,7 +10330,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'284', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'285', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
