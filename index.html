@@ -335,7 +335,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.79<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.80<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -516,7 +516,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.79</p><!--Versión 279<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.80</p><!--Versión 280<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6269,7 +6269,7 @@ function buildHome() {
   const glass = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[32];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     `varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);
       vec2 k=step(vec2(.5,.575),vQ),lo=mix(vec2(0.),vec2(.5,.575),k),hi=mix(vec2(.5,.575),vec2(1.),k),c=(vQ-lo)/(hi-lo)*2.-1.;float br=mix(mix(vB.x,vB.y,k.x),mix(vB.z,vB.w,k.x),k.y),line=0.;
-      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+vW*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));   // roto: quedan picos alrededor del marco
+      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+floor(vW+.5)*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));   // roto: quedan picos alrededor del marco
         if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(vec3(.62,.30,.12)*.8,far);return;}line=smoothstep(.06,.0,m-th);}
       if(gl_FrontFacing){float f=.95+.05*sin(uTime*7.3+sin(uTime*3.1)*2.);gl_FragColor=vec4(mix(vec3(1.,.66,.31),vec3(.95,.38,.11),e*1.2)*1.05*f,mix(.20,1.,smoothstep(2.,9.,d)));}else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));if(br>.5){gl_FragColor.rgb+=(uMoonCol*.5+vec3(.10,.12,.13))*line*.6;gl_FragColor.a=max(gl_FragColor.a,.30+.5*line);}}`, {}, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); glass.renderOrder = 4; scene.add(glass);
   // Humo de la chimenea
@@ -6518,7 +6518,7 @@ function buildLighthouse() {
   { const g = new THREE.Mesh(merge(panes), shader(`attribute float aW;uniform float uPane[32];varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;void main(){int i=int(aW+.5)*4;vW=aW;vB=vec4(uPane[i],uPane[i+1],uPane[i+2],uPane[i+3]);vQ=uv;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
     `varying vec4 vB;varying float vW;varying vec2 vQ;varying vec3 vP;uniform float uOn;void main(){float d=distance(cameraPosition,vP),e=length(vQ-.5);vec3 lit=mix(vec3(.030,.045,.050),mix(vec3(1.3,.80,.34),vec3(.95,.40,.12),e*1.2),uOn);
       vec2 k=step(vec2(.5,.575),vQ),lo=mix(vec2(0.),vec2(.5,.575),k),hi=mix(vec2(.5,.575),vec2(1.),k),c=(vQ-lo)/(hi-lo)*2.-1.;float br=mix(mix(vB.x,vB.y,k.x),mix(vB.z,vB.w,k.x),k.y),line=0.;
-      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+vW*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(lit*.6,far);return;}line=smoothstep(.06,.0,m-th);}
+      if(br>.5){float an=(atan(c.y,c.x)/6.28319+.5)*11.,s=floor(an),z=hash1(vec2(s+floor(vW+.5)*13.,k.x*3.+k.y*7.)),th=.90-.42*z*(1.-abs(fract(an)*2.-1.)),m=max(abs(c.x),abs(c.y));if(m<th){float far=smoothstep(9.,15.,d);if(far<.01||!gl_FrontFacing)discard;gl_FragColor=vec4(lit*.6,far);return;}line=smoothstep(.06,.0,m-th);}
       if(gl_FrontFacing)gl_FragColor=vec4(lit,mix(.20,1.,smoothstep(3.,10.,d)));else gl_FragColor=vec4(vec3(.05,.07,.08),.05+.25*smoothstep(.45,.75,e));if(br>.5){gl_FragColor.rgb+=(uMoonCol*.5+vec3(.10,.12,.13))*line*.6;gl_FragColor.a=max(gl_FragColor.a,.30+.5*line);}}`, { uOn: light.uOn }, { transparent: true, depthWrite: false, side: THREE.DoubleSide })); g.renderOrder = 4; scene.add(g); }
   // Faroles, apagados hasta que el faro despierta; los de dentro guardan un rescoldo
   add(new THREE.Mesh(merge(G.map(([g, m, k]) => { const n = g.attributes.position.count, q = new Float32Array(n * 3); for (let i = 0; i < n; i++) q.set([g.attributes.uv.getX(i), g.attributes.uv.getY(i), k], i * 3); prep(g, m); g.setAttribute('aQ', new THREE.BufferAttribute(q, 3)); return g; })), shader(`attribute vec3 aQ;varying vec3 vQ,vN,vP;void main(){vQ=aQ;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -10049,7 +10049,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=279').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=280').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10282,7 +10282,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":279,"mejorado":["En el celular acostado, el texto de la versión y las novedades se lee bien aunque la luna quede detrás."],"corregido":["El botón «Instalar» podía desaparecer del menú principal en el celular aunque el juego no estuviera abierto como app."]}], mine: +'279', ingame: false,
+  list: [{"v":280,"corregido":["Los trozos de vidrio que quedan en las ventanas rotas, en la casa y en el faro, ya no parpadean ni salen con rayas."]}], mine: +'280', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10305,7 +10305,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'279', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'280', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
