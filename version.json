@@ -1,1 +1,1 @@
-{"version":278,"news":[{"v":278,"nuevo":["Vuelve el botón «Apoyar el juego» al menú principal, con Ko-fi. Es voluntario y no cambia nada del juego."]}]}
+{"version":279,"news":[{"v":279,"mejorado":["En el celular acostado, el texto de la versión y las novedades se lee bien aunque la luna quede detrás."],"corregido":["El botón «Instalar» podía desaparecer del menú principal en el celular aunque el juego no estuviera abierto como app."]}]}
