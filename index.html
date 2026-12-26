@@ -371,7 +371,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bLamp">Faroles</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.92<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.93<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -583,7 +583,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.92</p><!--Versión 292<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.93</p><!--Versión 293<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7702,7 +7702,7 @@ function updatePlayer(dt) {
     }
   }
   if (swim && !player.dive && U.uStorm.value > .05) { const e = .7, a = U.uTime.value, q = 5 * U.uStorm.value; tx -= (waveY(p.x + e, p.z, a) - waveY(p.x - e, p.z, a)) / (2 * e) * q; tz -= (waveY(p.x, p.z + e, a) - waveY(p.x, p.z - e, a)) / (2 * e) * q; }   // la ola arrastra
-  if (swim || player.dive) { const c = isle.current(p, _t); if (c.y > .02) { tx = tx * (1 - c.y * .7) + c.x; tz = tz * (1 - c.y * .7) + c.z; if (c.y > .3) hint('current', (EN?"The current is too strong to swim. You need the boat.":'La corriente es demasiado fuerte para nadar. Hace falta la barca.'), 5000); } }
+  if ((swim || player.dive) && !dev.adrift) { const c = isle.current(p, _t); if (c.y > .02) { tx = tx * (1 - c.y * .7) + c.x; tz = tz * (1 - c.y * .7) + c.z; if (c.y > .3) hint('current', (EN?"The current is too strong to swim. You need the boat.":'La corriente es demasiado fuerte para nadar. Hace falta la barca.'), 5000); } }
   v.x += (tx - v.x) * grip; v.z += (tz - v.z) * grip; const y0 = p.y;
   const x0 = p.x, z0 = p.z; player.wall = Math.max(0, player.wall - dt); player.shove = false;
   for (let i = 0, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .12)); i < n; i++) stepFeet(dt / n, swim); // tramos cortos: a la carrera tampoco se atraviesa nada
@@ -7710,7 +7710,7 @@ function updatePlayer(dt) {
     const dx = p.x - x0, dz = p.z - z0, a = 1 - Math.exp(-dt * 9), e = Math.exp(-dt * 12); player.mx = lerp(player.mx, dx / dt, a); player.mz = lerp(player.mz, dz / dt, a);
     if (player.wall && !player.shove) { player.ox -= dx - player.mx * dt; player.oz -= dz - player.mz * dt; } const l = Math.hypot(player.ox, player.oz), q = e * (l > .12 ? .12 / l : 1); player.ox *= q; player.oz *= q;
   }
-  const R = Math.hypot(p.x, p.z), D = boat.from(p.x, p.z), far_ = R > 88 && isle.far(p.x, p.z) > 20; if (far_ && D < boat.leash + 1.5) { if (D > boat.leash) { const r = home.rest, k = Math.max(boat.leash, D - dt * 8) / D; p.x = r.x + (p.x - r.x) * k; p.z = r.z + (p.z - r.z) * k; hint('leash', (EN?"The current brings you back to the boat. Don't lose sight of it.":'La corriente te devuelve a la barca. No la pierdas de vista.'), 4500); } }   // en mar abierto se nada alrededor de la barca
+  const R = Math.hypot(p.x, p.z), D = boat.from(p.x, p.z), out_ = R > 88 && isle.far(p.x, p.z) > 20, far_ = out_ && !dev.adrift; if (dev.adrift && (R < 86 || isle.far(p.x, p.z) < 13)) dev.adrift = false; if (far_ && D < boat.leash + 1.5) { if (D > boat.leash) { const r = home.rest, k = Math.max(boat.leash, D - dt * 8) / D; p.x = r.x + (p.x - r.x) * k; p.z = r.z + (p.z - r.z) * k; hint('leash', (EN?"The current brings you back to the boat. Don't lose sight of it.":'La corriente te devuelve a la barca. No la pierdas de vista.'), 4500); } }   // en mar abierto se nada alrededor de la barca
   else if (far_) { if (swim && p.z < -40) hint('current', (EN?"The current is too strong to swim any farther. You need the boat.":'La corriente es demasiado fuerte para nadar más lejos. Hace falta la barca.'), 5000); p.x *= 88 / R; p.z *= 88 / R; }
   const low = isUnder(p), g = (low ? terrainAt : groundAt)(p.x, p.z), roof = BR.low - 1.68; if (low && swim && U.uTide.value - 1.25 > roof) player.dive = true;   // la marea sube con alguien debajo
   if (player.dive) {
@@ -7721,7 +7721,7 @@ function updatePlayer(dt) {
     player.eye = player.dip = player.dipv = 0; player.climb = null; player.walk += v.length() * dt; if (player.walk > 2) { player.walk = 0; snd.step('water'); }
     U.uPlayer.value.copy(mode === 'walk' ? p : _t.set(0, -99, 0)); return;
   }
-  const on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 + heave(p) : 0));
+  const on = support(p); let floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 + heave(p) : 0));
   if (p.y < g - 1.42) p.y = g - 1.42; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
   player.stand = on.y > g + .02; player.rides = player.stand && p.y < on.y + .15 ? on.on : null; player.air = player.ground ? 0 : player.air + dt; player.want = up ? .13 : player.want - dt;
   player.edgeT -= dt; const e = player.edge;
@@ -7740,7 +7740,8 @@ function updatePlayer(dt) {
   }
   if (afloat && player.want > 0) { player.want = 0; if (player.edgeT <= 0) hint('nojump', (EN?"You can't jump in the water. Get out on the shore or climb up an edge.":'En el agua no puedes saltar. Sal por la orilla o trepa por un borde.'), 5000); }
   if (player.want > 0 && active && (player.ground || (player.air < .12 && v.y <= 0))) { v.y = 4.6 * (1 - .45 * clamp(wade / 1.25)); player.ground = false; player.want = 0; player.air = 1; }   // con margen: vale un instante antes de caer o después del borde
-  if (!player.ground) { p.y += v.y * dt - 6 * dt * dt; v.y -= 12 * dt; if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); if (!swim) { player.dipv = Math.max(v.y, -9) * .55; if (v.y < -2.5 && wade < .1) snd.step(on.body && on.y >= g ? 'wood' : Math.max(g, on.y) > terrainAt(p.x, p.z) + .05 ? 'stone' : 'sand'); } v.y = 0; player.ground = true; } }
+  if (!player.ground) { let q = v.y * dt - 6 * dt * dt; while (q < -.5) { p.y -= .5; q += .5; if (support(p).y >= p.y) { floor = Math.max(floor, on.y); q = 0; } } p.y += q; v.y = Math.max(-45, v.y - 12 * dt);   // cayendo de muy alto se mira por tramos: ningún tejado se atraviesa
+    if (p.y < g) p.y = g; if (v.y <= 0 && p.y <= floor) { if (wade > .1 && v.y < -2) { ripple(p.x, p.z, .6, -.2, true); splash(p.x, U.uTide.value, p.z, 30, 3); snd.splash(p.x, U.uTide.value, p.z, .8); } p.y = Math.max(p.y, floor - .5); if (!swim) { player.dipv = Math.max(v.y, -9) * .55; if (v.y < -2.5 && wade < .1) snd.step(on.body && on.y >= g ? 'wood' : Math.max(g, on.y) > terrainAt(p.x, p.z) + .05 ? 'stone' : 'sand'); } v.y = 0; player.ground = true; } }
   else if (p.y - floor > .5) player.ground = false; else { const up = (floor - p.y) * (1 - Math.exp(-dt * (swim ? 14 : 24))); p.y += floor - p.y > .4 ? Math.min(up, 2.4 * dt) : up; }   // del agua a la piedra se sube con esfuerzo, no de golpe
   if (low && p.y > roof) { p.y = roof; v.y = Math.min(0, v.y); }
   if (on.body && player.ground && Math.abs(p.y - on.y) < .2) { const b = on.body; p.x += b.v.x * dt; p.z += b.v.z * dt; b.impulse(_j.set(0, -5 * b.mass * dt, 0), _ra.set(p.x - b.p.x, on.y - b.p.y, p.z - b.p.z)); } // el peso hunde e inclina lo que pisas
@@ -10476,7 +10477,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=292').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=293').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10543,7 +10544,7 @@ const rank = {
    Al abrirlo empieza una partida de prueba: lo guardado se aparta en marea-dev y vuelve al salir, al ir a la portada o al recargar. Mientras dura, nada va a la nube.
    No es una cerradura: el juego corre en el navegador de cada uno. Solo evita que otros lo vean. */
 const dev = {
-  ok: false, on: false, open: false, fly: false, loose: false, rate: 1, t: 0, shut: -1e4, keep: null, at: null,
+  ok: false, on: false, open: false, fly: false, adrift: false, loose: false, rate: 1, t: 0, shut: -1e4, keep: null, at: null,
   mark: '6d99eaef912e5e2a03aa5c58b67621454746691306f878075ca3b88f0cf7b94a',
   keys: ['run', 'story', 'bells', 'relics', 'song', 'libre-best', 'aid', 'noches'],
   /** Momentos de la historia: avance, campanas, tesoros y si ya se cantó. */
@@ -10566,7 +10567,7 @@ const dev = {
   },
   /** Fin de la prueba: vuelve la partida de verdad, donde estaba. */
   end() {
-    if (!this.on) return; this.show(false); this.on = this.fly = this.loose = false; this.rate = 1; $('devtag').hidden = true; this.put(this.keep); try { localStorage.removeItem('marea-dev'); } catch { /* sin almacenamiento */ } this.keep = null;
+    if (!this.on) return; this.show(false); this.on = this.fly = this.adrift = this.loose = false; this.rate = 1; $('devtag').hidden = true; this.put(this.keep); try { localStorage.removeItem('marea-dev'); } catch { /* sin almacenamiento */ } this.keep = null;
     this.reload(); const a = this.at; player.p.copy(a.p); player.v.set(0, 0, 0); player.yaw = a.yaw; player.pitch = a.pitch; player.dive = false; player.climb = null; setMoon(a.el, a.az); let n = null; try { n = localStorage.getItem('marea-aid'); } catch { /* sin almacenamiento */ } weather.set('auto'); if (/^[0-4]$/.test(n)) aid.set(+n); this.paint();
   },
   show(v = !this.open) {
@@ -10618,7 +10619,8 @@ const dev = {
     _t.set((-sy * f * c + cy * s) * sp, (Math.sin(player.pitch) * f + h) * sp, (-cy * f * c - sy * s) * sp); player.v.lerp(_t, 1 - Math.exp(-dt * 7)); p.addScaledVector(player.v, dt); p.x = clamp(p.x, -400, 400); p.z = clamp(p.z, -400, 400); p.y = clamp(p.y, -9, 160);
     player.dive = player.afloat = false; player.climb = null; player.ground = false; player.eye = player.dip = player.dipv = player.ox = player.oz = 0; if (player.swim) { player.swim = false; document.body.classList.remove('swim'); } U.uPlayer.value.set(0, -99, 0);
   },
-  flying(v) { this.fly = v; if (v) { if (boat.on) boat.leave(); player.sit = null; player.p.y += 1; } else { const p = player.p; player.v.set(0, 0, 0); if (Math.hypot(p.x, p.z) > 88 && isle.far(p.x, p.z) > 20) this.go(0, 36.5, 0); else if (p.y < groundAt(p.x, p.z)) p.y = groundAt(p.x, p.z); } this.paint(); },
+  /** Al apagarlo se cae justo ahí: `adrift` deja estar en mar abierto, sin que la corriente lo devuelva, hasta volver a la isla o al islote. */
+  flying(v) { this.fly = v; this.adrift = !v; if (v) { if (boat.on) boat.leave(); player.sit = null; player.p.y += 1; } else { const p = player.p; player.v.set(0, 0, 0); const g = (isUnder(p) ? terrainAt : groundAt)(p.x, p.z), sea = U.uTide.value - 1.25; if (g < sea && p.y < sea - .1) { player.dive = true; p.y = Math.max(p.y, g); } else if (p.y < g) p.y = g; } this.paint(); },
   data() { const p = player.p, c = view; return [['FPS', Math.round(governor.fps)], ['Procesador', `${governor.cpu.toFixed(1)} ms`], ['Dibujos por imagen', c.calls ?? '—'], ['Triángulos', (c.tris || 0).toLocaleString('es')], ['Calidad', `${gfxMenu.names[gfx.name]} · nitidez ${Math.round(c.scale * 100)} %`], ['Versión del equipo', LITE ? 'SOYO' : TOP ? 'celular potente' : LOW ? 'celular' : 'PC'], ['Posición', `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`], ['Marea', `${U.uTide.value.toFixed(1)} m`], ['Historia', story.has || '—'], ['MAREA', verName(update.mine)]]; },
   paint() {
     $('devstill').setAttribute('aria-pressed', !!(ghost.on && ghost.still)); const g = ghost.on ? ghost.d >= 27 ? 'Se está yendo.' : ghost.still ? 'Está quieta delante del islote.' : 'Está aquí, junto al islote.' : 'No está. Cualquier botón la llama.'; if ($('devkujs').textContent !== g) $('devkujs').textContent = g;
@@ -10847,7 +10849,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":292,"nuevo":["Con un mando, la pantalla te enseña qué hace cada botón en cada momento, con los símbolos de Xbox, PlayStation o Nintendo.","Bake-kujira ya tiene cuerpo: chocas con ella, aparta la barca y las canicas rebotan en sus huesos. También puedes subirte encima y dejar que te lleve."],"mejorado":["De cerca, Bake-kujira ya no se desvanece: se le ve cada hueso."],"corregido":[],"en":{"nuevo":["With a controller, the screen shows what each button does at every moment, with Xbox, PlayStation or Nintendo symbols.","Bake-kujira now has a body: you bump into her, she pushes the boat aside and marbles bounce off her bones. You can also climb on top and let her carry you."],"mejorado":["Up close, Bake-kujira no longer fades away: you can see every bone."],"corregido":[]}}], mine: +'292', ingame: false,
+  list: [{"v":293,"nuevo":[],"mejorado":["Modo desarrollador: al dejar de volar caes justo donde estás, también en mar abierto."],"corregido":[],"en":{"nuevo":[],"mejorado":["Developer mode: when you stop flying you drop right where you are, even out at sea."],"corregido":[]}}], mine: +'293', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10871,7 +10873,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'292', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'293', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
