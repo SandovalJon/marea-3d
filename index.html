@@ -371,7 +371,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bLamp">Faroles</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.93<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.94<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -583,7 +583,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.93</p><!--Versión 293<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.94</p><!--Versión 294<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -6939,7 +6939,7 @@ function drawFrame(now) {
   const u = P;
   layers.particles.forEach(o => o.visible = !!fx.particles); U.uFxP.value = fx.particles; U.uDetail.value = fx.pbr; scene.environmentIntensity = fx.pbr ? 1.15 : .55;
   if (LOW) for (const o of layers.grass) { const d = o.geometry.boundingSphere.center.distanceTo(camera.position); o.geometry.instanceCount = view.shot ? o.geometry.blades : Math.ceil(o.geometry.blades * (TOP ? gfx.p.grass || 1 : 1) * (d < 24 ? 1 : d < 44 ? .6 : .35)); }
-  const deep = camera.position.y < U.uTide.value - .02 && fx.fog; U.uUnder.value = deep ? 1 : 0;
+  const deep = fx.fog && sunk(camera.position); U.uUnder.value = deep ? 1 : 0;
   // La línea del agua corta la pantalla si pasa por el plano cercano de la cámara
   const { x: cx, y: cy, z: cz } = camera.position, lv = seaY(cx, cz), th = Math.tan(camera.fov * Math.PI / 360), reach = camera.near * Math.sqrt(1 + th * th * (1 + camera.aspect ** 2)) + .1, split = !fx.fog || cy > lv + reach ? 0 : cy < lv - reach ? 2 : 1;
   u.fog.uniforms.uSplit.value = split; u.fog.uniforms.uLevel.value.set(lv, (seaY(cx + .3, cz) - seaY(cx - .3, cz)) / .6, (seaY(cx, cz + .3) - seaY(cx, cz - .3)) / .6);
@@ -7107,7 +7107,7 @@ const snd = {
     const c = this.ctx; if (!c || c.state !== 'running') return; const t = c.currentTime, L = c.listener, p = camera.position, f = V3(0, 0, -1).applyQuaternion(camera.quaternion);
     if (LOW) { if (t - (this.placed || 0) > .1) { this.placed = t; this.spots = this.spots.filter(o => o.end > t); for (const o of this.spots) this.place(o, .07); } }
     else if (L.positionX) { L.positionX.value = p.x; L.positionY.value = p.y; L.positionZ.value = p.z; L.forwardX.value = f.x; L.forwardY.value = f.y; L.forwardZ.value = f.z; } else { L.setPosition(p.x, p.y, p.z); L.setOrientation(f.x, f.y, f.z, 0, 1, 0); }
-    const deep = p.y < U.uTide.value - .02; if (deep !== !!this.deep) { this.deep = deep; this.water.frequency.setTargetAtTime(deep ? 620 : 18000, t, deep ? .05 : .12); }   // bajo el agua todo se oye apagado
+    const deep = sunk(p); if (deep !== !!this.deep) { this.deep = deep; this.water.frequency.setTargetAtTime(deep ? 620 : 18000, t, deep ? .05 : .12); }   // bajo el agua todo se oye apagado
     const calm = concert.on ? .22 : 1, hush = home.hush * calm; if (calm !== this.calm) { this.calm = calm; this.padG.gain.setTargetAtTime(concert.on ? 0 : .05, t, .4); }   // en el concierto solo se oyen las campanas y un mar lejano
     const sw = .5 + .5 * Math.sin(time * .62), near = 1 - smooth(1, 14, p.y - U.uTide.value);
     this.surf.g.setTargetAtTime((.16 + sw * .22) * (.35 + near * .65) * hush, t, .3); this.surf.f.setTargetAtTime(420 + sw * 700, t, .3); this.hiss.g.setTargetAtTime(sw ** 3 * .05 * near * calm, t, .3); this.rain.g.setTargetAtTime(U.uStorm.value * (LOW ? .26 : .34) * hush, t, .4); this.wind.g.setTargetAtTime(hush * (.22 * U.uStorm.value * breeze.gust ** 2 + .10 + .10 * smooth(2, 16, p.y) + .05 * Math.sin(time * .23)), t, .5); this.wind.f.setTargetAtTime(380 + 160 * Math.sin(time * .31) + 260 * U.uStorm.value * (breeze.gust - 1), t, .5);
@@ -7163,6 +7163,8 @@ const music = {
    6. Física: cuerpos rígidos con flotabilidad por puntos y choques contra formas reales
    ══════════════════════════════════════════════════════════════════════ */
 const seaY = (x, z) => U.uTide.value + waveY(x, z, U.uTime.value);
+/** ¿Bajo el agua? Entre dos olas los ojos bajan del nivel medio del mar sin que nada los cubra: eso no es bucear. */
+const sunk = p => p.y < U.uTide.value - .02 && p.y < seaY(p.x, p.z) - .02;
 const _r = V3(), _v = V3(), _n = V3(), _t = V3(), _i = V3(), _dq = new THREE.Quaternion();
 const _zero = V3(), _sv = V3(), _sp = V3();
 /** Velocidad de la superficie de o en el punto p (los anillos giran). */
@@ -10477,7 +10479,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=293').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=294').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10849,7 +10851,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":293,"nuevo":[],"mejorado":["Modo desarrollador: al dejar de volar caes justo donde estás, también en mar abierto."],"corregido":[],"en":{"nuevo":[],"mejorado":["Developer mode: when you stop flying you drop right where you are, even out at sea."],"corregido":[]}}], mine: +'293', ingame: false,
+  list: [{"v":294,"nuevo":[],"mejorado":[],"corregido":["Al nadar en la tormenta, el sonido y la imagen ya no cambian un momento como si estuvieras bajo el agua."],"en":{"nuevo":[],"mejorado":[],"corregido":["When swimming in the storm, the sound and picture no longer change for a moment as if you were underwater."]}}], mine: +'294', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10873,7 +10875,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'293', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'294', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
