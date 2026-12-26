@@ -1,1 +1,1 @@
-{"version":282,"news":[{"v":282,"mejorado":["El botón «Instalar juego» ahora destaca en el menú principal, en dorado, para que se encuentre a la primera."]}]}
+{"version":283,"news":[{"v":283,"corregido":["Al tocar «Instalar» parecía que no pasaba nada si el navegador no lo permitía con un toque. Ahora se abre una ventana con los pasos, y avisa mientras se instala y cuando termina."]}]}

@@ -55,11 +55,11 @@ kbd{font:inherit;color:var(--brass)}
   padding:calc(var(--st) + 48px) var(--sr) calc(var(--sb) + 5vh) max(var(--sl),6vw);pointer-events:none;transition:opacity .7s}
 #intro.off{opacity:0}
 .ver{font-size:14px;color:var(--bone);opacity:.8}#help .ver{margin-top:16px}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give)[open]{display:flex;flex-direction:column}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h4.corregido{color:var(--brass)}
-:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
-@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give) h2{font-size:26px}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{margin:8px 0 10px}}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst){width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px 26px;border:0;border-radius:4px;background:#071920;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst)[open]{display:flex;flex-direction:column}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst)::backdrop{background:#041016c0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h2{font:400 32px/1.1 var(--serif)}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h3{font:400 20px/1.2 var(--serif);margin:0}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) section+section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h4{font:inherit;margin:12px 0 4px;color:var(--bone)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h4.nuevo{color:var(--glow)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h4.corregido{color:var(--brass)}
+:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) ul{margin:0;padding-left:18px;color:var(--dim);line-height:1.45}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) li+li{margin-top:5px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) li::marker{color:var(--line)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--dim);text-decoration:underline;text-underline-offset:3px}#newsmore{margin-top:10px}#newsok{flex:none}#upd p{color:var(--dim);line-height:1.45;margin:12px 0 0}#uplist{overflow:auto;min-height:0;margin:6px 0 16px;padding-right:8px;scrollbar-width:thin;scrollbar-color:#efe6d255 transparent;overscroll-behavior:contain;touch-action:pan-y}#upd .cta{flex:none;flex-wrap:nowrap}#upd .cta .btn{flex:1;padding:0 12px}
+@media (max-height:480px){:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst){width:min(620px,calc(100vw - 32px));padding:14px 22px}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst) h2{font-size:26px}#newslist,#diaryl,#aidb,#freeb,#gfxo,#benchb{margin:8px 0 10px}}
 #intro>*{pointer-events:auto}
 #intro::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041016c4,#0410168c 26%,transparent 56%),linear-gradient(transparent 60%,#041016a6);pointer-events:none;z-index:-1}
 h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-.01em;margin-left:-.03em;text-shadow:0 4px 60px #02101688}
@@ -78,6 +78,9 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 #cloud .cta{flex:none;gap:8px}#cloud .cta .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap}#cloud .cta [hidden]{display:none}#cloudgo{display:flex;align-items:center;justify-content:center;gap:12px;flex-basis:100%!important;background:#fff;color:#1f1f1f;border-color:#fff}#cloudgo:hover{background:#f0f4fa;border-color:#f0f4fa;color:#1f1f1f}#cloudgo svg{width:20px;height:20px;flex:none}#cloud .btn:disabled{opacity:.6;cursor:default}#cloudwipe{color:var(--dim)}@media (max-height:480px){#cloudgo{flex-basis:auto!important}#cloudb{margin:6px 0 10px}#cloudp{margin-top:8px;padding-top:8px}}
 /* Apoyar el juego */
 #givet{outline:0}#giveb{overflow:auto;min-height:0;margin:14px 0 20px;line-height:1.45}#giveb p{margin:0}#giveb p+p{margin-top:12px}#giveb .big{font:400 21px/1.3 var(--serif);color:var(--brass)}#giveb .dim{padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+#instb{overflow:auto;flex:1;min-height:0;margin:14px 0 18px;line-height:1.45;overscroll-behavior:contain;touch-action:pan-y}#instb p{margin:0;color:var(--dim)}#instb ol{margin:14px 0;padding:0;list-style:none;counter-reset:n}#instb li{counter-increment:n;display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:17px}#instb li+li{margin:0}#instb li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--brass);color:var(--ink);font-weight:600;display:grid;place-items:center}#inst .cta{flex:none;gap:8px}#inst .cta .btn{flex:1}#instb :is(ol,p):empty{display:none}#insth{font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-height:480px){#instb{margin:8px 0 10px}#instb ol{margin:8px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}#instb li{padding:7px 0;font-size:14px;line-height:1.3;gap:9px;align-items:flex-start}#instb p{font-size:14px}#instb li::before{width:24px;height:24px;font-size:14px}#insth{font-size:13px;padding-top:6px}#inst .cta .btn{min-height:42px}}
+@media (max-height:300px){#inst{padding:8px 20px;max-height:calc(100dvh - 12px)}#inst h2{font-size:22px}#instb{margin:4px 0 6px}#instb ol{margin:4px 0}}
 #give .cta{flex:none;gap:8px}#give .cta .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap}#givego{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}#givego a:not(.go){color:var(--bone)}#givego a{display:flex;align-items:center;justify-content:center;text-decoration:none}
 @media (max-height:480px){#giveb{margin:8px 0 10px;font-size:14px}#giveb p+p{margin-top:6px}#giveb .big{font-size:18px}#giveb .dim{padding-top:6px;font-size:13px}#give .cta .btn{min-height:42px}#givego{flex-basis:auto}}
 /* Optimizar rendimiento */
@@ -310,7 +313,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
 /* En vertical, todas las ventanas suben desde abajo, a todo el ancho y al alcance del pulgar */
 @keyframes sheet{from{opacity:0;transform:translateY(28px)}}
 @media (max-aspect-ratio:1/1){
-  :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give){margin:auto auto 0;width:100%;max-width:none;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give)[open],#pmenu,#help{animation:sheet .28s cubic-bezier(.2,.7,.2,1)}
+  :is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst){margin:auto auto 0;width:100%;max-width:none;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}:is(#news,#upd,#diary,#aidd,#tune,#free,#gfxd,#benchd,#cloud,#give,#inst)[open],#pmenu,#help{animation:sheet .28s cubic-bezier(.2,.7,.2,1)}
   :is(#gfxo,#benchb,#newslist,#diaryl,#uplist){padding-right:12px;margin-right:-12px}
   #pause{place-items:end stretch}#pmenu{width:100%;max-height:92dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#pmenu h2{font-size:30px;margin-bottom:14px}#pmenu .cta{display:grid;grid-template-columns:1fr 1fr}#pmenu .cta .btn,#pCheck,#pQuit{padding:4px 8px;line-height:1.25}
   #help{inset:auto 0 0;margin:0;width:100%;max-height:88dvh;border-radius:12px 12px 0 0;padding:20px max(var(--sl),6vw) var(--sb)}#help .cta .btn{flex:1 1 100%}
@@ -338,7 +341,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.82<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.83<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -386,6 +389,11 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <h2 id="cloudt">Guarda tu partida</h2>
   <div id="cloudb"><p id="cloudwho"></p><p id="cloudmail"></p><p id="cloudm" role="status"></p><p id="cloudp">Se guardan tu avance, tus récords y los ajustes de sonido y ayuda. MAREA recibe de Google tu nombre, tu correo y tu foto. Los demás jugadores no los ven.</p></div>
   <div class="cta"><button class="btn go" id="cloudgo"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg><span>Continuar con Google</span></button><button class="btn" id="cloudout">Salir de la cuenta</button><button class="btn" id="cloudwipe" aria-live="polite">Borrar mis datos de la nube</button><button class="btn" id="cloudx">Cerrar</button></div>
+</dialog>
+<dialog id="inst" aria-labelledby="instt">
+  <h2 id="instt" tabindex="-1"></h2>
+  <div id="instb" role="status"><p id="instm"></p><ol id="instl"></ol><p id="insth"></p></div>
+  <div class="cta"><button class="btn go" id="instgo" hidden>Instalar ahora</button><button class="btn" id="instx">Entendido</button></div>
 </dialog>
 <dialog id="give" aria-labelledby="givet">
   <h2 id="givet" tabindex="-1">Ayuda a que la marea siga subiendo</h2>
@@ -519,7 +527,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.82</p><!--Versión 282<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.83</p><!--Versión 283<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -10052,7 +10060,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=282').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=283').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10266,18 +10274,29 @@ const photo = {
 /** App instalable: copia sin conexión y botón Instalar cuando el navegador lo permite. */
 const app = {
   ask: null,
+  /** Ventana de instalar. how: pasos a mano, si el navegador no lo ofrece con un toque · wait: instalándose · done: hecho. */
+  tell(what) {
+    const ua = navigator.userAgent, d = $('inst'), apple = /iPhone|iPad|Macintosh/.test(ua), inner = /; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua);
+    const [t, m, L, h] = what === 'done' ? ['MAREA está instalada', 'Ábrela desde su icono en la pantalla de inicio. Se ve a pantalla completa y funciona sin internet.', [], MOBILE && !apple ? '¿No ves el icono? Búscalo en la lista de apps. Si tampoco está, permite a tu navegador crear accesos directos en los ajustes del celular.' : '']
+      : what === 'wait' ? ['Instalando MAREA…', 'Puede tardar un momento. El icono aparecerá en tu pantalla de inicio o en la lista de apps.', [], '']
+      : ['Instalar MAREA', inner ? 'Desde esta app no se puede instalar. Es fácil:' : 'Tu navegador pide hacerlo desde su menú. Son tres pasos:', apple ? ['Toca el botón Compartir del navegador.', 'Elige «Añadir a pantalla de inicio».', 'Confirma con «Añadir».'] : inner ? ['Copia el enlace de esta página.', 'Ábrelo en Chrome o en Brave.', 'Vuelve a tocar «Instalar».'] : ['Toca el menú ⋮ del navegador.', 'Elige «Instalar aplicación» o «Añadir a pantalla de inicio».', 'Confirma con «Instalar».'], '¿Ya la instalaste? Ábrela desde su icono, en la pantalla de inicio o en la lista de apps.'];
+    if (what === 'how' && full.on) full.toggle();   // en pantalla completa no se ve el menú del navegador
+    $('instt').textContent = t; $('instm').textContent = m; $('insth').textContent = h; $('instl').replaceChildren(...L.map(x => { const i = document.createElement('li'), b = document.createElement('span'); b.textContent = x; i.append(b); return i; }));
+    $('instgo').hidden = !this.ask; if (!d.open) d.showModal(); $('instt').focus({ preventScroll: true });
+  },
   init() {
-    const modes = ['fullscreen', 'standalone', 'minimal-ui'].map(m => matchMedia(`(display-mode: ${m})`)), inApp = () => navigator.standalone === true || !document.fullscreenElement && modes.some(q => q.matches); let inside = inApp(), done = false; const btn = $('bInstall'), say = t => { if (mode === 'intro') $('lead').textContent = t; else toast(t, 7000); };
+    const modes = ['fullscreen', 'standalone', 'minimal-ui'].map(m => matchMedia(`(display-mode: ${m})`)), inApp = () => navigator.standalone === true || !document.fullscreenElement && modes.some(q => q.matches); let inside = inApp(), done = false; const btn = $('bInstall');
     const show = () => { document.body.classList.toggle('app', inside && MOBILE); btn.hidden = done || inside || !(this.ask || MOBILE); }; show();   // instalada ya abre a pantalla completa
     // Al recargar en pantalla completa, el navegador tarda un instante en salir de ella y parecería la app: se vuelve a mirar. Solo se corrige de «app» a «navegador», nunca al revés.
     const look = () => { if (inside && !document.fullscreenElement && !inApp()) { inside = false; show(); } }; for (const q of modes) q.addEventListener?.('change', look); for (const n of ['resize', 'pageshow', 'focus']) addEventListener(n, look); document.addEventListener('fullscreenchange', look); for (const t of [500, 2000, 5000]) setTimeout(look, t);
     // Android avisa tarde de que se puede instalar: en el móvil el botón está siempre
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; show(); });
-    addEventListener('appinstalled', () => { this.ask = null; done = true; show(); say('Instalada. Busca el icono de MAREA en tu pantalla de inicio; funciona sin internet.'); });
-    btn.onclick = async () => {
-      const e = this.ask, ua = navigator.userAgent; if (e) { this.ask = null; await e.prompt(); show(); return; }
-      say(/iPhone|iPad|Macintosh/.test(ua) ? 'Toca Compartir y luego «Añadir a pantalla de inicio».' : /; wv\)|FBAN|Instagram|WhatsApp/.test(ua) ? 'Abre esta página en Chrome o Brave para poder instalarla.' : 'Abre el menú ⋮ del navegador y elige «Instalar app» o «Añadir a pantalla de inicio».');
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.ask = e; show(); $('instgo').hidden = false; });
+    addEventListener('appinstalled', () => { this.ask = null; done = true; show(); this.tell('done'); });
+    btn.onclick = $('instgo').onclick = async () => {
+      const e = this.ask; if (!e) return this.tell('how'); this.ask = null; $('instgo').hidden = true;
+      try { await e.prompt(); const c = await e.userChoice; if (c?.outcome === 'accepted') { if (!done) this.tell('wait'); } else if (d.open) d.close(); } catch { this.tell('how'); } show();
     };
+    const d = $('inst'); $('instx').onclick = () => d.close(); d.addEventListener('click', e => e.target === d && d.close()); for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => e.stopPropagation()); d.addEventListener('close', () => (btn.hidden ? $('enter') : btn).focus({ preventScroll: true }));
     if (isSecureContext && /^http/.test(location.protocol)) navigator.serviceWorker?.register('sw.js').catch(() => { /* sin copia sin conexión, la página funciona igual */ });
   },
 };
@@ -10285,7 +10304,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":282,"mejorado":["El botón «Instalar juego» ahora destaca en el menú principal, en dorado, para que se encuentre a la primera."]}], mine: +'282', ingame: false,
+  list: [{"v":283,"corregido":["Al tocar «Instalar» parecía que no pasaba nada si el navegador no lo permitía con un toque. Ahora se abre una ventana con los pasos, y avisa mientras se instala y cuando termina."]}], mine: +'283', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10308,7 +10327,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'282', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'283', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
