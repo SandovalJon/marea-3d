@@ -359,7 +359,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bLamp">Faroles</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.89<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.90<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -558,7 +558,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.89</p><!--Versión 289<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.90</p><!--Versión 290<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -10051,6 +10051,9 @@ const lumen = {
   },
   load() { try { const o = JSON.parse(localStorage.getItem('marea-faroles')) || {}; for (const k in this.save) if (o[k] >= 0 && isFinite(o[k])) this.save[k] = Math.floor(o[k]); } catch { /* sin partidas guardadas */ } if (!(this.save.skin < this.skins.length) || this.save.lit < this.skins[this.save.skin].need) this.save.skin = 0; },
   keep() { try { localStorage.setItem('marea-faroles', JSON.stringify(this.save)); } catch { /* sin almacenamiento */ } },
+  /** Lo que viaja con la cuenta de Google: récord, faroles en total y canicas elegidas. */
+  pack() { const s = this.save; return [Math.min(s.best, 9999999), Math.min(s.lit, 999999), s.skin]; },
+  unpack([best = 0, lit = 0, skin = 0]) { Object.assign(this.save, { best, lit, skin, today: Math.min(this.save.today, best) }); this.keep(); this.load(); this.wear(); if ($('lamp').open) this.paint(); },
   /** Viste las canicas de todo el juego. */
   wear(i = this.save.skin) { this.save.skin = i; const s = this.skins[i]; if (s.hue) return; beadLook.uBeadA.value.set(...s.a); beadLook.uBeadB.value.set(...s.b); beadLook.uBeadG.value.set(...s.g); },
   shine() { const h = i => .5 + .5 * Math.cos(U.uTime.value * .7 + i * 2.1), a = h(0), b = h(1), c = h(2); beadLook.uBeadA.value.set(a * .3, b * .3, c * .35); beadLook.uBeadB.value.set(.25 + a * .8, .25 + b * .8, .3 + c * .8); beadLook.uBeadG.value.set(.2 + a * 1.2, .2 + b * 1.2, .3 + c * 1.2); },
@@ -10236,24 +10239,26 @@ const cloud = {
   get mem() { try { return JSON.parse(localStorage.getItem('marea-cloud')) || {}; } catch { return {}; } },
   set mem(o) { try { o ? localStorage.setItem('marea-cloud', JSON.stringify(o)) : localStorage.removeItem('marea-cloud'); } catch { /* sin almacenamiento */ } },
   get run() { try { return +localStorage.getItem('marea-run') || 0; } catch { return 0; } },
-  /** Lo que se guarda: avance, récords y ajustes de sonido y ayuda. La calidad gráfica es de cada equipo. */
-  snap() { return { run: this.run, story: story.has, bells: bells.filter(b => b.rung).map(b => b.idx).join(''), relics: relics.filter(r => r.got).map(r => r.i).join(''), song: !!song.done, best: duet.best.map(n => +n || 0).join(), vol: String(Math.round(snd.vol * 100) / 100), aid: String(aid.n) }; },
+  /** `best`: los cinco récords de Canto libre y, detrás, récord, total y canicas elegidas de Faroles. Van juntos para no cambiar las reglas de Firestore (60 letras como mucho).
+      Lo que se guarda: avance, récords y ajustes de sonido y ayuda. La calidad gráfica es de cada equipo. */
+  snap() { return { run: this.run, story: story.has, bells: bells.filter(b => b.rung).map(b => b.idx).join(''), relics: relics.filter(r => r.got).map(r => r.i).join(''), song: !!song.done, best: [...Array.from({ length: 5 }, (_, i) => +duet.best[i] || 0), ...lumen.pack()].join(), vol: String(Math.round(snd.vol * 100) / 100), aid: String(aid.n) }; },
   key(o) { return JSON.stringify(['run', 'story', 'bells', 'relics', 'song', 'best', 'vol', 'aid'].map(k => typeof o[k] === 'string' && /story|bells|relics/.test(k) ? [...o[k]].sort().join('') : o[k])); },
   union(a, b) {
     const mix = (x, y) => [...new Set(x + y)].join(''), B = b.best.split(',');
-    return { ...a, run: Math.max(a.run, b.run), story: mix(a.story, b.story), bells: mix(a.bells, b.bells), relics: mix(a.relics, b.relics), song: a.song || b.song, best: a.best.split(',').map((n, i) => Math.max(+n || 0, +B[i] || 0)).join() };
+    return { ...a, run: Math.max(a.run, b.run), story: mix(a.story, b.story), bells: mix(a.bells, b.bells), relics: mix(a.relics, b.relics), song: a.song || b.song, best: a.best.split(',').map((n, i) => i === 7 ? +n || 0 : Math.max(+n || 0, +B[i] || 0)).join() };
   },
   /** a = este equipo, b = la nube. La primera vez se juntan; después, si en uno se empezó de nuevo, manda la partida nueva. */
   merge(a, b, mem, uid) {
     if (!b) return a; const first = mem.uid !== uid, m = first || a.run === b.run ? this.union(a, b) : { ...(a.run > b.run ? a : b), best: this.union(a, b).best };
     for (const k of ['vol', 'aid']) m[k] = !first && a[k] !== mem[k] ? a[k] : b[k];
+    const B = b.best.split(','), M = m.best.split(','), own = a.best.split(',')[7]; if (B.length > 7) M[7] = !first && mem.skin >= 0 && +own !== mem.skin ? own : B[7]; else M[7] = own; m.best = M.join();   // el color elegido es un ajuste: manda el último cambio
     return m;
   },
   /** Pasa a este equipo la partida ya unida. Solo en la portada: en plena partida cambiaría la isla bajo los pies. */
   apply(o) {
     const put = (k, v) => { try { v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
-    put('marea-run', o.run || ''); put('marea-bells', o.bells); put('marea-relics', o.relics); put('marea-story', o.story || '-'); put('marea-song', o.song ? '1' : ''); put('marea-libre-best', o.best); put('marea-vol', o.vol);
-    duet.best = o.best.split(',').map(Number); snd.vol = clamp(+o.vol || 0, 0, 1); $('vol').value = snd.vol; snd.setMuted(snd.muted); if (/^[0-4]$/.test(o.aid)) aid.set(+o.aid);
+    put('marea-run', o.run || ''); put('marea-bells', o.bells); put('marea-relics', o.relics); put('marea-story', o.story || '-'); put('marea-song', o.song ? '1' : ''); put('marea-libre-best', o.best.split(',').slice(0, 5).join()); put('marea-vol', o.vol);
+    const N = o.best.split(',').map(Number); duet.best = N.slice(0, 5); lumen.unpack(N.slice(5)); snd.vol = clamp(+o.vol || 0, 0, 1); $('vol').value = snd.vol; snd.setMuted(snd.muted); if (/^[0-4]$/.test(o.aid)) aid.set(+o.aid);
     sky.links = []; loadBells(); hunt.load(); story.read(); drawSky(); song.draw(); story.refresh(); story.cover();
   },
   async sync() {
@@ -10263,7 +10268,7 @@ const cloud = {
       if (mem.uid && mem.uid !== uid) { // la partida de aquí es de otra cuenta: se aparta para cuando vuelva
         if (!home) return void (this.pending = true);
         try { localStorage.setItem('marea-de-' + mem.uid, JSON.stringify(cur)); } catch { /* sin almacenamiento */ }
-        mine = { ...cur, run: 0, story: '', bells: '', relics: '', song: false, best: '0,0,0,0,0' };
+        mine = { ...cur, run: 0, story: '', bells: '', relics: '', song: false, best: '0,0,0,0,0,0,0,0' };
       }
       const back = localStorage.getItem('marea-de-' + uid), there = await this.lib.read(); if (this.user?.uid !== uid) return; const mid = !home && there && mem.uid === uid && there.run > cur.run;
       let m = this.merge(mine, there, mem, uid); if (back) try { m = this.union(m, JSON.parse(back)); } catch { /* copia dañada */ }
@@ -10273,13 +10278,13 @@ const cloud = {
       if (back) localStorage.removeItem('marea-de-' + uid);
       const differs = this.key(m) !== now; if (differs && mode === 'intro' && this.key(this.snap()) === now) this.apply(m); else if (differs) { this.pending = true; this.saved = now; }
       if (!differs || mode === 'intro') this.pending = this.key(this.snap()) !== this.key(m); this.saved = this.key(this.snap());
-      this.mem = { uid, name: this.user.displayName || '', vol: m.vol, aid: m.aid }; this.note = ''; this.rest = 0;
+      this.mem = { uid, name: this.user.displayName || '', vol: m.vol, aid: m.aid, skin: +m.best.split(',')[7] || 0 }; this.note = ''; this.rest = 0;
     } catch (e) { this.note = navigator.onLine === false || /network|unavailable|Failed to fetch/i.test(e.code + e.message) ? (EN?"You're offline. Your game is still on this device and will be saved to the cloud when you're back.":'Sin conexión. Tu partida sigue en este equipo y se guardará en la nube al volver.') : (EN?"Couldn't save to the cloud. Your game is still on this device; it will try again.":'No se pudo guardar en la nube. Tu partida sigue en este equipo; se volverá a intentar.'); this.rest = Date.now() + 60000; }
     finally { this.busy = false; this.draw(); }
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=289').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=290').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10524,7 +10529,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":289,"nuevo":["Faroles, un modo nuevo en el menú principal: tienes un minuto para reventar con tus canicas los faroles que suben del mar. Encadena aciertos para multiplicar los puntos. Cada día salen en otro orden.","Cinco colores de canicas que ganas reventando faroles y que llevas también en la isla.","Al terminar puedes retar a alguien con tu puntuación."],"en":{"nuevo":["Lanterns, a new mode in the main menu: you have one minute to pop the lanterns rising from the sea with your marbles. Chain hits to multiply your points. They come in a different order every day.","Five marble colors that you earn by popping lanterns, and that you also use on the island.","When you finish, you can challenge someone with your score."]}}], mine: +'289', ingame: false,
+  list: [{"v":290,"mejorado":["Si entras con Google, tu récord de Faroles y las canicas que has ganado se guardan en tu cuenta y te siguen a todos tus equipos."],"en":{"mejorado":["If you sign in with Google, your Lanterns record and the marbles you have earned are saved to your account and follow you to all your devices."]}}], mine: +'290', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10548,7 +10553,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'289', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'290', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
