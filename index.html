@@ -341,7 +341,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.83<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.84<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -527,7 +527,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.83</p><!--Versión 283<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.84</p><!--Versión 284<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -4921,7 +4921,7 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const MOBILE = matchMedia('(pointer:coarse)').matches || (Math.min(innerWidth, innerHeight) < 500 && !matchMedia('(pointer:fine)').matches);   // una ventana pequeña en el PC no es un celular
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-/** Lo que el usuario escribió de su equipo (gpu, cpu, mem, model) cuando el navegador lo oculta. */
+/** Lo que el usuario escribió de su equipo cuando el navegador lo oculta: hoy solo gpu; cpu, mem y model son de antes de la 2.84 y siguen valiendo. */
 const MINE = (() => { try { return JSON.parse(localStorage.getItem('marea-hw')) || {}; } catch { return {}; } })();
 /** Nombre de la tarjeta gráfica, si el navegador lo dice. Brave contesta solo «Brave» y los iPhone y iPad solo «Apple GPU»: entonces vale lo que haya escrito el usuario. */
 const GPU_SEEN = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), s = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return /^(brave|webkit webgl|mozilla|apple gpu)?$/i.test(String(s || '').trim()) ? '' : String(s); } catch { return ''; } })();
@@ -4937,7 +4937,7 @@ const APPLE = MOBILE && /iPhone|iPad|Macintosh/.test(navigator.userAgent), FRESH
   return /^(1640x2360|1668x2388|1668x2420|2064x2752|1488x2266|1170x2532|1284x2778|1179x2556|1290x2796|1206x2622|1320x2868|1260x2736)$/.test(s) || s === '2048x2732' && v >= 18;
 })();
 /* TOP es el celular potente (referencia: vivo X200 Pro, Dimensity 9400): sigue por el camino ahorrador de LOW, con más detalle y perfiles propios. ?q=top lo fuerza. */
-const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test(String(MINE.cpu || '')))
+const TOP = params.get('q') ? params.get('q') === 'top' : MOBILE && (/Immortalis|Adreno\D{0,8}(7[3-9]\d|8[3-9]\d)|Xclipse 9[4-9]\d/i.test(GPU) || (!GPU_SEEN && /Dimensity 9[2-9]\d\d|Snapdragon 8 (Gen ?[2-9]|Elite)/i.test([MINE.gpu, MINE.cpu].join(' ')))
   || (!GPU_SEEN && APPLE && /\bM[1-9]\b|\bA1[5-9]\b|iPhone ?1[4-9]/i.test([MINE.gpu, MINE.cpu, MINE.model].join(' '))) || FRESH);   // con la pantalla en modo zoom no cuadra la medida: entonces vale lo que escriba el usuario
 const LOW = params.get('q') ? /^(low|top)$/.test(params.get('q')) : MOBILE || WEAK, LITE = LOW && !MOBILE && !TOP;
 const LEAN = LOW && !TOP, TIER = TOP ? 'top' : LOW;   // LEAN: piezas con menos detalle · TIER: a qué versión pertenece la prueba de rendimiento guardada
@@ -9944,11 +9944,11 @@ const bench = {
     const r = devicePixelRatio || 1, w = screen.width * r, z = MOBILE ? 1 : [1, 1.1, .9, 1.25, .8, .75, 1.5, .67, 1.75, .5, 2, 2.5, 3].find(z => [1280, 1366, 1440, 1600, 1680, 1920, 2560, 2880, 3440, 3840, 5120].some(m => Math.abs(w / z - m) < m * .002)) || 1;
     return `${Math.round(w / z)} × ${Math.round(screen.height * r / z)}`;
   },
-  /** Lo que el navegador cuenta del equipo, [nombre, valor, dato que escribe el usuario si el navegador lo oculta]; algunos, como Brave, cambian hilos y memoria por privacidad. */
+  /** Lo que el navegador cuenta del equipo, para el informe: [nombre, valor, dato que escribe el usuario si el navegador lo oculta, hoy solo la gráfica]; algunos, como Brave, cambian hilos y memoria por privacidad. */
   hw() {
     const n = navigator, u = n.userAgent, b = n.brave ? 'Brave' : /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Otro', v = (u.match(/(?:Edg|OPR|SamsungBrowser|Firefox|Chrome|Version)\/(\d+)/) || [])[1];
     const os = /Android/.test(u) ? 'Android' : /iPad/.test(u) || /Mac/.test(u) && MOBILE ? 'iPadOS' : /iPhone/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : /Linux/.test(u) ? 'Linux' : 'Otro', m = this.more.model, hid = !GPU_SEEN, my = k => String(MINE[k] || '');
-    return [['Sistema', os + (os === 'Android' && parseInt(this.more.platformVersion) ? ` ${parseInt(this.more.platformVersion)}` : '')], MOBILE && (m || hid) ? ['Modelo', m || my('model'), !m && 'model'] : ['', ''], hid ? ['Gráfica', my('gpu'), 'gpu'] : ['Gráfica', this.gpu()], hid ? ['Procesador', my('cpu'), 'cpu'] : ['Procesador', n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], hid ? ['Memoria', my('mem'), 'mem'] : ['Memoria', n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
+    return [['Sistema', os + (os === 'Android' && parseInt(this.more.platformVersion) ? ` ${parseInt(this.more.platformVersion)}` : '')], ['Modelo', MOBILE && m || ''], hid ? ['Gráfica', my('gpu'), 'gpu'] : ['Gráfica', this.gpu()], ['Procesador', !hid && n.hardwareConcurrency ? `${n.hardwareConcurrency} hilos` : ''], ['Memoria', !hid && n.deviceMemory ? `${n.deviceMemory} GB${n.deviceMemory >= 8 ? ' o más' : ''}` : ''],
       ['Pantalla', `${this.size()}${this.last?.hz ? ` a ${this.last.hz} Hz` : ''}`], ['Navegador', `${b}${v ? ` ${v}` : ''}`]].filter(x => x[1] || x[2]);
   },
   /** La mejor calidad que se mantiene fluida; si ninguna llega, la más bonita entre las que van igual de rápido que la mejor. */
@@ -9990,11 +9990,14 @@ const bench = {
     $('benchl').replaceChildren(...Object.keys(N).map((g, i) => { const r = R?.find(x => x.g === g), li = document.createElement('li'), n = document.createElement('b'), f = document.createElement('span'), l = document.createElement('small'); n.textContent = N[g]; f.textContent = r ? `${r.fps} FPS` : this.on && i === this.i ? 'Midiendo' : '–'; l.textContent = r ? `baja a ${r.low}` : ''; li.classList.toggle('now', this.on && i === this.i); li.classList.toggle('best', done && !this.cap && g === b); li.style.setProperty('--k', r ? 1 : 0); li.append(n, l, f); return li; }));
     this.rows(); $('benchgo').hidden = this.on; $('benchgo').textContent = done ? (gfx.name === b || this.cap ? `Seguir con ${N[this.cap ? gfx.name : b]}` : `Usar ${N[b]}`) : 'Empezar la prueba'; $('benchc').hidden = $('benchr').hidden = !done; $('benchc').textContent = 'Copiar informe'; $('benchx').textContent = this.on ? 'Cancelar' : 'Cerrar';
   },
-  /** Datos del equipo; los que el navegador oculta son casillas para escribirlos. */
+  /** En la ventana, solo la gráfica (lo pidió el usuario); si el navegador la oculta, es una casilla para escribirla. */
   rows() {
-    const H = this.hw(), eg = { gpu: MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti', cpu: MOBILE ? 'Ej.: Dimensity 6100+' : 'Ej.: i5-13500', mem: 'Ej.: 16 GB', model: 'Ej.: realme 12 5G' }; if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) Object.assign(eg, { gpu: 'Ej.: Apple M1', cpu: 'Ej.: Apple M1', mem: 'Ej.: 8 GB', model: 'Ej.: iPad Air M1' }); aid.list($('benchhw'), H);
-    H.forEach(([a, b, k], i) => { if (!k) return; const e = document.createElement('input'), dd = $('benchhw').children[i].lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = eg[k]; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a); e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } $('benchn').textContent = 'Guardado. Recarga la página para que el juego lo tenga en cuenta.'; }; dd.className = ''; dd.replaceChildren(e); });
-    $('benchn').textContent = FRESH ? 'Tu equipo ya se reconoce por su pantalla: no hace falta escribir nada. Si quieres que el informe diga el modelo exacto, puedes ponerlo. No se envía a nadie.' : H.some(x => x[2]) ? `${navigator.brave ? 'Brave oculta' : 'Tu navegador oculta'} parte del equipo por privacidad y ninguna página puede saltárselo. Escríbelo tú si quieres que salga en el informe. No se envía a nadie.` : 'Son datos que da el navegador y pueden no ser exactos. No se envían a nadie: el informe solo se copia si tú lo pides.';
+    const [a, b, k] = this.hw().find(x => x[0] === 'Gráfica'); aid.list($('benchhw'), [[a, b]]);
+    if (k) {
+      const e = document.createElement('input'), dd = $('benchhw').firstChild.lastChild; e.type = 'text'; e.maxLength = 40; e.value = b; e.placeholder = APPLE ? 'Ej.: Apple M1' : MOBILE ? 'Ej.: Mali-G57' : 'Ej.: RTX 4070 Ti'; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('aria-label', a);
+      e.oninput = () => { MINE[k] = e.value.trim(); try { localStorage.setItem('marea-hw', JSON.stringify(MINE)); } catch { /* sin almacenamiento */ } $('benchn').textContent = 'Guardado. Recarga la página para que el juego lo tenga en cuenta.'; }; dd.className = ''; dd.replaceChildren(e);
+    }
+    $('benchn').textContent = FRESH ? 'Tu equipo ya se reconoce por su pantalla: no hace falta escribir nada.' : k ? `${navigator.brave ? 'Brave la oculta' : 'Tu navegador la oculta'} por privacidad. Si la escribes, el juego se ajusta mejor a tu equipo.${MOBILE ? ' Si no la sabes, pon el procesador.' : ''} No se envía a nadie.` : 'La dice tu navegador. No se envía a nadie.';
   },
   init() {
     const d = $('benchd'); try { const s = JSON.parse(localStorage.getItem('marea-bench')); if (s && s.low === TIER && GFX[s.best] && s.R?.length === 5) this.last = s; } catch { /* sin resultado anterior */ }
@@ -10060,7 +10063,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=283').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=284').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10304,7 +10307,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":283,"corregido":["Al tocar «Instalar» parecía que no pasaba nada si el navegador no lo permitía con un toque. Ahora se abre una ventana con los pasos, y avisa mientras se instala y cuando termina."]}], mine: +'283', ingame: false,
+  list: [{"v":284,"mejorado":["En «Optimizar rendimiento», «Tu equipo» ahora solo muestra la gráfica."]}], mine: +'284', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10327,7 +10330,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'283', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'284', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
