@@ -107,7 +107,11 @@ h1{font:400 clamp(64px,min(10.5vw,19vh),200px)/.86 var(--serif);letter-spacing:-
 #rankj{padding-top:12px}#rankj[hidden]{display:none}#rankl:not(:empty)+#rankj{border-top:1px solid var(--line)}#rankj div{display:flex;gap:8px;margin:8px 0}#rankj input{flex:1;min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:#efe6d212;color:var(--bone);font:inherit;font-size:16px}#rankj .btn{flex:none;padding:0 18px}#rankj p{margin:0;font-size:14px;color:var(--dim)}
 #rank .cta{flex:none;margin:0;display:flex;flex-wrap:wrap;gap:8px}#rank .cta .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap}#rank .cta [hidden]{display:none}@media (max-height:480px){#rankm{margin-top:4px}#rankb{margin:6px 0 10px}#rank .cta .btn{min-height:42px}}
 /* Con mando: la mira siempre a la vista y la selección bien marcada */
-body.pad #aim{opacity:.85}body.pad :is(#songb,#bDial,#bBaz,#tools) kbd{display:none}body.pad :is(button,a,input,select):focus{outline:2px solid var(--glow);outline-offset:3px}
+body.pad #aim{opacity:.85}body.pad :is(#songb,#bDial,#bBaz,#tools,#use,#choirx) kbd{display:none!important}
+.gp{text-decoration:none;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;height:22px;min-width:22px;font:700 12px/1 var(--sans);color:var(--bone);text-shadow:none}.gp svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gp.face{width:22px;border:1.500px solid currentColor;border-radius:50%;background:#071920}.gp.face svg{width:16px;height:16px;stroke-width:2.500}.gp.pill{padding:0 5px;border:1.500px solid currentColor;border-radius:6px;background:#071920}.gp.pill svg{width:16px;height:16px}.gp.stick{width:24px;height:24px}.gp.stick svg{stroke-width:1.700}.gp .f{fill:currentColor;stroke:none}.gp.stick circle.f{fill:#071920;stroke:currentColor}.gp text{font:700 9.500px var(--sans);fill:currentColor;stroke:none;text-anchor:middle}
+body:not(.pad) :is(#hud,#choir) .gp{display:none}body.pad #tools .gp{height:18px;min-width:18px;font-size:10px}body.pad #tools .stick{width:18px}body.pad :is(#bDial,#bBaz) .gp{height:18px;color:var(--brass)}body.pad #bDial.on .gp,body.pad #bBaz.on .gp{color:var(--bone)}body.pad :is(#bDial,#bBaz){align-content:center;gap:3px}#songb .gp,#choirx .gp{margin-left:6px;vertical-align:middle}body.pad :is(#joy,#dive,#jump){display:none!important}
+#padbar{position:fixed;inset:auto auto var(--sb) var(--sl);margin:0;padding:9px 13px 9px 9px;border:0;border-radius:4px;background:#07192099;color:var(--bone);display:none;flex-direction:column;align-items:flex-start;gap:7px;font-size:14px;line-height:1.1;text-shadow:0 1px 6px #041016,0 0 2px #041016;pointer-events:none;overflow:visible}#padbar:popover-open{display:flex}#padbar span{display:flex;align-items:center;gap:9px;white-space:nowrap}#padbar .gp:first-child{margin-right:0}#padbar .pill{min-width:26px}#padbar small{font-size:12px;opacity:.7;margin-left:-3px}#padbar small::before{content:"("}#padbar small::after{content:")"}
+#padbar.menu{inset:auto var(--sr) var(--sb) auto;flex-direction:row;gap:18px;padding:8px 14px;border-radius:4px;background:#071920e8}@media (max-width:700px){#padbar.menu{display:none!important}}@media (max-height:480px){#padbar{gap:4px;font-size:12.500px}#padbar .gp{transform:scale(.86)}#padbar.long span:nth-child(-n+2){display:none}}@media (max-width:700px) and (min-height:481px){#padbar:not(.menu){bottom:calc(var(--sb) + 38px)}}body.pad :is(button,a,input,select):focus{outline:2px solid var(--glow);outline-offset:3px}
 /* Optimizar rendimiento */
 #benchd #benchm{flex:none;margin-top:10px;line-height:1.4;min-height:2.8em}#benchl{list-style:none;margin:0;padding:0;display:grid;gap:2px}#benchl li{position:relative;display:flex;align-items:baseline;gap:12px;padding:9px 0 11px;transition:color .2s}#benchl li::before,#benchl li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}#benchl li::after{background:var(--glow);transform:scaleX(var(--k,0));transform-origin:0}
 #benchl b{flex:1;font:400 18px/1.25 var(--serif)}#benchl span{min-width:76px;text-align:right;font-variant-numeric:tabular-nums}#benchl small{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}#benchl li.now :is(b,span){color:var(--glow)}#benchl li.best :is(b,span){color:var(--brass)}#benchl li.best::after{background:var(--brass)}
@@ -367,7 +371,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bLamp">Faroles</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.91<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span class="es" lang="en">English</span><span class="en" lang="es">Español</span></button><button id="bInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>Instalar<span>juego</span></button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.92<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -512,6 +516,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   </div>
 </div>
 
+<div id="padbar" popover="manual" aria-hidden="true"></div>
 <div id="hud" class="off">
   <button id="devtag" title="Desarrollador (F2)" hidden>Partida de prueba</button>
   <div id="dark" aria-hidden="true"></div>
@@ -578,7 +583,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.91</p><!--Versión 291<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.92</p><!--Versión 292<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7063,6 +7068,7 @@ const snd = {
       if (m === 'glass') { const f = r(); this.tone('sine', 2150 * f, t, .001, .10 * g, .32, p); this.tone('sine', 3700 * f, t, .001, .05 * g, .16, p); this.tone('sine', 5300 * f, t, .001, .02 * g, .08, p); }
       else if (m === 'metal') { const f = r(); for (const [q, w, d] of [[523, .13, 1.1], [1289, .10, .8], [2310, .06, .5], [3570, .035, .3]]) this.tone('sine', q * f, t, .001, w * g, d, p); this.burst(4200, 1, .22 * g, .03, p); }
       else if (m === 'stone') { const f = r(); this.tone('sine', 880 * f, t, .001, .16 * g, .045, p); this.tone('triangle', 230 * f, t, .001, .30 * g, .06, p); this.burst(2400 * f, 1.6, .75 * g, .035, p); }
+      else if (m === 'bone') { const f = r(); this.tone('triangle', 540 * f, t, .001, .30 * g, .11, p); this.tone('sine', 1310 * f, t, .001, .12 * g, .07, p); this.tone('sine', 205 * f, t, .002, .30 * g, .20, p); this.burst(1500 * f, 2, .35 * g, .03, p); }
       else if (m === 'sand' || m === 'cloth') { this.burst(320, .5, .9 * g, .13, p, 'lowpass'); this.burst(2600, .5, .10 * g, .10, p); }
       else { const f = r(); this.tone('triangle', 155 * f, t, .002, .5 * g, .13, p); this.tone('sine', 410 * f, t, .001, .16 * g, .07, p); this.burst(620, 1.4, .45 * g, .06, p); }
     }
@@ -7160,7 +7166,7 @@ const seaY = (x, z) => U.uTide.value + waveY(x, z, U.uTime.value);
 const _r = V3(), _v = V3(), _n = V3(), _t = V3(), _i = V3(), _dq = new THREE.Quaternion();
 const _zero = V3(), _sv = V3(), _sp = V3();
 /** Velocidad de la superficie de o en el punto p (los anillos giran). */
-const surface = (o, p) => o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.hub || o.p)).clampLength(0, 12) : _zero;
+const surface = (o, p) => o.flow ? o.flow(p, _sv) : o.spin ? _sv.crossVectors(o.spin, _sp.subVectors(p, o.hub || o.p)).clampLength(0, 12) : _zero;
 class Body {
   /** pts: puntos [x, y, z, radio] que flotan; con los de skin forman la piel que choca. shape: forma que ven los demás. */
   constructor(mesh, x, z, mass, radius, inertia, density, shape, pts, glass, skin = []) {
@@ -7246,6 +7252,7 @@ function nudge(o, p, J) { const b = bells[o.bell]; b.vel = clamp(b.vel + _t.subV
 function struck(o, power, dir) {
   if (o.bell !== undefined) { const b = bells[o.bell]; if (b.ring < 1.8 && U.uTide.value < b.mouth + .3) ringBell(b, clamp(power, .35, 1), dir); }
   else if (o.toll) isle.toll(power);
+  else if (o.kujira) ghost.touch(power);
   else if (o.astro && astro.spin < .8) { astro.spin = 1.6; pulse(astro.group.position, .8); snd.chime(); }
 }
 const _ra = V3(), _rb = V3(), _vb = V3(), _j = V3();
@@ -7339,7 +7346,7 @@ function throwStone(target, bell = null, speed = 0) {
 }
 /* ── Canicas: bolas de vidrio que rebotan, ruedan, flotan y chocan entre ellas ── */
 const BEAD = { r: .08, m: .5 };
-const GRIP = { stone: [.60, .35, .035], wood: [.46, .45, .05], metal: [.56, .25, .025], glass: [.60, .20, .02], sand: [.16, .70, .33], cloth: [.04, .80, .60] };   // cada material: rebote, roce y freno al rodar
+const GRIP = { stone: [.60, .35, .035], wood: [.46, .45, .05], metal: [.56, .25, .025], glass: [.60, .20, .02], sand: [.16, .70, .33], cloth: [.04, .80, .60], bone: [.50, .40, .05] };   // cada material: rebote, roce y freno al rodar
 const _bn = V3(), _bt = V3(), _bs = V3(), _bb = V3(), _ba = V3(), _bq2 = new THREE.Quaternion();
 /** La barca por dentro está hueca: las canicas caen a bordo y se quedan en el fondo. */
 const tub = { mat: 'wood', shape: { R: 3, d: (x, y, z) => Math.max(home.solid.shape.d(x, y, z), -home.solid.shape.cave(x, y, z)) }, get p() { return home.solid.p; }, get q() { return home.solid.q; } };
@@ -7623,11 +7630,11 @@ const _e = new THREE.Euler(0, 0, 0, 'YXZ'), _look = new THREE.Object3D();
 const _s = { y: 0, body: null };
 /** Lo más alto que hay bajo los pies (rocas, bloques, cajas o barriles), si se puede pisar. */
 function support(p) {
-  _s.y = -Infinity; _s.body = null; const near = wallsNear(p.x, p.z);
+  _s.y = -Infinity; _s.body = _s.on = null; const near = wallsNear(p.x, p.z);
   for (const L of [near, bodies]) for (const o of L) {
     if (o.base || o.thin || o.glass || o.held || o.spin || Math.hypot(p.x - o.p.x, p.z - o.p.z) > o.shape.R + .2) continue;
-    if (o.foot) { const y = o.foot(p.x, p.z, p.y + .7); if (y > _s.y && y > p.y - .6) { _s.y = y; _s.body = null; } continue; }
-    let y = p.y + .7; for (let i = 0; i < 40 && y > p.y - .6; i++) { const d = distTo(o, p.x, y, p.z) - .2; if (d < .006) { if (i && y - .2 > _s.y && !(o.firm && y - .2 > p.y + .15) && probe(o, p.x, y, p.z, .22, _n) > 0 && _n.y > .62) { _s.y = y - .2; _s.body = L === bodies ? o : null; } break; } y -= Math.max(d * (o.shape.soft || 1), .006); }
+    if (o.foot) { const y = o.foot(p.x, p.z, p.y + .7); if (y > _s.y && y > p.y - .6) { _s.y = y; _s.body = null; _s.on = o; } continue; }
+    let y = p.y + .7; for (let i = 0; i < 40 && y > p.y - .6; i++) { const d = distTo(o, p.x, y, p.z) - .2; if (d < .006) { if (i && y - .2 > _s.y && !(o.firm && y - .2 > p.y + .15) && probe(o, p.x, y, p.z, .22, _n) > 0 && _n.y > .62) { _s.y = y - .2; _s.body = L === bodies ? o : null; _s.on = o; } break; } y -= Math.max(d * (o.shape.soft || 1), .006); }
   }
   return _s;
 }
@@ -7716,7 +7723,7 @@ function updatePlayer(dt) {
   }
   const on = support(p), floor = Math.max(g, on.y, U.uTide.value - 1.25 + (swim ? Math.sin(U.uTime.value * 1.6) * .05 + heave(p) : 0));
   if (p.y < g - 1.42) p.y = g - 1.42; // al trepar desde el agua, los ojos nunca quedan bajo el suelo
-  player.stand = on.y > g + .02; player.air = player.ground ? 0 : player.air + dt; player.want = up ? .13 : player.want - dt;
+  player.stand = on.y > g + .02; player.rides = player.stand && p.y < on.y + .15 ? on.on : null; player.air = player.ground ? 0 : player.air + dt; player.want = up ? .13 : player.want - dt;
   player.edgeT -= dt; const e = player.edge;
   if (swim && !player.climb && player.edgeT > 0 && e.top > U.uTide.value + .15) {
     hint('climb', MOBILE ? (EN?"Hold the jump button to climb.":'Mantén el botón de saltar para trepar.') : (EN?"Hold Space to climb.":'Mantén Espacio para trepar.'), 5000);
@@ -8535,11 +8542,12 @@ const nights = {
 /* ══════════════════════════════════════════════════════════════════════
    8b6. Bake-kujira: la ballena de hueso que ronda la costa en las tormentas
    ══════════════════════════════════════════════════════════════════════
-   Como en la leyenda: viene con la lluvia, trae pájaros y peces extraños, nada la toca y se va con la marea.
-   Páginas del diario (story.has): B verla · C atravesarla con una cuenta · D acercarse · E tocar una campana ante ella. */
+   Como en la leyenda: viene con la lluvia, trae pájaros y peces extraños y se va con la marea.
+   Desde la 2.92 tiene cuerpo (lo pidió el usuario): se choca con ella, se puede ir encima y las cuentas rebotan en cada hueso.
+   Páginas del diario (story.has): B verla · C darle con una cuenta · D acercarse · E tocar una campana ante ella. */
 const BONES = [
   ['B', (EN?"The whale of bones":'La ballena de hueso'), (EN?"On the coasts of Japan they call her bake-kujira, the ghost whale: only bones, no flesh and no eyes. She comes with the rain and brings birds and fish that no one knows.":'En las costas de Japón la llaman bake-kujira, la ballena fantasma: solo huesos, sin carne ni ojos. Llega con la lluvia y trae pájaros y peces que nadie conoce.'), (EN?"She circles the islet of bones when it rains. You get there by boat.":'Ronda el islote de los huesos cuando llueve. Se llega en la barca.')],
-  ['C', (EN?"The harpoon":'El arpón'), (EN?"A fisherman threw his harpoon at her and hit nothing: it passed between her bones as if they were fog. Your bead doesn't touch her either.":'Un pescador le lanzó su arpón y no tocó nada: pasó entre los huesos como si fueran niebla. Tu cuenta tampoco la toca.'), (EN?"They say nothing can touch her. Throw a bead at her.":'Dicen que nada puede tocarla. Lánzale una cuenta.')],
+  ['C', (EN?"The harpoon":'El arpón'), (EN?"A fisherman threw his harpoon at her. It struck bone, rang hollow and fell into the water: she never even turned. Your bead bounces off too.":'Un pescador le lanzó su arpón. Dio en el hueso, sonó a hueco y cayó al agua: ella ni se volvió. Tu cuenta también rebota.'), (EN?"They say a harpoon did nothing to her. Throw a bead at her.":'Dicen que un arpón no le hizo nada. Lánzale una cuenta.')],
   ['D', (EN?"What the keeper followed":'Lo que siguió el farero'), (EN?"Up close you can hear her sing. It's the whale's song, but broken. The keeper heard it that night, thought it was her, and went out to look for her with the storm upon him.":'De cerca se la oye cantar. Es la canción de la ballena, pero rota. El farero la oyó aquella noche, creyó que era ella y salió a buscarla con la tormenta encima.'), (EN?"Something is sounding among the bones. You need to get closer.":'Algo suena entre los huesos. Hay que acercarse más.')],
   ['E', (EN?"The way back":'El camino de vuelta'), (EN?"When she heard the bell, she stopped. She means no harm: she got lost, and she's looking for the way home. The bells ring for her too.":'Al oír la campana se detuvo. No viene a hacer daño: se perdió, y busca el camino a casa. Las campanas también suenan para ella.'), (EN?"She lost her way at sea. On the islet there is something that guides the lost.":'Perdió su camino en el mar. En el islote hay algo que guía a quien se pierde.')],
 ];
@@ -8547,7 +8555,7 @@ const ghost = {
   obj: new THREE.Group(), u: { uShow: { value: 0 }, uCalm: { value: 0 }, uSing: { value: 0 }, uC: { value: new THREE.Vector4() } }, up: 0, on: false, wait: 5, d: 0, path: null, look: 0, hush: 0, song: 6, dir: V3(0, 0, 1), warm: false,
   get known() { return BONES.filter(b => story.has.includes(b[0])).length; },
   build() {
-    const m = new THREE.Mesh(kujiraBones(), shader(`attribute vec4 aB;uniform float uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){vec3 p=position;float M=aB.x,s=clamp((6.-p.z)/17.,0.,1.),ph=uTime*.95+p.z*.2;
+    const bones = kujiraBones(), m = new THREE.Mesh(bones, shader(`attribute vec4 aB;uniform float uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){vec3 p=position;float M=aB.x,s=clamp((6.-p.z)/17.,0.,1.),ph=uTime*.95+p.z*.2;
         if(aB.w>.5){float a=.03+.03*sin(uTime*.42)+uSing*(.13+.03*sin(uTime*2.1)),c=cos(a),n=sin(a);vec2 q=p.yz-vec2(.5,5.35);p.yz=vec2(.5,5.35)+vec2(q.x*c-q.y*n,q.x*n+q.y*c);}
         if(M>3.5){p.xz+=vec2(sin(uTime*1.1+p.z*2.+p.y*1.7),sin(uTime*.9+p.x*3.+p.y*2.1))*.32*aB.z*aB.z+uWind.xy*.18*aB.z;}
         else if(M>2.5)p.y+=sin(uTime*.95-2.6-abs(p.x)*.5)*.34*aB.z+sin(uTime*2.3+p.x*2.+p.z*1.4)*.07*aB.z;
@@ -8555,7 +8563,7 @@ const ghost = {
         else if(M>.5&&aB.z<.5)p+=vec3(sin(uTime*.7+p.z*3.),sin(uTime*.9+p.z*5.),cos(uTime*.5+p.z*2.))*vec3(.26,.2,.4);
         p.y+=sin(ph)*(.06+s*s*1.5)+sin(uTime*.95+.6)*aB.y*1.5;p.x+=sin(ph*.5)*s*s*.7;p.z-=cos(uTime*.95)*aB.y*.6;
         vO=position;vL=normal;vB=vec3(M,aB.z,aB.w);vF=.72+.28*sin(uTime*1.7+position.z*2.)*sin(uTime*2.9+position.z);vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN2=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}`,
-      `uniform float uShow,uCalm,uFlash,uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){float l=distance(vW,cameraPosition),a=uShow*smoothstep(3.,9.,l),M=vB.x,far=1.+.55*smoothstep(25.,65.,l);if(a<.99&&a<=hash1(floor(gl_FragCoord.xy)+fract(uTime)*17.))discard;
+      `uniform float uShow,uCalm,uFlash,uSing;varying vec3 vW,vN2,vO,vL;varying vec3 vB;varying float vF;void main(){float l=distance(vW,cameraPosition),a=uShow,M=vB.x,far=1.+.55*smoothstep(25.,65.,l);if(a<.99&&a<=hash1(floor(gl_FragCoord.xy)+fract(uTime)*17.))discard;
         vec3 g=mix(vec3(.22,.72,.68),vec3(1.,.62,.26),uCalm),V=(cameraPosition-vW)/l,N=normalize(vN2);if(dot(N,V)<0.)N=-N;vec3 sky=uMoonCol*(.13+.10*N.y)+vec3(.62,.78,1.)*uFlash*(.35+max(dot(N,V),0.));
         if(M>.5&&M<1.5){float e=max(dot(N,V),0.);gl_FragColor=vec4(mix(g,vec3(1.),e*e*.35)*(1.1+2.2*e*e)*vF*(1.+uSing*.6),1.);return;}
         if(M>1.5){ // lo que cuelga: barbas, velo y algas, recortado en hebras
@@ -8574,6 +8582,7 @@ const ghost = {
         c+=g*col*in_*(1.35+uSing*.9)*(.4+.6*vB.y);c+=g*(r*.30*(.4+.6*vB.y)+.022)*(.75+.25*sin(uTime*1.3+vO.z*.8));
         gl_FragColor=vec4(c*far,1.);}`, { ...this.u, uFlash: U.uFlash }, { side: THREE.DoubleSide }));
     m.frustumCulled = false; this.obj.add(m); this.obj.scale.setScalar(1.25); this.obj.visible = false; scene.add(this.obj);
+    this.R = bones.shape.R; bones.shape.R = 0; this.solid = { shape: bones.shape, p: V3(0, -999, 0), q: new THREE.Quaternion(), mat: 'bone', kujira: true, hull: null, flow: (p, out) => out.copy(this.vel) }; this.solid.hull = { shape: bones.shape.plan, p: this.solid.p, q: this.solid.q }; walls.push(this.solid);
     // Su cortejo: pájaros pálidos en lo alto y peces que saltan a los lados. Todo se mueve en la gráfica
     const Q2 = [], A = [], tri = (k, ...v) => { for (const q of v) { Q2.push(...q); A.push(...k); } }, nb = LEAN ? 9 : 14, nf = LEAN ? 12 : 20;
     for (let i = 0; i < nb; i++) { const k = [0, i / nb, Math.random()]; for (const s of [-1, 1]) { tri(k, [0, 0, .34], [s * .62, 0, .12], [0, 0, -.2]); tri(k, [s * .62, 0, .12], [s * 1.35, 0, -.34], [s * .5, 0, -.12]); } tri(k, [0, 0, -.1], [.12, 0, -.62], [-.12, 0, -.62]); }
@@ -8602,27 +8611,40 @@ const ghost = {
     L.sort((a, b) => b.v - a.v); L.length = 24; for (const r of L) for (const k of [-12, 0, 12]) { _t.set(r.x + r.dx * k, U.uTide.value + 1.6, r.z + r.dz * k).sub(c); const D = _t.length(); if (rayWalls(_t.divideScalar(D), D) < D - 3) { r.v -= 14; r.hid++; } }
     return L.sort((a, b) => b.v - a.v)[0];
   },
-  reset() { this.still = false; this.rush = 1; this.on = false; this.up = 0; this.wait = 5; this.hush = 0; this.u.uCalm.value = 0; },
+  /** Cuerpo sólido mientras se la ve; lleva consigo a quien va encima y aparta la barca. */
+  body(on, dt = 0) {
+    const w = this.solid, o = this.obj, was = w.shape.R > 0; if (!on) { if (was) { w.shape.R = 0; w.p.y = -999; rewall(w, w.p.x, w.p.z); this.vel.set(0, 0, 0); player.rides = null; } return; }
+    w.shape.R = this.R; w.shape.sing = this.u.uSing.value; const p = player.p; if (was && dt) { this.vel.subVectors(o.position, w.p).divideScalar(dt).clampLength(0, 4); if (player.rides === w && mode === 'walk' && !player.sit) { _t.subVectors(p, w.p).applyQuaternion(_dq.copy(w.q).conjugate()).applyQuaternion(o.quaternion).add(o.position); p.x = _t.x; p.z = _t.z; } }
+    w.p.copy(o.position); w.q.copy(o.quaternion); rewall(w, w.p.x, w.p.z);
+    if (mode === 'walk' && !player.sit && !player.climb && p.distanceToSquared(w.p) < (this.R + 2) ** 2) for (const h of [1.68, 1.2, .6]) { // por debajo (la mandíbula, el pecho): aparta de lado y, buceando, también hacia abajo
+      const k = probe(w, p.x, p.y + h, p.z, player.dive && h > 1.5 ? .42 : .32, _hv); if (k <= 0) continue; if (player.dive) { p.addScaledVector(_hv, Math.min(k, .15)); const vn = player.v.dot(_hv); if (vn < 0) player.v.addScaledVector(_hv, -vn); continue; } if (_hv.y > -.7) continue; const s = Math.sin(o.rotation.y), c = Math.cos(o.rotation.y), side = (p.x - w.p.x) * c - (p.z - w.p.z) * s < 0 ? -1 : 1; p.x += c * side * Math.min(k, .06); p.z -= s * side * Math.min(k, .06);
+    }
+    const r = home.rest; if (r && Math.hypot(r.x - w.p.x, r.z - w.p.z) < this.R + 3) { const v = boat._n2 ||= V3(); const pen = boat.hits(r.x, r.z, boat.yaw, v); if (pen > .002) { if (pen < .3) boat.step(v.x, v.z, 0); else { const l = Math.min(1, dt * 3 / pen); r.x += v.x * l; r.z += v.z * l; } boat.v *= Math.exp(-dt * 4); } }
+  },
+  vel: V3(), hurt: 0,
+  /** Algo le da: suena a hueco, entreabre la boca y se le aviva la luz. */
+  touch(k = 1) { if (this.hurt > 0) return; this.hurt = .3; snd.bones(this.obj.position, true); this.mouth = Math.max(this.mouth || 0, .5 + k); if (mode === 'walk' && story.has.includes('B')) this.learn('C', (EN?"The bead bounces off the bone. It sounds hollow.":'La cuenta rebota en el hueso. Suena a hueco.')); },
+  reset() { this.body(false); this.still = false; this.rush = 1; this.on = false; this.up = 0; this.wait = 5; this.hush = 0; this.u.uCalm.value = 0; },
   tell(...L) { if (mode === 'walk' && !story.busy) story.tell(...L); },
   learn(k, text) { if (!story.give(k)) return; const n = this.known; snd.chime(); story.tell([text, 6500], [n === 4 ? (EN?"You know her whole story now. Now her bones hold the light.":'Ya conoces toda su historia. Ahora sus huesos guardan la luz.') : (EN?`New page in the diary: ${BONES.find(b => b[0] === k)[1]}.`:`Nueva página en el diario: ${BONES.find(b => b[0] === k)[1]}.`), 5000]); },
   update(dt) {
-    const s = U.uStorm.value; if (s > .05 && weather.on) this.warmUp();
+    this.hurt -= dt; const s = U.uStorm.value; if (s > .05 && weather.on) this.warmUp();
     const may = s > .8 && weather.on && U.uTide.value > -1.5 && isle.close && mode !== 'intro' && !concert.on && !duet.on;
     if (!this.on) { if (!may) { this.wait = Math.max(this.wait, 2); return; } if ((this.wait -= dt) > 0) return; this.path = this.route(); if (!this.path) { this.wait = 4; return; } this.on = true; this.d = -27; this.song = 2; this.look = 0; if (!story.has.includes('B') && aid.is.goal) this.tell([(EN?"Something white is moving in the rain, around the islet.":'Algo blanco se mueve entre la lluvia, alrededor del islote.'), 5500]); }
     const r = this.path, o = this.obj, p = o.position; this.hush = Math.max(0, this.hush - dt); const go = this.still ? 0 : this.hush > 0 ? .25 : 1.6; this.pace = (this.pace ?? go) + (go - (this.pace ?? go)) * (1 - Math.exp(-dt * 1.2)); this.d += this.pace * dt;
-    const stay = may && this.d < 27; this.up = clamp(this.up + dt * (this.rush || 1) / (stay ? 6 : 5) * (stay ? 1 : -1)); if (!stay && this.up <= 0) { this.on = o.visible = this.court.visible = this.still = false; this.rush = 1; this.wait = 9 + Math.random() * 8; return; }
+    const stay = may && this.d < 27; this.up = clamp(this.up + dt * (this.rush || 1) / (stay ? 6 : 5) * (stay ? 1 : -1)); if (!stay && this.up <= 0) { this.body(false); this.on = o.visible = this.court.visible = this.still = false; this.rush = 1; this.wait = 9 + Math.random() * 8; return; }
     const e = smooth(0, 1, this.up), sway = Math.sin(this.d * .09) * 3, x = r.x + r.dx * this.d + r.dz * sway, z = r.z + r.dz * this.d - r.dx * sway, y = seaY(x, z), yaw = Math.atan2(r.dx, r.dz) + Math.cos(this.d * .09) * .26;
     this.sea = (this.sea ?? y) + (y - (this.sea ?? y)) * (1 - Math.exp(-dt * 1.5)); p.set(x, this.sea + lerp(-6.5, .75 + Math.sin(U.uTime.value * .45) * .45, e), z); o.rotation.set(-.05 - .16 * (1 - e) - .10 * Math.min(1, this.hush) + Math.sin(U.uTime.value * .45 + 1) * .035, yaw, Math.sin(U.uTime.value * .3) * .06, 'YXZ');
     o.visible = this.court.visible = true; this.u.uShow.value = smooth(0, .45, this.up); this.u.uC.value.set(x, this.sea, z, yaw); this.u.uCalm.value += ((this.hush > 0 ? 1 : this.known === 4 ? .75 : 0) - this.u.uCalm.value) * (1 - Math.exp(-dt * .9));
     if (Math.random() < dt * 2.5 * e) { const k = (Math.random() - .5) * 16, w = (Math.random() < .5 ? -1 : 1) * 2.2, a = x + Math.sin(yaw) * k + Math.cos(yaw) * w, b = z + Math.cos(yaw) * k - Math.sin(yaw) * w; splash(a, seaY(a, b), b, LOW ? 4 : 8, 1.6); }
     if ((this.song -= dt) < 0) { this.song = 11 + Math.random() * 6; if (!pause.on) { snd.bones(p); this.mouth = 5; } }
     this.mouth = Math.max(0, (this.mouth || 0) - dt); this.u.uSing.value += ((this.mouth > 0 || this.hush > 6 ? 1 : 0) - this.u.uSing.value) * (1 - Math.exp(-dt * 1.4));   // abre la boca y se enciende al cantar
+    o.updateMatrixWorld(); this.body(this.up > .4, dt);
     if (e < .6 || mode !== 'walk') return;
     // lo que se aprende de ella
     const D = p.distanceTo(camera.position), H = story.has;
-    if (!H.includes('B')) { const v = _t.subVectors(p, camera.position).normalize(), front = v.dot(camera.getWorldDirection(_hv)); this.look = D < 80 && front > .82 && U.uUnder.value < .5 && rayGround(v, D) > D - 4 && rayWalls(v, D) > D - 4 ? this.look + dt : 0; if (this.look > 1.6) this.learn('B', (EN?"It's a whale, but only the bones are left.":'Es una ballena, pero solo quedan los huesos.')); return; }
+    if (!H.includes('B')) { const v = _t.subVectors(p, camera.position).normalize(), front = v.dot(camera.getWorldDirection(_hv)), R = this.solid.shape.R; this.solid.shape.R = 0; this.look = D < 80 && front > .82 && U.uUnder.value < .5 && rayGround(v, D) > D - 4 && rayWalls(v, D) > D - 4 ? this.look + dt : 0; this.solid.shape.R = R; if (this.look > 1.6) this.learn('B', (EN?"It's a whale, but only the bones are left.":'Es una ballena, pero solo quedan los huesos.')); return; }
     if (!H.includes('D') && D < 14) this.learn('D', (EN?"A broken song sounds among the bones. It's like the whale's.":'Entre los huesos suena una canción rota. Se parece a la de la ballena.'));
-    for (const q of stones) if (q.on) { _t.subVectors(q.p, p); const k = _t.x * Math.sin(yaw) + _t.z * Math.cos(yaw), w = _t.x * Math.cos(yaw) - _t.z * Math.sin(yaw); if (Math.abs(k) < 11 && Math.abs(w) < 2.4 && _t.y > -2.5 && _t.y < 3.2) { if (!q.ghost) { q.ghost = true; snd.bones(p, true); this.learn('C', (EN?"The bead goes through her as if she were fog.":'La cuenta la atraviesa como si fuera niebla.')); } } } else q.ghost = false;
     if (this.hush <= 0 && (isle.ring > 2.4 || bells.some(b => b.ring > 2.4))) { this.hush = 12; snd.whale(p); this.learn('E', (EN?"The bell rings, and the bones stop to listen.":'La campana suena y los huesos se detienen a escuchar.')); }
   },
 };
@@ -8632,10 +8654,11 @@ const ghost = {
    Morro en +Z, cola en −Z, sin escalar. aB = [materia, aleteo, luz propia del hueco, mandíbula].
    Materia: 0 hueso · 1 resplandor · 2 barbas · 3 velo de la cola · 4 algas (en 2, 3 y 4 el tercer dato es cuánto cuelga). */
 function kujiraBones() {
-  const P = [], X = [], ix = []; let seed = 7; const rd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
+  const P = [], X = [], ix = [], hard = []; let seed = 7; const rd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
   const val = (v, t, p) => typeof v === 'function' ? v(t, p) : v, hi = !LEAN;
   /** Hueso: L son puntos [x, y, z, grosor, grosor2]; el primero va hacia ref × avance y el segundo, perpendicular. Los extremos se cierran redondeados. */
-  const bone = (L, { n = 6, seg = 2, ref = [0, 1, 0], mat = 0, flap = 0, ao = 1, jaw = 0, cap = .8 } = {}) => {
+  const bone = (L, { n = 6, seg = 2, ref = [0, 1, 0], mat = 0, flap = 0, ao = 1, jaw = 0, cap = .8, firm = mat === 0 } = {}) => {
+    if (firm) for (let i = 1, K = firm.length ? firm.map(j => L[j]) : L; i < K.length; i++) hard.push([K[i - 1], K[i], ref, jaw, cap]);   // el mismo hueso, para los choques (kujiraShape)
     const c = new THREE.CatmullRomCurve3(L.map(p => V3(p[0], p[1], p[2]))), N = Math.max(1, (L.length - 1) * (hi ? seg : Math.ceil(seg / 2))), R = V3(...ref), base = P.length / 3, S = [];
     const at = t => { const f = t * (L.length - 1), k = Math.min(f | 0, L.length - 2), u = f - k, a = L[k], b = L[k + 1]; return [lerp(a[3], b[3], u), lerp(a[4] ?? a[3], b[4] ?? b[3], u)]; };
     const caps = cap ? (hi ? [[1, .3], [.55, .78]] : [[.8, .5]]) : []; for (const [o, k] of caps) S.push([0, -o * cap, k]); for (let i = 0; i <= N; i++) S.push([i / N, 0, 1]); for (const [o, k] of [...caps].reverse()) S.push([1, o * cap, k]);
@@ -8655,14 +8678,14 @@ function kujiraBones() {
   const curve = (K, z) => { let i = 0; while (i < K.length - 2 && z > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], smooth(0, 1, (z - K[i][0]) / (K[i + 1][0] - K[i][0]))); };
   const spine = z => { const t = clamp((5.3 - z) / 16.6); return 1.1 + .4 * Math.sin(t * 2.8) - t * t * 1.1; };
   const weed = (x, y, z, l, w = .09, jaw = 0) => { const m = hi ? 7 : 4, a = rd(0, 3.14), R = []; for (let i = 0; i <= m; i++) { const t = i / m, k = w * (1 - t * .75) * (1 + .5 * Math.sin(t * 19)), c = Math.cos(a + t * 1.6) * k, s = Math.sin(a + t * 1.6) * k; R.push([[x - c, y - t * l, z - s], [x + c, y - t * l, z + s]]); } skin(R, { mat: 4, ao: i => i, jaw }); };
-  const barnacle = (x, y, z, dx, dy, dz, r, jaw = 0) => bone([[x, y, z, r], [x + dx * r * 1.1, y + dy * r * 1.1, z + dz * r * 1.1, r * .5]], { n: hi ? 6 : 4, seg: 1, cap: 0, ref: [.3, .2, .93], ao: t => .7 + .6 * t, jaw });
+  const barnacle = (x, y, z, dx, dy, dz, r, jaw = 0) => bone([[x, y, z, r], [x + dx * r * 1.1, y + dy * r * 1.1, z + dz * r * 1.1, r * .5]], { n: hi ? 6 : 4, seg: 1, cap: 0, ref: [.3, .2, .93], ao: t => .7 + .6 * t, jaw, firm: false });
 
   /* Columna: 7 cervicales finas, dorsales, lumbares grandes y una cola que mengua hasta casi nada */
   const C = hi ? [7, 14, 10, 19] : [4, 12, 7, 12], V = [], rib = [];
   C.forEach((n, k) => { for (let i = 0; i < n; i++) { const t = i / Math.max(1, n - 1); V.push({ k, t, l: [.2, lerp(.42, .58, t), .66, lerp(.62, .15, t ** .8)][k] * [7, 14, 10, 19][k] / n, r: [.42, lerp(.36, .43, t), .46, lerp(.45, .07, t ** .9)][k] }); } });
   const len = V.reduce((s, v) => s + v.l, 0); let z = 5.0; for (const v of V) {
     v.l *= 16.7 / len; const c = z - v.l / 2, y = spine(c), y0 = spine(z), y1 = spine(z - v.l), h = v.l * .44, r = v.r; z -= v.l; v.z = c; v.y = y; const yy = d => lerp(y0, y1, .5 - d / v.l);
-    bone([[0, yy(h), c + h, r * .94], [0, yy(h * .72), c + h * .72, r * 1.05], [0, y, c, r * .80], [0, yy(-h * .72), c - h * .72, r * 1.05], [0, yy(-h), c - h, r * .94]], { n: hi ? 10 : 6, seg: 1, cap: .12, ao: .82 });
+    bone([[0, yy(h), c + h, r * .94], [0, yy(h * .72), c + h * .72, r * 1.05], [0, y, c, r * .80], [0, yy(-h * .72), c - h * .72, r * 1.05], [0, yy(-h), c - h, r * .94]], { n: hi ? 10 : 6, seg: 1, cap: .12, ao: .82, firm: [0, 4] });
     const up = [.34, lerp(.75, 1.12, v.t), 1.2, 1.15 * (1 - v.t * 1.25)][v.k] * rd(.92, 1.06), wide = v.l * .35, lean = [.05, .42, .30, .34][v.k];
     if (up > .1) bone([[0, y + r * .72, c, wide * .95, .11], [0, y + r + up * .5, c - lean * .45 * up, wide * .72, .055], [0, y + r + up, c - lean * up, wide * .86, .06]], { n: 6, seg: 2, ref: [1, 0, 0], cap: .9, ao: t => .62 + .38 * t });   // apófisis espinosa: una pala alta
     const out = [.22, .5, 1.0 - .15 * v.t, .85 * (1 - v.t * 1.7)][v.k]; if (out > .1) for (const s of [-1, 1]) bone([[s * r * .7, y + (v.k === 1 ? .16 : 0), c, wide * .7, .09], [s * (r + out * .55), y + (v.k === 1 ? .22 : -.02), c - .05, wide * .75, .05], [s * (r + out), y + (v.k === 1 ? .16 : -.07), c - .10, wide * (v.k === 1 ? .8 : 1.15), .05]], { n: hi ? 6 : 4, seg: 1, cap: .6, ao: t => .66 + .34 * t });
@@ -8715,7 +8738,39 @@ function kujiraBones() {
   rib.forEach((v, i) => { if (i % 3 === 1) { const e = v['e' + (i % 2 ? 1 : -1)]; weed(e[0], e[1], e[2], rd(1.1, 2.1), .10); } }); V.forEach((v, i) => { if (v.k > 1 && i % 5 === 0 && v.r > .2) weed(rd(-.2, .2), v.y + v.r + .3, v.z, rd(1, 1.9), .09); });
   /* Tres luces dentro del pecho */
   for (const [x, y, q, r] of [[0, -.05, 2.9, .17], [-.5, -.45, 1.5, .11], [.42, -.25, .3, .13]]) bone([[x, y, q + .05, r], [x, y, q - .05, r]], { n: hi ? 10 : 6, seg: 1, cap: 1, mat: 1, ao: 0 });
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(X, 4)); g.setIndex(ix); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(X, 4)); g.setIndex(ix); g.computeVertexNormals(); g.shape = kujiraShape(hard, z => [curve(Wd, z), curve(Tp, z), curve(Bt, z)]); return g;
+}
+/** Su cuerpo: cada hueso es una varilla de sección ovalada, y el cráneo, un casco. Se consulta deshaciendo antes el mismo vaivén que hace el dibujo (cola, aletas y mandíbula),
+    así que lo que se toca es lo que se ve; entre las costillas hay hueco de verdad. Solo mira los huesos cercanos, repartidos por rebanadas a lo largo. */
+function kujiraShape(hard, head) {
+  const S = 1.25, M = .6, Z0 = -13, N = 52, bins = [0, 1].map(() => Array.from({ length: N }, () => [])), A = V3(), B = V3(), T = V3(), s = V3(), u = V3(), skull = Array.from({ length: 49 }, (q, i) => head(lerp(4.85, 11.5, i / 48)));
+  for (const [a, b, ref, jaw, cap] of hard) {
+    A.set(a[0], a[1], a[2]); B.set(b[0], b[1], b[2]); T.subVectors(B, A); const l = T.length(); if (l < 1e-4) continue; T.divideScalar(l); s.crossVectors(V3(...ref), T).normalize(); u.crossVectors(T, s);
+    const r = Math.max(a[3], a[4] ?? 0, b[3], b[4] ?? 0), o = [A.x, A.y, A.z, T.x, T.y, T.z, l, s.x, s.y, s.z, u.x, u.y, u.z, a[3], a[4] ?? a[3], b[3], b[4] ?? b[3], Math.max(cap, .15), l / 2 + r + M];
+    for (let i = Math.max(0, Math.floor((Math.min(A.z, B.z) - r - M - Z0) * 2)); i <= Math.min(N - 1, Math.floor((Math.max(A.z, B.z) + r + M - Z0) * 2)); i++) bins[jaw][i].push(o);
+  }
+  /** Distancia a un óvalo de semiejes a, b, c. */
+  const oval = (x, y, z, a, b, c) => { const k = Math.hypot(x / a, y / b, z / c), g = Math.hypot(x / (a * a), y / (b * b), z / (c * c)); return g < 1e-6 ? -Math.min(a, b, c) : k * (k - 1) / g; };
+  const near = (L, x, y, z, d) => {
+    for (const o of L) {
+      const X = x - o[0], Y = y - o[1], Z = z - o[2], q = X * o[3] + Y * o[4] + Z * o[5], h = q - o[6] / 2, w = o[18]; if (X * X + Y * Y + Z * Z - q * q + h * h > w * w) continue;
+      const t = clamp(q / o[6]), a = lerp(o[13], o[15], t), b = lerp(o[14], o[16], t); d = Math.min(d, oval(X * o[7] + Y * o[8] + Z * o[9], X * o[10] + Y * o[11] + Z * o[12], q - t * o[6], a, b, Math.min(a, b) * o[17]));
+    } return d;
+  };
+  const out = { R: 15.6, soft: .8, sing: 0, d(x, y, z) {
+    x /= S; y /= S; z /= S; const box = Math.max(Math.abs(x) - 9.2, Math.abs(y) - 4.6, z - 12, -12.4 - z); if (box > M) return box * S;
+    const t = U.uTime.value, k = clamp((6 - z) / 17), ph = t * .95 + z * .2, f = z < 4.6 ? clamp((Math.abs(x) - 1.9) / 6) ** 1.25 : 0; x -= Math.sin(ph * .5) * k * k * .7; y -= Math.sin(ph) * (.06 + k * k * 1.5) + Math.sin(t * .95 + .6) * f * 1.5; z += Math.cos(t * .95) * f * .6;
+    const i = Math.floor((z - Z0) * 2); let d = i >= 0 && i < N ? near(bins[0][i], x, y, z, M) : M;
+    if (z > 4.85 - M && z < 11.5 + M) { const q = clamp((z - 4.85) / 6.65), e = q * 48, j = Math.min(47, e | 0), v = e - j, a = skull[j], b = skull[j + 1], w = lerp(a[0], b[0], v), top = lerp(a[1], b[1], v), low = lerp(a[2], b[2], v), h = (top - low) / 2, end = z - clamp(z, 4.85, 11.5); d = Math.min(d, Math.hypot(Math.max(0, oval(x, y - (top + low) / 2, 0, w, h, 1)), end) + Math.min(0, oval(x, y - (top + low) / 2, 0, w, h, 1))); }
+    if (z > 4.2) { const a = -(.03 + .03 * Math.sin(t * .42) + out.sing * (.13 + .03 * Math.sin(t * 2.1))), c = Math.cos(a), n = Math.sin(a), Y = y - .5, Z = z - 5.35, z2 = 5.35 + Y * n + Z * c, m = Math.floor((z2 - Z0) * 2); if (m >= 0 && m < N) d = near(bins[1][m], x, .5 + Y * c - Z * n, z2, d); }
+    return d * S;
+  } };
+  /** Su contorno visto desde arriba, para la barca: no puede colarse entre las costillas ni bajo la mandíbula. */
+  const W = [[-12, .5], [-7, .75], [-3.5, 1.65], [0, 2.45], [4, 2.6], [8.6, 2.65], [10.4, 1.9], [11.7, .5]];
+  out.plan = { R: 15.6, d(x, y, z) {
+    x /= S; z /= S; const t = U.uTime.value, k = clamp((6 - z) / 17); x = Math.abs(x - Math.sin((t * .95 + z * .2) * .5) * k * k * .7); const q = clamp(z, -12, 11.7); let i = 0; while (i < W.length - 2 && q > W[i + 1][0]) i++; const w = lerp(W[i][1], W[i + 1][1], (q - W[i][0]) / (W[i + 1][0] - W[i][0])), e = Math.abs(z - q);
+    const u = clamp(((x - 2) * 6.2 - (z - 3.9) * 3.3) / 49.3), fin = Math.hypot(x - 2 - 6.2 * u, z - 3.9 + 3.3 * u) - .6; return Math.min(e ? Math.hypot(Math.max(x - w, 0), e) : x - w, fin) * S;
+  } }; return out;   // probe la llama suelta: aquí no vale `this`
 }
 /* ══════════════════════════════════════════════════════════════════════
    8b7. La bitácora del farero: siete páginas en botellas y una luz en el mar
@@ -9326,16 +9381,16 @@ const boat = {
   aground(x, z, yaw) { const s = Math.sin(yaw), c = Math.cos(yaw); return Math.min(...[-1.75, 0, 1.75].map(k => this.floor(x + s * k, z + c * k))) > U.uTide.value - .12; },
   /** Empuje para salir de rocas, columnas y postes; devuelve lo hundida que estaba. */
   hits(x, z, yaw, out) {
-    const s = Math.sin(yaw), c = Math.cos(yaw), y = home.boat.position.y + .35; let far = 0; out.set(0, 0, 0);
+    const s = Math.sin(yaw), c = Math.cos(yaw), y = home.boat.position.y + .35; let far = 0; this.big = false; out.set(0, 0, 0);
     for (const [k, r] of [[-1.75, .34], [-1.1, .56], [-.3, .68], [.5, .66], [1.2, .52], [1.78, .34]]) {
-      const px = x + s * k, pz = z + c * k; for (const o of wallsNear(px, pz)) { if (o === home.solid || o === home.line) continue; const pen = probe(o, px, y, pz, r, this._n); if (pen <= far) continue; const l = Math.hypot(this._n.x, this._n.z); far = pen; if (l > .05) out.set(this._n.x / l * pen, 0, this._n.z / l * pen); else out.set(-s * pen, 0, -c * pen); }
+      const px = x + s * k, pz = z + c * k; for (const o of wallsNear(px, pz)) { if (o === home.solid || o === home.line) continue; const pen = probe(o.hull || o, px, y, pz, r, this._n); if (pen <= far) continue; this.big = !!o.hull; const l = Math.hypot(this._n.x, this._n.z); far = pen; if (l > .05) out.set(this._n.x / l * pen, 0, this._n.z / l * pen); else out.set(-s * pen, 0, -c * pen); }
     }
     return far;
   },
   /** Un tramo de avance o de giro. Si algo lo impide, la barca resbala o se queda donde estaba. */
   step(dx, dz, da) {
     const r = home.rest, was = this.keel(r.x, r.z, this.yaw), o = this._p, go = (x, z, a) => {
-      let hit = this.hits(x, z, a, o); if (hit > .002) { this.hit = Math.max(this.hit, 1); x += o.x; z += o.z; if (this.hits(x, z, a, o) > .03) return false; }
+      let hit = this.hits(x, z, a, o); if (hit > .3 && this.big) return false; if (hit > .002) { this.hit = Math.max(this.hit, 1); x += o.x; z += o.z; if (this.hits(x, z, a, o) > .03) return false; }
       const k = this.keel(x, z, a); if (k > 0 && k >= was - 1e-4) return false; const out = this.beyond(x, z); if (out > 0 && out > this.beyond(r.x, r.z)) { hint('edge', (EN?"There's only fog beyond. The current won't let you through.":'Más allá solo hay niebla. La corriente no deja pasar.'), 5000); return false; }
       r.x = x; r.z = z; this.yaw = a; return true;
     };
@@ -10421,7 +10476,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=291').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=292').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = (EN?"You need internet to sign in.":'Para entrar hace falta internet.'); this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10629,9 +10684,36 @@ const pad = {
     [/Mantén C para|Hold C to/, (EN?"Hold B or ○ to":'Mantén B o ○ para')],
     [/Espacio|Space(?= to)/, (EN?'A or ✕':'A o ✕')],
   ],
-  say(s) { if (this.on && !MOBILE) for (const [a, b] of this.words) s = s.replace(a, b); return s; },
+  say(s) { if (!this.on) return s; if (!MOBILE) for (const [a, b] of this.words) s = s.replace(a, b); return this.fit(s); },
+  /** Cada marca llama a sus botones de una manera: Xbox (y parecidos), PlayStation y Nintendo. Por posición: 0 abajo, 1 derecha, 2 izquierda, 3 arriba. */
+  kind: 'xb', names: { xb: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT'], ps: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2'], nin: ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR'] },
+  brand(id) { return /054c|0ce6|09cc|05c4|dualsense|dualshock|playstation|^wireless controller/i.test(id) ? 'ps' : /057e|nintendo|joy-?con|switch/i.test(id) ? 'nin' : 'xb'; },
+  fit(s) { const N = this.names[this.kind]; return s.replace(/\b([ABXY]) (?:o|or) [✕○□△]/g, (q, a) => N['ABXY'.indexOf(a)]).replace(/LB (?:o|or) L1/, N[4]); },
+  /** Dibujo de un botón. Los símbolos van trazados, para que se vean igual en todos los equipos. */
+  art(k) {
+    const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`, N = this.names[this.kind];
+    if (k === 'ls' || k === 'rs') return ['stick', svg(`<circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="6.500" class="f"/><path d="M12 .5v2.500M12 21v2.500M.5 12h2.500M21 12h2.500"/><text x="12" y="15.400">${k === 'ls' ? 'L' : 'R'}</text>`)];
+    if (k === 'dp' || k === 'up') return ['stick', svg(`<path d="M8.500 2.500h7v6h6v7h-6v6h-7v-6h-6v-7h6z"/>${k === 'up' ? '<path class="f" d="M8.500 2.500h7v6h-7z"/>' : ''}`)];
+    if (k === 9) return ['pill', this.kind === 'nin' ? '+' : svg('<path d="M6 7.500h12M6 12h12M6 16.500h12"/>')]; if (k === 8) return ['pill', this.kind === 'nin' ? '−' : this.kind === 'ps' ? svg('<path d="M12 8.500v8M6.500 10l3 6M17.500 10l-3 6"/>') : svg('<path d="M5 5h9v9H5zM10 14v5h9v-9h-5"/>')];
+    if (k > 3) return ['pill', N[k]]; if (this.kind === 'ps') return ['face', svg(['<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>', '<circle cx="12" cy="12" r="6.500"/>', '<path d="M6.500 6.500h11v11h-11z"/>', '<path d="M12 5.500l7 12H5z"/>'][k])]; return ['face', N[k]];
+  },
+  glyph(k) { const e = document.createElement('u'); e.dataset.k = k; e.ariaHidden = 'true'; return this.ink(e); },
+  ink(e) { const k = e.dataset.k, [c, h] = this.art(isNaN(k) ? k : +k); e.className = `gp ${c}`; e.innerHTML = h; return e; },
+  /** Lo que hace cada botón ahora mismo: [botón, qué hace]. */
+  now() {
+    const b = this.box(); if (b) { const n = this.list(b).length; return b.id === 'intro' ? [['dp', (EN?"Move":'Mover')], [0, (EN?"Select":'Elegir')]] : b.id === 'cine' ? n ? [[0, (EN?"Select":'Elegir')]] : [] : [['dp', (EN?"Move":'Mover')], [0, (EN?"Select":'Elegir')], [1, b.id === 'photo' ? (EN?"Exit":'Salir') : (EN?"Back":'Volver')]]; }
+    if (!aid.n || $('hud').classList.contains('off')) return [];
+    if (choir.on) return [['ls', (EN?"Aim":'Apuntar')], [7, (EN?"Ring":'Tocar')], [3, (EN?"Listen again":'Escuchar otra vez')], [1, (EN?"Leave the song":'Salir del canto')]]; if (lumen.on) return [['rs', (EN?"Aim":'Apuntar')], [7, (EN?"Throw":'Lanzar')], [9, (EN?"Pause":'Pausa')]]; if (opening.hold) return [['rs', (EN?"Turn the ring":'Girar el anillo')]]; if (dial.open) return [['ls', player.sit?.row ? (EN?"Row":'Remar') : (EN?"Walk":'Caminar')], ['rs', (EN?"Turn the ring":'Girar el anillo')], [6, (EN?"Close the ring":'Cerrar el anillo')]];
+    const p = player, wet = p.dive || p.swim, L = [['ls', p.sit?.row ? (EN?"Row":'Remar') : wet ? (EN?"Swim":'Nadar') : (EN?"Walk":'Caminar')], ['rs', (EN?"Look around":'Mirar')]]; if (p.dive) L.push([0, (EN?"Come up":'Subir')]); else if (!wet && !p.sit) L.push([0, (EN?"Jump":'Saltar')]); if (p.swim && !p.sit) L.push([1, (EN?"Dive":'Bucear')]);
+    L.push([7, baz.on ? (EN?"Fire":'Disparar') : (EN?"Throw":'Lanzar')]); if (!baz.on) L.push([7, (EN?"Grab":'Agarrar'), 1]); if (!$('bDial').hidden) L.push([6, (EN?"Move the moon":'Mover la luna')]); L.push([8, (EN?"Diary":'Diario')]); return L;
+  },
+  paint() {
+    const el = $('padbar'), L = this.on && !bench.on ? this.now() : [], b = L.length ? this.box() : null, s = this.kind + (b ? b.id : '') + L.join(); if (s === this.sig) return; this.sig = s;
+    el.replaceChildren(...L.map(([k, t, hold]) => { const r = document.createElement('span'); r.append(this.glyph(k), t); if (hold) { const h = document.createElement('small'); h.textContent = (EN?"hold":'mantener'); r.append(h); } return r; })); el.className = b ? 'menu' : L.length > 5 ? 'long' : '';
+    try { if (el.matches(':popover-open')) el.hidePopover(); if (L.length) el.showPopover(); } catch { el.style.display = L.length ? 'flex' : 'none'; }   // así queda por encima de las ventanas
+  },
   use(v) {
-    if (v === this.on) return; this.on = v; document.body.classList.toggle('pad', v); $('use').querySelector('kbd').textContent = v ? 'X / □' : 'E'; aid.list($('aidkeys').firstElementChild, v ? this.keys : aid.keys); if (!v) { this.drop(); return; } lock.loose = false; free.over = false;
+    if (v === this.on) return; this.on = v; document.body.classList.toggle('pad', v); aid.list($('aidkeys').firstElementChild, v ? this.keys.map(([a, b]) => [this.fit(a), b]) : aid.keys); if (!v) { this.drop(); return; } lock.loose = false; free.over = false;
     if (snd.ctx?.state === 'suspended' && !pause.on && !bye.on) toast((EN?'To hear the game, click or press a key once.':'Para oír el juego, haz un clic o toca una tecla una vez.'), 5000);
   },
   key(code, down) { dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code })); down ? this.held.add(code) : this.held.delete(code); },
@@ -10655,8 +10737,9 @@ const pad = {
     this.drop(); if (hit(0)) { const a = document.activeElement; if (box.contains(a) && a !== box && a.tagName !== 'DIALOG') a.click(); else this.go(box, 0, 1); return; } if (hit(1)) return this.back(box); if (hit(9) && box.id === 'pmenu') return pause.toggle(false);
     const x = B[14] || lx < -.55 ? -1 : B[15] || lx > .55 ? 1 : 0, y = x ? 0 : B[12] || ly < -.55 ? -1 : B[13] || ly > .55 ? 1 : 0, s = `${x}${y}`; if (s !== this.dir) { this.dir = s; this.rep = 0; } if (!x && !y) return; if ((this.rep -= dt) <= 0) { this.rep = this.rep0 === s ? .13 : .38; this.rep0 = s; this.go(box, x, y); }
   },
-  tick(ms) {
-    const G = navigator.getGamepads?.() || []; let g = null; for (const q of G) if (q && q.connected && (q.mapping === 'standard' || q.buttons.length >= 12)) { g = q; if (q.buttons.some(b => b.pressed)) break; } this.g = g; if (!g) { if (this.on) { this.use(false); if (mode !== 'intro' && !pause.on) pause.toggle(true); } return; }
+  tick(ms) { this.run(ms); this.paint(); },
+  run(ms) {
+    const G = navigator.getGamepads?.() || []; let g = null; for (const q of G) if (q && q.connected && (q.mapping === 'standard' || q.buttons.length >= 12)) { g = q; if (q.buttons.some(b => b.pressed)) break; } this.g = g; if (g && g.id !== this.gid) { this.gid = g.id; this.kind = this.brand(g.id || ''); document.querySelectorAll('.gp').forEach(e => this.ink(e)); if (this.on) { this.on = false; this.use(true); } } if (!g) { if (this.on) { this.use(false); if (mode !== 'intro' && !pause.on) pause.toggle(true); } return; }
     const dt = Math.min(ms / 1000, .05), dead = v => Math.abs(v) < .17 ? 0 : (v - Math.sign(v) * .17) / .83, A = g.axes, lx = dead(A[0] || 0), ly = dead(A[1] || 0), rx = dead(A[2] || 0), ry = dead(A[3] || 0), B = g.buttons.map((b, i) => i === 6 || i === 7 ? b.value > .35 || b.pressed : b.pressed), W = this.was; this.was = B;
     const hit = i => B[i] && !W[i], up = i => !B[i] && W[i]; if (B.some(Boolean) || Math.abs(lx) + Math.abs(ly) + Math.abs(rx) + Math.abs(ry) > .3) this.use(true); if (!this.on || bench.on || bye.on && !$('bye').open) return;
     const box = this.box(); if (box) return this.menu(box, B, hit, lx, ly, dt); this.dir = ''; this.rep0 = '';
@@ -10671,6 +10754,7 @@ const pad = {
     const f = choir.on ? [7, 0] : lumen.on ? [7, 5, 0] : [7, 5]; if (f.some(hit) && !this.ptr) { if (dial.open && !opening.hold) dial.toggle(false); this.point('pointerdown'); } if (this.ptr && !f.some(i => B[i])) this.point('pointerup');
   },
   init() {
+    for (const [id, k] of [['use', 2], ['songb', 3], ['choirx', 1], ['bDial', 6], ['bBaz', 4], ['bPause', 9], ['bPhoto', 'up']]) $(id).querySelector('kbd').before(this.glyph(k));   // junto a la tecla: se enseña una u otra
     addEventListener('gamepadconnected', () => toast((EN?'Controller connected.':'Mando conectado.'), 2500)); const off = e => { if (this.on && e.isTrusted && (e.type !== 'mousemove' || Math.abs(e.movementX) + Math.abs(e.movementY) > 6)) this.use(false); }; for (const n of ['keydown', 'pointerdown', 'mousemove']) addEventListener(n, off, true);
   },
 };
@@ -10763,7 +10847,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":291,"nuevo":["Tabla de hoy en Faroles: elige un apodo y compara tus puntos con los de otros jugadores. Es opcional y necesita tu cuenta de Google.","Tres objetivos distintos cada día en Faroles. Cada uno suma 20 faroles para ganar canicas.","Noches raras: cuando la isla está en paz, a veces llega una lluvia de estrellas, niebla, una luna roja o peces de luz. El diario guarda las que has visto.","Ya puedes jugar con un mando de consola, también en los menús.","Música suave que cambia con la marea y las tormentas. Se puede quitar desde la pausa."],"mejorado":["Va más ligero, sobre todo en el celular: la ballena ya no se dibuja cuando no se ve y las sombras cuestan la mitad.","En el celular, Equilibrado cuida más la fluidez."],"corregido":["Al volver de la pausa ya no sale un aviso del ratón que no hacía falta."],"en":{"nuevo":["Today's board in Lanterns: choose a nickname and compare your points with other players. It is optional and needs your Google account.","Three different goals every day in Lanterns. Each one adds 20 lanterns towards new marbles.","Rare nights: once the island is at peace, a meteor shower, fog, a red moon or fish of light may come. The diary keeps the ones you have seen.","You can now play with a console controller, in the menus too.","Soft music that changes with the tide and the storms. You can turn it off in the pause menu."],"mejorado":["It runs lighter, above all on phones: the whale is no longer drawn when she cannot be seen and shadows cost half as much.","On phones, Balanced now takes better care of smoothness."],"corregido":["Coming back from pause no longer shows an unneeded mouse message."]}}], mine: +'291', ingame: false,
+  list: [{"v":292,"nuevo":["Con un mando, la pantalla te enseña qué hace cada botón en cada momento, con los símbolos de Xbox, PlayStation o Nintendo.","Bake-kujira ya tiene cuerpo: chocas con ella, aparta la barca y las canicas rebotan en sus huesos. También puedes subirte encima y dejar que te lleve."],"mejorado":["De cerca, Bake-kujira ya no se desvanece: se le ve cada hueso."],"corregido":[],"en":{"nuevo":["With a controller, the screen shows what each button does at every moment, with Xbox, PlayStation or Nintendo symbols.","Bake-kujira now has a body: you bump into her, she pushes the boat aside and marbles bounce off her bones. You can also climb on top and let her carry you."],"mejorado":["Up close, Bake-kujira no longer fades away: you can see every bone."],"corregido":[]}}], mine: +'292', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10787,7 +10871,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'291', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'292', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
