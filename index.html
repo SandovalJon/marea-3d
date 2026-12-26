@@ -335,7 +335,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
   <p class="lead" id="lead">El farero desapareció una noche de tormenta. Desde entonces el faro está apagado, siete campanas duermen y la ballena no ha vuelto. Ahora te toca a ti.</p>
   <div id="prog" hidden><ol id="menubells" aria-label="Campanas despiertas"></ol><span id="progt"></span></div>
   <nav id="menu" aria-label="Menú principal"><button class="btn go" id="enter">Entrar en la isla</button><button class="btn" id="bFree">Canto libre</button><button class="btn" id="bTune" hidden>Toca tu canción</button><button class="btn" id="bAid">Ayuda</button><button class="btn" id="bGfx">Gráficos</button><button class="btn" id="bBench">Optimizar rendimiento</button><button class="btn" id="bCloud">Entrar con Google</button><button class="btn" id="bDev" hidden>Desarrollador <kbd class="pc">F2</kbd></button><button class="btn" id="bNew" aria-live="polite" hidden>Nueva partida</button><button class="btn" id="bGive" hidden>Apoyar el juego</button><button class="btn" id="bQuit">Salir del juego</button></nav>
-  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.80<i aria-hidden="true">·</i><u>Novedades</u></button></div>
+  <div id="foot"><button id="bInstall" hidden>Instalar</button><button id="bUpdate" aria-live="polite" hidden>Buscar actualizaciones</button><button class="ver" id="bNews">Versión 2.81<i aria-hidden="true">·</i><u>Novedades</u></button></div>
 </section>
 <dialog id="bye" aria-labelledby="byet">
   <h2 id="byet">Hasta la próxima marea</h2>
@@ -516,7 +516,7 @@ body:is(.paused,.photo,.cine) #dev,body:has(#help:not([hidden]),dialog[open]) #d
       <dt class="pc">Teclas</dt><dd class="pc"><kbd>J</kbd> diario, <kbd>N</kbd> foto, <kbd>F11</kbd> pantalla completa, <kbd>F1</kbd> esta ayuda, <kbd>M</kbd> silencio, <kbd>V</kbd> visor de FPS.</dd>
     </dl>
     <div class="cta"><button class="btn go" id="helpClose">Volver a la isla</button><button class="btn" id="bShare">Copiar enlace de mi cielo</button></div>
-    <p class="ver">Versión 2.80</p><!--Versión 280<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
+    <p class="ver">Versión 2.81</p><!--Versión 281<--> <!-- no quitar: la app instalada busca este texto para aceptar la actualización -->
   </div>
 </div>
 
@@ -7909,9 +7909,9 @@ const hunt = {
 };
 /* ── Niveles de ayuda: una sola tabla decide cuánto guía el juego ── */
 const aid = {
-  n: 3,
+  n: 2,
   names: ['Nada', 'Poca', 'Media', 'Mucha', 'Toda'],
-  best: 3,   // con el que empieza todo el mundo
+  best: 2,   // con el que empieza todo el mundo: Media, lo pidió el usuario (2.81)
   about: ['Tú y el mar, sin pistas ni objetivos.', 'Sabes qué hacer; encontrarlo es cosa tuya.', 'Una mano, solo si te atascas.', 'Una marca te guía paso a paso.', 'Para jugar con calma, sin perderte.'],
   /** Lo que cambia en cada nivel, leído de la tabla para que nunca diga otra cosa. */
   rows(a = this.is) {
@@ -7947,7 +7947,7 @@ const aid = {
   page(keys) { $('aidA').setAttribute('aria-pressed', !keys); $('aidB').setAttribute('aria-pressed', keys); $('aidlev').inert = keys; $('aidkeys').inert = !keys; $('aidb').scrollTop = 0; },
   open() { const d = $('aidd'); if (d.open) return; d.classList.toggle('side', mode === 'intro'); this.page(false); d.showModal(); $('aidl').children[this.n].focus({ preventScroll: true }); $('aidl').children[this.n].scrollIntoView({ block: 'nearest' }); },
   init() {
-    const d = $('aidd'); let n = 3; try { const v = localStorage.getItem('marea-aid'); if (/^[0-4]$/.test(v)) n = +v; } catch { /* almacenamiento bloqueado */ }
+    const d = $('aidd'); let n = this.best; try { const v = localStorage.getItem('marea-aid'); if (/^[0-4]$/.test(v)) n = +v; } catch { /* almacenamiento bloqueado */ }
     this.names.forEach((t, i) => { const b = document.createElement('button'); b.setAttribute('role', 'radio'); b.textContent = t; b.onclick = () => this.set(i); $('aidl').append(b); });
     $('bAid').onclick = $('pAid').onclick = () => this.open(); $('aidx').onclick = () => d.close(); $('aidA').onclick = () => this.page(false); $('aidB').onclick = () => this.page(true); this.list($('aidkeys').firstElementChild, this.keys); d.addEventListener('click', e => e.target === d && d.close());
     for (const k of ['keydown', 'keyup']) d.addEventListener(k, e => { e.stopPropagation(); const m = k === 'keydown' && { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (m && !$('aidlev').inert) { e.preventDefault(); this.set(clamp(this.n + m, 0, 4)); $('aidl').children[this.n].focus(); } });
@@ -10049,7 +10049,7 @@ const cloud = {
   },
   tick() { if (this.user && !this.busy && Date.now() > this.rest && (this.pending ? mode === 'intro' : this.key(this.snap()) !== this.saved)) this.sync(); },
   load() {
-    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=280').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
+    return this.loading ??= import(/* se pide con la versión para no usar una vieja */ './nube.js?v=281').then(m => { this.lib = m; m.watch(u => { const was = this.user; this.user = u; if (u && u.uid !== was?.uid) { this.saved = ''; this.sync(); } dev.check(u); this.draw(); }); this.draw(); }).catch(() => { this.loading = null; this.note = 'Para entrar hace falta internet.'; this.draw(); });
   },
   async enter() {
     this.note = ''; if (!this.lib) { this.draw(); return this.load(); }
@@ -10282,7 +10282,7 @@ const app = {
 const verName = v => v < 200 ? `${v}` : `${Math.floor(v / 100)}.${v % 100}`;
 /** Novedades: tras actualizar cuenta, una sola vez, qué se añadió, mejoró o corrigió desde la última versión vista. */
 const news = {
-  list: [{"v":280,"corregido":["Los trozos de vidrio que quedan en las ventanas rotas, en la casa y en el faro, ya no parpadean ni salen con rayas."]}], mine: +'280', ingame: false,
+  list: [{"v":281,"mejorado":["El juego empieza ahora con la ayuda en «Media»: te da una mano solo si te atascas. Si ya habías elegido otro nivel, se queda como lo tenías."]}], mine: +'281', ingame: false,
   known: (() => { try { return Object.keys(localStorage).some(k => k.startsWith('marea-')); } catch { return false; } })(),   // ya había estado aquí
   save() { try { localStorage.setItem('marea-version', this.mine); } catch { /* sin almacenamiento */ } },
   /** Versiones por contar; quien llega por primera vez no tiene nada pendiente. */
@@ -10305,7 +10305,7 @@ const news = {
 };
 /** Versión nueva sin salir de la app: avisa, guarda dónde estabas, se recarga y te devuelve al mismo sitio. */
 const update = {
-  mine: +'280', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
+  mine: +'281', next: 0, last: 0, busy: false, asking: false, timer: 0, news: [],
   /** Los tres botones cuentan lo mismo: portada, pausa y el destacado de la pausa cuando hay versión nueva. */
   paint(t, off = false) {
     const news = this.next > this.mine; clearTimeout(this.timer);
