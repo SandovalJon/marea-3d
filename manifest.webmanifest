@@ -2,7 +2,7 @@
   "id": "/marea-3d/",
   "name": "MAREA · la luna obedece",
   "short_name": "MAREA",
-  "description": "Un juego 3D donde giras un astrolabio y la luna y el mar te siguen. Funciona sin conexión.",
+  "description": "Mueve la luna, vacía el mar y descubre quién canta en la tormenta. Juego 3D gratis que funciona sin conexión.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
